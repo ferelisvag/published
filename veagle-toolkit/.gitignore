@@ -1,0 +1,5 @@
+# Veagle
+*.log
+*.tmp
+/data/oui.txt
+.vs/

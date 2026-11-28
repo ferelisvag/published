@@ -1,0 +1,82 @@
+# Veagle — τοπική σουίτα εργαλείων δικτύου
+
+Μια σουίτα εργαλείων δικτύου/συστήματος σε στυλ NirSoft, που τρέχει **τοπικά** ως web
+εφαρμογή. Backend σε **PowerShell 7**, frontend σε απλό HTML/JS. Χωρίς εγκατάσταση,
+χωρίς εξωτερικά εκτελέσιμα — άρα δεν το μπλοκάρει το antivirus.
+
+## Εκτέλεση
+
+```powershell
+pwsh -File Veagle/veagle.ps1
+```
+
+Ανοίγει το `http://127.0.0.1:8642/`. Ο server δένει **μόνο** στο 127.0.0.1 (loopback),
+δεν είναι προσβάσιμος από το δίκτυο. Χρησιμοποιεί `TcpListener`, οπότε **δεν χρειάζεται
+Administrator** για να ξεκινήσει.
+
+Παράμετροι: `-Port <n>` (προεπιλογή 8642), `-NoBrowser` (να μην ανοίξει browser).
+
+Μερικά εργαλεία θέλουν δικαιώματα διαχειριστή — τότε τρέξε:
+
+```powershell
+Start-Process pwsh -Verb RunAs -ArgumentList '-File','Veagle/veagle.ps1'
+```
+
+## Εργαλεία (v1)
+
+| Veagle | Αντί για | Admin |
+|---|---|---|
+| **veaglePorts** | CurrPorts — θύρες TCP/UDP + διεργασία, kill / close | kill/close: ναι |
+| **veaglePing** | PingInfoView — πολλαπλό ping | — |
+| **veagleResolver** | FastResolver — ονόματα↔IP, MAC τοπικών | — |
+| **veagleDNS** | DNSDataView — A/AAAA/MX/NS/TXT/SOA… | — |
+| **veagleRoute** | NetRouteView — πίνακας δρομολόγησης | — |
+| **VeagleInfoNet** | AdapterWatch — κάρτες, IP, DNS, στατιστικά | — |
+| **veagleLatency** | NetworkLatencyView — latency ανά σύνδεση | — |
+| **veagleWifi** | WifiInfoView — Wi-Fi δίκτυα γύρω | — |
+| **veagleLAN** | Wireless Network Watcher — συσκευές /24 | — |
+| **veagleShares** | NetResView — κοινόχρηστοι πόροι | απομακρυσμένα: ναι |
+| **veagleWhois** | WhoisThisDomain / IPNetInfo — RDAP | — |
+| **veagleProcess** | CurrProcess — διεργασίες + path/cmdline/μνήμη, kill | kill: ναι |
+| **veagleServices** | ServiWin — υπηρεσίες Windows | — |
+| **veagleStartup** | WhatInStartup — αυτόματη εκκίνηση | — |
+| **veagleTasks** | TaskSchedulerView — προγραμματισμένες εργασίες | — |
+| **veagleDrivers** | DriverView — φορτωμένοι οδηγοί | — |
+| **veagleUSB** | USBDeview — παρούσες USB συσκευές | — |
+| **veagleInstalled** | UninstallView — εγκατεστημένα προγράμματα | — |
+| **veagleEvents** | FullEventLogView — Event Log (Security: admin) | Security: ναι |
+| **veagleDrives** | DriveLetterView — τόμοι, χώρος, υγεία | — |
+| **veagleSystem** | σύνοψη συστήματος & σουίτας | — |
+| **VeagleSniff** | SmartSniff / NetworkTrafficView — sniffer (συνομιλίες, στατιστικά, DNS, HTTP) | **ναι** |
+
+Κάθε εργαλείο έχει ταξινόμηση με κλικ στην κεφαλίδα, φίλτρο, και εξαγωγή **CSV/JSON**.
+
+## Αρχιτεκτονική
+
+```
+Veagle/
+  veagle.ps1        # HTTP server (TcpListener) + API endpoints ανά εργαλείο
+  lib/Native.cs     # P/Invoke: close TCP, WLAN BSS scan, SMB shares, raw-socket sniffer
+  web/
+    index.html      # κέλυφος
+    app.js          # TOOLS[] — μία δήλωση ανά εργαλείο, το κέλυφος τα ζωγραφίζει
+    style.css
+  data/oui.txt      # (προαιρετικό) MAC prefix <TAB> vendor, για veagleLAN
+```
+
+### Προσθήκη νέου εργαλείου
+1. Γράψε μια `Tool-Xxx` στο `veagle.ps1` που επιστρέφει `Ok $rows`.
+2. Βάλε το route στο `Route-Api`.
+3. Πρόσθεσε ένα αντικείμενο στο `TOOLS` μέσα στο `app.js` (id, name, columns, endpoint).
+
+Τα native κομμάτια (Wi-Fi/shares/sniffer) μεταγλωττίζονται στην εκκίνηση με `Add-Type`·
+αν αποτύχουν, η υπόλοιπη σουίτα δουλεύει κανονικά.
+
+## Σημειώσεις
+
+- **VeagleSniff** χρησιμοποιεί raw sockets (`SIO_RCVALL`). Χρειάζεται Administrator και
+  πιάνει μόνο IPv4. Το HTTP φαίνεται μόνο όταν η κίνηση δεν είναι κρυπτογραφημένη (http://).
+- **veagleWhois** κάνει το μόνο εξωτερικό κάλεσμα της σουίτας (RDAP, `rdap.org`) — μόνο το
+  domain/IP που πληκτρολογείς φεύγει έξω.
+- Ο server εξυπηρετεί ένα αίτημα τη φορά· μια αργή σάρωση (veagleLAN) μπλοκάρει στιγμιαία
+  τα υπόλοιπα. Για v1 είναι αποδεκτό (ένας χρήστης, localhost).

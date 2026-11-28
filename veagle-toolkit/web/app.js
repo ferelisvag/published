@@ -147,6 +147,18 @@ const TOOLS = [
     inputs: [{ k: "q", type: "text", grow: 1, ph: "domain ή IP", def: "" }],
     endpoint: q => `/api/whois?q=${encodeURIComponent(q.q || "")}`, manual: 1, custom: renderWhois
   },
+  {
+    id: "wifihistory", name: "veagleWifiHistory", icon: "🕘", title: "veagleWifiHistory — Ιστορικό Wi-Fi",
+    sub: "Συνδέσεις, αποσυνδέσεις και αποτυχίες (WifiHistoryView)",
+    inputs: [
+      { k: "days", type: "number", label: "Ημέρες", def: 30, min: 1, max: 365, w: 80 }
+    ],
+    endpoint: q => `/api/wifihistory?days=${encodeURIComponent(q.days || "")}`,
+    empty: "Δεν βρέθηκαν συμβάντα Wi-Fi σε αυτό το διάστημα.",
+    columns: [
+      { k: "Time", mono: 1 }, { k: "Event" }, { k: "SSID" }, { k: "Reason" }, { k: "Adapter" }
+    ]
+  },
   { group: "Σύστημα" },
   {
     id: "process", name: "veagleProcess", icon: "⚙️", title: "veagleProcess — Διεργασίες",
@@ -229,6 +241,104 @@ const TOOLS = [
     sub: "Κατάσταση συστήματος και της σουίτας",
     endpoint: "/api/sysinfo", custom: renderSysinfo
   },
+  {
+    id: "battery", name: "veagleBattery", icon: "🔋", title: "veagleBattery — Μπαταρία",
+    sub: "Φόρτιση και φθορά μπαταρίας (BatteryInfoView)",
+    endpoint: "/api/battery",
+    empty: "Δεν βρέθηκε μπαταρία (συνήθως σε σταθερό υπολογιστή).",
+    columns: [
+      { k: "Name" }, { k: "Maker" }, { k: "ChargePct", name: "Φόρτιση%", num: 1 }, { k: "WearPct", name: "Φθορά%", num: 1 }, { k: "DesignmWh", name: "Αρχική mWh", num: 1 }, { k: "FullmWh", name: "Τώρα mWh", num: 1 }, { k: "Cycles", name: "Κύκλοι", num: 1 }
+    ]
+  },
+  {
+    id: "monitors", name: "veagleMonitors", icon: "🖵", title: "veagleMonitors — Οθόνες",
+    sub: "Μοντέλο, μέγεθος και έτος κατασκευής (MonitorInfoView)",
+    endpoint: "/api/monitors",
+    columns: [
+      { k: "Model" }, { k: "Maker" }, { k: "Inches", name: "Ίντσες", num: 1 }, { k: "Year", name: "Έτος", num: 1 }, { k: "Week", name: "Εβδομάδα", num: 1 }, { k: "Serial", mono: 1 }, { k: "Active", render: v => v ? "✓" : "" }
+    ]
+  },
+  {
+    id: "security", name: "veagleSecurity", icon: "🛡️", title: "veagleSecurity — Ασφάλεια",
+    sub: "Antivirus, firewall και εντοπισμοί του Defender (SecuritySoftView / WinDefLogView)",
+    endpoint: "/api/security",
+    slow: "Ρωτάω τα Windows για την προστασία…",
+    columns: [
+      { k: "Category" }, { k: "Name" }, { k: "State", name: "Κατάσταση", render: v => `<span class="${v === "Ενεργό" ? "pos" : v === "Ανενεργό" ? "neg" : ""}">${esc(v)}</span>` }, { k: "Detail" }
+    ]
+  },
+  {
+    id: "addons", name: "veagleAddons", icon: "🧱", title: "veagleAddons — Επεκτάσεις browser",
+    sub: "Chrome, Edge, Brave, Firefox του δικού σου λογαριασμού (BrowserAddonsView)",
+    endpoint: "/api/addons",
+    empty: "Δεν βρέθηκαν επεκτάσεις.",
+    columns: [
+      { k: "Browser" }, { k: "Profile" }, { k: "Name" }, { k: "Version" }, { k: "Enabled" }, { k: "Permissions" }, { k: "Id", mono: 1 }
+    ]
+  },
+  { group: "Ιστορικό & βλάβες" },
+  {
+    id: "bluescreen", name: "veagleBlueScreen", icon: "🟦", title: "veagleBlueScreen — Μπλε οθόνες",
+    sub: "Μπλε οθόνες και απότομα σβησίματα από το αρχείο συμβάντων (BlueScreenView)",
+    inputs: [
+      { k: "days", type: "number", label: "Ημέρες", def: 90, min: 1, max: 365, w: 80 }
+    ],
+    endpoint: q => `/api/bluescreen?days=${encodeURIComponent(q.days || "")}`,
+    empty: "Καμία μπλε οθόνη ή απότομο σβήσιμο σε αυτό το διάστημα.",
+    columns: [
+      { k: "Time", mono: 1 }, { k: "Kind" }, { k: "Code", mono: 1 }, { k: "Name", mono: 1 }, { k: "Info", mono: 1 }
+    ]
+  },
+  {
+    id: "crashes", name: "veagleCrashes", icon: "💥", title: "veagleCrashes — Κρασαρίσματα προγραμμάτων",
+    sub: "Προγράμματα που έκλεισαν απότομα ή κόλλησαν (AppCrashView)",
+    inputs: [
+      { k: "days", type: "number", label: "Ημέρες", def: 30, min: 1, max: 365, w: 80 }
+    ],
+    endpoint: q => `/api/crashes?days=${encodeURIComponent(q.days || "")}`,
+    empty: "Κανένα πρόγραμμα δεν κράσαρε σε αυτό το διάστημα.",
+    columns: [
+      { k: "Time", mono: 1 }, { k: "Kind" }, { k: "App" }, { k: "Version" }, { k: "Module" }, { k: "Code", mono: 1 }, { k: "Path", mono: 1 }
+    ]
+  },
+  {
+    id: "ontimes", name: "veagleOnTimes", icon: "⏲️", title: "veagleOnTimes — Άνοιγμα και κλείσιμο",
+    sub: "Πότε άνοιξε, έκλεισε ή κοιμήθηκε ο υπολογιστής (TurnedOnTimesView)",
+    inputs: [
+      { k: "days", type: "number", label: "Ημέρες", def: 30, min: 1, max: 365, w: 80 }
+    ],
+    endpoint: q => `/api/ontimes?days=${encodeURIComponent(q.days || "")}`,
+    empty: "Δεν βρέθηκαν συμβάντα σε αυτό το διάστημα.",
+    columns: [
+      { k: "Time", mono: 1 }, { k: "Event" }, { k: "Detail" }
+    ]
+  },
+  {
+    id: "updates", name: "veagleUpdates", icon: "🔄", title: "veagleUpdates — Ιστορικό Windows Update",
+    sub: "Τι εγκαταστάθηκε και τι απέτυχε (WinUpdatesView)",
+    inputs: [
+      { k: "max", type: "number", label: "Max", def: 100, min: 1, max: 500, w: 80 }
+    ],
+    endpoint: q => `/api/updates?max=${encodeURIComponent(q.max || "")}`,
+    empty: "Τα Windows δεν έχουν ιστορικό ενημερώσεων.",
+    slow: "Διαβάζω το ιστορικό ενημερώσεων…",
+    columns: [
+      { k: "Date", mono: 1 }, { k: "Result", render: v => `<span class="${v === "Επιτυχία" ? "pos" : v === "Απέτυχε" ? "neg" : ""}">${esc(v)}</span>` }, { k: "Operation" }, { k: "KB", mono: 1 }, { k: "Title" }, { k: "Error", mono: 1 }
+    ]
+  },
+  {
+    id: "boot", name: "veagleBoot", icon: "🐢", title: "veagleBoot — Καθυστέρηση εκκίνησης",
+    sub: "Πόσο άργησε η εκκίνηση και ποιος την καθυστέρησε (BootPerformanceView)",
+    admin: 1,
+    inputs: [
+      { k: "days", type: "number", label: "Ημέρες", def: 90, min: 1, max: 365, w: 80 }
+    ],
+    endpoint: q => `/api/boot?days=${encodeURIComponent(q.days || "")}`,
+    empty: "Δεν βρέθηκαν καταγραφές εκκίνησης.",
+    columns: [
+      { k: "Time", mono: 1 }, { k: "Kind" }, { k: "Name" }, { k: "Seconds", name: "Δευτ.", num: 1 }, { k: "ExtraSeconds", name: "Επιπλέον δευτ.", num: 1 }, { k: "Id", num: 1 }
+    ]
+  },
   { group: "Δίσκοι" },
   {
     id: "drives", name: "veagleDrives", icon: "💽", title: "veagleDrives — Τόμοι",
@@ -238,6 +348,40 @@ const TOOLS = [
       { k: "Health", render: v => `<span class="${v === "Healthy" ? "pos" : "neg"}">${v}</span>` },
       { k: "Size", num: 1, render: v => bytes(v) }, { k: "Free", num: 1, render: v => bytes(v) },
       { k: "UsedPct", name: "Χρήση%", num: 1, render: v => signalBar(v, true) }
+    ]
+  },
+  {
+    id: "diskhealth", name: "veagleDiskHealth", icon: "🩺", title: "veagleDiskHealth — Υγεία δίσκων",
+    sub: "Υγεία, θερμοκρασία και φθορά, όπου τις δίνουν τα Windows (DiskSmartView)",
+    endpoint: "/api/diskhealth",
+    columns: [
+      { k: "Name" }, { k: "Media" }, { k: "Bus" }, { k: "Size", num: 1, render: v => bytes(v) }, { k: "Health", render: v => `<span class="${v === "Healthy" ? "pos" : "neg"}">${esc(v)}</span>` }, { k: "Status" }, { k: "TempC", name: "°C", num: 1 }, { k: "WearPct", name: "Φθορά%", num: 1 }, { k: "PowerOnHours", name: "Ώρες λειτουργίας", num: 1 }, { k: "ReadErrors", name: "Σφάλματα ανάγνωσης", num: 1 }, { k: "Note" }
+    ]
+  },
+  {
+    id: "folders", name: "veagleFolders", icon: "🗂️", title: "veagleFolders — Μέγεθος φακέλων",
+    sub: "Ποιοι φάκελοι πιάνουν τον χώρο (FoldersReport)",
+    inputs: [
+      { k: "path", type: "text", grow: 1, ph: "φάκελος, π.χ. C:\\Users (κενό = ο δικός σου φάκελος)" }
+    ],
+    endpoint: q => `/api/folders?path=${encodeURIComponent(q.path || "")}`,
+    slow: "Μετράω φακέλους… (έως περίπου 1 λεπτό)",
+    columns: [
+      { k: "Folder" }, { k: "Size", name: "Μέγεθος", num: 1, render: v => v == null ? "" : bytes(v) }, { k: "Files", name: "Αρχεία", num: 1 }, { k: "Note" }, { k: "Path", mono: 1 }
+    ]
+  },
+  {
+    id: "hash", name: "veagleHash", icon: "#️⃣", title: "veagleHash — Αποτύπωμα αρχείου",
+    sub: "SHA256, SHA1, MD5 για έλεγχο ότι ένα αρχείο κατέβηκε σωστά (HashMyFiles)",
+    inputs: [
+      { k: "path", type: "text", grow: 1, ph: "διαδρομή αρχείου ή φακέλου" },
+      { k: "expect", type: "text", w: 220, ph: "αναμενόμενο (προαιρ.)" }
+    ],
+    endpoint: q => `/api/hash?path=${encodeURIComponent(q.path || "")}&expect=${encodeURIComponent(q.expect || "")}`,
+    empty: "Ο φάκελος δεν έχει αρχεία.",
+    slow: "Υπολογίζω…",
+    columns: [
+      { k: "File" }, { k: "Size", num: 1, render: v => bytes(v) }, { k: "Match", name: "Σύγκριση", render: v => `<span class="${v === "ΙΔΙΟ" ? "pos" : "neg"}">${esc(v)}</span>` }, { k: "SHA256", mono: 1 }, { k: "SHA1", mono: 1 }, { k: "MD5", mono: 1 }, { k: "Note" }, { k: "Path", mono: 1 }
     ]
   },
   { group: "Καταγραφή πακέτων" },
@@ -260,6 +404,19 @@ function signalBar(q, highIsBad) {
 
 /* ------------------------------------------------------- οδηγίες για αρχάριους */
 const HELP = {
+  "wifihistory": "Πότε συνδέθηκε ή αποσυνδέθηκε ο υπολογιστής από δίκτυα Wi-Fi.",
+  "battery": "Πόσο έχει φθαρεί η μπαταρία του laptop. Φθορά 20% σημαίνει ότι κρατά πια το 80% της αρχικής.",
+  "monitors": "Ποιες οθόνες έχεις και πότε κατασκευάστηκαν.",
+  "security": "Αν είναι ενεργά το antivirus και το τείχος προστασίας, και τι έχει βρει ο Defender.",
+  "addons": "Τα πρόσθετα των browsers σου και τι άδειες έχουν. Δεν διαβάζει ιστορικό, cookies ή κωδικούς.",
+  "bluescreen": "Πότε έβγαλε μπλε οθόνη ή έσβησε απότομα ο υπολογιστής. Ο κωδικός βοηθά τον τεχνικό.",
+  "crashes": "Ποια προγράμματα έκλεισαν μόνα τους ή κόλλησαν, και πότε.",
+  "ontimes": "Πότε άνοιξε και πότε έκλεισε ο υπολογιστής. Με τη γρήγορη εκκίνηση των Windows κάποια κλεισίματα φαίνονται σαν αναστολή ή λείπουν.",
+  "updates": "Οι ενημερώσεις των Windows. Δεν ψάχνει ούτε εγκαθιστά καινούργιες.",
+  "boot": "Πόσα δευτερόλεπτα πήρε η εκκίνηση και ποια προγράμματα ή οδηγοί την καθυστέρησαν. Θέλει διαχειριστή.",
+  "diskhealth": "Αν οι δίσκοι δηλώνουν ότι είναι καλά. Θερμοκρασία και φθορά θέλουν διαχειριστή και δεν τις δίνουν όλοι οι δίσκοι.",
+  "folders": "Δείχνει πόσο χώρο πιάνει κάθε υποφάκελος. Δεν σβήνει τίποτα.",
+  "hash": "Αν η σελίδα που κατέβασες κάτι γράφει έναν αριθμό SHA256, επικόλλησέ τον στο «αναμενόμενο». Διαδρομή: δεξί κλικ στο αρχείο → «Αντιγραφή ως διαδρομή». Για φάκελο δείχνει τα πρώτα 50 αρχεία του.",
   "ports": "Ποια προγράμματα έχουν ανοιχτές συνδέσεις. Το Kill κλείνει το πρόγραμμα, το Close μόνο τη σύνδεση (θέλει διαχειριστή).",
   "ping": "Ελέγχει αν απαντούν υπολογιστές ή ιστοσελίδες. Γράψε διευθύνσεις χωρισμένες με κόμμα.",
   "resolve": "Βρίσκει την IP ενός ονόματος ή το όνομα μιας IP.",
@@ -402,7 +559,7 @@ function renderTable() {
   if (!CUR.columns) return;
   const rows = sortedFiltered();
   const cnt = $("#count"); if (cnt) cnt.textContent = `${rows.length} / ${DATA.length} γραμμές`;
-  if (!DATA.length) { $("#content").innerHTML = `<div class="msg">Καμία γραμμή.</div>`; return; }
+  if (!DATA.length) { $("#content").innerHTML = `<div class="msg">${esc(CUR.empty || "Καμία γραμμή.")}</div>`; return; }
   const hasAct = CUR.rowActions && CUR.rowActions.length;
   const thead = `<thead><tr>${CUR.columns.map(c =>
     `<th data-k="${c.k}">${esc(c.name || c.k)} <span class="arr">${SORT.k === c.k ? (SORT.dir > 0 ? "▲" : "▼") : ""}</span></th>`).join("")}${hasAct ? "<th></th>" : ""}</tr></thead>`;

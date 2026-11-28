@@ -54,6 +54,19 @@ Start-Process pwsh -Verb RunAs -ArgumentList '-File','Veagle/veagle.ps1'
 | **veagleDrives** | DriveLetterView — τόμοι, χώρος, υγεία | — |
 | **veagleSystem** | σύνοψη συστήματος & σουίτας | — |
 | **VeagleSniff** | SmartSniff / NetworkTrafficView — sniffer (συνομιλίες, στατιστικά, DNS, HTTP) | **ναι** |
+| **veagleWifiHistory** | WifiHistoryView — ιστορικό συνδέσεων Wi-Fi | — |
+| **veagleBattery** | BatteryInfoView — φθορά μπαταρίας | — |
+| **veagleMonitors** | MonitorInfoView — οθόνες | — |
+| **veagleSecurity** | SecuritySoftView / WinDefLogView — προστασία | ίσως |
+| **veagleAddons** | BrowserAddonsView — επεκτάσεις browser | — |
+| **veagleBlueScreen** | BlueScreenView — μπλε οθόνες | — |
+| **veagleCrashes** | AppCrashView — κρασαρίσματα | — |
+| **veagleOnTimes** | TurnedOnTimesView — άνοιγμα/κλείσιμο | — |
+| **veagleUpdates** | WinUpdatesView — ιστορικό ενημερώσεων | — |
+| **veagleBoot** | BootPerformanceView — καθυστέρηση εκκίνησης | **ναι** |
+| **veagleDiskHealth** | DiskSmartView — υγεία δίσκων | θερμοκρασία/φθορά: ναι |
+| **veagleFolders** | FoldersReport — μέγεθος φακέλων | — |
+| **veagleHash** | HashMyFiles — SHA256/SHA1/MD5 | — |
 
 Κάθε εργαλείο έχει ταξινόμηση με κλικ στην κεφαλίδα, φίλτρο, και εξαγωγή **CSV/JSON**.
 

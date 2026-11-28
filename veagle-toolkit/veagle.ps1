@@ -473,6 +473,364 @@ function Tool-Sniff ($seg, $q, $body) {
     }
 }
 
+# ---------------------------------------------------------------- helpers for event logs
+# Returns @() when there is simply nothing to show; real failures are reported.
+function Get-Ev ($filter, $max) {
+    try { @(Get-WinEvent -FilterHashtable $filter -MaxEvents $max -ErrorAction Stop) }
+    catch {
+        if ($_.FullyQualifiedErrorId -match '^(NoMatchingEventsFound|NoMatchingProvidersFound)') { @() } else { throw }
+    }
+}
+function Get-EvData ($e) {
+    $h = @{}
+    foreach ($d in ([xml]$e.ToXml()).Event.EventData.Data) { if ($d.Name) { $h[$d.Name] = "$($d.'#text')" } }
+    $h
+}
+function Get-Since ($q, $default) {
+    $days = [int]($q.days ?? $default); if ($days -lt 1) { $days = 1 } elseif ($days -gt 365) { $days = 365 }
+    (Get-Date).AddDays(-$days)
+}
+function Format-When ($d) { if ($d) { $d.ToString('yyyy-MM-dd HH:mm:ss') } else { $null } }
+function Shorten ($t) { if ($t) { ($t -replace '\s+', ' ').Trim() } else { '' } }
+
+# ---------------------------------------------------------------- tool: blue screens
+$script:BugNames = @{
+    0x0A = 'IRQL_NOT_LESS_OR_EQUAL'; 0x1A = 'MEMORY_MANAGEMENT'; 0x1E = 'KMODE_EXCEPTION_NOT_HANDLED'
+    0x24 = 'NTFS_FILE_SYSTEM'; 0x3B = 'SYSTEM_SERVICE_EXCEPTION'; 0x50 = 'PAGE_FAULT_IN_NONPAGED_AREA'
+    0x7A = 'KERNEL_DATA_INPAGE_ERROR'; 0x7B = 'INACCESSIBLE_BOOT_DEVICE'; 0x7E = 'SYSTEM_THREAD_EXCEPTION_NOT_HANDLED'
+    0x7F = 'UNEXPECTED_KERNEL_MODE_TRAP'; 0x9F = 'DRIVER_POWER_STATE_FAILURE'; 0xC2 = 'BAD_POOL_CALLER'
+    0xD1 = 'DRIVER_IRQL_NOT_LESS_OR_EQUAL'; 0xEF = 'CRITICAL_PROCESS_DIED'; 0xF4 = 'CRITICAL_OBJECT_TERMINATION'
+    0x101 = 'CLOCK_WATCHDOG_TIMEOUT'; 0x116 = 'VIDEO_TDR_FAILURE'; 0x124 = 'WHEA_UNCORRECTABLE_ERROR'
+    0x133 = 'DPC_WATCHDOG_VIOLATION'; 0x139 = 'KERNEL_SECURITY_CHECK_FAILURE'; 0x154 = 'UNEXPECTED_STORE_EXCEPTION'
+}
+function Format-Bug ([long]$code) {
+    $name = if ($code -le [int]::MaxValue) { $script:BugNames[[int]$code] } else { $null }
+    @{ Code = ('0x{0:X}' -f $code); Name = $name }
+}
+function Tool-BlueScreen ($q) {
+    $since = Get-Since $q 90
+    $rows = [System.Collections.Generic.List[object]]::new()
+    foreach ($e in Get-Ev @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-WER-SystemErrorReporting'; Id = 1001; StartTime = $since } 200) {
+        $raw = "$($e.Properties[0].Value)"
+        $b = if ($raw -match '^\s*0x([0-9a-fA-F]+)') { Format-Bug ([Convert]::ToInt64($Matches[1], 16)) } else { @{ Code = $raw; Name = $null } }
+        $rows.Add([pscustomobject]@{ Time = (Format-When $e.TimeCreated); Kind = 'Μπλε οθόνη'; Code = $b.Code; Name = $b.Name
+            Info = if ($e.Properties.Count -gt 1) { "$($e.Properties[1].Value)" } else { $raw } })
+    }
+    foreach ($e in Get-Ev @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Kernel-Power'; Id = 41; StartTime = $since } 200) {
+        $d = Get-EvData $e
+        $n = [long]($d['BugcheckCode'] ?? 0)
+        if ($n) { $b = Format-Bug $n; $kind = 'Επανεκκίνηση μετά από σφάλμα' } else { $b = @{ Code = ''; Name = $null }; $kind = 'Απότομο σβήσιμο (π.χ. διακοπή ρεύματος ή κόλλημα)' }
+        $rows.Add([pscustomobject]@{ Time = (Format-When $e.TimeCreated); Kind = $kind; Code = $b.Code; Name = $b.Name; Info = 'Kernel-Power 41' })
+    }
+    Ok @($rows | Sort-Object Time -Descending)
+}
+
+# ---------------------------------------------------------------- tool: application crashes
+function Tool-Crashes ($q) {
+    $since = Get-Since $q 30
+    $rows = foreach ($e in Get-Ev @{ LogName = 'Application'; ProviderName = 'Application Error', 'Application Hang'; Id = 1000, 1002; StartTime = $since } 500) {
+        $p = $e.Properties
+        $crash = $e.Id -eq 1000
+        $pathAt = if ($crash) { 10 } else { 5 }
+        [pscustomobject]@{
+            Time = (Format-When $e.TimeCreated)
+            Kind = if ($crash) { 'Έκλεισε απότομα' } else { 'Κόλλησε' }
+            App = if ($p.Count -gt 0) { "$($p[0].Value)" } else { '' }
+            Version = if ($p.Count -gt 1) { "$($p[1].Value)" } else { '' }
+            Module = if ($crash -and $p.Count -gt 3) { "$($p[3].Value)" } else { '' }
+            Code = if ($crash -and $p.Count -gt 6) { "0x$($p[6].Value)" -replace '^0x0x', '0x' } else { '' }
+            Path = if ($p.Count -gt $pathAt) { "$($p[$pathAt].Value)" } else { '' }
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: power on / off times
+function Tool-OnTimes ($q) {
+    $since = Get-Since $q 30
+    $rows = [System.Collections.Generic.List[object]]::new()
+    function Add-Row ($e, $what, $detail) { $rows.Add([pscustomobject]@{ Time = (Format-When $e.TimeCreated); Event = $what; Detail = $detail }) }
+    foreach ($e in Get-Ev @{ LogName = 'System'; ProviderName = 'EventLog'; Id = 6005, 6006, 6008; StartTime = $since } 600) {
+        switch ($e.Id) {
+            6005 { Add-Row $e 'Άνοιξε' '' }
+            6006 { Add-Row $e 'Έκλεισε κανονικά' '' }
+            6008 { Add-Row $e 'Το προηγούμενο κλείσιμο ήταν απότομο' (Shorten $e.Message) }
+        }
+    }
+    foreach ($e in Get-Ev @{ LogName = 'System'; ProviderName = 'User32'; Id = 1074; StartTime = $since } 300) {
+        $p = $e.Properties
+        Add-Row $e 'Ζητήθηκε κλείσιμο ή επανεκκίνηση' $(if ($p.Count -gt 6) { "$($p[4].Value) · $($p[0].Value) · $($p[6].Value)" } else { Shorten $e.Message })
+    }
+    foreach ($e in Get-Ev @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Kernel-Power'; Id = 42; StartTime = $since } 300) { Add-Row $e 'Μπήκε σε αναστολή' '' }
+    foreach ($e in Get-Ev @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Power-Troubleshooter'; Id = 1; StartTime = $since } 300) { Add-Row $e 'Ξύπνησε από αναστολή' '' }
+    Ok @($rows | Sort-Object Time -Descending)
+}
+
+# ---------------------------------------------------------------- tool: Windows Update history
+function Tool-Updates ($q) {
+    $max = [int]($q.max ?? 100); if ($max -lt 1) { $max = 1 } elseif ($max -gt 500) { $max = 500 }
+    $searcher = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
+    $total = $searcher.GetTotalHistoryCount()
+    if ($total -lt 1) { return Ok @() }
+    $results = @{ 0 = 'Δεν ξεκίνησε'; 1 = 'Σε εξέλιξη'; 2 = 'Επιτυχία'; 3 = 'Επιτυχία με σφάλματα'; 4 = 'Απέτυχε'; 5 = 'Ακυρώθηκε' }
+    $rows = foreach ($h in $searcher.QueryHistory(0, [math]::Min($total, $max))) {
+        if (-not $h.Title) { continue }
+        [pscustomobject]@{
+            Date = (Format-When ([datetime]::SpecifyKind($h.Date, 'Utc').ToLocalTime()))
+            Result = $results[[int]$h.ResultCode]
+            Operation = if ([int]$h.Operation -eq 2) { 'Απεγκατάσταση' } else { 'Εγκατάσταση' }
+            KB = if ($h.Title -match '(KB\d+)') { $Matches[1] } else { '' }
+            Title = $h.Title
+            Error = if ([int]$h.ResultCode -ge 3 -and $h.HResult) { '0x{0:X8}' -f [int]$h.HResult } else { '' }
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: boot performance
+function Tool-Boot ($q) {
+    if (-not $script:IsAdmin) { return Err 'Θέλει διαχειριστή: κλείσε το μαύρο παράθυρο και άνοιξε το VEAGLE-Admin.bat.' 403 }
+    $since = Get-Since $q 90
+    $kinds = @{ 100 = 'Εκκίνηση'; 101 = 'Αργό πρόγραμμα'; 102 = 'Αργός οδηγός'; 103 = 'Αργή υπηρεσία' }
+    $rows = foreach ($e in Get-Ev @{ LogName = 'Microsoft-Windows-Diagnostics-Performance/Operational'; Id = @(100..110); StartTime = $since } 300) {
+        $d = Get-EvData $e
+        $total = if ($e.Id -eq 100) { $d['BootTime'] } else { $d['TotalTime'] }
+        $slow  = if ($e.Id -eq 100) { $d['BootPostBootTime'] } else { $d['DegradationTime'] }
+        [pscustomobject]@{
+            Time = (Format-When $e.TimeCreated)
+            Kind = $kinds[[int]$e.Id] ?? 'Άλλη καθυστέρηση'
+            Name = if ($e.Id -eq 100) { 'Windows' } else { $d['FriendlyName'] ? $d['FriendlyName'] : $d['Name'] }
+            Seconds = if ($total) { [math]::Round([double]$total / 1000, 1) } else { $null }
+            ExtraSeconds = if ($slow) { [math]::Round([double]$slow / 1000, 1) } else { $null }
+            Id = [int]$e.Id
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: Wi-Fi history
+function Tool-WifiHistory ($q) {
+    $since = Get-Since $q 30
+    $kinds = @{ 8001 = 'Συνδέθηκε'; 8002 = 'Απέτυχε η σύνδεση'; 8003 = 'Αποσυνδέθηκε' }
+    $rows = foreach ($e in Get-Ev @{ LogName = 'Microsoft-Windows-WLAN-AutoConfig/Operational'; Id = 8001, 8002, 8003; StartTime = $since } 1000) {
+        $d = Get-EvData $e
+        [pscustomobject]@{
+            Time = (Format-When $e.TimeCreated); Event = $kinds[[int]$e.Id]
+            SSID = $d['SSID']; Adapter = $d['InterfaceDescription']
+            Reason = $d['FailureReason'] ? $d['FailureReason'] : $d['Reason']
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: disk health
+function Tool-DiskHealth {
+    $rows = foreach ($d in Get-PhysicalDisk -ErrorAction Stop) {
+        $c = $null
+        try { $c = $d | Get-StorageReliabilityCounter -ErrorAction Stop } catch {}
+        [pscustomobject]@{
+            Name = $d.FriendlyName; Media = "$($d.MediaType)"; Bus = "$($d.BusType)"; Size = [int64]$d.Size
+            Health = "$($d.HealthStatus)"; Status = "$($d.OperationalStatus)"
+            TempC = if ($c -and $c.Temperature) { [int]$c.Temperature } else { $null }
+            WearPct = if ($c -and $null -ne $c.Wear) { [int]$c.Wear } else { $null }
+            PowerOnHours = if ($c -and $c.PowerOnHours) { [int64]$c.PowerOnHours } else { $null }
+            ReadErrors = if ($c -and $null -ne $c.ReadErrorsUncorrected) { [int64]$c.ReadErrorsUncorrected } else { $null }
+            Note = if ($c) { '' } elseif ($script:IsAdmin) { 'Ο δίσκος δεν δίνει αναλυτικά στοιχεία' } else { 'Για θερμοκρασία και φθορά άνοιξε το VEAGLE-Admin.bat' }
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: folder sizes
+function Get-InputPath ($q, $default) {
+    $p = "$($q.path)".Trim().Trim('"').Trim()
+    if (-not $p) { $p = $default }
+    $p
+}
+function Tool-Folders ($q) {
+    $path = Get-InputPath $q ([Environment]::GetFolderPath('UserProfile'))
+    if ($path -match '^[\\/]{2}') { return Err 'Δίνεις μόνο φάκελο αυτού του υπολογιστή (όχι διαδρομή δικτύου).' 400 }
+    if ($path -match '^[A-Za-z]:$') { $path += '\' }
+    if (-not (Test-Path -LiteralPath $path -PathType Container)) { return Err "Δεν βρέθηκε ο φάκελος: $path" 400 }
+    $opt = [System.IO.EnumerationOptions]::new()
+    $opt.IgnoreInaccessible = $true
+    $opt.AttributesToSkip = [System.IO.FileAttributes]::ReparsePoint   # no junction loops
+    $top = [System.IO.DirectoryInfo]::new((Get-Item -LiteralPath $path -Force).FullName)
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    $limit = 60
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $size = [int64]0; $count = 0
+    foreach ($f in $top.EnumerateFiles('*', $opt)) { $size += $f.Length; $count++ }
+    $rows.Add([pscustomobject]@{ Folder = '(αρχεία απευθείας εδώ)'; Size = $size; Files = $count; Note = ''; Path = $top.FullName })
+    $opt.RecurseSubdirectories = $false
+    $subs = @($top.EnumerateDirectories('*', $opt))
+    $opt.RecurseSubdirectories = $true
+    foreach ($sub in $subs) {
+        $size = [int64]0; $count = 0; $note = ''
+        if ($clock.Elapsed.TotalSeconds -ge $limit) { $note = 'Δεν μετρήθηκε (όριο χρόνου)'; $size = $null; $count = $null }
+        else {
+            try {
+                foreach ($f in $sub.EnumerateFiles('*', $opt)) {
+                    $size += $f.Length; $count++
+                    if ($clock.Elapsed.TotalSeconds -ge $limit) { $note = 'Μερικό (όριο χρόνου)'; break }
+                }
+            } catch { $note = 'Μερικό (δεν διαβάζεται όλος)' }
+        }
+        $rows.Add([pscustomobject]@{ Folder = $sub.Name; Size = $size; Files = $count; Note = $note; Path = $sub.FullName })
+    }
+    Ok @($rows | Sort-Object Size -Descending)
+}
+
+# ---------------------------------------------------------------- tool: file hashes
+function Tool-Hash ($q) {
+    $path = Get-InputPath $q ''
+    if (-not $path) { return Err 'Γράψε τη διαδρομή ενός αρχείου ή φακέλου.' 400 }
+    if ($path -match '^[\\/]{2}') { return Err 'Δίνεις μόνο αρχείο αυτού του υπολογιστή (όχι διαδρομή δικτύου).' 400 }
+    if (-not (Test-Path -LiteralPath $path)) { return Err "Δεν βρέθηκε: $path" 400 }
+    $item = Get-Item -LiteralPath $path -Force
+    $files = if ($item.PSIsContainer) { @(Get-ChildItem -LiteralPath $item.FullName -File -Force -ErrorAction SilentlyContinue | Select-Object -First 50) } else { @($item) }
+    $want = ("$($q.expect)" -replace '\s', '').ToUpper()
+    $rows = foreach ($f in $files) {
+        $h = @{}; $note = ''
+        if ($item.PSIsContainer -and $f.Length -gt 500MB) { $note = 'Πολύ μεγάλο: δώσε το μόνο του' }
+        else {
+            try { foreach ($a in 'SHA256', 'SHA1', 'MD5') { $h[$a] = (Get-FileHash -LiteralPath $f.FullName -Algorithm $a -ErrorAction Stop).Hash } }
+            catch { $note = 'Δεν διαβάζεται' }
+        }
+        [pscustomobject]@{
+            File = $f.Name; Size = [int64]$f.Length
+            Match = if (-not $want -or $note) { '' } elseif ($want -in $h.Values) { 'ΙΔΙΟ' } else { 'ΔΙΑΦΟΡΕΤΙΚΟ' }
+            SHA256 = $h['SHA256']; SHA1 = $h['SHA1']; MD5 = $h['MD5']; Note = $note; Path = $f.FullName
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: battery
+function Tool-Battery {
+    $live = @(Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue)
+    if (-not $live.Count) { return Ok @() }
+    $tmp = Join-Path ([System.IO.Path]::GetTempPath()) "veagle-battery-$([guid]::NewGuid().ToString('N')).xml"
+    $batteries = @()
+    try {
+        $null = & powercfg.exe /batteryreport /xml /output $tmp 2>&1
+        if (Test-Path -LiteralPath $tmp) { $batteries = @(([xml](Get-Content -LiteralPath $tmp -Raw)).BatteryReport.Batteries.Battery | Where-Object { $_ }) }
+    } catch {} finally { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    $n = [math]::Max($batteries.Count, $live.Count)
+    $rows = for ($i = 0; $i -lt $n; $i++) {
+        $b = if ($i -lt $batteries.Count) { $batteries[$i] } else { $null }
+        $l = if ($i -lt $live.Count) { $live[$i] } else { $null }
+        $design = [int64]("$($b.DesignCapacity)" -as [int64]); $full = [int64]("$($b.FullChargeCapacity)" -as [int64])
+        [pscustomobject]@{
+            Name = ($b.Id ?? $l.Name); Maker = $b.Manufacturer
+            ChargePct = $l.EstimatedChargeRemaining
+            DesignmWh = if ($design) { $design } else { $null }
+            FullmWh = if ($full) { $full } else { $null }
+            WearPct = if ($design -and $full) { [math]::Max(0, [math]::Round(100 - $full / $design * 100, 1)) } else { $null }
+            Cycles = if ("$($b.CycleCount)" -as [int]) { [int]$b.CycleCount } else { $null }
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: monitors
+function ConvertFrom-CharCodes ($a) { if ($a) { -join ($a | Where-Object { $_ } | ForEach-Object { [char]$_ }) } else { '' } }
+function Tool-Monitors {
+    $size = @{}
+    foreach ($s in Get-CimInstance -Namespace root\wmi -ClassName WmiMonitorBasicDisplayParams -ErrorAction SilentlyContinue) { $size[$s.InstanceName] = $s }
+    try { $ids = @(Get-CimInstance -Namespace root\wmi -ClassName WmiMonitorID -ErrorAction Stop) }
+    catch { return Err "Τα Windows δεν δίνουν στοιχεία οθόνης εδώ (συχνό σε εικονικές μηχανές). $($_.Exception.Message)" }
+    $rows = foreach ($m in $ids) {
+        $s = $size[$m.InstanceName]
+        $inch = if ($s -and $s.MaxHorizontalImageSize -and $s.MaxVerticalImageSize) {
+            [math]::Round([math]::Sqrt([math]::Pow($s.MaxHorizontalImageSize, 2) + [math]::Pow($s.MaxVerticalImageSize, 2)) / 2.54, 1) } else { $null }
+        [pscustomobject]@{
+            Model = (ConvertFrom-CharCodes $m.UserFriendlyName); Maker = (ConvertFrom-CharCodes $m.ManufacturerName)
+            Year = [int]$m.YearOfManufacture; Week = [int]$m.WeekOfManufacture; Inches = $inch
+            Serial = (ConvertFrom-CharCodes $m.SerialNumberID); Active = [bool]$m.Active
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: security overview
+function Tool-Security {
+    $rows = [System.Collections.Generic.List[object]]::new()
+    function Add-Row ($cat, $name, $state, $detail) { $rows.Add([pscustomobject]@{ Category = $cat; Name = $name; State = $state; Detail = $detail }) }
+    foreach ($pair in @(@('AntiVirusProduct', 'Antivirus'), @('FirewallProduct', 'Firewall άλλης εταιρείας'))) {
+        try {
+            foreach ($p in Get-CimInstance -Namespace root/SecurityCenter2 -ClassName $pair[0] -ErrorAction Stop) {
+                $hex = '{0:X6}' -f [int]$p.productState
+                $on = $hex.Substring(2, 2) -in '10', '11'
+                $detail = if ($pair[0] -eq 'AntiVirusProduct') { if ($hex.Substring(4, 2) -eq '00') { 'Ορισμοί ενημερωμένοι' } else { 'Οι ορισμοί φαίνονται παλιοί' } } else { '' }
+                Add-Row $pair[1] $p.displayName $(if ($on) { 'Ενεργό' } else { 'Ανενεργό' }) $detail
+            }
+        } catch { Add-Row $pair[1] 'Κέντρο ασφαλείας' 'Άγνωστο' 'Δεν διαβάζεται σε αυτό το σύστημα' }
+    }
+    try {
+        foreach ($f in Get-NetFirewallProfile -ErrorAction Stop) {
+            Add-Row 'Τείχος προστασίας Windows' "$($f.Name)" $(if ("$($f.Enabled)" -eq 'True') { 'Ενεργό' } else { 'Ανενεργό' }) ''
+        }
+    } catch { Add-Row 'Τείχος προστασίας Windows' '' 'Άγνωστο' $_.Exception.Message }
+    try {
+        $s = Get-MpComputerStatus -ErrorAction Stop
+        Add-Row 'Microsoft Defender' 'Προστασία σε πραγματικό χρόνο' $(if ($s.RealTimeProtectionEnabled) { 'Ενεργό' } else { 'Ανενεργό' }) 'Είναι φυσιολογικό να είναι ανενεργό όταν έχεις άλλο antivirus'
+        Add-Row 'Microsoft Defender' 'Τελευταία ενημέρωση ορισμών' '' (Format-When $s.AntivirusSignatureLastUpdated)
+    } catch { Add-Row 'Microsoft Defender' '' 'Άγνωστο' 'Δεν διαβάζεται' }
+    try {
+        $names = @{}; foreach ($t in Get-MpThreat -ErrorAction Stop) { $names["$($t.ThreatID)"] = $t.ThreatName }
+        $found = @(Get-MpThreatDetection -ErrorAction Stop | Sort-Object InitialDetectionTime -Descending | Select-Object -First 100)
+        if (-not $found.Count) { Add-Row 'Εντοπισμοί Defender' 'Δεν υπάρχει καταγεγραμμένος εντοπισμός' '' '' }
+        foreach ($d in $found) {
+            Add-Row 'Εντοπισμοί Defender' ($names["$($d.ThreatID)"] ?? "ThreatID $($d.ThreatID)") 'Εντοπίστηκε' "$(Format-When $d.InitialDetectionTime) · $(@($d.Resources) -join '; ')"
+        }
+    } catch { Add-Row 'Εντοπισμοί Defender' '' 'Άγνωστο' 'Δεν διαβάζονται (δοκίμασε VEAGLE-Admin.bat)' }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: browser add-ons
+# Reads only the extension description files of the current user. No history, cookies or passwords.
+function Read-JsonFile ($file) { try { Get-Content -LiteralPath $file -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable } catch { $null } }
+function Tool-Addons {
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $local = [Environment]::GetFolderPath('LocalApplicationData'); $roam = [Environment]::GetFolderPath('ApplicationData')
+    $browsers = [ordered]@{ Chrome = 'Google\Chrome\User Data'; Edge = 'Microsoft\Edge\User Data'; Brave = 'BraveSoftware\Brave-Browser\User Data' }
+    foreach ($b in $browsers.Keys) {
+        if (-not $local) { break }
+        $base = Join-Path $local $browsers[$b]
+        if (-not (Test-Path -LiteralPath $base)) { continue }
+        foreach ($prof in Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' }) {
+            $extRoot = Join-Path $prof.FullName 'Extensions'
+            foreach ($ext in Get-ChildItem -LiteralPath $extRoot -Directory -ErrorAction SilentlyContinue) {
+                $ver = Get-ChildItem -LiteralPath $ext.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
+                if (-not $ver) { continue }
+                $m = Read-JsonFile (Join-Path $ver.FullName 'manifest.json')
+                if (-not $m) { continue }
+                $name = "$($m['name'])"
+                if ($name -match '^__MSG_(.+)__$') {
+                    $key = $Matches[1]
+                    $msg = Read-JsonFile (Join-Path $ver.FullName "_locales\$($m['default_locale'])\messages.json")
+                    if ($msg) { foreach ($k in $msg.Keys) { if ($k -eq $key) { $name = "$($msg[$k]['message'])"; break } } }
+                }
+                $perm = @($m['permissions']) + @($m['host_permissions']) | Where-Object { $_ -is [string] }
+                $rows.Add([pscustomobject]@{ Browser = $b; Profile = $prof.Name; Name = $name; Version = "$($m['version'])"; Enabled = ''; Permissions = ($perm -join ', '); Id = $ext.Name })
+            }
+        }
+    }
+    $ffRoot = if ($roam) { Join-Path $roam 'Mozilla\Firefox\Profiles' } else { $null }
+    foreach ($prof in @(if ($ffRoot) { Get-ChildItem -LiteralPath $ffRoot -Directory -ErrorAction SilentlyContinue })) {
+        $j = Read-JsonFile (Join-Path $prof.FullName 'extensions.json')
+        foreach ($a in @($j.addons)) {
+            if (-not $a -or $a['type'] -ne 'extension' -or $a['location'] -ne 'app-profile') { continue }
+            $perm = @()
+            if ($a['userPermissions']) { $perm = @($a['userPermissions']['permissions']) + @($a['userPermissions']['origins']) }
+            $rows.Add([pscustomobject]@{ Browser = 'Firefox'; Profile = $prof.Name; Name = "$($a['defaultLocale']['name'])"; Version = "$($a['version'])"
+                Enabled = if ($a['active']) { 'Ναι' } else { 'Όχι' }; Permissions = (@($perm | Where-Object { $_ }) -join ', '); Id = "$($a['id'])" })
+        }
+    }
+    Ok @($rows | Sort-Object Browser, Name)
+}
+
 # ---------------------------------------------------------------- router
 function Route-Api ($method, $path, $query, $body) {
     $seg = $path.TrimStart('/').Split('/')   # e.g. api/sniff/start
@@ -502,6 +860,19 @@ function Route-Api ($method, $path, $query, $body) {
             '^/api/events$'        { return Tool-Events $query }
             '^/api/drives$'        { return Tool-Drives }
             '^/api/sniff/\w+$'     { return Tool-Sniff $seg[2] $query $body }
+            '^/api/bluescreen$'    { return Tool-BlueScreen $query }
+            '^/api/crashes$'       { return Tool-Crashes $query }
+            '^/api/ontimes$'       { return Tool-OnTimes $query }
+            '^/api/updates$'       { return Tool-Updates $query }
+            '^/api/boot$'          { return Tool-Boot $query }
+            '^/api/wifihistory$'   { return Tool-WifiHistory $query }
+            '^/api/diskhealth$'    { return Tool-DiskHealth }
+            '^/api/folders$'       { return Tool-Folders $query }
+            '^/api/hash$'          { return Tool-Hash $query }
+            '^/api/battery$'       { return Tool-Battery }
+            '^/api/monitors$'      { return Tool-Monitors }
+            '^/api/security$'      { return Tool-Security }
+            '^/api/addons$'        { return Tool-Addons }
             default                { return Err "Unknown endpoint: $path" 404 }
         }
     } catch { return Err $_.Exception.Message }

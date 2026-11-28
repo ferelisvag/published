@@ -91,3 +91,20 @@ td.mono,.mono{font-family:var(--mono);font-size:12px}
 .brand img.logo{background:none;width:28px;height:28px}
 .foot{padding:10px 14px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
 .foot a{color:var(--muted)}
+
+tbody td.wrap{white-space:normal;max-width:460px;min-width:200px}
+.warn{color:var(--warn)}
+.home{padding:22px 24px;max-width:900px}
+.home h2{margin:0 0 6px;font-size:19px}
+.hint{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:16px 0}
+button.card,button.step{background:var(--panel2);border:1px solid var(--border);color:var(--text);text-align:left;border-radius:10px}
+button.card{display:flex;align-items:center;gap:12px;padding:16px}
+button.card .big{font-size:26px}
+button.step{display:flex;flex-direction:column;gap:3px;width:100%;padding:11px 14px;margin-bottom:8px}
+button.step span{color:var(--muted);font-size:12.5px}
+button.card:hover,button.step:hover{border-color:var(--accent)}
+#repnote{display:block;width:100%;margin:6px 0 14px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font:inherit}
+.repitem{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.home .banner{margin:16px 0 0}
+[hidden]{display:none!important}

@@ -67,6 +67,22 @@ Start-Process pwsh -Verb RunAs -ArgumentList '-File','Veagle/veagle.ps1'
 | **veagleDiskHealth** | DiskSmartView — υγεία δίσκων | θερμοκρασία/φθορά: ναι |
 | **veagleFolders** | FoldersReport — μέγεθος φακέλων | — |
 | **veagleHash** | HashMyFiles — SHA256/SHA1/MD5 | — |
+| **veagleNetDoctor** | διάγνωση σύνδεσης: κάρτα, router, ίντερνετ, DNS | — |
+| **veagleTrace** | tracert — διαδρομή και καθυστέρηση | — |
+| **veagleHosts** | HostsFileView — αρχείο hosts και proxy | — |
+| **veaglePortCheck** | έλεγχος θυρών σε συσκευή του τοπικού δικτύου | — |
+| **veagleDeviceProblems** | συσκευές με σφάλμα και εξήγηση | — |
+| **veagleRAM** | MemoryView — μνήμη και υποδοχές | — |
+| **veaglePrinters** | εκτυπωτές και εργασίες σε αναμονή | — |
+| **veagleAccounts** | UserProfilesView — λογαριασμοί, διαχειριστές | — |
+| **veagleLicense** | κατάσταση ενεργοποίησης (χωρίς κλειδιά) | — |
+| **veagleRestore** | σημεία επαναφοράς | **ναι** |
+| **veagleBigFiles** | τα 100 μεγαλύτερα αρχεία | — |
+| **veagleDuplicates** | SearchMyFiles — διπλά αρχεία (μόνο εμφάνιση) | — |
+| **veagleRecent** | SearchMyFiles — νέα/αλλαγμένα αρχεία | — |
+
+Η αρχική οθόνη ρωτά «Τι πρόβλημα έχεις;» και προτείνει εργαλεία με σειρά. Τα αποτελέσματα μαζεύονται σε
+«Αναφορά για τεχνικό» (ένα αρχείο HTML, μόνο στη μνήμη μέχρι να αποθηκευτεί).
 
 Κάθε εργαλείο έχει ταξινόμηση με κλικ στην κεφαλίδα, φίλτρο, και εξαγωγή **CSV/JSON**.
 
@@ -95,7 +111,7 @@ Veagle/
 
 - **VeagleSniff** χρησιμοποιεί raw sockets (`SIO_RCVALL`). Χρειάζεται Administrator και
   πιάνει μόνο IPv4. Το HTTP φαίνεται μόνο όταν η κίνηση δεν είναι κρυπτογραφημένη (http://).
-- **veagleWhois** κάνει το μόνο εξωτερικό κάλεσμα της σουίτας (RDAP, `rdap.org`) — μόνο το
-  domain/IP που πληκτρολογείς φεύγει έξω.
+- Εξωτερικά καλέσματα: **veagleWhois** (RDAP, `rdap.org`, το domain/IP που πληκτρολογείς) και
+  **veagleNetDoctor** (ping σε 1.1.1.1 / 8.8.8.8, σελίδα δοκιμής msftconnecttest.com).
 - Ο server εξυπηρετεί ένα αίτημα τη φορά· μια αργή σάρωση (veagleLAN) μπλοκάρει στιγμιαία
   τα υπόλοιπα. Για v1 είναι αποδεκτό (ένας χρήστης, localhost).

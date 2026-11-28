@@ -831,6 +831,450 @@ function Tool-Addons {
     Ok @($rows | Sort-Object Browser, Name)
 }
 
+# ---------------------------------------------------------------- network helpers
+function Send-Ping ([string]$target, [int]$timeoutMs = 1500, [int]$ttl = 0) {
+    $p = [System.Net.NetworkInformation.Ping]::new()
+    try {
+        if ($ttl) { return $p.Send($target, $timeoutMs, [byte[]]::new(32), [System.Net.NetworkInformation.PingOptions]::new($ttl, $true)) }
+        return $p.Send($target, $timeoutMs)
+    } catch { return $null } finally { $p.Dispose() }
+}
+function Test-TcpPort ($address, [int]$port, [int]$timeoutMs = 1500) {
+    $c = $null
+    try {
+        $c = [System.Net.Sockets.TcpClient]::new(([System.Net.IPAddress]$address).AddressFamily)
+        $t = $c.ConnectAsync([System.Net.IPAddress]$address, $port)
+        if (-not $t.Wait($timeoutMs)) { return 'timeout' }
+        return 'open'
+    } catch {
+        $x = $_.Exception
+        while ($x.InnerException) { $x = $x.InnerException }
+        if ($x -is [System.Net.Sockets.SocketException] -and $x.SocketErrorCode -eq 'ConnectionRefused') { return 'closed' }
+        return 'error'
+    } finally { if ($c) { $c.Dispose() } }
+}
+function Resolve-Name ([string]$name, [int]$timeoutMs = 4000) {
+    $ip = [System.Net.IPAddress]$null
+    if ([System.Net.IPAddress]::TryParse($name, [ref]$ip)) { return @($ip) }
+    try { $t = [System.Net.Dns]::GetHostAddressesAsync($name); if ($t.Wait($timeoutMs)) { return @($t.Result) } } catch {}
+    @()
+}
+function Test-HostName ($h) { $h -and $h.Length -le 253 -and $h -match '^[\p{L}\p{N}][\p{L}\p{N}._-]*$|^[0-9a-fA-F:.%]+$' }
+
+# ---------------------------------------------------------------- tool: network doctor
+function Get-NetCards {
+    foreach ($n in [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
+        if ("$($n.OperationalStatus)" -ne 'Up' -or "$($n.NetworkInterfaceType)" -in 'Loopback', 'Tunnel') { continue }
+        $p = $n.GetIPProperties()
+        [pscustomobject]@{
+            Name = $n.Name
+            IPv4 = @($p.UnicastAddresses | Where-Object { "$($_.Address.AddressFamily)" -eq 'InterNetwork' } | ForEach-Object { "$($_.Address)" })
+            Gateway = @($p.GatewayAddresses | ForEach-Object { $_.Address } | Where-Object { "$($_.AddressFamily)" -eq 'InterNetwork' -and "$_" -ne '0.0.0.0' } | ForEach-Object { "$_" })
+        }
+    }
+}
+function Test-WebPage {
+    try {
+        $h = [System.Net.Http.HttpClientHandler]::new(); $h.AllowAutoRedirect = $false
+        $c = [System.Net.Http.HttpClient]::new($h); $c.Timeout = [timespan]::FromSeconds(6)
+        try {
+            $text = $c.GetStringAsync('http://www.msftconnecttest.com/connecttest.txt').GetAwaiter().GetResult()
+            if ($text.Trim() -eq 'Microsoft Connect Test') { 'ok' } else { 'other' }
+        } finally { $c.Dispose() }
+    } catch { if ("$($_.Exception.Message)" -match '\b30\d\b') { 'other' } else { 'fail' } }
+}
+function Tool-NetDoctor {
+    $rows = [System.Collections.Generic.List[object]]::new()
+    function Step ($name, $state, $detail, $advice = '') { $rows.Add([pscustomobject]@{ Step = $name; Result = $state; Detail = $detail; Advice = $advice }) }
+    function Done ($verdict, $advice, $state) {
+        $first = [pscustomobject]@{ Step = 'ΣΥΜΠΕΡΑΣΜΑ'; Result = $state; Detail = $verdict; Advice = $advice }
+        Ok @(@($first) + @($rows))
+    }
+    $cards = @(Get-NetCards)
+    $good = @($cards | Where-Object { @($_.IPv4 | Where-Object { $_ -notlike '169.254.*' }).Count })
+    if (-not $good.Count) {
+        if ($cards.Count) {
+            Step '1. Κάρτα δικτύου' 'Πρόβλημα' (($cards | ForEach-Object { "$($_.Name): $($_.IPv4 -join ', ')" }) -join ' · ') 'Η κάρτα δεν πήρε διεύθυνση από το router.'
+            return Done 'Ο υπολογιστής συνδέεται, αλλά δεν παίρνει διεύθυνση από το router.' 'Σβήσε το router, περίμενε 30 δευτερόλεπτα, άναψέ το και δοκίμασε ξανά.' 'Πρόβλημα'
+        }
+        Step '1. Κάρτα δικτύου' 'Πρόβλημα' 'Καμία συνδεδεμένη κάρτα δικτύου' ''
+        return Done 'Ο υπολογιστής δεν είναι συνδεδεμένος σε δίκτυο.' 'Έλεγξε το καλώδιο ή συνδέσου στο Wi-Fi. Δες αν είναι ανοιχτή η λειτουργία πτήσης.' 'Πρόβλημα'
+    }
+    # η κάρτα με πύλη είναι αυτή που βγαίνει στο ίντερνετ
+    $main = @($good | Where-Object { $_.Gateway.Count }) + @($good) | Select-Object -First 1
+    Step '1. Κάρτα δικτύου' 'Εντάξει' "$($main.Name): $($main.IPv4 -join ', ')"
+    $gw = $main.Gateway | Select-Object -First 1
+    $gwOk = $false
+    if ($gw) {
+        foreach ($i in 1..2) { $r = Send-Ping $gw; if ($r -and "$($r.Status)" -eq 'Success') { $gwOk = $true; break } }
+        if ($gwOk) { Step '2. Router' 'Εντάξει' "Απαντά ($gw, $($r.RoundtripTime) ms)" }
+        else { Step '2. Router' 'Προσοχή' "Δεν απαντά στο ping ($gw)" 'Μερικά router δεν απαντούν ποτέ. Κοίτα τα επόμενα βήματα.' }
+    } else { Step '2. Router' 'Προσοχή' 'Δεν ορίστηκε router (πύλη)' '' }
+    $net = $null
+    foreach ($ip in '1.1.1.1', '8.8.8.8') {
+        $r = Send-Ping $ip
+        if ($r -and "$($r.Status)" -eq 'Success') { $net = "Απαντά το $ip ($($r.RoundtripTime) ms)"; break }
+        if ((Test-TcpPort $ip 443 2000) -eq 'open') { $net = "Συνδέεται με το $ip (το ping είναι κομμένο)"; break }
+    }
+    if ($net) { Step '3. Ίντερνετ' 'Εντάξει' $net } else { Step '3. Ίντερνετ' 'Πρόβλημα' 'Δεν απαντούν τα 1.1.1.1 και 8.8.8.8' '' }
+    $dns = @(Resolve-Name 'www.microsoft.com')
+    if ($dns.Count) { Step '4. DNS (ονόματα σε διευθύνσεις)' 'Εντάξει' "www.microsoft.com → $($dns[0])" } else { Step '4. DNS (ονόματα σε διευθύνσεις)' 'Πρόβλημα' 'Δεν βρίσκει τη διεύθυνση του www.microsoft.com' '' }
+    $web = if ($dns.Count) { Test-WebPage } else { 'fail' }
+    switch ($web) {
+        'ok'    { Step '5. Ιστοσελίδα δοκιμής' 'Εντάξει' 'Ανοίγει κανονικά' }
+        'other' { Step '5. Ιστοσελίδα δοκιμής' 'Προσοχή' 'Απαντά κάτι διαφορετικό από το αναμενόμενο' '' }
+        default { Step '5. Ιστοσελίδα δοκιμής' 'Πρόβλημα' 'Δεν ανοίγει' '' }
+    }
+    if ($web -eq 'ok') { return Done 'Το ίντερνετ δουλεύει.' 'Αν μια συγκεκριμένη σελίδα δεν ανοίγει, μάλλον φταίει η ίδια. Αν αργεί, δοκίμασε το veagleTrace.' 'Εντάξει' }
+    if (-not $net -and -not $dns.Count) {
+        if ($gw -and -not $gwOk) { return Done 'Ο υπολογιστής δεν φτάνει στο router.' 'Έλεγξε καλώδιο ή Wi-Fi και κάνε επανεκκίνηση στο router.' 'Πρόβλημα' }
+        return Done 'Το router μάλλον δεν έχει ίντερνετ.' 'Κάνε επανεκκίνηση στο router. Αν επιμένει, κάλεσε τον πάροχο.' 'Πρόβλημα'
+    }
+    if (-not $dns.Count) { return Done 'Υπάρχει ίντερνετ, αλλά δεν δουλεύει το DNS.' 'Κάνε επανεκκίνηση στον υπολογιστή και στο router. Δες και το veagleHosts. Αν επιμένει, ζήτα να αλλάξει ο DNS σε 1.1.1.1.' 'Πρόβλημα' }
+    Done 'Υπάρχει δίκτυο, αλλά η σελίδα δοκιμής δεν άνοιξε κανονικά.' 'Αν είσαι σε ξενοδοχείο ή καφέ, άνοιξε τον browser και κάνε τη σύνδεση που ζητά. Αλλιώς δες proxy (veagleHosts) και antivirus.' 'Προσοχή'
+}
+
+# ---------------------------------------------------------------- tool: trace route
+function Tool-Trace ($q) {
+    $h = "$($q.host)".Trim()
+    if (-not (Test-HostName $h)) { return Err 'Γράψε ένα όνομα ή μια διεύθυνση, π.χ. google.com' 400 }
+    $ip = @(Resolve-Name $h | Sort-Object { "$($_.AddressFamily)" -ne 'InterNetwork' }) | Select-Object -First 1
+    if (-not $ip) { return Err "Δεν βρέθηκε διεύθυνση για: $h" 400 }
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $silent = 0
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    foreach ($hop in 1..30) {
+        $addr = $null; $times = @(); $status = $null
+        foreach ($i in 1..3) {
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            $r = Send-Ping "$ip" 1000 $hop
+            $sw.Stop()
+            if ($r -and "$($r.Status)" -in 'Success', 'TtlExpired', 'TimeExceeded') {
+                $addr = "$($r.Address)"; $status = "$($r.Status)"
+                $times += if ($r.RoundtripTime) { [int]$r.RoundtripTime } else { [int]$sw.ElapsedMilliseconds }
+            }
+        }
+        $name = ''
+        if ($addr) { try { $t = [System.Net.Dns]::GetHostEntryAsync($addr); if ($t.Wait(700)) { $name = $t.Result.HostName } } catch {} }
+        $rows.Add([pscustomobject]@{
+            Hop = $hop; Address = $addr; Name = $name
+            AvgMs = if ($times.Count) { [int]($times | Measure-Object -Average).Average } else { $null }
+            Replies = "$($times.Count)/3"
+            Note = if ($status -eq 'Success') { 'Φτάσαμε στον προορισμό' } elseif (-not $addr) { 'Δεν απάντησε (συχνά φυσιολογικό)' } else { '' }
+        })
+        if ($status -eq 'Success') { break }
+        if ($addr) { $silent = 0 } else { $silent++ }
+        if ($silent -ge 6 -or $clock.Elapsed.TotalSeconds -ge 60) { $rows[$rows.Count - 1].Note = 'Σταμάτησα εδώ: δεν απαντά άλλος'; break }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: hosts file and proxy
+function Get-HostsPath { Join-Path "$env:SystemRoot" 'System32\drivers\etc\hosts' }
+function Get-InternetSettings { Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue }
+function Tool-Hosts {
+    $rows = [System.Collections.Generic.List[object]]::new()
+    function Add-Item2 ($kind, $name, $value, $note = '') { $rows.Add([pscustomobject]@{ Kind = $kind; Name = $name; Value = $value; Note = $note }) }
+    $s = Get-InternetSettings
+    $on = [bool]($s.ProxyEnable)
+    Add-Item2 'Proxy' 'Proxy των Windows' $(if ($on) { "$($s.ProxyServer)" } else { 'Κλειστό' }) $(if ($on) { 'Αν δεν τον έβαλες εσύ ή η δουλειά σου, ρώτα τεχνικό' } else { '' })
+    if ($s.AutoConfigURL) { Add-Item2 'Proxy' 'Σενάριο αυτόματης ρύθμισης' "$($s.AutoConfigURL)" 'Αν δεν το αναγνωρίζεις, ρώτα τεχνικό' }
+    foreach ($v in 'HTTP_PROXY', 'HTTPS_PROXY') { $x = [Environment]::GetEnvironmentVariable($v); if ($x) { Add-Item2 'Proxy' "Μεταβλητή $v" ($x -replace '//[^/@]+@', '//***@') } }
+    $path = ''
+    $count = 0
+    try {
+        $path = Get-HostsPath
+        foreach ($line in Get-Content -LiteralPath $path -ErrorAction Stop) {
+            $t = ($line -replace '#.*$', '').Trim()
+            if (-not $t) { continue }
+            $parts = $t -split '\s+'
+            if ($parts.Count -lt 2) { continue }
+            foreach ($n in $parts[1..($parts.Count - 1)]) {
+                $count++
+                if ($count -gt 2000) { break }
+                $note = if ($parts[0] -in '0.0.0.0', '127.0.0.1', '::1', '::') { 'Μπλοκάρει αυτό το όνομα (ή δείχνει στον υπολογιστή σου)' } else { 'Στέλνει αυτό το όνομα σε άλλη διεύθυνση' }
+                Add-Item2 'Αρχείο hosts' $n $parts[0] $note
+            }
+        }
+        if (-not $count) { Add-Item2 'Αρχείο hosts' '(καμία δική σου εγγραφή)' '' 'Φυσιολογικό' }
+        elseif ($count -gt 2000) { Add-Item2 'Αρχείο hosts' '(υπάρχουν κι άλλες)' '' 'Δείχνω τις πρώτες 2000' }
+    } catch { Add-Item2 'Αρχείο hosts' '(δεν διαβάζεται)' $path $_.Exception.Message }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: port check (local network only)
+function Test-LocalAddress ($ip) {
+    if ([System.Net.IPAddress]::IsLoopback($ip)) { return $true }
+    $b = $ip.GetAddressBytes()
+    if ($b.Count -eq 4) {
+        return ($b[0] -eq 10) -or ($b[0] -eq 192 -and $b[1] -eq 168) -or ($b[0] -eq 172 -and $b[1] -ge 16 -and $b[1] -le 31) -or ($b[0] -eq 169 -and $b[1] -eq 254)
+    }
+    $ip.IsIPv6LinkLocal -or (($b[0] -band 0xFE) -eq 0xFC)
+}
+function Tool-PortCheck ($q) {
+    $h = "$($q.host)".Trim()
+    if (-not (Test-HostName $h)) { return Err 'Γράψε τη διεύθυνση της συσκευής, π.χ. 192.168.1.1' 400 }
+    $ports = @("$($q.ports)" -split '[,;\s]+' | Where-Object { $_ -match '^\d{1,5}$' } | ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le 65535 } | Select-Object -Unique)
+    if (-not $ports.Count) { return Err 'Γράψε τουλάχιστον μία θύρα, π.χ. 80, 443' 400 }
+    if ($ports.Count -gt 20) { return Err 'Έως 20 θύρες τη φορά.' 400 }
+    $ip = @(Resolve-Name $h | Sort-Object { "$($_.AddressFamily)" -ne 'InterNetwork' }) | Select-Object -First 1
+    if (-not $ip) { return Err "Δεν βρέθηκε διεύθυνση για: $h" 400 }
+    if (-not (Test-LocalAddress $ip)) { return Err 'Ελέγχω μόνο συσκευές του τοπικού σου δικτύου (π.χ. 192.168.x.x).' 400 }
+    $names = @{ 21 = 'FTP'; 22 = 'SSH'; 23 = 'Telnet'; 25 = 'SMTP'; 53 = 'DNS'; 80 = 'Ιστοσελίδα (HTTP)'; 139 = 'NetBIOS'; 443 = 'Ιστοσελίδα (HTTPS)'; 445 = 'Κοινόχρηστοι φάκελοι'
+        515 = 'Εκτύπωση (LPD)'; 554 = 'Κάμερα (RTSP)'; 631 = 'Εκτύπωση (IPP)'; 1433 = 'SQL Server'; 3306 = 'MySQL'; 3389 = 'Απομακρυσμένη επιφάνεια'; 5900 = 'VNC'; 8080 = 'Ιστοσελίδα (8080)'; 9100 = 'Εκτύπωση (RAW)' }
+    $rows = foreach ($p in $ports) {
+        $state = Test-TcpPort "$ip" $p 1500
+        [pscustomobject]@{
+            Host = $h; Address = "$ip"; Port = $p; Service = $names[$p]
+            State = @{ open = 'Ανοιχτή'; closed = 'Κλειστή'; timeout = 'Δεν απαντά'; error = 'Δεν γίνεται σύνδεση' }[$state]
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: devices with problems
+$script:DeviceCodes = @{
+    1 = 'Δεν έχει ρυθμιστεί σωστά|Ενημέρωσε τον οδηγό'; 3 = 'Ο οδηγός μπορεί να είναι κατεστραμμένος|Εγκατάστησε ξανά τον οδηγό'
+    10 = 'Η συσκευή δεν μπορεί να ξεκινήσει|Επανεκκίνηση, μετά ενημέρωση οδηγού'; 12 = 'Συγκρούεται με άλλη συσκευή|Ρώτα τεχνικό'
+    14 = 'Χρειάζεται επανεκκίνηση|Κάνε επανεκκίνηση'; 18 = 'Πρέπει να ξαναμπεί ο οδηγός|Εγκατάστησε ξανά τον οδηγό'
+    19 = 'Χαλασμένες ρυθμίσεις στο μητρώο|Απεγκατάσταση της συσκευής και επανεκκίνηση'; 21 = 'Τα Windows την αφαιρούν|Περίμενε και κάνε επανεκκίνηση'
+    22 = 'Είναι απενεργοποιημένη|Ενεργοποίησέ τη από τη Διαχείριση συσκευών'; 24 = 'Δεν υπάρχει ή δεν δουλεύει σωστά|Έλεγξε τη σύνδεση'
+    28 = 'Δεν έχει εγκατεστημένο οδηγό|Βάλε τον οδηγό του κατασκευαστή'; 29 = 'Είναι κλειστή από το BIOS|Ρώτα τεχνικό'
+    31 = 'Δεν φορτώνει σωστά|Ενημέρωσε τον οδηγό'; 32 = 'Η υπηρεσία του οδηγού είναι κλειστή|Εγκατάστησε ξανά τον οδηγό'
+    37 = 'Ο οδηγός απέτυχε να ξεκινήσει|Εγκατάστησε ξανά τον οδηγό'; 38 = 'Μένει φορτωμένος ο παλιός οδηγός|Κάνε επανεκκίνηση'
+    39 = 'Ο οδηγός λείπει ή είναι χαλασμένος|Εγκατάστησε ξανά τον οδηγό'; 41 = 'Ο οδηγός φορτώθηκε αλλά η συσκευή δεν βρέθηκε|Έλεγξε τη σύνδεση'
+    43 = 'Η συσκευή ανέφερε πρόβλημα|Βγάλε και ξαναβάλε τη συσκευή, δοκίμασε άλλη θύρα, ενημέρωσε τον οδηγό'; 44 = 'Ένα πρόγραμμα τη σταμάτησε|Κάνε επανεκκίνηση'
+    45 = 'Δεν είναι συνδεδεμένη τώρα|Σύνδεσέ τη'; 47 = 'Ετοιμάστηκε για αφαίρεση|Βγάλε και ξαναβάλε τη συσκευή'
+    48 = 'Ο οδηγός μπλοκαρίστηκε|Βρες νεότερο οδηγό'; 52 = 'Ο οδηγός δεν έχει έγκυρη υπογραφή|Βρες υπογεγραμμένο οδηγό από τον κατασκευαστή'
+}
+function Tool-DeviceProblems {
+    $rows = foreach ($d in Get-CimInstance Win32_PnPEntity -Filter 'ConfigManagerErrorCode <> 0' -ErrorAction Stop) {
+        $c = [int]$d.ConfigManagerErrorCode
+        $t = if ($script:DeviceCodes[$c]) { $script:DeviceCodes[$c] -split '\|' } else { 'Άλλο πρόβλημα', 'Στείλε τον κωδικό σε τεχνικό' }
+        [pscustomobject]@{
+            Name = if ($d.Name) { $d.Name } else { 'Άγνωστη συσκευή' }; Code = $c; Meaning = $t[0]; Advice = $t[1]
+            Class = $d.PNPClass; Maker = $d.Manufacturer; Id = $d.DeviceID
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: memory
+function Tool-Ram {
+    $types = @{ 20 = 'DDR'; 21 = 'DDR2'; 24 = 'DDR3'; 26 = 'DDR4'; 27 = 'LPDDR'; 28 = 'LPDDR2'; 29 = 'LPDDR3'; 30 = 'LPDDR4'; 34 = 'DDR5'; 35 = 'LPDDR5' }
+    $forms = @{ 8 = 'DIMM (σταθερού)'; 12 = 'SODIMM (laptop)' }
+    $mods = @(Get-CimInstance Win32_PhysicalMemory -ErrorAction Stop)
+    $slots = [int](@(Get-CimInstance Win32_PhysicalMemoryArray -ErrorAction SilentlyContinue) | Measure-Object MemoryDevices -Sum).Sum
+    $total = [int64]($mods | Measure-Object Capacity -Sum).Sum
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $free = if ($slots -ge $mods.Count) { "$($slots - $mods.Count) ελεύθερες" } else { 'άγνωστες ελεύθερες' }
+    $rows.Add([pscustomobject]@{ Slot = 'ΣΥΝΟΛΟ'; Size = $total; Type = ''; Speed = $null; MaxSpeed = $null; Form = ''; Maker = ''; Part = ''
+        Note = if ($slots) { "$($mods.Count) γεμάτες από $slots υποδοχές ($free), όπως τις δηλώνει η μητρική" } else { "$($mods.Count) κομμάτια μνήμης" } })
+    foreach ($m in $mods) {
+        $now = [int]$m.ConfiguredClockSpeed; $max = [int]$m.Speed
+        $rows.Add([pscustomobject]@{
+            Slot = (@($m.BankLabel, $m.DeviceLocator) | Where-Object { $_ }) -join ' · '
+            Size = [int64]$m.Capacity; Type = $types[[int]$m.SMBIOSMemoryType]
+            Speed = if ($now) { $now } else { $null }; MaxSpeed = if ($max) { $max } else { $null }
+            Form = $forms[[int]$m.FormFactor]; Maker = "$($m.Manufacturer)".Trim(); Part = "$($m.PartNumber)".Trim()
+            Note = if ($now -and $max -and $now -lt $max) { 'Τρέχει πιο αργά από όσο μπορεί (ρύθμιση BIOS ή όριο του υπολογιστή)' } else { '' }
+        })
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: printers
+function Tool-Printers {
+    $states = @{ 1 = 'Άλλο'; 2 = 'Άγνωστο'; 3 = 'Έτοιμος'; 4 = 'Τυπώνει'; 5 = 'Προθερμαίνεται'; 6 = 'Σταμάτησε'; 7 = 'Εκτός σύνδεσης' }
+    $rows = [System.Collections.Generic.List[object]]::new()
+    foreach ($p in Get-CimInstance Win32_Printer -ErrorAction Stop) {
+        $jobs = @()
+        try { $jobs = @(Get-PrintJob -PrinterName $p.Name -ErrorAction Stop) } catch {}
+        $state = if ($p.WorkOffline) { 'Εκτός σύνδεσης' } else { $states[[int]$p.PrinterStatus] }
+        $rows.Add([pscustomobject]@{ Kind = 'Εκτυπωτής'; Name = $p.Name; State = $state; Default = if ($p.Default) { 'Ναι' } else { '' }
+            Jobs = $jobs.Count; Port = $p.PortName; Driver = $p.DriverName; Time = $null })
+        foreach ($j in $jobs) {
+            $rows.Add([pscustomobject]@{ Kind = '↳ Εργασία σε αναμονή'; Name = $j.DocumentName; State = "$($j.JobStatus)"; Default = ''
+                Jobs = $null; Port = $p.Name; Driver = "$($j.UserName)"; Time = (Format-When $j.SubmittedTime) })
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: local accounts
+function Get-AdminNames {
+    $g = Get-CimInstance Win32_Group -Filter "SID='S-1-5-32-544' AND LocalAccount=TRUE" -ErrorAction Stop
+    @($g | Get-CimAssociatedInstance -Association Win32_GroupUser -ErrorAction Stop | ForEach-Object { $_.Name })
+}
+function Tool-Accounts {
+    $users = @(Get-CimInstance Win32_UserAccount -Filter 'LocalAccount=TRUE' -ErrorAction Stop)
+    $admins = $null; try { $admins = @(Get-AdminNames) } catch {}
+    $last = @{}; try { foreach ($u in Get-LocalUser -ErrorAction Stop) { $last[$u.Name] = $u.LastLogon } } catch {}
+    $rows = foreach ($u in $users) {
+        [pscustomobject]@{
+            Name = $u.Name; FullName = $u.FullName
+            Enabled = if ($u.Disabled) { 'Όχι' } else { 'Ναι' }
+            Admin = if ($null -eq $admins) { 'Άγνωστο' } elseif ($u.Name -in $admins) { 'Ναι' } else { 'Όχι' }
+            PasswordRequired = if ($u.PasswordRequired) { 'Ναι' } else { 'Όχι' }
+            LastLogon = Format-When $last[$u.Name]; Description = $u.Description
+        }
+    }
+    # διαχειριστές που δεν είναι τοπικοί λογαριασμοί (π.χ. λογαριασμοί domain)
+    $extra = foreach ($a in @($admins | Where-Object { $_ -and $_ -notin @($users.Name) })) {
+        [pscustomobject]@{ Name = $a; FullName = ''; Enabled = ''; Admin = 'Ναι'; PasswordRequired = ''; LastLogon = $null; Description = 'Μέλος των διαχειριστών (όχι τοπικός λογαριασμός)' }
+    }
+    Ok @(@($rows) + @($extra) | Where-Object { $_ })
+}
+
+# ---------------------------------------------------------------- tool: restore points
+function Tool-Restore {
+    if (-not $script:IsAdmin) { return Err 'Θέλει διαχειριστή: κλείσε το μαύρο παράθυρο και άνοιξε το VEAGLE-Admin.bat.' 403 }
+    $types = @{ 0 = 'Εγκατάσταση προγράμματος'; 1 = 'Απεγκατάσταση προγράμματος'; 10 = 'Εγκατάσταση οδηγού'; 12 = 'Αλλαγή ρυθμίσεων'; 13 = 'Ακυρωμένη ενέργεια'; 7 = 'Σημείο ελέγχου' }
+    $rows = foreach ($r in Get-CimInstance -Namespace 'root/default' -ClassName SystemRestore -ErrorAction Stop) {
+        $when = "$($r.CreationTime)"
+        if ($when -match '^(\d{14})\.\d+([+-]\d{3})$') {
+            $utc = [datetime]::ParseExact($Matches[1], 'yyyyMMddHHmmss', [cultureinfo]::InvariantCulture).AddMinutes(-[int]$Matches[2])
+            $when = Format-When ([datetime]::SpecifyKind($utc, 'Utc').ToLocalTime())
+        }
+        [pscustomobject]@{ Date = $when; Description = $r.Description; Type = $types[[int]$r.RestorePointType] ?? "Τύπος $($r.RestorePointType)"; Number = [int]$r.SequenceNumber }
+    }
+    Ok @($rows | Sort-Object Number -Descending)
+}
+
+# ---------------------------------------------------------------- tool: activation status (never the key)
+function Tool-License {
+    $apps = @{ '55c92734-d682-4d71-983e-d6ec3f16059f' = 'Windows'; '0ff1ce15-a989-479d-af46-f275c6370663' = 'Office' }
+    $states = @{ 0 = 'Χωρίς άδεια'; 1 = 'Ενεργοποιημένο'; 2 = 'Περίοδος χάριτος'; 3 = 'Περίοδος χάριτος (άλλαξε υλικό ή έληξε)'; 4 = 'Περίοδος χάριτος (μη γνήσιο)'; 5 = 'Ειδοποίηση: δεν είναι ενεργοποιημένο'; 6 = 'Παρατεταμένη χάρη' }
+    $rows = foreach ($p in Get-CimInstance -Query 'SELECT Name, Description, ApplicationID, LicenseStatus, GracePeriodRemaining FROM SoftwareLicensingProduct WHERE PartialProductKey IS NOT NULL' -ErrorAction Stop) {
+        $app = $apps["$($p.ApplicationID)".ToLower()]
+        if (-not $app) { continue }
+        $mins = [int64]$p.GracePeriodRemaining
+        [pscustomobject]@{
+            Product = $app; Edition = $p.Name; State = $states[[int]$p.LicenseStatus]
+            Channel = if ($p.Description -match '\b(OEM\w*|RETAIL|VOLUME_\w+)') { $Matches[1] } else { '' }
+            DaysLeft = if ($mins -gt 0) { [int][math]::Floor($mins / 1440) } else { $null }
+        }
+    }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- folder scanning (read only)
+$script:CloudMask = 0x1000 -bor 0x40000 -bor 0x400000   # αρχεία που βρίσκονται μόνο στο cloud
+function Get-ScanRoot ($q, $default) {
+    $path = Get-InputPath $q $default
+    if ($path -match '^[\\/]{2}') { return @{ Error = 'Δίνεις μόνο φάκελο αυτού του υπολογιστή (όχι διαδρομή δικτύου).' } }
+    if ($path -match '^[A-Za-z]:$') { $path += '\' }
+    if (-not (Test-Path -LiteralPath $path -PathType Container)) { return @{ Error = "Δεν βρέθηκε ο φάκελος: $path" } }
+    @{ Path = (Get-Item -LiteralPath $path -Force).FullName }
+}
+# Όλα τα αρχεία κάτω από τον φάκελο, χωρίς junctions. Το AppData παραλείπεται όταν ζητηθεί.
+function Get-Files ($path, [switch]$SkipAppData) {
+    $opt = [System.IO.EnumerationOptions]::new()
+    $opt.IgnoreInaccessible = $true
+    $opt.AttributesToSkip = [System.IO.FileAttributes]::ReparsePoint
+    $top = [System.IO.DirectoryInfo]::new($path)
+    $top.EnumerateFiles('*', $opt)
+    $subs = $top.EnumerateDirectories('*', $opt)
+    foreach ($d in $subs) {
+        if ($SkipAppData -and $d.Name -eq 'AppData') { continue }
+        $deep = [System.IO.EnumerationOptions]::new()
+        $deep.IgnoreInaccessible = $true
+        $deep.AttributesToSkip = [System.IO.FileAttributes]::ReparsePoint
+        $deep.RecurseSubdirectories = $true
+        try { $d.EnumerateFiles('*', $deep) } catch {}
+    }
+}
+
+# ---------------------------------------------------------------- tool: biggest files
+function Tool-BigFiles ($q) {
+    $r = Get-ScanRoot $q ([Environment]::GetFolderPath('UserProfile'))
+    if ($r.Error) { return Err $r.Error 400 }
+    $top = 100
+    $heap = [System.Collections.Generic.PriorityQueue[System.IO.FileInfo, long]]::new()
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    $partial = $false
+    Get-Files $r.Path | ForEach-Object {
+        if ($partial) { return }
+        if ($heap.Count -lt $top) { $heap.Enqueue($_, $_.Length) } else { $null = $heap.EnqueueDequeue($_, $_.Length) }
+        if ($clock.Elapsed.TotalSeconds -ge 60) { $partial = $true }
+    }
+    $list = [System.Collections.Generic.List[object]]::new()
+    while ($heap.Count) {
+        $f = $heap.Dequeue()
+        $list.Add([pscustomobject]@{ Size = [int64]$f.Length; Name = $f.Name; Modified = (Format-When $f.LastWriteTime)
+            Cloud = if ([int]$f.Attributes -band $script:CloudMask) { 'Μόνο στο cloud' } else { '' }; Path = $f.FullName })
+    }
+    $list.Reverse()
+    if ($partial) { $list.Insert(0, [pscustomobject]@{ Size = $null; Name = 'ΜΕΡΙΚΟ ΑΠΟΤΕΛΕΣΜΑ (όριο χρόνου): διάλεξε μικρότερο φάκελο'; Modified = $null; Cloud = ''; Path = '' }) }
+    Ok @($list)
+}
+
+# ---------------------------------------------------------------- tool: duplicate files
+function Tool-Duplicates ($q) {
+    $default = Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads'
+    $r = Get-ScanRoot $q $default
+    if ($r.Error) { return Err $r.Error 400 }
+    $minMB = 1.0
+    if ("$($q.min)" -match '^\d{1,6}$') { $minMB = [double]$q.min }
+    $min = [int64]([math]::Max($minMB * 1MB, 1))
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    $bySize = @{}; $partial = $false
+    Get-Files $r.Path -SkipAppData | ForEach-Object {
+        if ($partial) { return }
+        if ($_.Length -ge $min -and -not ([int]$_.Attributes -band $script:CloudMask)) {
+            if (-not $bySize.ContainsKey($_.Length)) { $bySize[$_.Length] = [System.Collections.Generic.List[object]]::new() }
+            $bySize[$_.Length].Add($_)
+        }
+        if ($clock.Elapsed.TotalSeconds -ge 45) { $partial = $true }
+    }
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $group = 0
+    # τα μεγάλα πρώτα: εκεί κερδίζεται ο περισσότερος χώρος
+    foreach ($size in @($bySize.Keys | Where-Object { $bySize[$_].Count -gt 1 } | Sort-Object -Descending)) {
+        if ($clock.Elapsed.TotalSeconds -ge 90) { $partial = $true; break }
+        $byHash = @{}
+        foreach ($f in $bySize[$size]) {
+            if ($clock.Elapsed.TotalSeconds -ge 90) { $partial = $true; break }
+            try { $h = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256 -ErrorAction Stop).Hash } catch { continue }
+            if (-not $byHash.ContainsKey($h)) { $byHash[$h] = [System.Collections.Generic.List[object]]::new() }
+            $byHash[$h].Add($f)
+        }
+        foreach ($h in $byHash.Keys) {
+            if ($byHash[$h].Count -lt 2) { continue }
+            $group++
+            foreach ($f in $byHash[$h]) {
+                $rows.Add([pscustomobject]@{ Group = $group; Copies = $byHash[$h].Count; Size = [int64]$size; Name = $f.Name; Modified = (Format-When $f.LastWriteTime); Path = $f.FullName })
+            }
+        }
+        if ($rows.Count -ge 2000) { $partial = $true; break }
+    }
+    if ($partial) { $rows.Insert(0, [pscustomobject]@{ Group = $null; Copies = $null; Size = $null; Name = 'ΜΕΡΙΚΟ ΑΠΟΤΕΛΕΣΜΑ (όριο χρόνου ή πλήθους): διάλεξε μικρότερο φάκελο'; Modified = $null; Path = '' }) }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: recently changed files
+function Tool-Recent ($q) {
+    $r = Get-ScanRoot $q ([Environment]::GetFolderPath('UserProfile'))
+    if ($r.Error) { return Err $r.Error 400 }
+    $since = Get-Since $q 7
+    $found = [System.Collections.Generic.List[object]]::new()
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    $partial = $false
+    Get-Files $r.Path -SkipAppData | ForEach-Object {
+        if ($partial) { return }
+        if ($_.LastWriteTime -ge $since -or $_.CreationTime -ge $since) { $found.Add($_) }
+        if ($clock.Elapsed.TotalSeconds -ge 60 -or $found.Count -ge 20000) { $partial = $true }
+    }
+    $rows = [System.Collections.Generic.List[object]]::new()
+    foreach ($f in @($found | Sort-Object { if ($_.CreationTime -gt $_.LastWriteTime) { $_.CreationTime } else { $_.LastWriteTime } } -Descending | Select-Object -First 500)) {
+        $new = $f.CreationTime -ge $since
+        $when = if ($f.CreationTime -gt $f.LastWriteTime) { $f.CreationTime } else { $f.LastWriteTime }
+        $rows.Add([pscustomobject]@{ Time = (Format-When $when); Kind = if ($new) { 'Νέο εδώ' } else { 'Άλλαξε' }; Name = $f.Name; Size = [int64]$f.Length; Path = $f.FullName })
+    }
+    if ($partial) { $rows.Insert(0, [pscustomobject]@{ Time = $null; Kind = ''; Name = 'ΜΕΡΙΚΟ ΑΠΟΤΕΛΕΣΜΑ (όριο χρόνου ή πλήθους): διάλεξε μικρότερο φάκελο'; Size = $null; Path = '' }) }
+    Ok @($rows)
+}
+
 # ---------------------------------------------------------------- router
 function Route-Api ($method, $path, $query, $body) {
     $seg = $path.TrimStart('/').Split('/')   # e.g. api/sniff/start
@@ -873,6 +1317,19 @@ function Route-Api ($method, $path, $query, $body) {
             '^/api/monitors$'      { return Tool-Monitors }
             '^/api/security$'      { return Tool-Security }
             '^/api/addons$'        { return Tool-Addons }
+            '^/api/netdoctor$'          { return Tool-NetDoctor }
+            '^/api/trace$'              { return Tool-Trace $query }
+            '^/api/hosts$'              { return Tool-Hosts }
+            '^/api/portcheck$'          { return Tool-PortCheck $query }
+            '^/api/deviceproblems$'     { return Tool-DeviceProblems }
+            '^/api/ram$'                { return Tool-Ram }
+            '^/api/printers$'           { return Tool-Printers }
+            '^/api/accounts$'           { return Tool-Accounts }
+            '^/api/restore$'            { return Tool-Restore }
+            '^/api/license$'            { return Tool-License }
+            '^/api/bigfiles$'           { return Tool-BigFiles $query }
+            '^/api/duplicates$'         { return Tool-Duplicates $query }
+            '^/api/recent$'             { return Tool-Recent $query }
             default                { return Err "Unknown endpoint: $path" 404 }
         }
     } catch { return Err $_.Exception.Message }

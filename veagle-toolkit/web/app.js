@@ -22,9 +22,41 @@ const bytes = n => {
 };
 const esc = s => (s ?? "").toString().replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
+const mark = v => `<span class="${/^(Εντάξει|Ανοιχτή|Ενεργοποιημένο|Έτοιμος)$/.test(v) ? "pos" : /^(Πρόβλημα|Χωρίς άδεια|Εκτός σύνδεσης)/.test(v) ? "neg" : /^(Προσοχή|Ειδοποίηση|Περίοδος)/.test(v) ? "warn" : ""}">${esc(v)}</span>`;
+const size = v => v == null ? "" : bytes(v);
+
 /* ------------------------------------------------------- tool definitions */
 const TOOLS = [
   { group: "Δίκτυο" },
+  {
+    id: "netdoctor", name: "veagleNetDoctor", icon: "🩻", title: "veagleNetDoctor — Γιατί δεν έχω ίντερνετ;",
+    sub: "Ελέγχει με τη σειρά κάρτα, router, ίντερνετ και DNS και βγάζει συμπέρασμα",
+    endpoint: "/api/netdoctor", slow: "Ελέγχω τη σύνδεση… (λίγα δευτερόλεπτα)",
+    columns: [ { k: "Step", name: "Βήμα" }, { k: "Result", name: "Αποτέλεσμα", render: mark }, { k: "Detail", name: "Λεπτομέρεια", cls: "wrap" }, { k: "Advice", name: "Τι να κάνεις", cls: "wrap" } ]
+  },
+  {
+    id: "trace", name: "veagleTrace", icon: "🛤️", title: "veagleTrace — Διαδρομή ως έναν server",
+    sub: "Από ποιους σταθμούς περνά η κίνηση και πού καθυστερεί (tracert)",
+    inputs: [ { k: "host", type: "text", grow: 1, def: "google.com", ph: "όνομα ή διεύθυνση, π.χ. google.com" } ],
+    endpoint: q => `/api/trace?host=${encodeURIComponent(q.host || "")}`, slow: "Ακολουθώ τη διαδρομή… (έως περίπου 1 λεπτό)",
+    columns: [ { k: "Hop", name: "Σταθμός", num: 1 }, { k: "Address", mono: 1 }, { k: "Name" }, { k: "AvgMs", name: "ms", num: 1 }, { k: "Replies", name: "Απαντήσεις" }, { k: "Note", name: "Σημείωση" } ]
+  },
+  {
+    id: "hosts", name: "veagleHosts", icon: "🧷", title: "veagleHosts — Αρχείο hosts και proxy",
+    sub: "Ρυθμίσεις που μπορούν να στείλουν τον browser αλλού (HostsFileView / ProxyView)",
+    endpoint: "/api/hosts",
+    columns: [ { k: "Kind", name: "Είδος" }, { k: "Name", name: "Όνομα" }, { k: "Value", name: "Τιμή", mono: 1 }, { k: "Note", name: "Σημείωση", cls: "wrap" } ]
+  },
+  {
+    id: "portcheck", name: "veaglePortCheck", icon: "🚪", title: "veaglePortCheck — Απαντά η θύρα;",
+    sub: "Αν μια συσκευή του τοπικού δικτύου απαντά σε συγκεκριμένες θύρες",
+    inputs: [
+      { k: "host", type: "text", grow: 1, ph: "συσκευή, π.χ. 192.168.1.1" },
+      { k: "ports", type: "text", w: 220, def: "80, 443", ph: "θύρες (έως 20)" }
+    ],
+    endpoint: q => `/api/portcheck?host=${encodeURIComponent(q.host || "")}&ports=${encodeURIComponent(q.ports || "")}`, slow: "Δοκιμάζω τις θύρες…",
+    columns: [ { k: "Host", name: "Συσκευή" }, { k: "Address", mono: 1 }, { k: "Port", name: "Θύρα", num: 1 }, { k: "Service", name: "Συνήθως είναι" }, { k: "State", name: "Κατάσταση", render: mark } ]
+  },
   {
     id: "ports", name: "veaglePorts", icon: "🔌", title: "veaglePorts — Ανοιχτές θύρες",
     sub: "Συνδέσεις TCP/UDP και η διεργασία που τις άνοιξε (CurrPorts)",
@@ -161,6 +193,36 @@ const TOOLS = [
   },
   { group: "Σύστημα" },
   {
+    id: "deviceproblems", name: "veagleDeviceProblems", icon: "⚠️", title: "veagleDeviceProblems — Συσκευές με πρόβλημα",
+    sub: "Τα «κίτρινα θαυμαστικά» της Διαχείρισης συσκευών, με εξήγηση",
+    endpoint: "/api/deviceproblems", empty: "Καμία συσκευή με πρόβλημα. 👍",
+    columns: [ { k: "Name", name: "Συσκευή" }, { k: "Code", name: "Κωδικός", num: 1 }, { k: "Meaning", name: "Τι σημαίνει", cls: "wrap" }, { k: "Advice", name: "Τι να κάνεις", cls: "wrap" }, { k: "Class" }, { k: "Maker" }, { k: "Id", mono: 1 } ]
+  },
+  {
+    id: "ram", name: "veagleRAM", icon: "🧠", title: "veagleRAM — Μνήμη",
+    sub: "Πόση μνήμη έχεις, τι τύπου, πόσο γρήγορη και αν χωρά άλλη (MemoryView)",
+    endpoint: "/api/ram",
+    columns: [ { k: "Slot", name: "Υποδοχή" }, { k: "Size", name: "Μέγεθος", num: 1, render: size }, { k: "Type", name: "Τύπος" }, { k: "Speed", name: "Τρέχει MT/s", num: 1 }, { k: "MaxSpeed", name: "Δηλωμένη MT/s", num: 1 }, { k: "Form", name: "Μορφή" }, { k: "Maker" }, { k: "Part", name: "Κωδικός", mono: 1 }, { k: "Note", name: "Σημείωση", cls: "wrap" } ]
+  },
+  {
+    id: "printers", name: "veaglePrinters", icon: "🖨️", title: "veaglePrinters — Εκτυπωτές",
+    sub: "Εκτυπωτές, κατάσταση και εργασίες που έχουν κολλήσει",
+    endpoint: "/api/printers", empty: "Δεν βρέθηκε εκτυπωτής.",
+    columns: [ { k: "Kind", name: "Είδος" }, { k: "Name", name: "Όνομα" }, { k: "State", name: "Κατάσταση", render: mark }, { k: "Default", name: "Προεπιλογή" }, { k: "Jobs", name: "Σε αναμονή", num: 1 }, { k: "Port", name: "Θύρα / εκτυπωτής", mono: 1 }, { k: "Driver", name: "Οδηγός / χρήστης" }, { k: "Time", name: "Ώρα", mono: 1 } ]
+  },
+  {
+    id: "accounts", name: "veagleAccounts", icon: "👥", title: "veagleAccounts — Λογαριασμοί",
+    sub: "Ποιοι λογαριασμοί υπάρχουν στον υπολογιστή και ποιοι είναι διαχειριστές (UserProfilesView)",
+    endpoint: "/api/accounts",
+    columns: [ { k: "Name", name: "Λογαριασμός" }, { k: "FullName", name: "Όνομα" }, { k: "Enabled", name: "Ενεργός" }, { k: "Admin", name: "Διαχειριστής" }, { k: "PasswordRequired", name: "Απαιτεί κωδικό" }, { k: "LastLogon", name: "Τελευταία είσοδος", mono: 1 }, { k: "Description", name: "Περιγραφή", cls: "wrap" } ]
+  },
+  {
+    id: "license", name: "veagleLicense", icon: "🪪", title: "veagleLicense — Ενεργοποίηση",
+    sub: "Αν τα Windows (και το Office, όπου φαίνεται) είναι ενεργοποιημένα. Χωρίς κλειδιά.",
+    endpoint: "/api/license", empty: "Δεν βρέθηκε εγκατεστημένο κλειδί προϊόντος.", slow: "Ρωτάω τα Windows…",
+    columns: [ { k: "Product", name: "Προϊόν" }, { k: "Edition", name: "Έκδοση" }, { k: "State", name: "Κατάσταση", render: mark }, { k: "Channel", name: "Τύπος άδειας" }, { k: "DaysLeft", name: "Ημέρες που μένουν", num: 1 } ]
+  },
+  {
     id: "process", name: "veagleProcess", icon: "⚙️", title: "veagleProcess — Διεργασίες",
     sub: "Όλες οι διεργασίες με path, γραμμή εντολών, μνήμη (CurrProcess)",
     endpoint: "/api/process",
@@ -278,6 +340,12 @@ const TOOLS = [
   },
   { group: "Ιστορικό & βλάβες" },
   {
+    id: "restore", name: "veagleRestore", icon: "⏪", title: "veagleRestore — Σημεία επαναφοράς",
+    sub: "Σε ποιες στιγμές μπορεί να γυρίσει το σύστημα. Μόνο προβολή. Χρειάζεται Administrator.",
+    admin: 1, endpoint: "/api/restore", empty: "Δεν βρέθηκαν σημεία επαναφοράς. Μπορεί η «Προστασία συστήματος» να είναι κλειστή.",
+    columns: [ { k: "Date", name: "Πότε", mono: 1 }, { k: "Description", name: "Περιγραφή", cls: "wrap" }, { k: "Type", name: "Αφορμή" }, { k: "Number", name: "Αριθμός", num: 1 } ]
+  },
+  {
     id: "bluescreen", name: "veagleBlueScreen", icon: "🟦", title: "veagleBlueScreen — Μπλε οθόνες",
     sub: "Μπλε οθόνες και απότομα σβησίματα από το αρχείο συμβάντων (BlueScreenView)",
     inputs: [
@@ -340,6 +408,33 @@ const TOOLS = [
     ]
   },
   { group: "Δίσκοι" },
+  {
+    id: "bigfiles", name: "veagleBigFiles", icon: "🐘", title: "veagleBigFiles — Τα μεγαλύτερα αρχεία",
+    sub: "Τα 100 μεγαλύτερα αρχεία ενός φακέλου. Δεν σβήνει τίποτα.",
+    inputs: [ { k: "path", type: "text", grow: 1, ph: "φάκελος (κενό = ο δικός σου φάκελος)" } ],
+    endpoint: q => `/api/bigfiles?path=${encodeURIComponent(q.path || "")}`, slow: "Ψάχνω… (έως περίπου 1 λεπτό)", empty: "Ο φάκελος δεν έχει αρχεία.",
+    columns: [ { k: "Size", name: "Μέγεθος", num: 1, render: size }, { k: "Name", name: "Αρχείο" }, { k: "Modified", name: "Άλλαξε", mono: 1 }, { k: "Cloud", name: "Cloud" }, { k: "Path", mono: 1 } ]
+  },
+  {
+    id: "duplicates", name: "veagleDuplicates", icon: "👯", title: "veagleDuplicates — Διπλά αρχεία",
+    sub: "Αρχεία με ακριβώς ίδιο περιεχόμενο. Μόνο εμφάνιση, χωρίς διαγραφή (SearchMyFiles)",
+    inputs: [
+      { k: "path", type: "text", grow: 1, ph: "φάκελος (κενό = οι Λήψεις)" },
+      { k: "min", type: "number", label: "από MB", def: 1, min: 0, w: 80 }
+    ],
+    endpoint: q => `/api/duplicates?path=${encodeURIComponent(q.path || "")}&min=${encodeURIComponent(q.min ?? "")}`, slow: "Συγκρίνω αρχεία… (έως περίπου 2 λεπτά)", empty: "Δεν βρέθηκαν διπλά αρχεία.",
+    columns: [ { k: "Group", name: "Ομάδα", num: 1 }, { k: "Copies", name: "Αντίγραφα", num: 1 }, { k: "Size", name: "Μέγεθος", num: 1, render: size }, { k: "Name", name: "Αρχείο" }, { k: "Modified", name: "Άλλαξε", mono: 1 }, { k: "Path", mono: 1 } ]
+  },
+  {
+    id: "recent", name: "veagleRecent", icon: "🆕", title: "veagleRecent — Τι άλλαξε πρόσφατα",
+    sub: "Νέα και αλλαγμένα αρχεία ενός φακέλου (SearchMyFiles)",
+    inputs: [
+      { k: "path", type: "text", grow: 1, ph: "φάκελος (κενό = ο δικός σου φάκελος)" },
+      { k: "days", type: "number", label: "ημέρες", def: 7, min: 1, max: 365, w: 80 }
+    ],
+    endpoint: q => `/api/recent?path=${encodeURIComponent(q.path || "")}&days=${encodeURIComponent(q.days || 7)}`, slow: "Ψάχνω… (έως περίπου 1 λεπτό)", empty: "Δεν άλλαξε τίποτα σε αυτό το διάστημα.",
+    columns: [ { k: "Time", name: "Πότε", mono: 1 }, { k: "Kind", name: "Τι έγινε" }, { k: "Name", name: "Αρχείο" }, { k: "Size", name: "Μέγεθος", num: 1, render: size }, { k: "Path", mono: 1 } ]
+  },
   {
     id: "drives", name: "veagleDrives", icon: "💽", title: "veagleDrives — Τόμοι",
     sub: "Δίσκοι/τόμοι, χώρος και υγεία (DriveLetterView)", endpoint: "/api/drives",
@@ -439,19 +534,133 @@ const HELP = {
   "sysinfo": "Λίγα στοιχεία για τον υπολογιστή σου και για το Veagle.",
   "drives": "Πόσος χώρος μένει σε κάθε δίσκο."
 };
+Object.assign(HELP, {
+  netdoctor: "Το πρώτο εργαλείο όταν «δεν έχω ίντερνετ». Για τον έλεγχο στέλνει ping στο router σου, στα 1.1.1.1 και 8.8.8.8 και ανοίγει μια μικρή σελίδα δοκιμής της Microsoft. Δεν αλλάζει τίποτα.",
+  trace: "Γράψε μια διεύθυνση. Βλέπεις τους ενδιάμεσους σταθμούς και τον χρόνο ως τον καθένα. Αν κάποιοι δεν απαντούν, αλλά οι επόμενοι ναι, είναι φυσιολογικό.",
+  hosts: "Κακόβουλα προγράμματα αλλάζουν καμιά φορά αυτές τις ρυθμίσεις. Εγγραφές εδώ δεν σημαίνουν από μόνες τους πρόβλημα. Μόνο προβολή.",
+  portcheck: "Π.χ. για εκτυπωτή: διεύθυνση του εκτυπωτή και θύρες 9100, 631. Δουλεύει μόνο για συσκευές του τοπικού σου δικτύου. Χρησιμοποίησέ το μόνο σε δικό σου δίκτυο.",
+  deviceproblems: "Αν κάτι δεν δουλεύει (ήχος, κάμερα, Wi-Fi, USB), δες πρώτα εδώ. Μόνο προβολή.",
+  ram: "Χρήσιμο πριν αγοράσεις μνήμη. Επιβεβαίωσε με το εγχειρίδιο του υπολογιστή πόση χωρά: σε μερικά laptop η μνήμη είναι κολλημένη.",
+  printers: "Αν δεν τυπώνει, δες αν υπάρχουν εργασίες σε αναμονή. Το εργαλείο δεν τις σβήνει.",
+  accounts: "Αν δεις λογαριασμό ή διαχειριστή που δεν ξέρεις, ρώτα τεχνικό. Δεν διαβάζει κωδικούς.",
+  license: "Δεν εμφανίζει ούτε στέλνει κλειδιά. Μπορεί να αργήσει λίγα δευτερόλεπτα.",
+  restore: "Η λίστα με τα σημεία επαναφοράς. Δεν κάνει επαναφορά. Θέλει διαχειριστή.",
+  bigfiles: "Για να βρεις τι γεμίζει τον δίσκο. Πριν σβήσεις κάτι, βεβαιώσου ότι ξέρεις τι είναι.",
+  duplicates: "Δείχνει αρχεία που υπάρχουν πάνω από μία φορά. Ξεκίνα από τις Λήψεις ή τις Εικόνες. Όσα είναι μόνο στο cloud παραλείπονται. Μην σβήνεις αρχεία από φακέλους προγραμμάτων ή των Windows.",
+  recent: "Χρήσιμο όταν «κάτι άλλαξε» ή δεν βρίσκεις ένα αρχείο. Ο φάκελος AppData (εσωτερικά αρχεία προγραμμάτων) παραλείπεται."
+});
+
 function helpBox(t) {
   return `<div class="msg"><p>${HELP[t.id] || ""}</p><p>Πάτα <b>▶ Εκτέλεση</b>. Τίποτα δεν τρέχει πριν το πατήσεις.</p></div>`;
 }
-function welcome() {
+const PROBLEMS = [
+  { icon: "🌐", title: "Δεν έχω ίντερνετ", tools: ["netdoctor", "adapters", "ping", "dns", "hosts", "wifihistory"] },
+  { icon: "🐌", title: "Αργεί το ίντερνετ", tools: ["netdoctor", "wifi", "latency", "trace", "ports"] },
+  { icon: "🐢", title: "Αργεί ο υπολογιστής", tools: ["process", "startup", "boot", "drives", "diskhealth", "ram"] },
+  { icon: "🟦", title: "Μπλε οθόνη ή σβήνει μόνος του", tools: ["bluescreen", "ontimes", "deviceproblems", "diskhealth", "updates", "events"] },
+  { icon: "💥", title: "Ένα πρόγραμμα κλείνει ή κολλάει", tools: ["crashes", "updates", "events", "restore"] },
+  { icon: "💾", title: "Γέμισε ο δίσκος", tools: ["drives", "folders", "bigfiles", "duplicates", "installed"] },
+  { icon: "🔌", title: "Δεν δουλεύει μια συσκευή", tools: ["deviceproblems", "usb", "drivers", "updates"] },
+  { icon: "🖨️", title: "Δεν τυπώνει", tools: ["printers", "deviceproblems", "portcheck", "services"] },
+  { icon: "🕵️", title: "Κάτι ύποπτο συμβαίνει", tools: ["security", "startup", "tasks", "addons", "hosts", "ports", "accounts", "recent"] },
+  { icon: "🔍", title: "Τι υπολογιστή έχω;", tools: ["sysinfo", "ram", "monitors", "battery", "diskhealth", "license"] }
+];
+function openScreen(id, title, sub) {
+  if (TIMER) { clearInterval(TIMER); TIMER = null; }
+  CUR = null; DATA = [];
+  $("#detail").style.display = "none";
   $("#toolbar").innerHTML = "";
-  $("#content").innerHTML = `<div class="msg"><h2>Καλώς ήρθες</h2>
-    <p>1. Διάλεξε ένα εργαλείο από αριστερά.</p><p>2. Διάβασε τι κάνει και πάτα <b>▶ Εκτέλεση</b>.</p>
-    <p>3. Όταν τελειώσεις, κλείσε το μαύρο παράθυρο.</p><p>Όσα γράφουν <b>admin</b> θέλουν το αρχείο VEAGLE-Admin.</p></div>`;
+  $("#title").textContent = title;
+  $("#subtitle").textContent = sub;
+  document.querySelectorAll(".navitem").forEach(n => n.classList.toggle("active", n.dataset.screen === id));
 }
+function welcome() {
+  openScreen("home", "Veagle", "Τοπική σουίτα εργαλείων δικτύου και συστήματος");
+  const c = $("#content");
+  c.innerHTML = `<div class="home"><h2>Καλώς ήρθες. Τι πρόβλημα έχεις;</h2>
+    <p class="hint">Πάτα ένα κουτί για να δεις ποια εργαλεία να ανοίξεις και με ποια σειρά. Ή διάλεξε κατευθείαν εργαλείο από αριστερά.</p>
+    <div class="cards" id="problems"></div>
+    <p class="hint">Όταν τελειώσεις, κλείσε το μαύρο παράθυρο. Όσα γράφουν <b>admin</b> θέλουν το αρχείο VEAGLE-Admin.</p></div>`;
+  for (const p of PROBLEMS) $("#problems").append(el("button", { className: "card", onclick: () => showProblem(p) }, [
+    el("span", { className: "big", textContent: p.icon }), el("span", { textContent: p.title })
+  ]));
+}
+function showProblem(p) {
+  openScreen("home", p.title, "Άνοιξε τα εργαλεία με τη σειρά, από πάνω προς τα κάτω");
+  const c = $("#content");
+  c.innerHTML = `<div class="home"><div id="steps"></div>
+    <p class="hint">Σε κάθε εργαλείο πάτα <b>▶ Εκτέλεση</b> και μετά <b>➕ Στην αναφορά</b>, αν θέλεις να στείλεις το αποτέλεσμα σε τεχνικό.</p></div>`;
+  $("#toolbar").append(el("button", { className: "ghost", textContent: "← Πίσω", onclick: welcome }));
+  p.tools.forEach((id, i) => {
+    const t = TOOLS.find(x => x.id === id);
+    $("#steps").append(el("button", { className: "step", onclick: () => selectTool(id) }, [
+      el("b", { textContent: `${i + 1}. ${t.icon} ${t.name}${t.admin ? " (admin)" : ""}` }),
+      el("span", { textContent: HELP[id] || t.sub })
+    ]));
+  });
+}
+
+/* ------------------------------------------------------- αναφορά για τεχνικό (μόνο στη μνήμη) */
+const REPORT = new Map();
+let REPORT_NOTE = "";
+const REPORT_MAX = 1000;
+const plain = html => new DOMParser().parseFromString(String(html), "text/html").body.textContent;
+function reportCount() {
+  const n = $("#repcount"); if (n) n.textContent = REPORT.size ? ` (${REPORT.size})` : "";
+}
+function addToReport(tool, columns, rows) {
+  REPORT.set(tool.id, {
+    title: tool.title, when: new Date().toLocaleString("el-GR"), total: rows.length,
+    head: columns.map(c => c.name || c.k),
+    rows: rows.slice(0, REPORT_MAX).map(r => columns.map(c => c.render ? plain(c.render(r[c.k], r)) : String(r[c.k] ?? "")))
+  });
+  reportCount();
+}
+function reportButton(onClick) {
+  const b = el("button", { className: "ghost", id: "addrep", textContent: "➕ Στην αναφορά" });
+  b.onclick = () => { if (onClick()) b.textContent = "✓ Μπήκε στην αναφορά"; };
+  return b;
+}
+function showReport() {
+  openScreen("report", "Αναφορά για τεχνικό", "Μαζεύεις αποτελέσματα και τα αποθηκεύεις σε ένα αρχείο");
+  const c = $("#content");
+  c.innerHTML = `<div class="home"><ol class="hint"><li>Άνοιξε ένα εργαλείο και πάτα <b>▶ Εκτέλεση</b>.</li><li>Πάτα <b>➕ Στην αναφορά</b>.</li><li>Γύρνα εδώ και πάτα <b>Αποθήκευση αναφοράς</b>.</li></ol>
+    <label class="hint" for="repnote">Περίγραψε το πρόβλημα με δικά σου λόγια (προαιρετικό):</label><textarea id="repnote" rows="4"></textarea><div id="replist"></div>
+    <p class="banner warn">Η αναφορά μπορεί να περιέχει ονόματα υπολογιστή και χρηστών, διευθύνσεις δικτύου και διαδρομές αρχείων. Στείλε την μόνο σε άνθρωπο που εμπιστεύεσαι. Δεν στέλνεται πουθενά αυτόματα και χάνεται αν κλείσεις τη σελίδα.</p></div>`;
+  const note = $("#repnote"); note.value = REPORT_NOTE; note.oninput = () => { REPORT_NOTE = note.value; };
+  const list = $("#replist");
+  if (!REPORT.size) list.append(el("p", { className: "hint", textContent: "Η αναφορά είναι άδεια." }));
+  for (const [id, s] of REPORT) list.append(el("div", { className: "repitem" }, [
+    el("span", { textContent: `${s.title} · ${s.total} γραμμές · ${s.when}` }),
+    el("button", { className: "rowbtn", textContent: "Αφαίρεση", onclick: () => { REPORT.delete(id); reportCount(); showReport(); } })
+  ]));
+  $("#toolbar").append(el("button", { id: "repsave", textContent: "💾 Αποθήκευση αναφοράς", disabled: !REPORT.size, onclick: saveReport }));
+}
+function reportHtml() {
+  const h = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const parts = [...REPORT.values()].map(s => `<h2>${h(s.title)}</h2><p class="m">${h(s.when)} · ${s.total} γραμμές${s.total > s.rows.length ? ` (φαίνονται οι πρώτες ${s.rows.length})` : ""}</p>` +
+    (s.rows.length ? `<div class="w"><table><tr>${s.head.map(x => `<th>${h(x)}</th>`).join("")}</tr>${s.rows.map(r => `<tr>${r.map(x => `<td>${h(x)}</td>`).join("")}</tr>`).join("")}</table></div>` : "<p>Καμία γραμμή.</p>"));
+  return `<!doctype html><html lang="el"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Αναφορά Veagle Toolkit</title>
+<style>body{font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#111;margin:24px}h1{border-bottom:3px solid #c8102e;padding-bottom:6px}h2{font-size:16px;margin:26px 0 2px}.m{color:#666;margin:0 0 6px;font-size:12px}.w{overflow-x:auto}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eee}pre{white-space:pre-wrap;font:inherit;background:#f6f6f6;padding:10px}footer{margin-top:30px;color:#666;font-size:12px}</style></head><body>
+<h1>Αναφορά Veagle Toolkit</h1><p class="m">${h(new Date().toLocaleString("el-GR"))}</p>${REPORT_NOTE.trim() ? `<h2>Το πρόβλημα</h2><pre>${h(REPORT_NOTE.trim())}</pre>` : ""}${parts.join("")}
+<footer>Δημιουργήθηκε με Veagle Toolkit · <a href="https://ferelis.gr">ferelis.gr</a></footer></body></html>`;
+}
+function saveReport() {
+  const a = el("a", { href: URL.createObjectURL(new Blob([reportHtml()], { type: "text/html" })), download: `veagle-anafora-${new Date().toISOString().slice(0, 10)}.html` });
+  a.click(); URL.revokeObjectURL(a.href);
+}
+window.addEventListener("beforeunload", e => { if (REPORT.size) e.preventDefault(); });
 
 /* ------------------------------------------------------- nav */
 function buildNav() {
   const nav = $("#toolnav");
+  const screen = (id, icon, text, go, extra) => {
+    const item = el("div", { className: "navitem", onclick: go }, [el("span", { className: "ic", textContent: icon }), el("span", { textContent: text })]);
+    if (extra) item.append(extra);
+    item.dataset.screen = id; nav.append(item);
+  };
+  screen("home", "🏠", "Αρχική", welcome);
+  screen("report", "📄", "Αναφορά", showReport, el("span", { id: "repcount" }));
   for (const t of TOOLS) {
     if (t.group) { nav.append(el("div", { className: "navgroup", textContent: t.group })); continue; }
     const item = el("div", { className: "navitem", onclick: () => selectTool(t.id) }, [
@@ -519,6 +728,8 @@ function buildToolbar() {
     tb.append(el("span", { className: "count", id: "count" }));
     tb.append(el("button", { className: "ghost", textContent: "CSV", onclick: () => exportData("csv") }));
     tb.append(el("button", { className: "ghost", textContent: "JSON", onclick: () => exportData("json") }));
+    const add = reportButton(() => { addToReport(CUR, CUR.columns, sortedFiltered()); return true; });
+    add.hidden = true; tb.append(add);
   }
 }
 
@@ -528,12 +739,15 @@ async function refresh() {
   const tool = CUR, q = qget();
   const url = typeof CUR.endpoint === "function" ? CUR.endpoint(q) : CUR.endpoint;
   $("#content").innerHTML = `<div class="msg"><span class="spin"></span>${CUR.slow || "Φόρτωση…"}</div>`;
+  const add = $("#addrep"); if (add) add.hidden = true;
   try {
     let d = await api(url);
     if (tool !== CUR) return;   // άλλαξες εργαλείο στο μεταξύ
     if (CUR.unwrap) d = CUR.unwrap(d);
     DATA = Array.isArray(d) ? d : [d];
     renderTable();
+    const add = $("#addrep");
+    if (add) { add.hidden = false; add.textContent = "➕ Στην αναφορά"; }
   } catch (e) {
     if (tool !== CUR) return;
     $("#content").innerHTML = `<div class="msg err">⚠ ${esc(e.message)}</div>`;
@@ -636,12 +850,17 @@ async function renderSysinfo(c) {
   c.innerHTML = `<div class="msg"><span class="spin"></span></div>`;
   try {
     const d = await api("/api/sysinfo");
+    if (!CUR || CUR.id !== "sysinfo") return;   // άλλαξες οθόνη στο μεταξύ
     const kv = Object.entries(d).map(([k, v]) =>
       `<div>${esc(k)}</div><div class="mono">${v === true ? "✓ ναι" : v === false ? "✗ όχι" : esc(v)}</div>`).join("");
     let warn = "";
     if (!d.Admin) warn += `<div class="banner warn">Τρέχεις χωρίς Administrator. Τα veagleShares/VeagleSniff και το κλείσιμο συνδέσεων/διεργασιών μπορεί να είναι περιορισμένα.</div>`;
     if (!d.NativeHelpers) warn += `<div class="banner warn">Οι native βοηθοί δεν φορτώθηκαν — Wi-Fi, shares και sniffer είναι ανενεργά.</div>`;
     c.innerHTML = warn + `<div class="pad"><div class="kv">${kv}</div></div>`;
+    if (!$("#addrep")) $("#toolbar").append(reportButton(() => {
+      addToReport({ id: "sysinfo", title: "veagleSystem — Σύνοψη" }, [{ k: "k", name: "Στοιχείο" }, { k: "v", name: "Τιμή" }],
+        Object.entries(d).map(([k, v]) => ({ k, v }))); return true;
+    }));
   } catch (e) { c.innerHTML = `<div class="msg err">⚠ ${esc(e.message)}</div>`; }
 }
 

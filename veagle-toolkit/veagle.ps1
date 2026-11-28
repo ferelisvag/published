@@ -4,7 +4,7 @@
     Backend: PowerShell 7 over a tiny TcpListener HTTP server bound to 127.0.0.1 only.
     No external executables, no install. Some tools need Administrator (marked in the UI).
 
-    Usage:  pwsh -File veagle.ps1            (opens http://127.0.0.1:8642)
+    Usage:  pwsh -File veagle.ps1            (opens http://127.0.0.1:8642/<random code>/)
             pwsh -File veagle.ps1 -Port 9000 -NoBrowser
 #>
 [CmdletBinding()]
@@ -102,6 +102,7 @@ function Tool-Ping ($q) {
         for ($i = 0; $i -lt $count; $i++) {
             try {
                 $r = Test-Connection -TargetName $h -Count 1 -TimeoutSeconds $timeout -ErrorAction Stop
+                if ("$($r.Status)" -ne 'Success') { $failN++; continue }
                 $okN++
                 $lat = [double]$r.Latency; $sum += $lat; $last = $lat
                 $addr = "$($r.Address)"
@@ -159,7 +160,8 @@ function Tool-Dns ($q) {
             $p = @{ Name = $n; Type = $type; ErrorAction = 'Stop' }
             if ($server) { $p.Server = $server; $p.DnsOnly = $true }
             foreach ($r in Resolve-DnsName @p) {
-                $val = $r.IPAddress ?? $r.NameHost ?? $r.NameExchange ?? $r.Strings -join ' ' ?? $r.PrimaryServer
+                $text = if ($r.Strings) { $r.Strings -join ' ' } else { $null }
+                $val = $r.IPAddress ?? $r.NameHost ?? $r.NameExchange ?? $r.NameTarget ?? $text ?? $r.PrimaryServer
                 $rows.Add([pscustomobject]@{
                     Name = $r.Name; Type = "$($r.Type)"; TTL = $r.TTL
                     Value = "$val"; Section = "$($r.Section)"
@@ -236,11 +238,11 @@ function Tool-Lan {
         if ("$($n.IPAddress)" -notlike "$base.*") { continue }
         if ($n.State -in 'Unreachable','Incomplete') { continue }
         if ($n.LinkLayerAddress -in '','00-00-00-00-00-00','FF-FF-FF-FF-FF-FF') { continue }
-        $host = $null
-        try { $host = (Resolve-DnsName -Name "$($n.IPAddress)" -Type PTR -QuickTimeout -ErrorAction Stop | Select-Object -First 1).NameHost } catch {}
+        $hostName = $null
+        try { $hostName = (Resolve-DnsName -Name "$($n.IPAddress)" -Type PTR -QuickTimeout -ErrorAction Stop | Select-Object -First 1).NameHost } catch {}
         $rows.Add([pscustomobject]@{
             IPAddress = "$($n.IPAddress)"; MAC = "$($n.LinkLayerAddress)"
-            Vendor = (Get-OuiVendor "$($n.LinkLayerAddress)"); Host = $host; State = "$($n.State)"
+            Vendor = (Get-OuiVendor "$($n.LinkLayerAddress)"); Host = $hostName; State = "$($n.State)"
         })
     }
     Ok ($rows | Sort-Object { [version](($_.IPAddress)) } )
@@ -308,7 +310,7 @@ function Tool-Latency {
         if ($ra -in '127.0.0.1','::1','0.0.0.0' -or $seen.ContainsKey($ra)) { continue }
         $seen[$ra] = $true
         $lat = $null
-        try { $t = Test-Connection -TargetName $ra -Count 1 -TimeoutSeconds 2 -ErrorAction Stop; $lat = [double]$t.Latency } catch {}
+        try { $t = Test-Connection -TargetName $ra -Count 1 -TimeoutSeconds 2 -ErrorAction Stop; if ("$($t.Status)" -eq 'Success') { $lat = [double]$t.Latency } } catch {}
         $p = $procs[[int]$c.OwningProcess]
         $rows.Add([pscustomobject]@{
             RemoteAddress = $ra; RemotePort = $c.RemotePort; LatencyMs = $lat
@@ -506,7 +508,7 @@ function Route-Api ($method, $path, $query, $body) {
 }
 
 # ---------------------------------------------------------------- static files
-$mime = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.svg'='image/svg+xml'; '.json'='application/json'; '.ico'='image/x-icon' }
+$mime = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.svg'='image/svg+xml'; '.json'='application/json'; '.png'='image/png'; '.ico'='image/x-icon' }
 function Serve-Static ($path) {
     if ($path -eq '/' ) { $path = '/index.html' }
     $rel = $path.TrimStart('/') -replace '/', '\'
@@ -516,6 +518,33 @@ function Serve-Static ($path) {
     if (-not (Test-Path $fullResolved -PathType Leaf)) { return $null }
     $ext = [System.IO.Path]::GetExtension($fullResolved).ToLower()
     [pscustomobject]@{ Bytes = [System.IO.File]::ReadAllBytes($fullResolved); ContentType = ($mime[$ext] ?? 'application/octet-stream') }
+}
+
+# ---------------------------------------------------------------- protection
+# Every start makes a new random code. Only addresses that contain it are served, so
+# other web pages open in the same browser cannot call the tools.
+$rand = [byte[]]::new(16)
+[System.Security.Cryptography.RandomNumberGenerator]::Fill($rand)
+$token = -join ($rand | ForEach-Object { $_.ToString('x2') })
+# If the port is busy (for example Veagle is already open), try the next ones.
+$listener = $null
+foreach ($try in $Port..($Port + 9)) {
+    $candidate = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $try)
+    try { $candidate.Start(); $listener = $candidate; $Port = $try; break } catch {}
+}
+if (-not $listener) { Write-Error "Could not open a local port near $Port."; exit 1 }
+$allowedHosts   = @("127.0.0.1:$Port", "localhost:$Port")
+$allowedOrigins = @($allowedHosts | ForEach-Object { "http://$_" })
+$postOnly = '^/api/(ports/(kill|close)|sniff/(start|stop|clear))$'
+
+# Returns $null when the request is allowed, otherwise the reason it is refused.
+function Test-Request ($r, $path) {
+    # Host check stops DNS rebinding (a foreign domain name pointed at 127.0.0.1).
+    if ($allowedHosts -notcontains "$($r.Headers['host'])") { return 'Bad Host header' }
+    # Browsers send Origin on cross-site requests that change things.
+    if ($r.Headers.ContainsKey('origin') -and $allowedOrigins -notcontains $r.Headers['origin']) { return 'Foreign origin' }
+    if (-not $path.StartsWith("/$token/", [System.StringComparison]::Ordinal)) { return 'Missing or wrong code. Open the address shown in the PowerShell window.' }
+    return $null
 }
 
 # ---------------------------------------------------------------- HTTP server (TcpListener, no admin needed)
@@ -579,6 +608,10 @@ function Write-Response ($stream, $status, $statusText, $contentType, $bytes) {
             "Content-Type: $contentType`r`n" +
             "Content-Length: $($bytes.Length)`r`n" +
             "Cache-Control: no-store`r`n" +
+            "Referrer-Policy: same-origin`r`n" +
+            "X-Frame-Options: DENY`r`n" +
+            "X-Content-Type-Options: nosniff`r`n" +
+            "Cross-Origin-Resource-Policy: same-origin`r`n" +
             "Connection: close`r`n`r`n"
     $hb = [System.Text.Encoding]::ASCII.GetBytes($head)
     $stream.Write($hb, 0, $hb.Length)
@@ -586,16 +619,13 @@ function Write-Response ($stream, $status, $statusText, $contentType, $bytes) {
     $stream.Flush()
 }
 
-$listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
-try { $listener.Start() }
-catch { Write-Error "Could not bind 127.0.0.1:$Port — $($_.Exception.Message)"; exit 1 }
-
-$url = "http://127.0.0.1:$Port/"
+$url = "http://127.0.0.1:$Port/$token/"
 Write-Host ""
 Write-Host "  Veagle  " -ForegroundColor Black -BackgroundColor Cyan -NoNewline
 Write-Host "  $url" -ForegroundColor Cyan
 Write-Host "  Admin: $($script:IsAdmin)   Native helpers: $($script:NativeOk)   PowerShell $($PSVersionTable.PSVersion)"
-Write-Host "  Press Ctrl+C to stop." -ForegroundColor DarkGray
+Write-Host "  The address contains a random code that changes on every start. Do not share it." -ForegroundColor DarkGray
+Write-Host "  To stop, close this window." -ForegroundColor DarkGray
 Write-Host ""
 
 if (-not $NoBrowser) { try { Start-Process $url } catch {} }
@@ -610,7 +640,16 @@ while ($true) {
         $pq = Parse-Query $r.Target
         $path = $pq.Path
 
-        if ($path.StartsWith('/api/')) {
+        $refused = Test-Request $r $path
+        if ($refused) {
+            Write-Response $stream 403 'Forbidden' 'text/plain; charset=utf-8' ([System.Text.Encoding]::UTF8.GetBytes("403: $refused"))
+            continue
+        }
+        $path = $path.Substring($token.Length + 1)   # strip "/<code>"
+
+        if ($path -match $postOnly -and $r.Method -cne 'POST') {
+            Write-Response $stream 405 'Method Not Allowed' 'text/plain' ([System.Text.Encoding]::UTF8.GetBytes('405'))
+        } elseif ($path.StartsWith('/api/')) {
             $body = $null
             if ($r.Body) { try { $body = $r.Body | ConvertFrom-Json } catch { $body = $null } }
             $result = Route-Api $r.Method $path $pq.Query $body

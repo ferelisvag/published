@@ -8,7 +8,8 @@ const el = (tag, props = {}, kids = []) => {
   return n;
 };
 const api = async (path, opts) => {
-  const r = await fetch(path, opts);
+  // relative to the page, so the random code in the address is kept
+  const r = await fetch("." + path, opts);
   const j = await r.json().catch(() => ({ ok: false, error: "bad JSON" }));
   if (!j.ok) throw new Error(j.error || ("HTTP " + r.status));
   return j.data;
@@ -39,6 +40,7 @@ const TOOLS = [
       { label: "Kill", cls: "danger", confirm: r => `Τερματισμός διεργασίας ${r.Process} (PID ${r.PID});`,
         run: async r => { await api("/api/ports/kill", { method: "POST", body: JSON.stringify({ pid: r.PID }) }); } },
       { label: "Close", show: r => r.Protocol === "TCP" && r.State === "Established",
+        confirm: r => `Κλείσιμο της σύνδεσης προς ${r.RemoteAddress}:${r.RemotePort};`,
         run: async r => { await api("/api/ports/close", { method: "POST", body: JSON.stringify({ local: r.LocalAddress, lport: r.LocalPort, remote: r.RemoteAddress, rport: r.RemotePort }) }); } }
     ]
   },
@@ -94,7 +96,7 @@ const TOOLS = [
   {
     id: "adapters", name: "VeagleInfoNet", icon: "🖧", title: "VeagleInfoNet — Κάρτες δικτύου",
     sub: "Προσαρμογείς, IP, πύλες, DNS, στατιστικά (AdapterWatch)",
-    endpoint: "/api/adapters", auto: 5000,
+    endpoint: "/api/adapters",
     columns: [
       { k: "Name" }, { k: "Status", render: v => `<span class="${v === "Up" ? "pos" : "neg"}">${v}</span>` },
       { k: "IPv4", mono: 1 }, { k: "Gateway", mono: 1 }, { k: "DNS", mono: 1 }, { k: "MAC", mono: 1 },
@@ -142,7 +144,7 @@ const TOOLS = [
   {
     id: "whois", name: "veagleWhois", icon: "🏷️", title: "veagleWhois — Domain / IP info",
     sub: "Στοιχεία domain ή IP μέσω RDAP (WhoisThisDomain / IPNetInfo)",
-    inputs: [{ k: "q", type: "text", grow: 1, ph: "domain ή IP", def: "nirsoft.net" }],
+    inputs: [{ k: "q", type: "text", grow: 1, ph: "domain ή IP", def: "" }],
     endpoint: q => `/api/whois?q=${encodeURIComponent(q.q || "")}`, manual: 1, custom: renderWhois
   },
   { group: "Σύστημα" },
@@ -235,7 +237,7 @@ const TOOLS = [
       { k: "Drive" }, { k: "Label" }, { k: "FS" }, { k: "Type" },
       { k: "Health", render: v => `<span class="${v === "Healthy" ? "pos" : "neg"}">${v}</span>` },
       { k: "Size", num: 1, render: v => bytes(v) }, { k: "Free", num: 1, render: v => bytes(v) },
-      { k: "UsedPct", name: "Χρήση%", num: 1, render: v => signalBar(v) }
+      { k: "UsedPct", name: "Χρήση%", num: 1, render: v => signalBar(v, true) }
     ]
   },
   { group: "Καταγραφή πακέτων" },
@@ -249,10 +251,45 @@ const TOOLS = [
 /* ------------------------------------------------------- shell state */
 let CUR = null, DATA = [], SORT = { k: null, dir: 1 }, FILTER = "", TIMER = null, SELID = null;
 
-function signalBar(q) {
+function signalBar(q, highIsBad) {
   q = +q || 0;
-  const c = q > 66 ? "var(--ok)" : q > 33 ? "var(--warn)" : "var(--err)";
+  const score = highIsBad ? 100 - q : q;
+  const c = score > 66 ? "var(--ok)" : score > 10 ? "var(--warn)" : "var(--err)";
   return `<span style="display:inline-block;width:46px;height:7px;background:var(--border);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:6px"><span style="display:block;height:100%;width:${q}%;background:${c}"></span></span>${q}`;
+}
+
+/* ------------------------------------------------------- οδηγίες για αρχάριους */
+const HELP = {
+  "ports": "Ποια προγράμματα έχουν ανοιχτές συνδέσεις. Το Kill κλείνει το πρόγραμμα, το Close μόνο τη σύνδεση (θέλει διαχειριστή).",
+  "ping": "Ελέγχει αν απαντούν υπολογιστές ή ιστοσελίδες. Γράψε διευθύνσεις χωρισμένες με κόμμα.",
+  "resolve": "Βρίσκει την IP ενός ονόματος ή το όνομα μιας IP.",
+  "dns": "Δείχνει τις εγγραφές DNS ενός domain. Γράψε π.χ. google.com.",
+  "route": "Δείχνει από πού περνά η κίνηση του υπολογιστή σου.",
+  "adapters": "Οι κάρτες δικτύου σου: IP, πύλη, DNS.",
+  "latency": "Πόσο γρήγορα απαντά κάθε διεύθυνση με την οποία μιλά τώρα ο υπολογιστής σου (στέλνει ένα ping σε καθεμία). Μπορεί να αργήσει.",
+  "wifi": "Τα δίκτυα Wi-Fi γύρω σου. Τσέκαρε «Ενεργή σάρωση» για φρέσκα αποτελέσματα.",
+  "lan": "Ποιες συσκευές υπάρχουν στο τοπικό σου δίκτυο. Χρησιμοποίησέ το μόνο σε δικό σου δίκτυο.",
+  "shares": "Κοινόχρηστοι φάκελοι και εκτυπωτές. Άφησε κενό για τον δικό σου υπολογιστή.",
+  "whois": "Σε ποιον ανήκει ένα domain ή μια IP. Αυτό που γράφεις στέλνεται στο rdap.org.",
+  "process": "Τα προγράμματα που τρέχουν τώρα. Μην κλείσεις κάτι που δεν ξέρεις.",
+  "services": "Οι υπηρεσίες των Windows. Μόνο προβολή.",
+  "startup": "Τι ξεκινά μόνο του μαζί με τα Windows. Μόνο προβολή.",
+  "tasks": "Οι προγραμματισμένες εργασίες. Μόνο προβολή.",
+  "drivers": "Οι οδηγοί συστήματος. Μόνο προβολή.",
+  "usb": "Οι συνδεδεμένες συσκευές USB.",
+  "installed": "Τα εγκατεστημένα προγράμματα. Μόνο προβολή.",
+  "events": "Το ημερολόγιο συμβάντων των Windows. Το Security θέλει διαχειριστή.",
+  "sysinfo": "Λίγα στοιχεία για τον υπολογιστή σου και για το Veagle.",
+  "drives": "Πόσος χώρος μένει σε κάθε δίσκο."
+};
+function helpBox(t) {
+  return `<div class="msg"><p>${HELP[t.id] || ""}</p><p>Πάτα <b>▶ Εκτέλεση</b>. Τίποτα δεν τρέχει πριν το πατήσεις.</p></div>`;
+}
+function welcome() {
+  $("#toolbar").innerHTML = "";
+  $("#content").innerHTML = `<div class="msg"><h2>Καλώς ήρθες</h2>
+    <p>1. Διάλεξε ένα εργαλείο από αριστερά.</p><p>2. Διάβασε τι κάνει και πάτα <b>▶ Εκτέλεση</b>.</p>
+    <p>3. Όταν τελειώσεις, κλείσε το μαύρο παράθυρο.</p><p>Όσα γράφουν <b>admin</b> θέλουν το αρχείο VEAGLE-Admin.</p></div>`;
 }
 
 /* ------------------------------------------------------- nav */
@@ -279,10 +316,13 @@ function selectTool(id) {
   $("#title").textContent = CUR.title;
   $("#subtitle").textContent = CUR.sub;
   buildToolbar();
+  if (CUR.id === "sysinfo") {
+    $("#toolbar").innerHTML = "";
+    $("#toolbar").append(el("button", { textContent: "▶ Εκτέλεση", onclick: () => renderSysinfo($("#content")) }));
+    $("#content").innerHTML = helpBox(CUR); return;
+  }
   if (CUR.custom) { CUR.custom($("#content")); return; }
-  $("#content").innerHTML = `<div class="msg">${CUR.manual ? "Πάτα ▶ Εκτέλεση." : ""}</div>`;
-  if (!CUR.manual) refresh();
-  if (CUR.auto) TIMER = setInterval(refresh, CUR.auto);
+  $("#content").innerHTML = helpBox(CUR);
   location.hash = id;
 }
 
@@ -317,7 +357,6 @@ function buildToolbar() {
   });
   if (CUR.endpoint) {
     tb.append(el("button", { textContent: "▶ Εκτέλεση", onclick: () => refresh() }));
-    if (!CUR.manual && !CUR.auto) tb.append(el("button", { className: "ghost", textContent: "↻", title: "Ανανέωση", onclick: () => refresh() }));
     tb.append(el("span", { className: "spacer" }));
     tb.append(el("input", { id: "filter", placeholder: "φίλτρο…", oninput: e => { FILTER = e.target.value.toLowerCase(); renderTable(); } }));
     tb.append(el("span", { className: "count", id: "count" }));
@@ -329,15 +368,17 @@ function buildToolbar() {
 /* ------------------------------------------------------- fetch + table */
 async function refresh() {
   if (!CUR || !CUR.endpoint) return;
-  const q = qget();
+  const tool = CUR, q = qget();
   const url = typeof CUR.endpoint === "function" ? CUR.endpoint(q) : CUR.endpoint;
   $("#content").innerHTML = `<div class="msg"><span class="spin"></span>${CUR.slow || "Φόρτωση…"}</div>`;
   try {
     let d = await api(url);
+    if (tool !== CUR) return;   // άλλαξες εργαλείο στο μεταξύ
     if (CUR.unwrap) d = CUR.unwrap(d);
     DATA = Array.isArray(d) ? d : [d];
     renderTable();
   } catch (e) {
+    if (tool !== CUR) return;
     $("#content").innerHTML = `<div class="msg err">⚠ ${esc(e.message)}</div>`;
     $("#count") && ($("#count").textContent = "");
   }
@@ -400,7 +441,9 @@ function exportData(fmt) {
   else {
     const cols = CUR.columns.map(c => c.k);
     const q = s => `"${("" + (s ?? "")).replace(/"/g, '""')}"`;
-    text = [cols.join(","), ...rows.map(r => cols.map(c => q(r[c])).join(","))].join("\r\n");
+    // BOM για ελληνικά στο Excel· τιμές που αρχίζουν σαν τύπος μένουν απλό κείμενο
+    const safe = v => typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v;
+    text = "\ufeff" + [cols.join(","), ...rows.map(r => cols.map(c => q(safe(r[c]))).join(",")), q("Δημιουργήθηκε με Veagle Toolkit · ferelis.gr")].join("\r\n");
     mime = "text/csv"; ext = "csv";
   }
   const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: mime })), download: `${CUR.id}-${Date.now()}.${ext}` });
@@ -410,7 +453,7 @@ function exportData(fmt) {
 /* ------------------------------------------------------- custom: whois */
 async function renderWhois(c) {
   const tb = $("#toolbar"); tb.innerHTML = "";
-  const inp = el("input", { className: "grow", placeholder: "domain ή IP", value: "nirsoft.net" });
+  const inp = el("input", { className: "grow", placeholder: "domain ή IP", value: "" });
   inp.dataset.inp = "q"; inp.onkeydown = e => { if (e.key === "Enter") go(); };
   tb.append(inp, el("button", { textContent: "▶ Αναζήτηση", onclick: () => go() }));
   c.innerHTML = `<div class="msg">Γράψε domain ή IP και πάτα Αναζήτηση.</div>`;
@@ -429,12 +472,10 @@ async function renderWhois(c) {
       c.innerHTML = `<div class="pad"><div class="kv">${kv.join("")}</div></div>`;
     } catch (e) { c.innerHTML = `<div class="msg err">⚠ ${esc(e.message)}</div>`; }
   }
-  go();
 }
 
 /* ------------------------------------------------------- custom: sysinfo */
 async function renderSysinfo(c) {
-  $("#toolbar").innerHTML = "";
   c.innerHTML = `<div class="msg"><span class="spin"></span></div>`;
   try {
     const d = await api("/api/sysinfo");
@@ -553,4 +594,4 @@ async function renderSniffer(c) {
 
 /* ------------------------------------------------------- boot */
 buildNav();
-selectTool(location.hash.slice(1) && TOOLS.some(t => t.id === location.hash.slice(1)) ? location.hash.slice(1) : "sysinfo");
+welcome();

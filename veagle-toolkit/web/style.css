@@ -1,7 +1,7 @@
 :root{
-  --bg:#0e1117; --panel:#161b22; --panel2:#1c2330; --border:#2a313c;
-  --text:#e6edf3; --muted:#8b949e; --accent:#2ea8ff; --accent2:#1f6feb;
-  --ok:#3fb950; --warn:#d29922; --err:#f85149; --row:#11161d; --rowhover:#1b2430;
+  --bg:#050708; --panel:#0a0d10; --panel2:#11161b; --border:#262c34;
+  --text:#e7ecf3; --muted:#8a95a6; --accent:#ff1e38; --accent2:#c8102e;
+  --ok:#2ee6a6; --warn:#d29922; --err:#ff6b6b; --row:#080b0e; --rowhover:#141a20;
   --mono:ui-monospace,"Cascadia Code","Consolas",monospace;
 }
 *{box-sizing:border-box}
@@ -87,3 +87,7 @@ td.mono,.mono{font-family:var(--mono);font-size:12px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
 .dot.on{background:var(--ok)}.dot.off{background:var(--muted)}
 #detail{border-top:1px solid var(--border);background:var(--panel);max-height:38%;overflow:auto;padding:12px 20px;font-family:var(--mono);font-size:12px;white-space:pre-wrap;display:none}
+
+.brand img.logo{background:none;width:28px;height:28px}
+.foot{padding:10px 14px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+.foot a{color:var(--muted)}

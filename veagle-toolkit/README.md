@@ -22,6 +22,12 @@ Administrator** για να ξεκινήσει.
 
 Παράμετροι: `-Port <n>` (προεπιλογή 8642), `-NoBrowser` (να μην ανοίξει browser).
 
+## Ασφάλεια και ιδιωτικότητα
+
+- Κωδικοί, κλειδιά και `user:pass@` που αναγνωρίζονται εμφανίζονται ως `***`, στην οθόνη και σε όλες τις εξαγωγές. Η αναγνώριση γίνεται με κανόνες, άρα κάτι ασυνήθιστο μπορεί να ξεφύγει.
+- Πριν από κάθε εξαγωγή βγαίνει προειδοποίηση, με προαιρετική ανώνυμη εξαγωγή.
+- Για χρήση ως διαχειριστής υπάρχει η προαιρετική εγκατάσταση `VEAGLE-Install.bat` (στο `Program Files`).
+
 Μερικά εργαλεία θέλουν δικαιώματα διαχειριστή — τότε τρέξε:
 
 ```powershell
@@ -70,6 +76,9 @@ Start-Process pwsh -Verb RunAs -ArgumentList '-File','Veagle/veagle.ps1'
 | **veagleNetDoctor** | διάγνωση σύνδεσης: κάρτα, router, ίντερνετ, DNS | — |
 | **veagleTrace** | tracert — διαδρομή και καθυστέρηση | — |
 | **veagleHosts** | HostsFileView — αρχείο hosts και proxy | — |
+| **veagleServiceCheck** | υπηρεσίες με πλήρη δικαιώματα από φάκελο χρήστη, διαδρομές χωρίς εισαγωγικά | — |
+| **veagleListening** | θύρες που ακούν εκτός localhost, με εξήγηση | — |
+| **veagleVPN** | VPN εγκατεστημένα και αν είναι συνδεδεμένα | — |
 | **veaglePortCheck** | έλεγχος θυρών σε συσκευή του τοπικού δικτύου | — |
 | **veagleDeviceProblems** | συσκευές με σφάλμα και εξήγηση | — |
 | **veagleRAM** | MemoryView — μνήμη και υποδοχές | — |
@@ -94,6 +103,7 @@ Veagle/
   lib/Native.cs     # P/Invoke: close TCP, WLAN BSS scan, SMB shares, raw-socket sniffer
   web/
     index.html      # κέλυφος
+    safe.js         # απόκρυψη μυστικών, ανώνυμη εξαγωγή, εξηγήσεις συμβάντων
     app.js          # TOOLS[] — μία δήλωση ανά εργαλείο, το κέλυφος τα ζωγραφίζει
     style.css
   data/oui.txt      # (προαιρετικό) MAC prefix <TAB> vendor, για veagleLAN

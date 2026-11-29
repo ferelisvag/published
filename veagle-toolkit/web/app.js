@@ -11,9 +11,11 @@ const api = async (path, opts) => {
   // relative to the page, so the random code in the address is kept
   const r = await fetch("." + path, opts);
   const j = await r.json().catch(() => ({ ok: false, error: "bad JSON" }));
-  if (!j.ok) throw new Error(j.error || ("HTTP " + r.status));
-  return j.data;
+  if (!j.ok) throw new Error(maskSecrets(j.error || ("HTTP " + r.status), CODE));
+  return maskDeep(j.data, CODE);   // μυστικά → *** πριν φανούν ή εξαχθούν
 };
+const CODE = (location.pathname.match(/\/([0-9a-f]{32})\//) || [])[1];
+const VERSION = ($(".foot")?.textContent.match(/Έκδοση (\d{4} \d{4})/) || [])[1] || "";
 const bytes = n => {
   if (n == null) return "";
   const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0; n = +n;
@@ -61,15 +63,17 @@ const TOOLS = [
     id: "ports", name: "veaglePorts", icon: "🔌", title: "veaglePorts — Ανοιχτές θύρες",
     sub: "Συνδέσεις TCP/UDP και η διεργασία που τις άνοιξε (CurrPorts)",
     endpoint: "/api/ports", auto: 0,
+    inputs: [{ k: "bound", type: "check", label: "Δείξε και τις γραμμές Bound" }],
+    keep: (r, q) => q.bound || r.State !== "Bound",
     columns: [
       { k: "Protocol", render: v => `<span class="pill ${v.toLowerCase()}">${v}</span>` },
       { k: "State", render: v => v ? `<span class="pill ${v === "Established" ? "est" : v === "Listen" ? "lst" : ""}">${v}</span>` : "" },
       { k: "LocalAddress", mono: 1 }, { k: "LocalPort", mono: 1, num: 1 },
       { k: "RemoteAddress", mono: 1 }, { k: "RemotePort", mono: 1, num: 1 },
-      { k: "Process" }, { k: "PID", num: 1 }, { k: "Path", mono: 1 }, { k: "Created", mono: 1 }
+      { k: "Process" }, { k: "PID", num: 1 }, { k: "Path", mono: 1 }, { k: "Created", mono: 1, render: v => esc(v || "—") }
     ],
     rowActions: [
-      { label: "Kill", cls: "danger", confirm: r => `Τερματισμός διεργασίας ${r.Process} (PID ${r.PID});`,
+      { label: "Kill", cls: "danger", show: r => r.PID > 4, confirm: r => `Τερματισμός διεργασίας ${r.Process} (PID ${r.PID});`,
         run: async r => { await api("/api/ports/kill", { method: "POST", body: JSON.stringify({ pid: r.PID }) }); } },
       { label: "Close", show: r => r.Protocol === "TCP" && r.State === "Established",
         confirm: r => `Κλείσιμο της σύνδεσης προς ${r.RemoteAddress}:${r.RemotePort};`,
@@ -281,7 +285,7 @@ const TOOLS = [
     id: "installed", name: "veagleInstalled", icon: "📦", title: "veagleInstalled — Εγκατεστημένα",
     sub: "Προγράμματα από το μητρώο (UninstallView)", endpoint: "/api/installed",
     columns: [
-      { k: "DisplayName" }, { k: "DisplayVersion" }, { k: "Publisher" }, { k: "InstallDate" },
+      { k: "DisplayName" }, { k: "DisplayVersion" }, { k: "Publisher" }, { k: "InstallDate", name: "Εγκατάσταση", sort: v => String(v || "").split("/").reverse().join(""), render: v => esc(v || "—") },
       { k: "EstimatedSize", name: "Μέγεθος", num: 1, render: v => bytes(v) }, { k: "InstallLocation", mono: 1 }
     ]
   },
@@ -296,7 +300,11 @@ const TOOLS = [
     ],
     endpoint: q => `/api/events?log=${q.log || "System"}&level=${q.level || "All"}&max=${q.max || 200}&hours=${q.hours || 24}`,
     manual: 1,
-    columns: [{ k: "TimeCreated", mono: 1 }, { k: "Level" }, { k: "Id", num: 1 }, { k: "Provider" }, { k: "Message" }]
+    unwrap: d => [].concat(d).map(r => ({ ...r, ...explainEvent(r) })),
+    columns: [{ k: "TimeCreated", mono: 1 },
+      { k: "Severity", name: "Σοβαρότητα", render: v => `<span class="${v === "Σοβαρό" ? "neg" : v === "Πρόσεξε" ? "warn" : ""}">${esc(v)}</span>` },
+      { k: "Explanation", name: "Τι σημαίνει", cls: "wrap" },
+      { k: "Level" }, { k: "Id", num: 1 }, { k: "Provider" }, { k: "Message" }]
   },
   {
     id: "sysinfo", name: "veagleSystem", icon: "🖥️", title: "veagleSystem — Σύνοψη",
@@ -326,7 +334,7 @@ const TOOLS = [
     endpoint: "/api/security",
     slow: "Ρωτάω τα Windows για την προστασία…",
     columns: [
-      { k: "Category" }, { k: "Name" }, { k: "State", name: "Κατάσταση", render: v => `<span class="${v === "Ενεργό" ? "pos" : v === "Ανενεργό" ? "neg" : ""}">${esc(v)}</span>` }, { k: "Detail" }
+      { k: "Category" }, { k: "Name" }, { k: "State", name: "Κατάσταση", render: v => `<span class="${v === "Ενεργό" ? "pos" : v === "Ανενεργό" ? "neg" : ""}">${esc(v || "—")}</span>` }, { k: "Detail", cls: "wrap", render: v => esc(v || "—") }
     ]
   },
   {
@@ -335,7 +343,34 @@ const TOOLS = [
     endpoint: "/api/addons",
     empty: "Δεν βρέθηκαν επεκτάσεις.",
     columns: [
-      { k: "Browser" }, { k: "Profile" }, { k: "Name" }, { k: "Version" }, { k: "Enabled" }, { k: "Permissions" }, { k: "Id", mono: 1 }
+      { k: "Browser" }, { k: "Profile" }, { k: "Name" }, { k: "Version" }, { k: "Enabled", name: "Ανοιχτή" }, { k: "Permissions" }, { k: "Id", mono: 1 }
+    ]
+  },
+  {
+    id: "servicecheck", name: "veagleServiceCheck", icon: "🧐", title: "veagleServiceCheck — Έλεγχος υπηρεσιών",
+    sub: "Υπηρεσίες με πλήρη δικαιώματα από φάκελο χρήστη και διαδρομές χωρίς εισαγωγικά",
+    endpoint: "/api/servicecheck", slow: "Ελέγχω τις υπηρεσίες…",
+    columns: [
+      { k: "Result", name: "Αποτέλεσμα", render: v => mark(v) }, { k: "Check", name: "Έλεγχος" }, { k: "Name", name: "Υπηρεσία" }, { k: "DisplayName" },
+      { k: "Meaning", name: "Τι σημαίνει", cls: "wrap" }, { k: "Advice", name: "Τι να κάνεις", cls: "wrap" }, { k: "State" }, { k: "Account", mono: 1 }, { k: "Path", mono: 1 }
+    ]
+  },
+  {
+    id: "listening", name: "veagleListening", icon: "👂", title: "veagleListening — Θύρες που ακούν προς τα έξω",
+    sub: "Τι περιμένει συνδέσεις και από άλλους υπολογιστές, με εξήγηση",
+    endpoint: "/api/listening", empty: "Καμία θύρα δεν ακούει εκτός του ίδιου του υπολογιστή.",
+    columns: [
+      { k: "Level", name: "Εκτίμηση", render: v => `<span class="${v === "Πρόσεξε" ? "warn" : ""}">${esc(v)}</span>` }, { k: "Protocol" }, { k: "Port", name: "Θύρα", num: 1, mono: 1 },
+      { k: "Meaning", name: "Τι σημαίνει", cls: "wrap" }, { k: "Process" }, { k: "PID", num: 1 }, { k: "Addresses", name: "Διευθύνσεις", mono: 1 }, { k: "Path", mono: 1 }
+    ]
+  },
+  {
+    id: "vpn", name: "veagleVPN", icon: "🔐", title: "veagleVPN — Είναι συνδεδεμένο το VPN;",
+    sub: "Προγράμματα και συνδέσεις VPN και αν είναι συνδεδεμένα τώρα",
+    endpoint: "/api/vpn",
+    columns: [
+      { k: "Kind", name: "Είδος" }, { k: "Name", name: "Όνομα" },
+      { k: "State", name: "Κατάσταση", render: v => `<span class="${v === "Συνδεδεμένο" ? "pos" : v === "Αποσυνδεδεμένο" ? "warn" : ""}">${esc(v || "—")}</span>` }, { k: "Detail", name: "Λεπτομέρειες", cls: "wrap" }
     ]
   },
   { group: "Ιστορικό & βλάβες" },
@@ -503,7 +538,7 @@ const HELP = {
   "battery": "Πόσο έχει φθαρεί η μπαταρία του laptop. Φθορά 20% σημαίνει ότι κρατά πια το 80% της αρχικής.",
   "monitors": "Ποιες οθόνες έχεις και πότε κατασκευάστηκαν.",
   "security": "Αν είναι ενεργά το antivirus και το τείχος προστασίας, και τι έχει βρει ο Defender.",
-  "addons": "Τα πρόσθετα των browsers σου και τι άδειες έχουν. Δεν διαβάζει ιστορικό, cookies ή κωδικούς.",
+  "addons": "Τα πρόσθετα των browsers σου, αν είναι ανοιχτά και τι άδειες έχουν. Για το «ανοιχτή» διαβάζει το αρχείο ρυθμίσεων του browser. Δεν διαβάζει ιστορικό, cookies ή κωδικούς.",
   "bluescreen": "Πότε έβγαλε μπλε οθόνη ή έσβησε απότομα ο υπολογιστής. Ο κωδικός βοηθά τον τεχνικό.",
   "crashes": "Ποια προγράμματα έκλεισαν μόνα τους ή κόλλησαν, και πότε.",
   "ontimes": "Πότε άνοιξε και πότε έκλεισε ο υπολογιστής. Με τη γρήγορη εκκίνηση των Windows κάποια κλεισίματα φαίνονται σαν αναστολή ή λείπουν.",
@@ -512,7 +547,10 @@ const HELP = {
   "diskhealth": "Αν οι δίσκοι δηλώνουν ότι είναι καλά. Θερμοκρασία και φθορά θέλουν διαχειριστή και δεν τις δίνουν όλοι οι δίσκοι.",
   "folders": "Δείχνει πόσο χώρο πιάνει κάθε υποφάκελος. Δεν σβήνει τίποτα.",
   "hash": "Αν η σελίδα που κατέβασες κάτι γράφει έναν αριθμό SHA256, επικόλλησέ τον στο «αναμενόμενο». Διαδρομή: δεξί κλικ στο αρχείο → «Αντιγραφή ως διαδρομή». Για φάκελο δείχνει τα πρώτα 50 αρχεία του.",
-  "ports": "Ποια προγράμματα έχουν ανοιχτές συνδέσεις. Το Kill κλείνει το πρόγραμμα, το Close μόνο τη σύνδεση (θέλει διαχειριστή).",
+  "ports": "Ποια προγράμματα έχουν ανοιχτές συνδέσεις. Το Kill κλείνει το πρόγραμμα, το Close μόνο τη σύνδεση (θέλει διαχειριστή). Οι γραμμές «Bound» είναι τεχνικές και συνήθως επαναλαμβάνουν συνδέσεις που φαίνονται ήδη, γι' αυτό κρύβονται. Τσέκαρε το κουτί αν τις θέλεις. Το «(κλείνει η σύνδεση)» είναι σύνδεση που μόλις τελείωσε.",
+  "servicecheck": "Δύο έλεγχοι ασφαλείας στις υπηρεσίες: (1) τρέχει κάποια με όλα τα δικαιώματα από φάκελο που αλλάζουν απλοί χρήστες; (2) έχει κάποια διαδρομή με κενά χωρίς εισαγωγικά; Το δεύτερο επιβεβαιώνεται στο μητρώο. Μόνο προβολή.",
+  "listening": "Θύρα που «ακούει» είναι μια πόρτα που περιμένει συνδέσεις. Εδώ φαίνονται όσες δεν είναι μόνο για τον ίδιο τον υπολογιστή. Δεν σημαίνει ότι φτάνει κανείς από το ίντερνετ: μεσολαβούν το τείχος προστασίας και το router. Μόνο προβολή.",
+  "vpn": "Βολικό όταν «δεν ανοίγει κάτι της δουλειάς»: δες αν το VPN είναι συνδεδεμένο. Η κατάσταση βγαίνει από τις κάρτες δικτύου, γι' αυτό επιβεβαίωσε και μέσα στο πρόγραμμα. Δεν συνδέει και δεν αποσυνδέει τίποτα.",
   "ping": "Ελέγχει αν απαντούν υπολογιστές ή ιστοσελίδες. Γράψε διευθύνσεις χωρισμένες με κόμμα.",
   "resolve": "Βρίσκει την IP ενός ονόματος ή το όνομα μιας IP.",
   "dns": "Δείχνει τις εγγραφές DNS ενός domain. Γράψε π.χ. google.com.",
@@ -523,14 +561,14 @@ const HELP = {
   "lan": "Ποιες συσκευές υπάρχουν στο τοπικό σου δίκτυο. Χρησιμοποίησέ το μόνο σε δικό σου δίκτυο.",
   "shares": "Κοινόχρηστοι φάκελοι και εκτυπωτές. Άφησε κενό για τον δικό σου υπολογιστή.",
   "whois": "Σε ποιον ανήκει ένα domain ή μια IP. Αυτό που γράφεις στέλνεται στο rdap.org.",
-  "process": "Τα προγράμματα που τρέχουν τώρα. Μην κλείσεις κάτι που δεν ξέρεις.",
+  "process": "Τα προγράμματα που τρέχουν τώρα. Μην κλείσεις κάτι που δεν ξέρεις. Κωδικοί και κλειδιά μέσα στη γραμμή εντολών φαίνονται ως ***.",
   "services": "Οι υπηρεσίες των Windows. Μόνο προβολή.",
   "startup": "Τι ξεκινά μόνο του μαζί με τα Windows. Μόνο προβολή.",
   "tasks": "Οι προγραμματισμένες εργασίες. Μόνο προβολή.",
   "drivers": "Οι οδηγοί συστήματος. Μόνο προβολή.",
   "usb": "Οι συνδεδεμένες συσκευές USB.",
   "installed": "Τα εγκατεστημένα προγράμματα. Μόνο προβολή.",
-  "events": "Το ημερολόγιο συμβάντων των Windows. Το Security θέλει διαχειριστή.",
+  "events": "Το ημερολόγιο συμβάντων των Windows, με απλή εξήγηση και σοβαρότητα για τα συνηθισμένα μηνύματα. Η εξήγηση είναι ένδειξη, όχι διάγνωση. Το Security θέλει διαχειριστή.",
   "sysinfo": "Λίγα στοιχεία για τον υπολογιστή σου και για το Veagle.",
   "drives": "Πόσος χώρος μένει σε κάθε δίσκο."
 };
@@ -554,7 +592,7 @@ function helpBox(t) {
   return `<div class="msg"><p>${HELP[t.id] || ""}</p><p>Πάτα <b>▶ Εκτέλεση</b>. Τίποτα δεν τρέχει πριν το πατήσεις.</p></div>`;
 }
 const PROBLEMS = [
-  { icon: "🌐", title: "Δεν έχω ίντερνετ", tools: ["netdoctor", "adapters", "ping", "dns", "hosts", "wifihistory"] },
+  { icon: "🌐", title: "Δεν έχω ίντερνετ", tools: ["netdoctor", "adapters", "ping", "dns", "vpn", "hosts", "wifihistory"] },
   { icon: "🐌", title: "Αργεί το ίντερνετ", tools: ["netdoctor", "wifi", "latency", "trace", "ports"] },
   { icon: "🐢", title: "Αργεί ο υπολογιστής", tools: ["process", "startup", "boot", "drives", "diskhealth", "ram"] },
   { icon: "🟦", title: "Μπλε οθόνη ή σβήνει μόνος του", tools: ["bluescreen", "ontimes", "deviceproblems", "diskhealth", "updates", "events"] },
@@ -562,7 +600,7 @@ const PROBLEMS = [
   { icon: "💾", title: "Γέμισε ο δίσκος", tools: ["drives", "folders", "bigfiles", "duplicates", "installed"] },
   { icon: "🔌", title: "Δεν δουλεύει μια συσκευή", tools: ["deviceproblems", "usb", "drivers", "updates"] },
   { icon: "🖨️", title: "Δεν τυπώνει", tools: ["printers", "deviceproblems", "portcheck", "services"] },
-  { icon: "🕵️", title: "Κάτι ύποπτο συμβαίνει", tools: ["security", "startup", "tasks", "addons", "hosts", "ports", "accounts", "recent"] },
+  { icon: "🕵️", title: "Κάτι ύποπτο συμβαίνει", tools: ["security", "startup", "tasks", "servicecheck", "listening", "addons", "hosts", "ports", "accounts", "recent"] },
   { icon: "🔍", title: "Τι υπολογιστή έχω;", tools: ["sysinfo", "ram", "monitors", "battery", "diskhealth", "license"] }
 ];
 function openScreen(id, title, sub) {
@@ -609,11 +647,7 @@ function reportCount() {
   const n = $("#repcount"); if (n) n.textContent = REPORT.size ? ` (${REPORT.size})` : "";
 }
 function addToReport(tool, columns, rows) {
-  REPORT.set(tool.id, {
-    title: tool.title, when: new Date().toLocaleString("el-GR"), total: rows.length,
-    head: columns.map(c => c.name || c.k),
-    rows: rows.slice(0, REPORT_MAX).map(r => columns.map(c => c.render ? plain(c.render(r[c.k], r)) : String(r[c.k] ?? "")))
-  });
+  REPORT.set(tool.id, { id: tool.id, title: tool.title, when: new Date().toLocaleString("el-GR"), columns, data: rows.slice() });
   reportCount();
 }
 function reportButton(onClick) {
@@ -626,28 +660,74 @@ function showReport() {
   const c = $("#content");
   c.innerHTML = `<div class="home"><ol class="hint"><li>Άνοιξε ένα εργαλείο και πάτα <b>▶ Εκτέλεση</b>.</li><li>Πάτα <b>➕ Στην αναφορά</b>.</li><li>Γύρνα εδώ και πάτα <b>Αποθήκευση αναφοράς</b>.</li></ol>
     <label class="hint" for="repnote">Περίγραψε το πρόβλημα με δικά σου λόγια (προαιρετικό):</label><textarea id="repnote" rows="4"></textarea><div id="replist"></div>
-    <p class="banner warn">Η αναφορά μπορεί να περιέχει ονόματα υπολογιστή και χρηστών, διευθύνσεις δικτύου και διαδρομές αρχείων. Στείλε την μόνο σε άνθρωπο που εμπιστεύεσαι. Δεν στέλνεται πουθενά αυτόματα και χάνεται αν κλείσεις τη σελίδα.</p></div>`;
+    <p class="banner warn">Η αναφορά περιέχει στοιχεία του υπολογιστή σου (δες την προειδοποίηση πριν την αποθήκευση, εκεί υπάρχει και η ανώνυμη εξαγωγή). Στείλε την μόνο σε άνθρωπο που εμπιστεύεσαι. Δεν στέλνεται πουθενά αυτόματα και χάνεται αν κλείσεις τη σελίδα.</p></div>`;
   const note = $("#repnote"); note.value = REPORT_NOTE; note.oninput = () => { REPORT_NOTE = note.value; };
   const list = $("#replist");
   if (!REPORT.size) list.append(el("p", { className: "hint", textContent: "Η αναφορά είναι άδεια." }));
   for (const [id, s] of REPORT) list.append(el("div", { className: "repitem" }, [
-    el("span", { textContent: `${s.title} · ${s.total} γραμμές · ${s.when}` }),
+    el("span", { textContent: `${s.title} · ${s.data.length} γραμμές · ${s.when}` }),
     el("button", { className: "rowbtn", textContent: "Αφαίρεση", onclick: () => { REPORT.delete(id); reportCount(); showReport(); } })
   ]));
   $("#toolbar").append(el("button", { id: "repsave", textContent: "💾 Αποθήκευση αναφοράς", disabled: !REPORT.size, onclick: saveReport }));
 }
-function reportHtml() {
+const cell = (c, r) => c.render ? plain(c.render(r[c.k], r)) : String(r[c.k] ?? "");
+function reportHtml(anon) {
   const h = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-  const parts = [...REPORT.values()].map(s => `<h2>${h(s.title)}</h2><p class="m">${h(s.when)} · ${s.total} γραμμές${s.total > s.rows.length ? ` (φαίνονται οι πρώτες ${s.rows.length})` : ""}</p>` +
-    (s.rows.length ? `<div class="w"><table><tr>${s.head.map(x => `<th>${h(x)}</th>`).join("")}</tr>${s.rows.map(r => `<tr>${r.map(x => `<td>${h(x)}</td>`).join("")}</tr>`).join("")}</table></div>` : "<p>Καμία γραμμή.</p>"));
+  const sections = [...REPORT.values()].map(s => ({ ...s, data: anon ? s.data.map(r => anon.row(r, s.id)) : s.data }));
+  const found = { warn: [], ok: [], info: [] };
+  for (const s of sections) for (const [kind, text] of judge(s.id, s.data)) found[kind].push([s, anon ? anon.text(text) : text]);
+  const group = (kind, title) => found[kind].length ? `<h3 class="${kind}">${title}</h3><ul>${found[kind].map(([s, t]) => `<li><a href="#s-${h(s.id)}">${h(s.title.split(" — ").pop().replace(/;$/, ""))}</a>: ${h(t)}</li>`).join("")}</ul>` : "";
+  const summary = `<div class="sum"><h2>Σύνοψη</h2>${group("warn", "⚠ Θέλει προσοχή")}${found.warn.length ? "" : "<p>Δεν εντοπίστηκε κάτι που να θέλει προσοχή στις ενότητες που αξιολογούνται.</p>"}${group("ok", "✓ Φαίνεται φυσιολογικό")}${group("info", "ℹ Για πληροφορία")}
+<p class="m">Η σύνοψη βγαίνει με απλούς κανόνες, μόνο από όσα μπήκαν στην αναφορά. Δεν είναι διάγνωση: ό,τι δεν ελέγχθηκε δεν φαίνεται εδώ.</p></div>`;
+  const parts = sections.map(s => {
+    const shown = s.data.slice(0, REPORT_MAX);
+    return `<h2 id="s-${h(s.id)}">${h(s.title)}</h2><p class="m">${h(s.when)} · ${s.data.length} γραμμές${s.data.length > shown.length ? ` (φαίνονται οι πρώτες ${shown.length})` : ""}</p>` +
+      (shown.length ? `<div class="w"><table><tr>${s.columns.map(c => `<th>${h(c.name || c.k)}</th>`).join("")}</tr>${shown.map(r => `<tr>${s.columns.map(c => `<td>${h(cell(c, r))}</td>`).join("")}</tr>`).join("")}</table></div>` : "<p>Καμία γραμμή.</p>");
+  });
+  const note = anon ? anon.text(REPORT_NOTE.trim()) : REPORT_NOTE.trim();
   return `<!doctype html><html lang="el"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Αναφορά Veagle Toolkit</title>
-<style>body{font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#111;margin:24px}h1{border-bottom:3px solid #c8102e;padding-bottom:6px}h2{font-size:16px;margin:26px 0 2px}.m{color:#666;margin:0 0 6px;font-size:12px}.w{overflow-x:auto}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eee}pre{white-space:pre-wrap;font:inherit;background:#f6f6f6;padding:10px}footer{margin-top:30px;color:#666;font-size:12px}</style></head><body>
-<h1>Αναφορά Veagle Toolkit</h1><p class="m">${h(new Date().toLocaleString("el-GR"))}</p>${REPORT_NOTE.trim() ? `<h2>Το πρόβλημα</h2><pre>${h(REPORT_NOTE.trim())}</pre>` : ""}${parts.join("")}
-<footer>Δημιουργήθηκε με Veagle Toolkit · <a href="https://ferelis.gr">ferelis.gr</a></footer></body></html>`;
+<style>body{font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#111;margin:24px}h1{border-bottom:3px solid #c8102e;padding-bottom:6px}h2{font-size:16px;margin:26px 0 2px}h3{font-size:14px;margin:12px 0 2px}h3.warn{color:#a50d25}h3.ok{color:#116329}.sum{border:1px solid #ccc;border-radius:8px;padding:0 16px 6px}.sum h2{margin-top:12px}.sum ul{margin:4px 0}.m{color:#666;margin:6px 0;font-size:12px}.w{overflow-x:auto}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eee}pre{white-space:pre-wrap;font:inherit;background:#f6f6f6;padding:10px}footer{margin-top:30px;color:#666;font-size:12px}</style></head><body>
+<h1>Αναφορά Veagle Toolkit</h1><p class="m">${h(new Date().toLocaleString("el-GR"))} · Veagle Toolkit, έκδοση ${h(VERSION)}${anon ? " · Ανώνυμη εξαγωγή" : ""}</p>${note ? `<h2>Το πρόβλημα</h2><pre>${h(note)}</pre>` : ""}${summary}${parts.join("")}
+<footer>Δημιουργήθηκε με Veagle Toolkit ${h(VERSION)} · <a href="https://ferelis.gr">ferelis.gr</a></footer></body></html>`;
+}
+
+/* ------------------------------------------------------- προειδοποίηση πριν από κάθε εξαγωγή */
+function download(text, mime, name) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+// Ρωτά τον χρήστη. Το save παίρνει τον «ανωνυμοποιητή» ή null.
+function askExport(save) {
+  const box = el("input", { type: "checkbox", id: "anon" });
+  const ok = el("button", { id: "expok", textContent: "💾 Αποθήκευση" });
+  const err = el("p", { className: "neg" });
+  const d = el("dialog", { id: "expdlg" });
+  d.innerHTML = `<h2>Πριν αποθηκεύσεις</h2>
+    <p>Το αρχείο μπορεί να περιέχει <b>όνομα χρήστη και υπολογιστή, εσωτερικές διευθύνσεις IP, MAC, διαδρομές αρχείων, προγράμματα και επεκτάσεις browser</b>. Στείλε το μόνο σε άνθρωπο που εμπιστεύεσαι.</p>
+    <p class="hint">Κωδικοί και κλειδιά που αναγνωρίζονται φαίνονται ήδη ως ***.</p>`;
+  const more = el("div", {});
+  more.innerHTML = `<p class="hint">Η ανώνυμη εξαγωγή αντικαθιστά ονόματα χρηστών και υπολογιστή, τοπικές IP, IPv6, MAC, ονόματα Wi-Fi, email και σειριακούς με ετικέτες όπως &lt;χρήστης-1&gt;. <b>Δεν</b> κρύβει ονόματα προγραμμάτων, επεκτάσεων, αρχείων και φακέλων. Μπορεί να της ξεφύγει κάτι: άνοιξε το αρχείο και ρίξε μια ματιά πριν το στείλεις.</p>`;
+  d.append(el("label", { className: "check" }, [box, " Ανώνυμη εξαγωγή (προαιρετική)"]), more, err,
+    el("div", { className: "dlgbtns" }, [el("button", { className: "ghost", id: "expcancel", textContent: "Άκυρο", onclick: () => d.close() }), ok]));
+  d.onclose = () => d.remove();
+  ok.onclick = async () => {
+    ok.disabled = true; err.textContent = "";
+    let anon = null;
+    if (box.checked) {
+      try {
+        const info = await api("/api/sysinfo");   // για να ξέρει ποια ονόματα να κρύψει
+        anon = makeAnonymizer({ host: info.Host, user: info.User });
+      } catch (e) { err.textContent = "Δεν έγινε η ανωνυμοποίηση: " + e.message; ok.disabled = false; return; }
+    }
+    save(anon); d.close();
+  };
+  document.body.append(d); d.showModal();
 }
 function saveReport() {
-  const a = el("a", { href: URL.createObjectURL(new Blob([reportHtml()], { type: "text/html" })), download: `veagle-anafora-${new Date().toISOString().slice(0, 10)}.html` });
-  a.click(); URL.revokeObjectURL(a.href);
+  askExport(anon => {
+    if (anon) for (const s of REPORT.values()) s.data.forEach(r => anon.scan(r, s.id));
+    download(reportHtml(anon), "text/html", `veagle-anafora-${new Date().toISOString().slice(0, 10)}.html`);
+  });
 }
 window.addEventListener("beforeunload", e => { if (REPORT.size) e.preventDefault(); });
 
@@ -711,6 +791,7 @@ function buildToolbar() {
       const wrap = el("label", { style: "display:flex;gap:6px;align-items:center;cursor:pointer" });
       node = el("input", { type: "checkbox", checked: !!inp.def });
       wrap.append(node, inp.label); tb.append(wrap);
+      if (CUR.keep) node.onchange = () => { if (DATA.length) renderTable(); };
     } else {
       node = el("input", { type: inp.type, value: inp.def ?? "", placeholder: inp.ph || "" });
       if (inp.grow) node.className = "grow";
@@ -757,11 +838,13 @@ async function refresh() {
 
 function sortedFiltered() {
   let rows = DATA;
+  if (CUR.keep) { const q = qget(); rows = rows.filter(r => CUR.keep(r, q)); }
   if (FILTER) rows = rows.filter(r => CUR.columns.some(c => (r[c.k] ?? "").toString().toLowerCase().includes(FILTER)));
   if (SORT.k) {
     const col = CUR.columns.find(c => c.k === SORT.k);
     rows = [...rows].sort((a, b) => {
       let x = a[SORT.k], y = b[SORT.k];
+      if (col && col.sort) { x = col.sort(x); y = col.sort(y); }
       if (col && col.num) { x = +x || -Infinity; y = +y || -Infinity; return (x - y) * SORT.dir; }
       return ("" + (x ?? "")).localeCompare("" + (y ?? ""), "el", { numeric: true }) * SORT.dir;
     });
@@ -807,18 +890,17 @@ function renderTable() {
 function exportData(fmt) {
   const rows = sortedFiltered();
   if (!rows.length) return;
-  let text, mime, ext;
-  if (fmt === "json") { text = JSON.stringify(rows, null, 2); mime = "application/json"; ext = "json"; }
-  else {
-    const cols = CUR.columns.map(c => c.k);
+  const id = CUR.id, columns = CUR.columns;
+  askExport(anon => {
+    let out = rows;
+    if (anon) { rows.forEach(r => anon.scan(r, id)); out = rows.map(r => anon.row(r, id)); }
+    if (fmt === "json") return download(JSON.stringify(out, null, 2), "application/json", `${id}-${Date.now()}.json`);
+    const cols = columns.map(c => c.k);
     const q = s => `"${("" + (s ?? "")).replace(/"/g, '""')}"`;
     // BOM για ελληνικά στο Excel· τιμές που αρχίζουν σαν τύπος μένουν απλό κείμενο
     const safe = v => typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v;
-    text = "\ufeff" + [cols.join(","), ...rows.map(r => cols.map(c => q(safe(r[c]))).join(",")), q("Δημιουργήθηκε με Veagle Toolkit · ferelis.gr")].join("\r\n");
-    mime = "text/csv"; ext = "csv";
-  }
-  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: mime })), download: `${CUR.id}-${Date.now()}.${ext}` });
-  a.click(); URL.revokeObjectURL(a.href);
+    download("\ufeff" + [cols.join(","), ...out.map(r => cols.map(c => q(safe(r[c]))).join(",")), q(`Δημιουργήθηκε με Veagle Toolkit ${VERSION} · ferelis.gr`)].join("\r\n"), "text/csv", `${id}-${Date.now()}.csv`);
+  });
 }
 
 /* ------------------------------------------------------- custom: whois */
@@ -900,7 +982,7 @@ async function renderSniffer(c) {
       <button class="ghost" data-v="dns">DNS</button>
       <button class="ghost" data-v="http">HTTP</button>
       <span class="spacer"></span>
-      <input id="filter" placeholder="φίλτρο…" oninput="">
+      <input id="filter" placeholder="φίλτρο…">
       <span class="count" id="count"></span>
       <button class="ghost" id="scsv">CSV</button>
     </div>
@@ -943,7 +1025,7 @@ async function renderSniffer(c) {
   $("#snifftabs").querySelector('[data-v="conversations"]').classList.add("active");
   $("#filter").oninput = e => { FILTER = e.target.value.toLowerCase(); drawBody(); };
   $("#scsv").onclick = () => {
-    CUR = { id: "sniff-" + SNIFF_VIEW, columns: SNIFF_COLS[SNIFF_VIEW] }; DATA = SNIFF_DATA; exportData("csv");
+    CUR = { id: "sniff-" + SNIFF_VIEW, columns: SNIFF_COLS[SNIFF_VIEW] }; DATA = SNIFF_DATA; SORT = { k: null, dir: 1 }; exportData("csv");
   };
 
   async function drawBody() {

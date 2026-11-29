@@ -32,6 +32,11 @@ try {
 
 $script:IsAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
+# Ως διαχειριστής, modules φορτώνονται μόνο από φακέλους όπου δεν γράφουν απλοί χρήστες.
+if ($script:IsAdmin -and $env:SystemRoot) {
+    $env:PSModulePath = (@($env:PSModulePath -split ';' | Where-Object { $_ -like "$env:ProgramFiles*" -or $_ -like "$env:SystemRoot*" }) -join ';')
+}
+
 # ---------------------------------------------------------------- helpers
 function Get-ProcessMap {
     $map = @{}
@@ -48,18 +53,20 @@ function Ok  ($data)              { @{ ok = $true;  data = $data } }
 function Err ($msg, $code = 500)  { @{ ok = $false; error = "$msg"; status = $code } }
 
 # ---------------------------------------------------------------- tool: ports
+function Format-Created ($d) { if ($d -and $d.Year -gt 1970) { $d.ToString('yyyy-MM-dd HH:mm:ss') } else { $null } }
 function Tool-Ports {
     $procs = Get-ProcessMap
     $rows  = [System.Collections.Generic.List[object]]::new()
 
     foreach ($c in Get-NetTCPConnection -ErrorAction SilentlyContinue) {
         $p = $procs[[int]$c.OwningProcess]
+        $name = if ([int]$c.OwningProcess -eq 0 -and "$($c.State)" -eq 'TimeWait') { '(κλείνει η σύνδεση)' } else { $p.Name }
         $rows.Add([pscustomobject]@{
             Protocol = 'TCP'; State = "$($c.State)"
             LocalAddress = $c.LocalAddress; LocalPort = $c.LocalPort
             RemoteAddress = $c.RemoteAddress; RemotePort = $c.RemotePort
-            PID = [int]$c.OwningProcess; Process = $p.Name; Path = $p.Path
-            Created = if ($c.CreationTime) { $c.CreationTime.ToString('yyyy-MM-dd HH:mm:ss') } else { $null }
+            PID = [int]$c.OwningProcess; Process = $name; Path = $p.Path
+            Created = Format-Created $c.CreationTime
         })
     }
     foreach ($u in Get-NetUDPEndpoint -ErrorAction SilentlyContinue) {
@@ -69,7 +76,7 @@ function Tool-Ports {
             LocalAddress = $u.LocalAddress; LocalPort = $u.LocalPort
             RemoteAddress = '*'; RemotePort = 0
             PID = [int]$u.OwningProcess; Process = $p.Name; Path = $p.Path
-            Created = if ($u.CreationTime) { $u.CreationTime.ToString('yyyy-MM-dd HH:mm:ss') } else { $null }
+            Created = Format-Created $u.CreationTime
         })
     }
     Ok $rows
@@ -401,6 +408,20 @@ function Tool-Usb {
 }
 
 # ---------------------------------------------------------------- tool: installed programs
+# Τα προγράμματα γράφουν την ημερομηνία με διάφορους τρόπους. Όλα γίνονται ηη/μμ/εεεε.
+function Format-InstallDate ($v) {
+    $t = "$v".Trim()
+    if (-not $t) { return $null }
+    $y = 0; $m = 0; $d = 0
+    if ($t -match '^(\d{4})(\d{2})(\d{2})$' -or $t -match '^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T].*)?$') { $y = [int]$Matches[1]; $m = [int]$Matches[2]; $d = [int]$Matches[3] }
+    elseif ($t -match '^(\d{1,2})([-/.])(\d{1,2})[-/.](\d{4})(?: .*)?$') {
+        $a = [int]$Matches[1]; $sep = $Matches[2]; $b = [int]$Matches[3]; $y = [int]$Matches[4]
+        # με τελεία είναι ημέρα.μήνας, με κάθετο ο αμερικάνικος τρόπος (μήνας/ημέρα), εκτός αν δεν βγαίνει
+        if ($a -gt 12 -or ($sep -eq '.' -and $b -le 12)) { $d = $a; $m = $b } else { $m = $a; $d = $b }
+    }
+    if ($y -lt 1980 -or $y -gt 2200 -or $m -lt 1 -or $m -gt 12 -or $d -lt 1 -or $d -gt [datetime]::DaysInMonth($y, $m)) { return $t }
+    '{0:00}/{1:00}/{2}' -f $d, $m, $y
+}
 function Tool-Installed {
     $keys = @(
         'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
@@ -415,7 +436,7 @@ function Tool-Installed {
             if ($seen.ContainsKey($id)) { continue }; $seen[$id] = $true
             $rows.Add([pscustomobject]@{
                 DisplayName = $p.DisplayName; DisplayVersion = $p.DisplayVersion; Publisher = $p.Publisher
-                InstallDate = $p.InstallDate
+                InstallDate = Format-InstallDate $p.InstallDate
                 EstimatedSize = if ($p.EstimatedSize) { [int64]$p.EstimatedSize * 1024 } else { $null }
                 InstallLocation = $p.InstallLocation; UninstallString = $p.UninstallString
             })
@@ -437,7 +458,7 @@ function Tool-Events ($q) {
     $rows = foreach ($e in $ev) {
         [pscustomobject]@{
             TimeCreated = $e.TimeCreated.ToString('yyyy-MM-dd HH:mm:ss')
-            Level = "$($e.LevelDisplayName)"; Id = [int]$e.Id; Provider = $e.ProviderName
+            Level = "$($e.LevelDisplayName)"; LevelNum = [int]$e.Level; Id = [int]$e.Id; Provider = $e.ProviderName
             Message = if ($e.Message) { ($e.Message -replace '\s+', ' ').Trim() } else { '' }
         }
     }
@@ -775,7 +796,9 @@ function Tool-Security {
     try {
         $s = Get-MpComputerStatus -ErrorAction Stop
         Add-Row 'Microsoft Defender' 'Προστασία σε πραγματικό χρόνο' $(if ($s.RealTimeProtectionEnabled) { 'Ενεργό' } else { 'Ανενεργό' }) 'Είναι φυσιολογικό να είναι ανενεργό όταν έχεις άλλο antivirus'
-        Add-Row 'Microsoft Defender' 'Τελευταία ενημέρωση ορισμών' '' (Format-When $s.AntivirusSignatureLastUpdated)
+        $upd = $s.AntivirusSignatureLastUpdated
+        if ($upd -and $upd.Year -gt 1970) { Add-Row 'Microsoft Defender' 'Τελευταία ενημέρωση ορισμών' (Format-When $upd) 'Πότε πήρε ο Defender τους τελευταίους ορισμούς ιών' }
+        else { Add-Row 'Microsoft Defender' 'Τελευταία ενημέρωση ορισμών' '—' 'Τα Windows δεν δίνουν ημερομηνία. Συμβαίνει συχνά όταν έχεις άλλο antivirus' }
     } catch { Add-Row 'Microsoft Defender' '' 'Άγνωστο' 'Δεν διαβάζεται' }
     try {
         $names = @{}; foreach ($t in Get-MpThreat -ErrorAction Stop) { $names["$($t.ThreatID)"] = $t.ThreatName }
@@ -791,6 +814,24 @@ function Tool-Security {
 # ---------------------------------------------------------------- tool: browser add-ons
 # Reads only the extension description files of the current user. No history, cookies or passwords.
 function Read-JsonFile ($file) { try { Get-Content -LiteralPath $file -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable } catch { $null } }
+# Διαβάζει από τις ρυθμίσεις του προφίλ ΜΟΝΟ αν κάθε επέκταση είναι ανοιχτή.
+function Get-ChromiumStates ($profilePath) {
+    $states = @{}
+    foreach ($file in 'Preferences', 'Secure Preferences') {
+        $j = Read-JsonFile (Join-Path $profilePath $file)
+        if (-not $j) { continue }
+        $all = $j['extensions']?['settings']
+        if (-not $all) { continue }
+        foreach ($id in @($all.Keys)) {
+            $e = $all[$id]
+            if ($e -isnot [System.Collections.IDictionary]) { continue }
+            $why = @($e['disable_reasons'] | Where-Object { $_ })   # λίστα ή αριθμός, ανάλογα με την έκδοση
+            if ($why.Count -or ($null -ne $e['state'] -and [int]$e['state'] -eq 0)) { $states[$id] = 'Όχι' }
+            elseif (-not $states.ContainsKey($id) -and ($null -ne $e['state'] -or $e['path'] -or $e['location'])) { $states[$id] = 'Ναι' }
+        }
+    }
+    $states
+}
 function Tool-Addons {
     $rows = [System.Collections.Generic.List[object]]::new()
     $local = [Environment]::GetFolderPath('LocalApplicationData'); $roam = [Environment]::GetFolderPath('ApplicationData')
@@ -801,6 +842,7 @@ function Tool-Addons {
         if (-not (Test-Path -LiteralPath $base)) { continue }
         foreach ($prof in Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' }) {
             $extRoot = Join-Path $prof.FullName 'Extensions'
+            $on = Get-ChromiumStates $prof.FullName
             foreach ($ext in Get-ChildItem -LiteralPath $extRoot -Directory -ErrorAction SilentlyContinue) {
                 $ver = Get-ChildItem -LiteralPath $ext.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
                 if (-not $ver) { continue }
@@ -813,7 +855,7 @@ function Tool-Addons {
                     if ($msg) { foreach ($k in $msg.Keys) { if ($k -eq $key) { $name = "$($msg[$k]['message'])"; break } } }
                 }
                 $perm = @($m['permissions']) + @($m['host_permissions']) | Where-Object { $_ -is [string] }
-                $rows.Add([pscustomobject]@{ Browser = $b; Profile = $prof.Name; Name = $name; Version = "$($m['version'])"; Enabled = ''; Permissions = ($perm -join ', '); Id = $ext.Name })
+                $rows.Add([pscustomobject]@{ Browser = $b; Profile = $prof.Name; Name = $name; Version = "$($m['version'])"; Enabled = ($on[$ext.Name] ?? 'Άγνωστο'); Permissions = ($perm -join ', '); Id = $ext.Name })
             }
         }
     }
@@ -1038,7 +1080,7 @@ $script:DeviceCodes = @{
     10 = 'Η συσκευή δεν μπορεί να ξεκινήσει|Επανεκκίνηση, μετά ενημέρωση οδηγού'; 12 = 'Συγκρούεται με άλλη συσκευή|Ρώτα τεχνικό'
     14 = 'Χρειάζεται επανεκκίνηση|Κάνε επανεκκίνηση'; 18 = 'Πρέπει να ξαναμπεί ο οδηγός|Εγκατάστησε ξανά τον οδηγό'
     19 = 'Χαλασμένες ρυθμίσεις στο μητρώο|Απεγκατάσταση της συσκευής και επανεκκίνηση'; 21 = 'Τα Windows την αφαιρούν|Περίμενε και κάνε επανεκκίνηση'
-    22 = 'Είναι απενεργοποιημένη|Ενεργοποίησέ τη από τη Διαχείριση συσκευών'; 24 = 'Δεν υπάρχει ή δεν δουλεύει σωστά|Έλεγξε τη σύνδεση'
+    22 = 'Είναι απενεργοποιημένη|Αν δεν την απενεργοποίησες εσύ επίτηδες, ενεργοποίησέ τη από τη Διαχείριση συσκευών'; 24 = 'Δεν υπάρχει ή δεν δουλεύει σωστά|Έλεγξε τη σύνδεση'
     28 = 'Δεν έχει εγκατεστημένο οδηγό|Βάλε τον οδηγό του κατασκευαστή'; 29 = 'Είναι κλειστή από το BIOS|Ρώτα τεχνικό'
     31 = 'Δεν φορτώνει σωστά|Ενημέρωσε τον οδηγό'; 32 = 'Η υπηρεσία του οδηγού είναι κλειστή|Εγκατάστησε ξανά τον οδηγό'
     37 = 'Ο οδηγός απέτυχε να ξεκινήσει|Εγκατάστησε ξανά τον οδηγό'; 38 = 'Μένει φορτωμένος ο παλιός οδηγός|Κάνε επανεκκίνηση'
@@ -1275,6 +1317,128 @@ function Tool-Recent ($q) {
     Ok @($rows)
 }
 
+# ---------------------------------------------------------------- tool: service checks (read only)
+function Get-ServiceExe ($line) {
+    $t = "$line".Trim()
+    if ($t -match '^"([^"]+)"') { return $Matches[1] }
+    if ($t -match '^(.+?\.(?:exe|com|bat|cmd))(?=\s|$)') { return $Matches[1] }
+    ($t -split '\s+')[0]
+}
+# Η διαδρομή όπως είναι γραμμένη στο μητρώο (χωρίς αλλαγές).
+function Get-ServiceImagePath ($name) {
+    $k = Get-Item -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Services\$name" -ErrorAction Stop
+    "$($k.GetValue('ImagePath', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames))"
+}
+function Tool-ServiceCheck {
+    $rows = [System.Collections.Generic.List[object]]::new()
+    function Add-Hit ($check, $s, $path, $meaning, $advice) {
+        $rows.Add([pscustomobject]@{ Result = 'Προσοχή'; Check = $check; Name = $s.Name; DisplayName = $s.DisplayName; State = $s.State; Account = $s.StartName; Path = $path; Meaning = $meaning; Advice = $advice })
+    }
+    $all = @(Get-CimInstance Win32_Service -ErrorAction Stop)
+    $user = 0; $quote = 0; $unread = 0
+    foreach ($s in $all) {
+        $exe = Get-ServiceExe $s.PathName
+        if ($s.State -eq 'Running' -and $s.StartName -match '^(LocalSystem|(NT AUTHORITY\\)?SYSTEM)$' -and $exe -match '^[A-Za-z]:\\Users\\') {
+            $user++
+            Add-Hit 'Πλήρη δικαιώματα από φάκελο χρήστη' $s $s.PathName 'Τρέχει με όλα τα δικαιώματα του συστήματος, αλλά το αρχείο της είναι σε φάκελο που αλλάζουν και απλοί χρήστες.' 'Αν δεν ξέρεις ποιο πρόγραμμα είναι, ρώτα τεχνικό. Μην τη σβήσεις στα τυφλά.'
+        }
+        if (-not $s.PathName) { continue }
+        $raw = $null
+        try { $raw = Get-ServiceImagePath $s.Name } catch {}
+        $fromRegistry = [bool]$raw
+        if (-not $raw) { $raw = "$($s.PathName)" }
+        $raw = $raw.Trim()
+        if ($raw.StartsWith('"') -or $raw -match '^(\\|System32\\|SysWOW64\\)') { continue }   # με εισαγωγικά, ή οδηγός
+        $plainExe = [Environment]::ExpandEnvironmentVariables((Get-ServiceExe $raw))
+        if ($plainExe -notmatch '\s' -or $plainExe -notmatch '\.(exe|com|bat|cmd)$') { continue }
+        if (-not $fromRegistry) { $unread++ }
+        $quote++
+        $source = if ($fromRegistry) { 'Επιβεβαιώθηκε στο μητρώο.' } else { 'Το μητρώο δεν διαβάστηκε, φαίνεται μόνο από τη λίστα υπηρεσιών.' }
+        Add-Hit 'Διαδρομή με κενά χωρίς εισαγωγικά' $s $raw "Τα Windows μπορεί να εκτελέσουν λάθος αρχείο, αν κάποιος βάλει ένα με παρόμοιο όνομα πιο ψηλά στη διαδρομή. $source" 'Ενημέρωσε ή εγκατάστησε ξανά το πρόγραμμα. Αν μένει, ζήτα από τεχνικό να βάλει εισαγωγικά.'
+    }
+    function Add-Ok ($check, $text) { $rows.Add([pscustomobject]@{ Result = 'Εντάξει'; Check = $check; Name = ''; DisplayName = ''; State = ''; Account = ''; Path = ''; Meaning = $text; Advice = '' }) }
+    if (-not $user) { Add-Ok 'Πλήρη δικαιώματα από φάκελο χρήστη' "Δεν βρέθηκε καμία (ελέγχθηκαν $($all.Count) υπηρεσίες)." }
+    if (-not $quote) { Add-Ok 'Διαδρομή με κενά χωρίς εισαγωγικά' "Δεν βρέθηκε καμία (ελέγχθηκαν $($all.Count) υπηρεσίες)." }
+    Ok @($rows)
+}
+
+# ---------------------------------------------------------------- tool: listening ports (read only)
+$script:PortInfo = @{
+    21 = 'Πρόσεξε|FTP: μεταφορά αρχείων χωρίς κρυπτογράφηση'; 22 = 'Πρόσεξε|SSH: απομακρυσμένη σύνδεση με γραμμή εντολών'
+    23 = 'Πρόσεξε|Telnet: παλιά απομακρυσμένη σύνδεση χωρίς κρυπτογράφηση'; 25 = 'Πρόσεξε|Αποστολή email (SMTP)'
+    53 = 'Άγνωστο|DNS: ο υπολογιστής απαντά σε ερωτήσεις ονομάτων'; 80 = 'Πρόσεξε|Διακομιστής ιστοσελίδων (HTTP)'
+    123 = 'Συνηθισμένο|Συγχρονισμός ώρας των Windows'; 135 = 'Συνηθισμένο|Εσωτερική υπηρεσία επικοινωνίας των Windows (RPC)'
+    137 = 'Συνηθισμένο|Ονόματα υπολογιστών στο τοπικό δίκτυο (NetBIOS)'; 138 = 'Συνηθισμένο|Μηνύματα δικτύου των Windows (NetBIOS)'
+    139 = 'Συνηθισμένο|Κοινόχρηστα αρχεία, ο παλιός τρόπος (NetBIOS)'; 443 = 'Πρόσεξε|Διακομιστής ιστοσελίδων (HTTPS) ή VPN'
+    445 = 'Συνηθισμένο|Κοινόχρηστοι φάκελοι και εκτυπωτές. Σε δημόσιο Wi-Fi πρέπει να τα κόβει το τείχος προστασίας'
+    500 = 'Συνηθισμένο|VPN των Windows (IPsec)'; 902 = 'Άγνωστο|VMware (εικονικές μηχανές)'; 912 = 'Άγνωστο|VMware (εικονικές μηχανές)'
+    1433 = 'Πρόσεξε|Βάση δεδομένων SQL Server'; 1900 = 'Συνηθισμένο|Εύρεση συσκευών στο δίκτυο (τηλεόραση, router)'
+    2869 = 'Συνηθισμένο|Εύρεση συσκευών στο δίκτυο (UPnP)'; 3306 = 'Πρόσεξε|Βάση δεδομένων MySQL'
+    3389 = 'Πρόσεξε|Απομακρυσμένη επιφάνεια εργασίας: κάποιος άλλος μπορεί να συνδεθεί, αν έχει κωδικό'
+    3478 = 'Άγνωστο|Διακομιστής για βιντεοκλήσεις (STUN/TURN)'; 3702 = 'Συνηθισμένο|Εύρεση εκτυπωτών και συσκευών (WS-Discovery)'
+    4500 = 'Συνηθισμένο|VPN των Windows (IPsec)'; 5040 = 'Συνηθισμένο|Υπηρεσία των Windows για συνδεδεμένες συσκευές'
+    5353 = 'Συνηθισμένο|Εύρεση συσκευών με όνομα (mDNS)'; 5355 = 'Συνηθισμένο|Εύρεση ονομάτων στο τοπικό δίκτυο (LLMNR)'
+    5357 = 'Συνηθισμένο|Εύρεση συσκευών των Windows'; 5432 = 'Πρόσεξε|Βάση δεδομένων PostgreSQL'
+    5900 = 'Πρόσεξε|VNC: κάποιος μπορεί να βλέπει και να χειρίζεται την οθόνη'; 5939 = 'Πρόσεξε|TeamViewer: απομακρυσμένη βοήθεια'
+    5985 = 'Πρόσεξε|Απομακρυσμένη διαχείριση των Windows (WinRM)'; 7070 = 'Πρόσεξε|Συχνά το AnyDesk: απομακρυσμένη βοήθεια'
+    7680 = 'Συνηθισμένο|Μοίρασμα ενημερώσεων των Windows μεταξύ υπολογιστών'; 8080 = 'Άγνωστο|Συχνά διακομιστής ιστοσελίδων κάποιου προγράμματος'
+    27036 = 'Συνηθισμένο|Steam: παιχνίδι από άλλον υπολογιστή του σπιτιού'; 47001 = 'Συνηθισμένο|Εσωτερική υπηρεσία διαχείρισης των Windows'
+}
+function Tool-Listening {
+    $procs = Get-ProcessMap
+    $found = [ordered]@{}
+    $all = @(foreach ($c in Get-NetTCPConnection -State Listen -ErrorAction Stop) { [pscustomobject]@{ Protocol = 'TCP'; C = $c } }) +
+           @(foreach ($u in Get-NetUDPEndpoint -ErrorAction SilentlyContinue) { if ($u.LocalPort -lt 49152) { [pscustomobject]@{ Protocol = 'UDP'; C = $u } } })
+    foreach ($x in $all) {
+        $a = "$($x.C.LocalAddress)"
+        if (-not $a -or $a -like '127.*' -or $a -eq '::1') { continue }   # μόνο ο ίδιος ο υπολογιστής
+        $key = '{0}|{1:00000}|{2}' -f $x.Protocol, [int]$x.C.LocalPort, [int]$x.C.OwningProcess
+        if (-not $found.Contains($key)) { $found[$key] = @{ Protocol = $x.Protocol; Port = [int]$x.C.LocalPort; PID = [int]$x.C.OwningProcess; Addresses = [System.Collections.Generic.List[string]]::new() } }
+        if (-not $found[$key].Addresses.Contains($a)) { $found[$key].Addresses.Add($a) }
+    }
+    $rows = foreach ($f in $found.Values) {
+        $p = $procs[$f.PID]
+        $info = if ($script:PortInfo[$f.Port]) { $script:PortInfo[$f.Port] -split '\|' }
+                elseif ($f.Port -ge 49152 -and $p.Name -in 'lsass', 'wininit', 'services', 'svchost', 'spoolsv') { 'Συνηθισμένο', 'Προσωρινή θύρα εσωτερικής υπηρεσίας των Windows' }
+                else { 'Άγνωστο', "Την άνοιξε το πρόγραμμα «$($p.Name ?? 'άγνωστο')». Αν δεν το αναγνωρίζεις, ρώτα τεχνικό" }
+        [pscustomobject]@{ Level = $info[0]; Protocol = $f.Protocol; Port = $f.Port; Meaning = $info[1]; Process = $p.Name; PID = $f.PID; Addresses = $f.Addresses -join ', '; Path = $p.Path }
+    }
+    Ok @($rows | Sort-Object @{ e = { @{ 'Πρόσεξε' = 0; 'Άγνωστο' = 1; 'Συνηθισμένο' = 2 }[$_.Level] } }, Port, Protocol)
+}
+
+# ---------------------------------------------------------------- tool: VPN (read only)
+$script:VpnFamilies = @(
+    @('OpenVPN', 'OpenVPN', 'TAP-Windows|OpenVPN'), @('WireGuard', 'WireGuard', 'WireGuard'), @('NordVPN', 'NordVPN', 'NordLynx|NordVPN|TAP-NordVPN'),
+    @('Proton VPN', 'Proton ?VPN', 'ProtonVPN|Proton VPN'), @('ExpressVPN', 'ExpressVPN', 'ExpressVPN'), @('Surfshark', 'Surfshark', 'Surfshark'),
+    @('Fortinet (FortiClient)', 'FortiClient', 'Fortinet|FortiSSL'), @('Cisco VPN', 'Cisco (AnyConnect|Secure Client)', 'Cisco AnyConnect|Cisco Secure Client'),
+    @('GlobalProtect', 'GlobalProtect', 'PANGP|GlobalProtect'), @('Check Point VPN', 'Check Point.*(VPN|Endpoint)', 'Check Point'),
+    @('SonicWall VPN', 'SonicWall.*(VPN|NetExtender|Connect)', 'SonicWall'), @('Pulse / Ivanti VPN', '(Pulse|Ivanti) Secure', 'Juniper|Pulse Secure'),
+    @('Tailscale', 'Tailscale', 'Tailscale'), @('ZeroTier', 'ZeroTier', 'ZeroTier'), @('Hamachi', 'Hamachi', 'Hamachi'), @('Radmin VPN', 'Radmin VPN', 'Radmin|Famatech'), @('SoftEther VPN', 'SoftEther', 'VPN Client Adapter')
+)
+function Tool-Vpn {
+    $rows = [System.Collections.Generic.List[object]]::new()
+    function Add-Vpn ($kind, $name, $state, $detail) { $rows.Add([pscustomobject]@{ Kind = $kind; Name = $name; State = $state; Detail = $detail }) }
+    try {
+        $win = @(Get-VpnConnection -ErrorAction SilentlyContinue) + @(Get-VpnConnection -AllUserConnection -ErrorAction SilentlyContinue)
+        foreach ($v in $win) { if ($v) { Add-Vpn 'Σύνδεση των Windows' $v.Name $(if ("$($v.ConnectionStatus)" -eq 'Connected') { 'Συνδεδεμένο' } else { 'Αποσυνδεδεμένο' }) "$($v.ServerAddress)" } }
+    } catch {}
+    $cards = $null
+    try { $cards = @(Get-NetAdapter -IncludeHidden -ErrorAction Stop) } catch {}
+    $apps = @(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
+        ForEach-Object { "$($_.DisplayName)" } | Where-Object { $_ })
+    foreach ($f in $script:VpnFamilies) {
+        $app = @($apps | Where-Object { $_ -match $f[1] }) | Select-Object -First 1
+        $mine = @($cards | Where-Object { "$($_.InterfaceDescription)" -match $f[2] })
+        if (-not $app -and -not $mine.Count) { continue }
+        $up = @($mine | Where-Object { "$($_.Status)" -eq 'Up' })
+        $state = if ($null -eq $cards) { 'Άγνωστο' } elseif ($up.Count) { 'Συνδεδεμένο' } elseif ($mine.Count) { 'Αποσυνδεδεμένο' } else { 'Άγνωστο' }
+        $detail = if ($mine.Count) { 'Κάρτα δικτύου: ' + (($mine | ForEach-Object { $_.InterfaceDescription } | Select-Object -Unique) -join ', ') } else { 'Δεν βρέθηκε δική του κάρτα δικτύου, άνοιξε το πρόγραμμα για να δεις' }
+        Add-Vpn 'Πρόγραμμα VPN' ($app ?? $f[0]) $state $detail
+    }
+    if (-not $rows.Count) { Add-Vpn 'VPN' 'Δεν βρέθηκε VPN' '' 'Δεν αναγνωρίστηκε πρόγραμμα ή σύνδεση VPN' }
+    Ok @($rows)
+}
+
 # ---------------------------------------------------------------- router
 function Route-Api ($method, $path, $query, $body) {
     $seg = $path.TrimStart('/').Split('/')   # e.g. api/sniff/start
@@ -1330,6 +1494,9 @@ function Route-Api ($method, $path, $query, $body) {
             '^/api/bigfiles$'           { return Tool-BigFiles $query }
             '^/api/duplicates$'         { return Tool-Duplicates $query }
             '^/api/recent$'             { return Tool-Recent $query }
+            '^/api/servicecheck$'       { return Tool-ServiceCheck }
+            '^/api/listening$'          { return Tool-Listening }
+            '^/api/vpn$'                { return Tool-Vpn }
             default                { return Err "Unknown endpoint: $path" 404 }
         }
     } catch { return Err $_.Exception.Message }
@@ -1342,7 +1509,8 @@ function Serve-Static ($path) {
     $rel = $path.TrimStart('/') -replace '/', '\'
     $full = Join-Path $webDir $rel
     $fullResolved = [System.IO.Path]::GetFullPath($full)
-    if (-not $fullResolved.StartsWith([System.IO.Path]::GetFullPath($webDir))) { return $null }  # path traversal guard
+    $inside = [System.IO.Path]::GetFullPath($webDir) + [System.IO.Path]::DirectorySeparatorChar
+    if (-not $fullResolved.StartsWith($inside, [System.StringComparison]::OrdinalIgnoreCase)) { return $null }  # path traversal guard
     if (-not (Test-Path $fullResolved -PathType Leaf)) { return $null }
     $ext = [System.IO.Path]::GetExtension($fullResolved).ToLower()
     [pscustomobject]@{ Bytes = [System.IO.File]::ReadAllBytes($fullResolved); ContentType = ($mime[$ext] ?? 'application/octet-stream') }

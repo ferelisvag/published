@@ -108,3 +108,9 @@ button.card:hover,button.step:hover{border-color:var(--accent)}
 .repitem{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
 .home .banner{margin:16px 0 0}
 [hidden]{display:none!important}
+
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;max-width:540px;padding:20px 24px;line-height:1.5}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{margin:0 0 8px;font-size:17px}
+dialog label.check{display:flex;gap:9px;align-items:center;cursor:pointer;margin-top:14px}
+.dlgbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}

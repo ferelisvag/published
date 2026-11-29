@@ -1,21 +1,34 @@
 @echo off
 setlocal
 title Veagle Toolkit
-net session >nul 2>&1
+rem  Windows tools are never taken from the folder of this file.
+set "NoDefaultCurrentDirectoryInExePath=1"
+set "SYS=%SystemRoot%\System32"
+"%SYS%\net.exe" session >nul 2>&1
 if %errorlevel% equ 0 goto isadmin
 echo.
 echo  Ta Windows tha rotisoun an epitrepeis allages. Pata NAI (Yes).
 set "SELF=%~f0"
-powershell -NoProfile -Command "Start-Process -FilePath $env:SELF -Verb RunAs"
+"%SYS%\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command "Start-Process -FilePath $env:SELF -Verb RunAs"
 exit /b
 :isadmin
-cd /d "%~dp0"
 if not exist "%~dp0veagle.ps1" goto nozip
+if /I "%~dp0"=="%ProgramFiles%\VeagleToolkit\" goto find
+echo.
+echo  PROSOXI: trexeis os diaxeiristis apo fakelo pou mporoun na allaksoun
+echo  ta apla programmata tou ypologisti sou (p.x. Lipseis / Downloads).
+echo  An kati kako allaxei ta arxeia, tha trexei me olous tous elegxous.
+echo.
+echo  Pio asfales: kleise to parathyro kai trexe to VEAGLE-Install.bat (mia fora).
+echo  An egkatestises idi, anoixe to Veagle apo ti nea syntomefsi.
+echo.
+"%SYS%\choice.exe" /c YN /m " Na synexiso apo afton ton fakelo"
+if errorlevel 2 exit /b
 
 :find
 set "PWSH="
 if exist "%ProgramFiles%\PowerShell\7\pwsh.exe" set "PWSH=%ProgramFiles%\PowerShell\7\pwsh.exe"
-if not defined PWSH for /f "delims=" %%P in ('where pwsh 2^>nul') do set "PWSH=%%P"
+if not defined PWSH for /f "usebackq delims=" %%P in (`%SYS%\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command "(Get-AppxPackage Microsoft.PowerShell).InstallLocation"`) do if exist "%%P\pwsh.exe" set "PWSH=%%P\pwsh.exe"
 if not defined PWSH goto nopwsh
 
 echo.
@@ -31,20 +44,9 @@ exit /b
 
 :nopwsh
 echo.
-echo  Leipei to PowerShell 7 (dorean programma tis Microsoft). Xreiazetai mia fora.
-echo  An patiseis Y, egkathistatai tora me to winget (thelei internet).
-echo  An patiseis N, den ginetai tipota.
-echo.
-if defined TRIED goto failed
-choice /c YN /m " Na egkatastatho to PowerShell 7"
-if errorlevel 2 exit /b
-set "TRIED=1"
-winget install --id Microsoft.PowerShell --source winget
-goto find
-
-:failed
-echo  Den vrethike akoma. Kleise to parathyro kai anoixe xana to arxeio.
-echo  An den douleuei, katevase to PowerShell 7 apo: https://aka.ms/powershell
+echo  Leipei to PowerShell 7 (dorean programma tis Microsoft).
+echo  Trexe prota to aplo VEAGLE.bat, pou protinei na to egkatastisei,
+echo  i katevase to apo: https://aka.ms/powershell
 pause
 exit /b
 

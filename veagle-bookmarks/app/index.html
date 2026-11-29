@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Veagle Bookmarks</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mute:#5d646f;--line:#dde0e5;--acc:#b3261e;--accink:#fff;--ok:#1f7a45}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1c1e23;--ink:#eceef1;--mute:#a0a7b2;--line:#31343b;--acc:#e0584f;--accink:#14100f;--ok:#5cc287}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+header,main{max-width:1000px;margin:0 auto;padding:16px}
+header h1{margin:0;font-size:24px;letter-spacing:.02em}header h1 b{color:var(--acc)}
+.mute{color:var(--mute)}.small{font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button,select,input[type=text],input[type=search],.filebtn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button,.filebtn{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.main,.filebtn{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+nav button[aria-current=page]{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.stats{display:flex;flex-wrap:wrap;gap:22px}.stats b{display:block;font-size:26px}
+.group{border-top:1px solid var(--line);padding:10px 0}
+.group .t{font-weight:600;overflow-wrap:anywhere}
+.u{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+label.copy{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
+label.copy input{margin-top:5px}
+label.copy.on .path{text-decoration:line-through;color:var(--acc)}
+.folder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.folder .n{flex:1;min-width:200px;overflow-wrap:anywhere}
+.folder button{padding:3px 9px;font-size:13px}
+[hidden]{display:none!important}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:460px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+#msg{color:var(--ok);font-weight:600;min-height:1.5em}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:3px solid var(--ink)}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+li{margin:6px 0}
+.warn{border:2px solid var(--acc);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
+.warn h2{margin:0 0 6px;font-size:19px;color:var(--acc)}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:600;cursor:pointer}
+.agree input{width:20px;height:20px;flex:none}
+.filebtn.off{opacity:.45;cursor:default}
+kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:13px;white-space:nowrap}
+@media print{nav,.row,footer{display:none}}
+footer{text-align:center;padding:20px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="data:image/png;base64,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" alt="" width="40" height="40" style="vertical-align:middle;border-radius:9px;margin-right:10px"><b>Veagle</b> Bookmarks</h1>
+  <div class="mute">Καθαρίζει τους σελιδοδείκτες σου. Τίποτα δεν σβήνεται αν δεν το διαλέξεις εσύ.</div>
+  <nav id="nav"></nav>
+  <div class="row"><button id="undo" disabled>↶ Αναίρεση τελευταίας αλλαγής</button><span id="msg" role="status"></span></div>
+</header>
+<main id="main"></main>
+<dialog id="dlg"><form method="dialog"><p id="dlgText"></p><div id="dlgExtra"></div><div class="row"><button value="no">Άκυρο</button><button value="yes" class="main">Ναι, συνέχισε</button></div></form></dialog>
+<footer>Veagle Bookmarks · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 2911 1630 · Ιδέα και σχεδιασμός: Vagelis Ferelis<br> Όλα γίνονται στον υπολογιστή σου. Η σελίδα δεν στέλνει τίποτα στο διαδίκτυο.</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let root=null, fileName="", original=0, history=[], removed=[], tab="start", nextId=1;
+let dupSel=new Set(), linkSel=new Set(), links=null, page=0, query="", loose=false;
+
+function el(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props||{})){ if(k.startsWith("on"))e[k]=v; else if(k in e)e[k]=v; else e.setAttribute(k,v); }
+  for(const k of kids.flat()) if(k!=null&&k!==false) e.append(k);
+  return e;
+}
+const btn=(text,fn,main)=>el("button",{type:"button",onclick:fn,className:main?"main":""},text);
+const say=t=>{$("#msg").textContent=t};
+function ask(text,extra){
+  return new Promise(res=>{
+    const d=$("#dlg"); $("#dlgText").textContent=text; $("#dlgExtra").replaceChildren(...(extra?[extra]:[]));
+    d.returnValue="no"; d.onclose=()=>res(d.returnValue==="yes"); d.showModal();
+  });
+}
+
+/* ---------- ανάγνωση αρχείου ---------- */
+function attrsOf(e){const o={};for(const a of e.attributes)o[a.name]=a.value;return o}
+function parse(text){
+  const doc=new DOMParser().parseFromString(text,"text/html");
+  const top={id:0,name:"",attrs:{},kids:[]};
+  const byDl=new Map(); let pending=null;
+  let last=null;
+  for(const n of doc.body.querySelectorAll("h3,dl,a,dd,hr")){
+    let p=n.parentElement; while(p&&p.tagName!=="DL")p=p.parentElement;
+    const parent=(p&&byDl.get(p))||top;
+    if(n.tagName==="DD"){const t=[...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join("").trim();if(t&&last)last.desc=t}
+    else if(n.tagName==="HR"){parent.kids.push({id:nextId++,sep:true})}
+    else if(n.tagName==="H3"){pending=last={id:nextId++,name:n.textContent,attrs:attrsOf(n),kids:[]};parent.kids.push(pending)}
+    else if(n.tagName==="DL"){byDl.set(n,pending||parent);pending=null}
+    else if(n.hasAttribute("href")){last={id:nextId++,title:n.textContent,url:n.getAttribute("href"),attrs:attrsOf(n)};parent.kids.push(last)}
+  }
+  return top;
+}
+const isFolder=n=>!!n.kids;
+function walk(node,path,fn){
+  for(const k of node.kids){ if(isFolder(k)){fn(k,path,node);walk(k,path.concat(k.name),fn)} else fn(k,path,node) }
+}
+function bookmarks(){const out=[];walk(root,[],(n,path,parent)=>{if(n.url!=null)out.push({n,path,parent})});return out}
+function folders(){const out=[];walk(root,[],(n,path,parent)=>{if(isFolder(n))out.push({n,path:path.concat(n.name),parent})});return out}
+const countIn=f=>f.kids.reduce((s,k)=>s+(isFolder(k)?countIn(k):k.sep?0:1),0);
+const pathText=p=>p.length?p.join(" › "):"(χωρίς φάκελο)";
+
+function key(url){
+  if(!loose||!/^https?:/i.test(url))return url;
+  try{const u=new URL(url);return u.host.replace(/^www\./,"")+u.pathname.replace(/\/+$/,"")+u.search+u.hash}catch(e){return url}
+}
+function dupGroups(){
+  const m=new Map();
+  for(const b of bookmarks()){const k=key(b.n.url);if(!m.has(k))m.set(k,[]);m.get(k).push(b)}
+  return [...m.values()].filter(g=>g.length>1);
+}
+
+/* ---------- αλλαγές και αναίρεση ---------- */
+function snapshot(){
+  history.push({root:structuredClone(root),removed:removed.length});
+  if(history.length>15)history.shift();
+  $("#undo").disabled=false;
+}
+$("#undo").onclick=()=>{
+  const h=history.pop(); if(!h)return;
+  root=h.root; removed.length=h.removed; dupSel.clear(); linkSel.clear();
+  $("#undo").disabled=!history.length; say("Η τελευταία αλλαγή αναιρέθηκε."); render();
+};
+function removeIds(ids,reason){
+  snapshot(); let n=0;
+  (function go(node,path){
+    node.kids=node.kids.filter(k=>{
+      if(isFolder(k)){go(k,path.concat(k.name));return true}
+      if(ids.has(k.id)){removed.push({reason,path:pathText(path),title:k.title,url:k.url});n++;return false}
+      return true;
+    });
+  })(root,[]);
+  return n;
+}
+
+/* ---------- καρτέλες ---------- */
+const TABS=[["guide","📖 Οδηγίες"],["start","1. Αρχείο"],["dups","2. Διπλότυπα"],["folders","3. Φάκελοι"],["links","4. Νεκρά links"],["save","5. Αποθήκευση"]];
+function go(t){tab=t;page=0;query="";say("");render();scrollTo(0,0)}
+function render(){
+  $("#nav").replaceChildren(...TABS.map(([id,name])=>{const b=btn(name,()=>go(id));b.disabled=!root&&id!=="start"&&id!=="guide";if(id===tab)b.setAttribute("aria-current","page");return b}));
+  $("#main").replaceChildren(...[].concat(VIEWS[tab]()));
+}
+const card=(title,...kids)=>el("section",{className:"card"},el("h2",{},title),...kids);
+
+const VIEWS={
+guide(){return guideView()},
+start(){
+  const input=el("input",{type:"file",accept:".html,.htm",disabled:!(agreed.backup&&agreed.terms),onchange:async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    if(root&&removed.length&&!await ask("Θα χαθούν οι αλλαγές που έκανες στο προηγούμενο αρχείο. Να φορτωθεί το νέο;"))return;
+    const t=parse(await f.text());
+    root=t; if(!bookmarks().length){root=null;say("Δεν βρήκα σελιδοδείκτες. Διάλεξε το αρχείο HTML που έβγαλες από τον browser.");render();return}
+    fileName=f.name; original=bookmarks().length; history=[]; removed=[]; dupSel.clear(); linkSel.clear(); links=null; $("#undo").disabled=true;
+    say("Το αρχείο φορτώθηκε."); render();
+  }});
+  const ok=agreed.backup&&agreed.terms;
+  const out=[disclaimer(),card("Βήμα 1: Φόρτωσε το αρχείο σου",
+    help("s1",true,STEP.file),
+    el("p",{},btn("Δεν ξέρω πώς βγάζω το αρχείο: δείξε μου",()=>go("guide"))),
+    ok?null:el("p",{},el("b",{},"Το κουμπί ανοίγει μόλις τσεκάρεις και τα δύο κουτάκια στο κόκκινο πλαίσιο.")),
+    el("label",{className:"filebtn"+(ok?"":" off")},"Διάλεξε αρχείο…",input),
+    el("p",{className:"small mute"},"Το αρχικό σου αρχείο μένει όπως είναι. Στο τέλος κατεβάζεις ένα καινούργιο."))];
+  if(root){
+    const g=dupGroups(), all=bookmarks();
+    out.push(card(fileName,el("div",{className:"stats"},
+      stat(all.length,"σελιδοδείκτες"),stat(new Set(all.map(b=>b.n.url)).size,"διαφορετικές διευθύνσεις"),
+      stat(g.length,"με διπλότυπα"),stat(folders().length,"φάκελοι")),
+      el("div",{className:"row"},btn("Επόμενο: Διπλότυπα →",()=>go("dups"),true))));
+  }
+  return out;
+},
+dups(){
+  const groups=dupGroups();
+  const prefer=el("select",{},el("option",{value:""},"Δεν έχω προτίμηση (κράτα το πρώτο)"),
+    folders().filter(f=>f.path.length<=2).map(f=>el("option",{value:String(f.n.id)},pathText(f.path)+" ("+countIn(f.n)+")")));
+  const suggest=()=>{
+    const f=folders().find(x=>String(x.n.id)===prefer.value);
+    const inside=new Set(); if(f)walk(f.n,[],n=>inside.add(n.id));
+    dupSel.clear();
+    for(const g of groups){const keep=g.find(b=>inside.has(b.n.id))||g[0];for(const b of g)if(b!==keep)dupSel.add(b.n.id)}
+    say("Τσεκάρισα "+dupSel.size+" αντίγραφα. Δεν σβήστηκε ακόμα τίποτα, έλεγξέ τα πρώτα."); render();
+  };
+  const q=query.toLowerCase();
+  const shown=groups.filter(g=>!q||g.some(b=>(b.n.title+" "+b.n.url+" "+pathText(b.path)).toLowerCase().includes(q)));
+  const del=btn("Σβήσε τα τσεκαρισμένα ("+dupSel.size+")",async()=>{
+    const full=groups.filter(g=>g.every(b=>dupSel.has(b.n.id))).length;
+    if(!await ask("Θα σβηστούν "+dupSel.size+" σελιδοδείκτες."+(full?" Προσοχή: σε "+full+" διευθύνσεις έχεις τσεκάρει ΟΛΑ τα αντίγραφα, άρα θα χαθούν τελείως.":" Από κάθε διεύθυνση μένει τουλάχιστον ένα αντίγραφο.")+" Μπορείς να το αναιρέσεις."))return;
+    const n=removeIds(dupSel,"διπλότυπο"); dupSel.clear(); say("Σβήστηκαν "+n+" αντίγραφα."); render();
+  },true);
+  del.disabled=!dupSel.size;
+  return [card("Βήμα 2: Διπλότυπα",
+    help("s2",false,STEP.dups),
+    el("p",{},"Βρήκα "+groups.length+" διευθύνσεις που υπάρχουν πάνω από μία φορά. Όποιο τσεκάρεις θα σβηστεί, τα άλλα μένουν."),
+    el("label",{className:"copy"},el("input",{type:"checkbox",checked:loose,onchange:e=>{loose=e.target.checked;dupSel.clear();page=0;render()}}),
+      el("span",{},"Θεώρησε ίδια και όσα διαφέρουν μόνο σε http/https, www ή τελική κάθετο /. Συνήθως είναι η ίδια σελίδα, όχι όμως πάντα.")),
+    el("p",{},"Θέλεις να σου προτείνω; Διάλεξε από ποιον φάκελο προτιμάς να κρατηθούν τα αντίγραφα:"),
+    el("div",{className:"row"},prefer,btn("Πρότεινε τι να σβηστεί",suggest),btn("Ξετσεκάρισμα όλων",()=>{dupSel.clear();render()})),
+    el("div",{className:"row"},del)),
+    card("Λίστα",...pagedList(shown,g=>el("div",{className:"group"},
+      el("div",{className:"t"},g[0].n.title||"(χωρίς τίτλο)"),el("div",{className:"u"},short(g[0].n.url)),
+      g.map(b=>check(dupSel,b,loose?short(b.n.url):"")))))];
+},
+folders(){
+  const all=folders();
+  const empty=all.filter(f=>!countIn(f.n)&&f.n.attrs.personal_toolbar_folder!=="true");
+  const names=new Map(); for(const f of all){const k=f.n.name.trim().toLowerCase();names.set(k,(names.get(k)||0)+1)}
+  const q=query.toLowerCase();
+  const shown=all.filter(f=>!q||pathText(f.path).toLowerCase().includes(q)||(q==="ίδια"&&names.get(f.n.name.trim().toLowerCase())>1));
+  const drop=btn("Σβήσε τους άδειους φακέλους ("+empty.length+")",async()=>{
+    if(!await ask("Θα σβηστούν οι άδειοι φάκελοι. Δεν περιέχουν κανέναν σελιδοδείκτη."))return;
+    snapshot(); (function go(n){n.kids=n.kids.filter(k=>{if(!isFolder(k))return true;go(k);return countIn(k)>0||k.attrs.personal_toolbar_folder==="true"})})(root);
+    say("Οι άδειοι φάκελοι σβήστηκαν."); render();
+  }); drop.disabled=!empty.length;
+  return [card("Βήμα 3: Φάκελοι",
+    help("s3",false,STEP.folders),
+    el("p",{},"«Μετονομασία» αλλάζει το όνομα. «Συγχώνευση» μεταφέρει όλο το περιεχόμενο σε άλλο φάκελο. «Διαγραφή» σβήνει τον φάκελο με όσα έχει μέσα."),
+    el("p",{className:"small mute"},"Γράψε «ίδια» στην αναζήτηση για να δεις φακέλους με το ίδιο όνομα. Μετά από συγχώνευση, ξαναδές το βήμα 2 για νέα διπλότυπα."),
+    el("div",{className:"row"},drop)),
+    card("Λίστα",...pagedList(shown,f=>el("div",{className:"folder"},
+      el("span",{className:"n"},pathText(f.path)+" ",el("span",{className:"mute"},"("+countIn(f.n)+")")),
+      btn("Μετονομασία",()=>rename(f)),btn("Συγχώνευση",()=>merge(f)),btn("Διαγραφή",()=>delFolder(f)))))];
+},
+links(){
+  const input=el("input",{type:"file",accept:".json",onchange:async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    try{const d=JSON.parse((await f.text()).replace(/^﻿/,""));
+      if(!Array.isArray(d.results))throw 0;
+      links=new Map(d.results.map(r=>[r.url,r])); linkSel.clear(); say("Φορτώθηκαν αποτελέσματα για "+links.size+" διευθύνσεις."); render();
+    }catch(err){say("Αυτό δεν είναι αρχείο αποτελεσμάτων. Διάλεξε το link-results.json.")}
+  }});
+  const out=[card("Βήμα 4: Νεκρά links (προαιρετικό)",
+    help("s4",true,STEP.links),
+    el("label",{className:"filebtn"},"Φόρτωσε αποτελέσματα…",input),
+    el("p",{className:"small mute"},"Το βήμα είναι προαιρετικό. Μπορείς να πας κατευθείαν στην αποθήκευση."))];
+  if(links){
+    const hit=s=>bookmarks().filter(b=>links.get(b.n.url)?.status===s);
+    const dead=hit("dead"), unsure=hit("unsure");
+    const del=btn("Σβήσε τα τσεκαρισμένα ("+linkSel.size+")",async()=>{
+      if(!await ask("Θα σβηστούν "+linkSel.size+" σελιδοδείκτες. Μπορείς να το αναιρέσεις."))return;
+      const n=removeIds(linkSel,"link που δεν ανοίγει"); linkSel.clear(); say("Σβήστηκαν "+n+"."); render();
+    },true); del.disabled=!linkSel.size;
+    const q=query.toLowerCase();
+    const shown=dead.concat(unsure).filter(b=>!q||(b.n.title+" "+b.n.url).toLowerCase().includes(q));
+    out.push(card("Αποτελέσματα",
+      el("div",{className:"stats"},stat(hit("ok").length,"ανοίγουν"),stat(dead.length,"δεν ανοίγουν"),stat(unsure.length,"αβέβαια")),
+      el("p",{},"«Αβέβαιο» σημαίνει ότι ο ιστότοπος αρνήθηκε ή άργησε. Συχνά δουλεύει κανονικά, γι' αυτό άνοιξέ το πριν το σβήσεις."),
+      el("div",{className:"row"},btn("Τσέκαρε όσα δεν ανοίγουν",()=>{for(const b of dead)linkSel.add(b.n.id);render()}),btn("Ξετσεκάρισμα όλων",()=>{linkSel.clear();render()}),del)),
+      card("Λίστα",...pagedList(shown,b=>{const r=links.get(b.n.url);return el("div",{className:"group"},
+        el("div",{className:"t"},(r.status==="dead"?"✖ ":"? ")+(b.n.title||"(χωρίς τίτλο)")),
+        /^https?:/i.test(b.n.url)?el("a",{className:"u",href:b.n.url,target:"_blank",rel:"noopener noreferrer"},short(b.n.url)):el("div",{className:"u"},short(b.n.url)),
+        el("div",{className:"small mute"},String(r.reason||"")),check(linkSel,b,""))})));
+  }
+  return out;
+},
+save(){
+  return card("Βήμα 5: Αποθήκευση",
+    el("div",{className:"stats"},stat(original,"στην αρχή"),stat(removed.length,"σβήστηκαν"),stat(bookmarks().length,"μένουν")),
+    el("div",{className:"row"},btn("Κατέβασε το καθαρό αρχείο",()=>download("bookmarks-katharo.html",exportHtml(),"text/html"),true),
+      btn("Κατέβασε λίστα με όσα σβήστηκαν",()=>download("svismena.txt","﻿"+removed.map(r=>[r.reason,r.path,r.title,r.url].join("\t")).join("\r\n")+"\r\nΔημιουργήθηκε με Veagle Bookmarks · ferelis.gr\r\n","text/plain"))),
+    help("s5",true,STEP.save),
+    el("div",{className:"row"},btn("Οδηγίες εισαγωγής για τον browser μου →",()=>go("guide"),true)));
+}
+};
+
+/* ---------- αποποίηση και οδηγίες ---------- */
+const agreed={backup:false,terms:false}, opened=new Map();
+const li=t=>{const e=el("li",{});t.split("**").forEach((x,i)=>e.append(i%2?el("b",{},x):x));return e};
+const steps=a=>el("ol",{},a.map(li));
+function help(key,start,items){
+  const open=opened.has(key)?opened.get(key):start;
+  const d=el("details",{},el("summary",{},"Αναλυτικές οδηγίες, βήμα προς βήμα"),steps(items));
+  d.open=open; d.ontoggle=()=>opened.set(key,d.open); return d;
+}
+function disclaimer(){
+  const box=(k,text)=>el("label",{className:"agree"},el("input",{type:"checkbox",checked:agreed[k],onchange:e=>{agreed[k]=e.target.checked;render()}}),el("span",{},text));
+  return el("section",{className:"warn"},
+    el("h2",{},"⚠ ΠΡΙΝ ΚΑΝΕΙΣ ΟΤΙΔΗΠΟΤΕ: ΚΡΑΤΑ ΑΝΤΙΓΡΑΦΟ ΑΣΦΑΛΕΙΑΣ"),
+    el("p",{},el("b",{},"Αυτό είναι το πιο σημαντικό από όλα. Αν σβηστούν σελιδοδείκτες και δεν έχεις αντίγραφο, μπορεί να μην ξαναβρεθούν ποτέ.")),
+    steps(["Βγάλε από τον browser σου το αρχείο των σελιδοδεικτών (δες την καρτέλα **📖 Οδηγίες**).",
+      "Άνοιξε τον φάκελο όπου αποθηκεύτηκε (συνήθως **Λήψεις** ή **Downloads**).",
+      "Κάνε **αντίγραφο** του αρχείου: κλικ πάνω του, μετά Ctrl+C και μετά Ctrl+V (σε Mac ⌘C και ⌘V). Θα εμφανιστεί δεύτερο αρχείο.",
+      "Μετονόμασε το αντίγραφο σε **ANTIGRAFO-ASFALEIAS** μαζί με τη σημερινή ημερομηνία.",
+      "Βάλε το αντίγραφο **και σε δεύτερο μέρος**: σε USB στικάκι ή σε δικό σου χώρο στο cloud. Το αρχείο περιέχει όλες τις διευθύνσεις σου, γι' αυτό μην το δίνεις σε άλλους.",
+      "**Μην ανοίξεις, μην αλλάξεις και μη σβήσεις ποτέ αυτό το αντίγραφο.** Στην εφαρμογή φόρτωνε το άλλο αρχείο."]),
+    el("div",{},el("h3",{},"Αποποίηση ευθύνης (διάβασέ την)"),el("ul",{},[
+      "Η εφαρμογή παρέχεται **όπως είναι**, χωρίς καμία εγγύηση ότι δουλεύει σωστά ή χωρίς λάθη.",
+      "Τη χρησιμοποιείς **με δική σου ευθύνη**. Ο δημιουργός της δεν ευθύνεται για απώλεια σελιδοδεικτών ή δεδομένων, ούτε για άλλη ζημιά από τη χρήση της.",
+      "Εσύ αποφασίζεις τι θα σβηστεί. Έλεγξε τις επιλογές σου πριν πατήσεις επιβεβαίωση. Οι προτάσεις της εφαρμογής μπορεί να είναι λάθος.",
+      "Ο έλεγχος νεκρών links είναι **ενδεικτικός**. Μια σελίδα που φαίνεται νεκρή μπορεί να δουλεύει.",
+      "Ο έλεγχος links επισκέπτεται τις διευθύνσεις σου. Οι ιστότοποι βλέπουν τη διεύθυνση IP σου. Μην τον τρέχεις σε δίκτυο δουλειάς ή σε ξένο υπολογιστή.",
+      "Αν ο browser σου έχει **συγχρονισμό**, ό,τι σβήσεις μέσα σε αυτόν μπορεί να σβηστεί και από το κινητό και τους άλλους υπολογιστές σου."
+    ].map(li))),
+    box("backup","Έχω κρατήσει αντίγραφο ασφαλείας των σελιδοδεικτών μου και ξέρω πού βρίσκεται."),
+    box("terms","Διάβασα την αποποίηση ευθύνης και χρησιμοποιώ την εφαρμογή με δική μου ευθύνη."));
+}
+const STEP={
+file:["Βεβαιώσου ότι έχεις το αντίγραφο ασφαλείας από το κόκκινο πλαίσιο.",
+  "Τσεκάρισε **και τα δύο** κουτάκια του πλαισίου (κλικ πάνω στο μικρό τετράγωνο).",
+  "Πάτησε το κόκκινο κουμπί **Διάλεξε αρχείο…**. Θα ανοίξει ένα παράθυρο με τα αρχεία σου.",
+  "Πήγαινε στον φάκελο **Λήψεις** (Downloads) και κάνε διπλό κλικ στο αρχείο των σελιδοδεικτών. Το όνομά του τελειώνει σε **.html** και συνήθως περιέχει τη λέξη bookmarks ή favorites.",
+  "Θα εμφανιστούν αριθμοί, π.χ. πόσους σελιδοδείκτες έχεις. Αν τους βλέπεις, όλα πήγαν καλά. Πάτησε **Επόμενο**.",
+  "**Μην κλείσεις και μην ανανεώσεις τη σελίδα** πριν κατεβάσεις το νέο αρχείο στο βήμα 5. Αλλιώς οι αλλαγές σου χάνονται (το αρχικό αρχείο δεν παθαίνει τίποτα)."],
+dups:["**Διπλότυπο** είναι η ίδια διεύθυνση αποθηκευμένη δύο ή περισσότερες φορές.",
+  "Στη λίστα, κάθε γραμμή με κουτάκι είναι ένα αντίγραφο και δείχνει σε ποιον φάκελο βρίσκεται.",
+  "**Τσεκαρισμένο σημαίνει: θα σβηστεί.** Ατσέκαριστο σημαίνει: θα μείνει.",
+  "Ο εύκολος τρόπος: στο αναπτυσσόμενο κουτί διάλεξε τον φάκελο που θεωρείς «σωστό» και πάτησε **Πρότεινε τι να σβηστεί**. Ακόμα δεν σβήνεται τίποτα.",
+  "Κοίτα τη λίστα. Με **Επόμενα** αλλάζεις σελίδα και με την αναζήτηση βρίσκεις κάτι συγκεκριμένο. Ξετσεκάρισε ό,τι θέλεις να κρατήσεις.",
+  "Πάτησε **Σβήσε τα τσεκαρισμένα**, διάβασε το μήνυμα και πάτησε **Ναι, συνέχισε**. Αν διστάζεις, πάτησε **Άκυρο**.",
+  "Μετάνιωσες; Πάτησε πάνω αριστερά **Αναίρεση τελευταίας αλλαγής**. Θυμάται τις τελευταίες 15 αλλαγές."],
+folders:["Αυτό το βήμα δεν είναι υποχρεωτικό.",
+  "Ο αριθμός σε παρένθεση δείχνει πόσους σελιδοδείκτες έχει μέσα ο φάκελος, μαζί με τους υποφακέλους του.",
+  "**Μετονομασία:** γράψε το νέο όνομα και πάτησε Ναι, συνέχισε.",
+  "**Συγχώνευση:** διάλεξε σε ποιον φάκελο θα πάνε τα περιεχόμενα. Ο παλιός φάκελος εξαφανίζεται, τα περιεχόμενά του όχι. Υποφάκελοι με ίδιο όνομα ενώνονται.",
+  "**Διαγραφή:** προσοχή, σβήνεται ο φάκελος **και όλα όσα έχει μέσα**.",
+  "Τον φάκελο της γραμμής σελιδοδεικτών του browser (Bookmarks bar, Αγαπημένα) καλύτερα **μην τον σβήσεις και μην τον συγχωνεύσεις** σε άλλον.",
+  "Αν έκανες συγχωνεύσεις, γύρνα στο βήμα 2: μπορεί να δημιουργήθηκαν νέα διπλότυπα."],
+links:["Ο βοηθός δουλεύει **μόνο σε Windows**. Σε Mac, Linux ή κινητό προσπέρασε αυτό το βήμα.",
+  "Προτείνεται πρώτα: πήγαινε στο βήμα 5, κατέβασε το καθαρό αρχείο και έλεγξε εκείνο. Έτσι ο έλεγχος τελειώνει πολύ πιο γρήγορα. **Μην κλείσεις τη σελίδα.**",
+  "Πρέπει να έχεις κάνει αποσυμπίεση του zip: δεξί κλικ στο zip, **Εξαγωγή όλων** (Extract All), **Εξαγωγή**. Δεν δουλεύει σωστά μέσα από το zip.",
+  "Βεβαιώσου ότι είσαι στο δίκτυο του σπιτιού σου και **όχι** σε δίκτυο δουλειάς.",
+  "Στον φάκελο **VeagleBookmarks** κάνε διπλό κλικ στο **Check-Links** (ή Check-Links.bat). Θα ανοίξει ένα μαύρο παράθυρο.",
+  "Αν τα Windows βγάλουν προειδοποίηση ασφαλείας, σταμάτα και σκέψου: συνέχισε **μόνο** αν ξέρεις από πού πήρες το αρχείο και το εμπιστεύεσαι. Αν δεν είσαι σίγουρος, κλείσε το. Σε υπολογιστή εταιρείας μπορεί να είναι κλειδωμένο: μην προσπαθήσεις να το παρακάμψεις.",
+  "Διάλεξε το αρχείο σελιδοδεικτών, διάβασε τις προειδοποιήσεις, γράψε **NAI** και πάτησε Enter.",
+  "Περίμενε. Με πολλούς σελιδοδείκτες μπορεί να χρειαστούν αρκετά λεπτά. Μην κλείσεις το παράθυρο.",
+  "Όταν γράψει «Έτοιμο», γύρνα εδώ, πάτησε **Φόρτωσε αποτελέσματα…** και διάλεξε το **link-results.json** από τον φάκελο VeagleBookmarks.",
+  "**✖** σημαίνει ότι δεν ανοίγει. **?** σημαίνει αβέβαιο: κάνε κλικ στη διεύθυνση για να τη δεις πριν αποφασίσεις. Μην ανοίγεις διευθύνσεις που δεν εμπιστεύεσαι."],
+save:["Πάτησε **Κατέβασε το καθαρό αρχείο**. Θα αποθηκευτεί στις **Λήψεις** με όνομα **bookmarks-katharo.html**. Αν ο browser ρωτήσει, διάλεξε Αποθήκευση.",
+  "Πάτησε και **Κατέβασε λίστα με όσα σβήστηκαν** και κράτησέ τη. Ανοίγει με το Σημειωματάριο.",
+  "Άνοιξε το καθαρό αρχείο με διπλό κλικ. Θα δεις τη λίστα με τους σελιδοδείκτες σου. Έλεγξε ότι υπάρχουν όσα θέλεις.",
+  "**Ο browser σου δεν έχει αλλάξει ακόμα.** Για να περάσεις το καθαρό αρχείο μέσα του, ακολούθησε την καρτέλα **📖 Οδηγίες**.",
+  "Κράτησε το αντίγραφο ασφαλείας για αρκετούς μήνες, ακόμα κι αν όλα φαίνονται σωστά."]
+};
+const BROWSERS=[
+["Google Chrome",
+ ["Άνοιξε τον Chrome στον υπολογιστή.","Πάνω δεξιά πάτησε **⋮ (Περισσότερα)**, μετά **Σελιδοδείκτες και λίστες**, μετά **Διαχείριση σελιδοδεικτών**. Συντόμευση: Ctrl+Shift+O (Mac: ⌘+Option+B).","Στη σελίδα που άνοιξε πάτησε το **⋮** πάνω δεξιά (το δεύτερο, της σελίδας) και **Εξαγωγή σελιδοδεικτών**.","Διάλεξε **Λήψεις** και πάτησε **Αποθήκευση**."],
+ ["Άνοιξε τη **Διαχείριση σελιδοδεικτών**, πάτησε **⋮** και **Εισαγωγή σελιδοδεικτών**. Διάλεξε το **bookmarks-katharo.html**.","Οι νέοι μπαίνουν συνήθως σε νέο φάκελο (π.χ. «Εισηγμένα»). Σύρε από εκεί τους φακέλους στη θέση που θέλεις."]],
+["Microsoft Edge",
+ ["Πάτησε Ctrl+Shift+O για να ανοίξουν τα **Αγαπημένα**.","Πάτησε **⋯** στο παράθυρο των αγαπημένων και **Εξαγωγή αγαπημένων**.","Διάλεξε **Λήψεις** και **Αποθήκευση**."],
+ ["Πάνω δεξιά **⋯ (Ρυθμίσεις και πολλά άλλα)**, **Ρυθμίσεις**, **Προφίλ**, **Εισαγωγή δεδομένων προγράμματος περιήγησης**.","Διάλεξε **Εισαγωγή από αρχείο**, για αγαπημένα σε HTML, και μετά το **bookmarks-katharo.html**."]],
+["Mozilla Firefox",
+ ["Πάτησε **☰** πάνω δεξιά, **Σελιδοδείκτες**, **Διαχείριση σελιδοδεικτών** (ή Ctrl+Shift+O, Mac: ⌘+Shift+O).","Πάτησε **Εισαγωγή και αντίγραφα ασφαλείας** και **Αντίγραφο ασφαλείας…**. Αποθήκευσε το αρχείο .json: είναι **δεύτερο αντίγραφο** με το οποίο ο Firefox επαναφέρει τα πάντα.","Από το ίδιο μενού διάλεξε **Εξαγωγή σελιδοδεικτών σε HTML…** και αποθήκευσε. Αυτό το αρχείο φορτώνεις στην εφαρμογή."],
+ ["Στη Διαχείριση σελιδοδεικτών: **Εισαγωγή και αντίγραφα ασφαλείας**, **Εισαγωγή σελιδοδεικτών από HTML…**, διάλεξε το καθαρό αρχείο.","Ο Firefox τους **προσθέτει** κάτω από το μενού σελιδοδεικτών. Δεν αντικαθιστά τους παλιούς."]],
+["Brave",
+ ["Άνοιξε το μενού **☰**, **Bookmarks (Σελιδοδείκτες)**, **Bookmarks Manager (Διαχείριση)**.","Πάτησε **⋮** πάνω δεξιά στη σελίδα και **Export (Εξαγωγή)**."],
+ ["Στην ίδια σελίδα πάτησε **⋮** και **Import (Εισαγωγή)**, μετά διάλεξε το καθαρό αρχείο."]],
+["Opera",
+ ["Άνοιξε τη σελίδα των σελιδοδεικτών (Ctrl+Shift+B).","Ψάξε το κουμπί **Import/Export** κάτω αριστερά και διάλεξε **Export bookmarks**. Αν η έκδοσή σου δεν έχει τέτοια επιλογή, δες τη βοήθεια του Opera."],
+ ["Από το ίδιο κουμπί διάλεξε την εισαγωγή (Import) από αρχείο HTML."]],
+["Vivaldi",
+ ["Από το μενού του Vivaldi: **File (Αρχείο)**, **Export Bookmarks (Εξαγωγή σελιδοδεικτών)**."],
+ ["**File**, **Import**, και διάλεξε εισαγωγή από αρχείο σελιδοδεικτών HTML."]],
+["Safari (Mac)",
+ ["Στη μπάρα πάνω: **File (Αρχείο)**, **Export (Εξαγωγή)**, **Bookmarks (Σελιδοδείκτες)**. Σε παλιότερες εκδόσεις: File, Export Bookmarks.","Αποθήκευσε το αρχείο **Safari Bookmarks.html**."],
+ ["**File (Αρχείο)** και την εντολή εισαγωγής από αρχείο HTML (το όνομα αλλάζει ανά έκδοση, π.χ. Import From, Bookmarks HTML File).","Οι νέοι μπαίνουν σε ξεχωριστό φάκελο εισαγωγής στο τέλος της λίστας."]]
+];
+function guideView(){
+  return [disclaimer(),
+    card("Δουλεύει στον browser μου;",el("ul",{},[
+      "Η σελίδα είναι φτιαγμένη για τους **σύγχρονους browsers σε υπολογιστή**: Chrome, Edge, Firefox, Brave, Opera, Vivaldi και Safari. Κράτα τον ενημερωμένο.",
+      "Δοκιμάστηκε αυτόματα **μόνο σε Chromium** (η βάση του Chrome). Στους υπόλοιπους δεν έχει δοκιμαστεί ακόμα.",
+      "Μπορείς να βγάλεις το αρχείο από έναν browser, να το καθαρίσεις σε άλλον και να το εισαγάγεις όπου θέλεις.",
+      "Σε **κινητό ή tablet δεν συνιστάται**. Χρησιμοποίησε υπολογιστή.",
+      "Ο έλεγχος νεκρών links χρειάζεται **Windows**. Όλα τα άλλα βήματα δεν χρειάζονται Windows."].map(li))),
+    card("Α. Πώς βγάζω το αρχείο και πώς το ξαναβάζω",
+      el("p",{},"Κάνε κλικ στο όνομα του browser σου. Τα ονόματα των μενού μπορεί να διαφέρουν λίγο ανάλογα με την έκδοση και τη γλώσσα."),
+      BROWSERS.map(([name,out,inn])=>{const d=el("details",{},el("summary",{},name),el("h3",{},"Εξαγωγή (βγάζω το αρχείο)"),steps(out),el("h3",{},"Εισαγωγή (βάζω το καθαρό αρχείο)"),steps(inn));
+        d.open=!!opened.get(name); d.ontoggle=()=>opened.set(name,d.open); return d})),
+    card("Β. Ασφαλής εισαγωγή του καθαρού αρχείου",
+      el("p",{},el("b",{},"Η εισαγωγή προσθέτει σελιδοδείκτες. Δεν σβήνει τους παλιούς. Αν απλώς κάνεις εισαγωγή, θα έχεις ακόμα περισσότερα διπλότυπα.")),
+      steps(["Έλεγξε ότι έχεις το **αντίγραφο ασφαλείας** και ότι ανοίγει με διπλό κλικ.",
+        "**Δοκιμή πρώτα:** φτιάξε νέο προφίλ στον browser (χωρίς σύνδεση με λογαριασμό) και κάνε εκεί εισαγωγή του καθαρού αρχείου. Έλεγξε φακέλους και σελίδες.",
+        "Στο κανονικό σου προφίλ σκέψου τον **συγχρονισμό**: ό,τι σβήσεις θα σβηστεί και στις άλλες συσκευές σου.",
+        "Μόνο όταν η δοκιμή σε ικανοποιεί, άνοιξε τη διαχείριση σελιδοδεικτών του κανονικού προφίλ και σβήσε τους παλιούς (σε κάθε φάκελο: επίλεξέ τους και πάτησε Delete).",
+        "Κάνε εισαγωγή του **bookmarks-katharo.html** και βάλε τους φακέλους στη θέση τους."])),
+    card("Γ. Κάτι πήγε στραβά!",
+      steps(["**Μην πανικοβληθείς** και μη σβήσεις κανένα αρχείο.",
+        "Μέσα στην εφαρμογή: πάτησε **Αναίρεση** ή κλείσε τη σελίδα και ξεκίνα από την αρχή. Το αρχικό σου αρχείο δεν αλλάζει.",
+        "Μέσα στον browser: κάνε **εισαγωγή του αντιγράφου ασφαλείας**. Θα προστεθούν πίσω όλοι οι σελιδοδείκτες σου.",
+        "Στον Firefox μπορείς και: Διαχείριση σελιδοδεικτών, Εισαγωγή και αντίγραφα ασφαλείας, **Επαναφορά**, και διάλεξε το αρχείο .json. Η επαναφορά **αντικαθιστά** τους τωρινούς σελιδοδείκτες."]),
+      el("div",{className:"row"},btn("Εκτύπωση αυτής της σελίδας",()=>{document.querySelectorAll("details").forEach(d=>d.open=true);print()}),btn("Πήγαινε στο βήμα 1 →",()=>go("start"),true)))];
+}
+
+/* ---------- βοηθητικά ---------- */
+const stat=(n,t)=>el("div",{},el("b",{},String(n)),el("span",{className:"mute"},t));
+const short=u=>u.length>160?u.slice(0,157)+"…":u;
+function check(set,b,extra){
+  const lab=el("label",{className:"copy"+(set.has(b.n.id)?" on":"")});
+  const box=el("input",{type:"checkbox",checked:set.has(b.n.id),onchange:()=>{box.checked?set.add(b.n.id):set.delete(b.n.id);const y=scrollY;render();scrollTo(0,y)}});
+  lab.append(box,el("span",{},el("span",{className:"path"},"Σβήσε: "+pathText(b.path)),extra?el("div",{className:"u"},extra):null));
+  return lab;
+}
+function pagedList(items,draw){
+  const size=40, pages=Math.max(1,Math.ceil(items.length/size)); page=Math.min(page,pages-1);
+  const search=el("input",{type:"search",placeholder:"Αναζήτηση και Enter",value:query,onchange:e=>{query=e.target.value;page=0;render()}});
+  const prev=btn("← Προηγούμενα",()=>{page--;render()}), next=btn("Επόμενα →",()=>{page++;render()});
+  prev.disabled=!page; next.disabled=page>=pages-1;
+  return [el("div",{className:"row"},search),...(items.length?items.slice(page*size,(page+1)*size).map(draw):[el("p",{className:"mute"},"Δεν υπάρχει κάτι εδώ.")]),
+    el("div",{className:"row"},prev,el("span",{},"Σελίδα "+(page+1)+" από "+pages),next)];
+}
+async function rename(f){
+  const input=el("input",{type:"text",value:f.n.name});
+  if(!await ask("Νέο όνομα για τον φάκελο:",input)||!input.value.trim())return;
+  snapshot(); folders().find(x=>x.n.id===f.n.id).n.name=input.value.trim(); say("Ο φάκελος μετονομάστηκε."); render();
+}
+function mergeInto(src,dst){
+  for(const k of src.kids){
+    const twin=isFolder(k)&&dst.kids.find(d=>isFolder(d)&&d!==k&&d.name===k.name);
+    if(twin)mergeInto(k,twin); else dst.kids.push(k);
+  }
+  src.kids=[];
+}
+async function merge(f){
+  const banned=new Set([f.n.id]); walk(f.n,[],n=>banned.add(n.id));
+  const targets=folders().filter(x=>!banned.has(x.n.id));
+  const sel=el("select",{style:"max-width:100%"},targets.map(x=>el("option",{value:String(x.n.id)},pathText(x.path))));
+  if(!targets.length)return say("Δεν υπάρχει άλλος φάκελος.");
+  if(!await ask("Μεταφορά όλου του περιεχομένου του «"+f.n.name+"» στον φάκελο:",sel))return;
+  snapshot(); const all=folders(), s=all.find(x=>x.n.id===f.n.id), d=all.find(x=>x.n.id===Number(sel.value));
+  s.parent.kids.splice(s.parent.kids.indexOf(s.n),1); mergeInto(s.n,d.n); say("Η συγχώνευση έγινε."); render();
+}
+async function delFolder(f){
+  if(!await ask("Θα σβηστεί ο φάκελος «"+f.n.name+"» μαζί με "+countIn(f.n)+" σελιδοδείκτες. Μπορείς να το αναιρέσεις."))return;
+  snapshot(); const s=folders().find(x=>x.n.id===f.n.id);
+  walk(s.n,s.path,(n,path)=>{if(n.url!=null)removed.push({reason:"διαγραφή φακέλου",path:pathText(path),title:n.title,url:n.url})});
+  s.parent.kids.splice(s.parent.kids.indexOf(s.n),1); say("Ο φάκελος σβήστηκε."); render();
+}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function exportHtml(){
+  const at=o=>Object.entries(o).filter(([k])=>k!=="href").map(([k,v])=>" "+k.toUpperCase()+'="'+esc(v)+'"').join("");
+  const dd=(k,ind)=>k.desc?ind+"<DD>"+esc(k.desc)+"\n":"";
+  function rec(n,ind){return n.kids.map(k=>k.sep?ind+"<HR>\n":isFolder(k)
+    ?ind+"<DT><H3"+at(k.attrs)+">"+esc(k.name)+"</H3>\n"+dd(k,ind)+ind+"<DL><p>\n"+rec(k,ind+"    ")+ind+"</DL><p>\n"
+    :ind+'<DT><A HREF="'+esc(k.url)+'"'+at(k.attrs)+">"+esc(k.title)+"</A>\n"+dd(k,ind)).join("")}
+  return '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<!-- Δημιουργήθηκε με Veagle Bookmarks · ferelis.gr -->\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n'+rec(root,"    ")+"</DL><p>\n";
+}
+function download(name,text,type){
+  const a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"})),download:name});
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); say("Κατέβηκε το αρχείο "+name+".");
+}
+addEventListener("beforeunload",e=>{if(removed.length||history.length)e.preventDefault()});
+render();
+</script>
+</body>
+</html>

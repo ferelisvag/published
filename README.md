@@ -17,5 +17,6 @@
 - [Veagle OS](veagleos/) — φανταστικό λειτουργικό σύστημα μέσα στον browser: επιφάνεια εργασίας, dock, παράθυρα, widgets, θέματα και 8 λειτουργίες προβολής. Δωρεάν, τοπικά, χωρίς λογαριασμό.
 - [Google Timeline by Veagle](googletimelinebyveagle/) — φόρτωσε το Timeline.json από το κινητό σου και δες σε χάρτη μέρη, διαδρομές, χώρες και ταξίδια. Όλα γίνονται στον browser σου, με οδηγίες για αρχάριους.
 - [Veagle Toolkit](veagle-toolkit/) — 51 εργαλεία δικτύου & συστήματος για Windows, τοπικά στον browser του ίδιου του PC. Δωρεάν, χωρίς εγκατάσταση.
+- [Veagle Bookmarks](veagle-bookmarks/) — καθαριστής σελιδοδεικτών (Beta): διπλότυπα, φάκελοι, νεκρά links και νέο καθαρό αρχείο. Όλα στον browser σου, με οδηγίες για αρχάριους.
 
 `sitemap.xml` και τα SEO tags των σελίδων παράγονται από `tools/seo_tags.py`.

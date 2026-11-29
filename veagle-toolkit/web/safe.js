@@ -89,6 +89,9 @@ function makeAnonymizer(known = {}) {
     return t;
   }
   function row(r, toolId) {
+    // οι διευθύνσεις και τα ονόματα των δικών σου VPN δείχνουν συχνά τον εργοδότη ή το σπίτι
+    if (toolId === "vpn" && r.Kind === "Σύνδεση των Windows")
+      r = { ...r, Name: r.Name && alias("σύνδεση-VPN", r.Name), Detail: r.Detail && alias("διακομιστής-VPN", r.Detail) };
     return Object.fromEntries(Object.entries(r).map(([k, v]) => {
       if (typeof v !== "string" || !v) return [k, v];
       if (/serial/i.test(k)) return [k, "<σειριακός>"];

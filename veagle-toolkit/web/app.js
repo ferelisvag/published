@@ -38,14 +38,14 @@ const TOOLS = [
   },
   {
     id: "trace", name: "veagleTrace", icon: "🛤️", title: "veagleTrace — Διαδρομή ως έναν server",
-    sub: "Από ποιους σταθμούς περνά η κίνηση και πού καθυστερεί (tracert)",
+    sub: "Από ποιους σταθμούς περνά η κίνηση και πού καθυστερεί",
     inputs: [ { k: "host", type: "text", grow: 1, def: "google.com", ph: "όνομα ή διεύθυνση, π.χ. google.com" } ],
     endpoint: q => `/api/trace?host=${encodeURIComponent(q.host || "")}`, slow: "Ακολουθώ τη διαδρομή… (έως περίπου 1 λεπτό)",
     columns: [ { k: "Hop", name: "Σταθμός", num: 1 }, { k: "Address", mono: 1 }, { k: "Name" }, { k: "AvgMs", name: "ms", num: 1 }, { k: "Replies", name: "Απαντήσεις" }, { k: "Note", name: "Σημείωση" } ]
   },
   {
     id: "hosts", name: "veagleHosts", icon: "🧷", title: "veagleHosts — Αρχείο hosts και proxy",
-    sub: "Ρυθμίσεις που μπορούν να στείλουν τον browser αλλού (HostsFileView / ProxyView)",
+    sub: "Ρυθμίσεις που μπορούν να στείλουν τον browser αλλού",
     endpoint: "/api/hosts",
     columns: [ { k: "Kind", name: "Είδος" }, { k: "Name", name: "Όνομα" }, { k: "Value", name: "Τιμή", mono: 1 }, { k: "Note", name: "Σημείωση", cls: "wrap" } ]
   },
@@ -61,7 +61,7 @@ const TOOLS = [
   },
   {
     id: "ports", name: "veaglePorts", icon: "🔌", title: "veaglePorts — Ανοιχτές θύρες",
-    sub: "Συνδέσεις TCP/UDP και η διεργασία που τις άνοιξε (CurrPorts)",
+    sub: "Συνδέσεις TCP/UDP και η διεργασία που τις άνοιξε",
     endpoint: "/api/ports", auto: 0,
     inputs: [{ k: "bound", type: "check", label: "Δείξε και τις γραμμές Bound" }],
     keep: (r, q) => q.bound || r.State !== "Bound",
@@ -82,7 +82,7 @@ const TOOLS = [
   },
   {
     id: "ping", name: "veaglePing", icon: "📡", title: "veaglePing — Πολλαπλό ping",
-    sub: "Ping σε πολλούς hosts ταυτόχρονα (PingInfoView)",
+    sub: "Ping σε πολλούς hosts ταυτόχρονα",
     inputs: [
       { k: "hosts", type: "text", grow: 1, ph: "π.χ. 8.8.8.8, google.com, 1.1.1.1", def: "8.8.8.8, 1.1.1.1, google.com" },
       { k: "count", type: "number", label: "Count", def: 3, min: 1, max: 10, w: 70 },
@@ -99,7 +99,7 @@ const TOOLS = [
   },
   {
     id: "resolve", name: "veagleResolver", icon: "🔎", title: "veagleResolver — Μαζική επίλυση",
-    sub: "Ονόματα ↔ IP, με MAC για τοπικές IP (FastResolver)",
+    sub: "Ονόματα ↔ IP, με MAC για τοπικές IP",
     inputs: [
       { k: "items", type: "text", grow: 1, ph: "ονόματα ή IP, χωρισμένα με κόμμα", def: "google.com, github.com, 1.1.1.1" },
       { k: "mac", type: "check", label: "MAC για τοπικές IP" }
@@ -110,7 +110,7 @@ const TOOLS = [
   },
   {
     id: "dns", name: "veagleDNS", icon: "📖", title: "veagleDNS — Εγγραφές DNS",
-    sub: "A, AAAA, MX, NS, TXT, SOA, CNAME… (DNSDataView)",
+    sub: "A, AAAA, MX, NS, TXT, SOA, CNAME…",
     inputs: [
       { k: "names", type: "text", grow: 1, ph: "domain(s)", def: "google.com" },
       { k: "type", type: "select", label: "Type", options: ["A", "AAAA", "MX", "NS", "TXT", "SOA", "CNAME", "SRV", "PTR", "CAA"], def: "A" },
@@ -122,7 +122,7 @@ const TOOLS = [
   },
   {
     id: "route", name: "veagleRoute", icon: "🧭", title: "veagleRoute — Πίνακας δρομολόγησης",
-    sub: "Όλες οι διαδρομές IPv4/IPv6 (NetRouteView)",
+    sub: "Όλες οι διαδρομές IPv4/IPv6",
     endpoint: "/api/route",
     columns: [
       { k: "Destination", mono: 1 }, { k: "NextHop", mono: 1 }, { k: "Metric", num: 1 }, { k: "IfMetric", num: 1 },
@@ -131,7 +131,7 @@ const TOOLS = [
   },
   {
     id: "adapters", name: "VeagleInfoNet", icon: "🖧", title: "VeagleInfoNet — Κάρτες δικτύου",
-    sub: "Προσαρμογείς, IP, πύλες, DNS, στατιστικά (AdapterWatch)",
+    sub: "Προσαρμογείς, IP, πύλες, DNS, στατιστικά",
     endpoint: "/api/adapters",
     columns: [
       { k: "Name" }, { k: "Status", render: v => `<span class="${v === "Up" ? "pos" : "neg"}">${v}</span>` },
@@ -143,7 +143,7 @@ const TOOLS = [
   },
   {
     id: "latency", name: "veagleLatency", icon: "⏱️", title: "veagleLatency — Καθυστέρηση ανά σύνδεση",
-    sub: "Latency για κάθε ενεργή απομακρυσμένη IP (NetworkLatencyView)",
+    sub: "Latency για κάθε ενεργή απομακρυσμένη IP",
     endpoint: "/api/latency", manual: 1,
     columns: [
       { k: "RemoteAddress", mono: 1 }, { k: "RemotePort", num: 1 },
@@ -152,7 +152,7 @@ const TOOLS = [
   },
   {
     id: "wifi", name: "veagleWifi", icon: "📶", title: "veagleWifi — Δίκτυα Wi-Fi",
-    sub: "Access points γύρω σου: σήμα, κανάλι, ασφάλεια (WifiInfoView)",
+    sub: "Access points γύρω σου: σήμα, κανάλι, ασφάλεια",
     endpoint: q => `/api/wifi?scan=${q.scan ? "true" : "false"}`,
     inputs: [{ k: "scan", type: "check", label: "Ενεργή σάρωση (~4s)" }],
     unwrap: d => d.items,
@@ -166,26 +166,26 @@ const TOOLS = [
   },
   {
     id: "lan", name: "veagleLAN", icon: "🌐", title: "veagleLAN — Συσκευές στο δίκτυο",
-    sub: "Σάρωση /24 με ARP + ping, MAC και όνομα (Wireless Network Watcher)",
+    sub: "Σάρωση /24 με ARP + ping, MAC και όνομα",
     endpoint: "/api/lan", manual: 1, slow: "Σαρώνω το τοπικό /24… (λίγα δευτερόλεπτα)",
     columns: [{ k: "IPAddress", mono: 1 }, { k: "MAC", mono: 1 }, { k: "Vendor" }, { k: "Host" }, { k: "State" }]
   },
   {
     id: "shares", name: "veagleShares", icon: "📁", title: "veagleShares — Κοινόχρηστοι πόροι",
-    sub: "Shares & εκτυπωτές ενός host, μαζί με κρυφά (NetResView)",
+    sub: "Shares & εκτυπωτές ενός host, μαζί με κρυφά",
     inputs: [{ k: "server", type: "text", grow: 1, ph: "όνομα/IP host (κενό = τοπικός)" }],
     endpoint: q => `/api/shares?server=${encodeURIComponent(q.server || "")}`, manual: 1,
     columns: [{ k: "Name" }, { k: "Type" }, { k: "Hidden", render: v => v ? "✓" : "" }, { k: "Unc", mono: 1 }, { k: "Remark" }]
   },
   {
     id: "whois", name: "veagleWhois", icon: "🏷️", title: "veagleWhois — Domain / IP info",
-    sub: "Στοιχεία domain ή IP μέσω RDAP (WhoisThisDomain / IPNetInfo)",
+    sub: "Στοιχεία domain ή IP μέσω RDAP",
     inputs: [{ k: "q", type: "text", grow: 1, ph: "domain ή IP", def: "" }],
     endpoint: q => `/api/whois?q=${encodeURIComponent(q.q || "")}`, manual: 1, custom: renderWhois
   },
   {
     id: "wifihistory", name: "veagleWifiHistory", icon: "🕘", title: "veagleWifiHistory — Ιστορικό Wi-Fi",
-    sub: "Συνδέσεις, αποσυνδέσεις και αποτυχίες (WifiHistoryView)",
+    sub: "Συνδέσεις, αποσυνδέσεις και αποτυχίες",
     inputs: [
       { k: "days", type: "number", label: "Ημέρες", def: 30, min: 1, max: 365, w: 80 }
     ],
@@ -204,7 +204,7 @@ const TOOLS = [
   },
   {
     id: "ram", name: "veagleRAM", icon: "🧠", title: "veagleRAM — Μνήμη",
-    sub: "Πόση μνήμη έχεις, τι τύπου, πόσο γρήγορη και αν χωρά άλλη (MemoryView)",
+    sub: "Πόση μνήμη έχεις, τι τύπου, πόσο γρήγορη και αν χωρά άλλη",
     endpoint: "/api/ram",
     columns: [ { k: "Slot", name: "Υποδοχή" }, { k: "Size", name: "Μέγεθος", num: 1, render: size }, { k: "Type", name: "Τύπος" }, { k: "Speed", name: "Τρέχει MT/s", num: 1 }, { k: "MaxSpeed", name: "Δηλωμένη MT/s", num: 1 }, { k: "Form", name: "Μορφή" }, { k: "Maker" }, { k: "Part", name: "Κωδικός", mono: 1 }, { k: "Note", name: "Σημείωση", cls: "wrap" } ]
   },
@@ -216,7 +216,7 @@ const TOOLS = [
   },
   {
     id: "accounts", name: "veagleAccounts", icon: "👥", title: "veagleAccounts — Λογαριασμοί",
-    sub: "Ποιοι λογαριασμοί υπάρχουν στον υπολογιστή και ποιοι είναι διαχειριστές (UserProfilesView)",
+    sub: "Ποιοι λογαριασμοί υπάρχουν στον υπολογιστή και ποιοι είναι διαχειριστές",
     endpoint: "/api/accounts",
     columns: [ { k: "Name", name: "Λογαριασμός" }, { k: "FullName", name: "Όνομα" }, { k: "Enabled", name: "Ενεργός" }, { k: "Admin", name: "Διαχειριστής" }, { k: "PasswordRequired", name: "Απαιτεί κωδικό" }, { k: "LastLogon", name: "Τελευταία είσοδος", mono: 1 }, { k: "Description", name: "Περιγραφή", cls: "wrap" } ]
   },
@@ -228,7 +228,7 @@ const TOOLS = [
   },
   {
     id: "process", name: "veagleProcess", icon: "⚙️", title: "veagleProcess — Διεργασίες",
-    sub: "Όλες οι διεργασίες με path, γραμμή εντολών, μνήμη (CurrProcess)",
+    sub: "Όλες οι διεργασίες με path, γραμμή εντολών, μνήμη",
     endpoint: "/api/process",
     columns: [
       { k: "Name" }, { k: "PID", num: 1 }, { k: "PPID", num: 1 }, { k: "Threads", num: 1 }, { k: "Handles", num: 1 },
@@ -241,7 +241,7 @@ const TOOLS = [
   },
   {
     id: "services", name: "veagleServices", icon: "🧩", title: "veagleServices — Υπηρεσίες",
-    sub: "Υπηρεσίες Windows: κατάσταση, εκκίνηση, λογαριασμός (ServiWin)",
+    sub: "Υπηρεσίες Windows: κατάσταση, εκκίνηση, λογαριασμός",
     endpoint: "/api/services",
     columns: [
       { k: "Name" }, { k: "DisplayName" },
@@ -251,13 +251,13 @@ const TOOLS = [
   },
   {
     id: "startup", name: "veagleStartup", icon: "🚀", title: "veagleStartup — Αυτόματη εκκίνηση",
-    sub: "Προγράμματα που ξεκινούν με τα Windows (WhatInStartup)",
+    sub: "Προγράμματα που ξεκινούν με τα Windows",
     endpoint: "/api/startup",
     columns: [{ k: "Name" }, { k: "Command", mono: 1 }, { k: "Location", mono: 1 }, { k: "User" }]
   },
   {
     id: "tasks", name: "veagleTasks", icon: "📅", title: "veagleTasks — Προγραμματισμένες εργασίες",
-    sub: "Task Scheduler (TaskSchedulerView)", endpoint: "/api/tasks", slow: "Διαβάζω τις εργασίες…",
+    sub: "Task Scheduler", endpoint: "/api/tasks", slow: "Διαβάζω τις εργασίες…",
     columns: [
       { k: "Name" }, { k: "Path", mono: 1 }, { k: "State" },
       { k: "Enabled", render: v => v ? "✓" : '<span class="neg">✗</span>' }, { k: "Author" }, { k: "Action", mono: 1 }, { k: "Description" }
@@ -265,7 +265,7 @@ const TOOLS = [
   },
   {
     id: "drivers", name: "veagleDrivers", icon: "🔩", title: "veagleDrivers — Οδηγοί",
-    sub: "Device drivers φορτωμένοι (DriverView)", endpoint: "/api/drivers",
+    sub: "Device drivers φορτωμένοι", endpoint: "/api/drivers",
     columns: [
       { k: "Name" }, { k: "DisplayName" },
       { k: "State", render: v => `<span class="${v === "Running" ? "pos" : ""}">${v}</span>` },
@@ -274,7 +274,7 @@ const TOOLS = [
   },
   {
     id: "usb", name: "veagleUSB", icon: "🔌", title: "veagleUSB — USB συσκευές",
-    sub: "Παρούσες USB συσκευές (USBDeview)", endpoint: "/api/usb",
+    sub: "Παρούσες USB συσκευές", endpoint: "/api/usb",
     columns: [
       { k: "Name" },
       { k: "Status", render: v => `<span class="${v === "OK" ? "pos" : "neg"}">${v}</span>` },
@@ -283,7 +283,7 @@ const TOOLS = [
   },
   {
     id: "installed", name: "veagleInstalled", icon: "📦", title: "veagleInstalled — Εγκατεστημένα",
-    sub: "Προγράμματα από το μητρώο (UninstallView)", endpoint: "/api/installed",
+    sub: "Προγράμματα από το μητρώο", endpoint: "/api/installed",
     columns: [
       { k: "DisplayName" }, { k: "DisplayVersion" }, { k: "Publisher" }, { k: "InstallDate", name: "Εγκατάσταση", sort: v => String(v || "").split("/").reverse().join(""), render: v => esc(v || "—") },
       { k: "EstimatedSize", name: "Μέγεθος", num: 1, render: v => bytes(v) }, { k: "InstallLocation", mono: 1 }
@@ -291,7 +291,7 @@ const TOOLS = [
   },
   {
     id: "events", name: "veagleEvents", icon: "📜", title: "veagleEvents — Αρχείο συμβάντων",
-    sub: "Event Log: System/Application/Security… (FullEventLogView)",
+    sub: "Event Log: System/Application/Security…",
     inputs: [
       { k: "log", type: "select", label: "Log", options: ["System", "Application", "Security", "Setup"], def: "System" },
       { k: "level", type: "select", label: "Level", options: ["All", "Critical", "Error", "Warning", "Information"], def: "All" },
@@ -313,7 +313,7 @@ const TOOLS = [
   },
   {
     id: "battery", name: "veagleBattery", icon: "🔋", title: "veagleBattery — Μπαταρία",
-    sub: "Φόρτιση και φθορά μπαταρίας (BatteryInfoView)",
+    sub: "Φόρτιση και φθορά μπαταρίας",
     endpoint: "/api/battery",
     empty: "Δεν βρέθηκε μπαταρία (συνήθως σε σταθερό υπολογιστή).",
     columns: [
@@ -322,7 +322,7 @@ const TOOLS = [
   },
   {
     id: "monitors", name: "veagleMonitors", icon: "🖵", title: "veagleMonitors — Οθόνες",
-    sub: "Μοντέλο, μέγεθος και έτος κατασκευής (MonitorInfoView)",
+    sub: "Μοντέλο, μέγεθος και έτος κατασκευής",
     endpoint: "/api/monitors",
     columns: [
       { k: "Model" }, { k: "Maker" }, { k: "Inches", name: "Ίντσες", num: 1 }, { k: "Year", name: "Έτος", num: 1 }, { k: "Week", name: "Εβδομάδα", num: 1 }, { k: "Serial", mono: 1 }, { k: "Active", render: v => v ? "✓" : "" }
@@ -330,7 +330,7 @@ const TOOLS = [
   },
   {
     id: "security", name: "veagleSecurity", icon: "🛡️", title: "veagleSecurity — Ασφάλεια",
-    sub: "Antivirus, firewall και εντοπισμοί του Defender (SecuritySoftView / WinDefLogView)",
+    sub: "Antivirus, firewall και εντοπισμοί του Defender",
     endpoint: "/api/security",
     slow: "Ρωτάω τα Windows για την προστασία…",
     columns: [
@@ -339,7 +339,7 @@ const TOOLS = [
   },
   {
     id: "addons", name: "veagleAddons", icon: "🧱", title: "veagleAddons — Επεκτάσεις browser",
-    sub: "Chrome, Edge, Brave, Firefox του δικού σου λογαριασμού (BrowserAddonsView)",
+    sub: "Chrome, Edge, Brave, Firefox του δικού σου λογαριασμού",
     endpoint: "/api/addons",
     empty: "Δεν βρέθηκαν επεκτάσεις.",
     columns: [
@@ -382,7 +382,7 @@ const TOOLS = [
   },
   {
     id: "bluescreen", name: "veagleBlueScreen", icon: "🟦", title: "veagleBlueScreen — Μπλε οθόνες",
-    sub: "Μπλε οθόνες και απότομα σβησίματα από το αρχείο συμβάντων (BlueScreenView)",
+    sub: "Μπλε οθόνες και απότομα σβησίματα από το αρχείο συμβάντων",
     inputs: [
       { k: "days", type: "number", label: "Ημέρες", def: 90, min: 1, max: 365, w: 80 }
     ],
@@ -394,7 +394,7 @@ const TOOLS = [
   },
   {
     id: "crashes", name: "veagleCrashes", icon: "💥", title: "veagleCrashes — Κρασαρίσματα προγραμμάτων",
-    sub: "Προγράμματα που έκλεισαν απότομα ή κόλλησαν (AppCrashView)",
+    sub: "Προγράμματα που έκλεισαν απότομα ή κόλλησαν",
     inputs: [
       { k: "days", type: "number", label: "Ημέρες", def: 30, min: 1, max: 365, w: 80 }
     ],
@@ -406,7 +406,7 @@ const TOOLS = [
   },
   {
     id: "ontimes", name: "veagleOnTimes", icon: "⏲️", title: "veagleOnTimes — Άνοιγμα και κλείσιμο",
-    sub: "Πότε άνοιξε, έκλεισε ή κοιμήθηκε ο υπολογιστής (TurnedOnTimesView)",
+    sub: "Πότε άνοιξε, έκλεισε ή κοιμήθηκε ο υπολογιστής",
     inputs: [
       { k: "days", type: "number", label: "Ημέρες", def: 30, min: 1, max: 365, w: 80 }
     ],
@@ -418,7 +418,7 @@ const TOOLS = [
   },
   {
     id: "updates", name: "veagleUpdates", icon: "🔄", title: "veagleUpdates — Ιστορικό Windows Update",
-    sub: "Τι εγκαταστάθηκε και τι απέτυχε (WinUpdatesView)",
+    sub: "Τι εγκαταστάθηκε και τι απέτυχε",
     inputs: [
       { k: "max", type: "number", label: "Max", def: 100, min: 1, max: 500, w: 80 }
     ],
@@ -431,7 +431,7 @@ const TOOLS = [
   },
   {
     id: "boot", name: "veagleBoot", icon: "🐢", title: "veagleBoot — Καθυστέρηση εκκίνησης",
-    sub: "Πόσο άργησε η εκκίνηση και ποιος την καθυστέρησε (BootPerformanceView)",
+    sub: "Πόσο άργησε η εκκίνηση και ποιος την καθυστέρησε",
     admin: 1,
     inputs: [
       { k: "days", type: "number", label: "Ημέρες", def: 90, min: 1, max: 365, w: 80 }
@@ -452,7 +452,7 @@ const TOOLS = [
   },
   {
     id: "duplicates", name: "veagleDuplicates", icon: "👯", title: "veagleDuplicates — Διπλά αρχεία",
-    sub: "Αρχεία με ακριβώς ίδιο περιεχόμενο. Μόνο εμφάνιση, χωρίς διαγραφή (SearchMyFiles)",
+    sub: "Αρχεία με ακριβώς ίδιο περιεχόμενο. Μόνο εμφάνιση, χωρίς διαγραφή",
     inputs: [
       { k: "path", type: "text", grow: 1, ph: "φάκελος (κενό = οι Λήψεις)" },
       { k: "min", type: "number", label: "από MB", def: 1, min: 0, w: 80 }
@@ -462,7 +462,7 @@ const TOOLS = [
   },
   {
     id: "recent", name: "veagleRecent", icon: "🆕", title: "veagleRecent — Τι άλλαξε πρόσφατα",
-    sub: "Νέα και αλλαγμένα αρχεία ενός φακέλου (SearchMyFiles)",
+    sub: "Νέα και αλλαγμένα αρχεία ενός φακέλου",
     inputs: [
       { k: "path", type: "text", grow: 1, ph: "φάκελος (κενό = ο δικός σου φάκελος)" },
       { k: "days", type: "number", label: "ημέρες", def: 7, min: 1, max: 365, w: 80 }
@@ -472,7 +472,7 @@ const TOOLS = [
   },
   {
     id: "drives", name: "veagleDrives", icon: "💽", title: "veagleDrives — Τόμοι",
-    sub: "Δίσκοι/τόμοι, χώρος και υγεία (DriveLetterView)", endpoint: "/api/drives",
+    sub: "Δίσκοι/τόμοι, χώρος και υγεία", endpoint: "/api/drives",
     columns: [
       { k: "Drive" }, { k: "Label" }, { k: "FS" }, { k: "Type" },
       { k: "Health", render: v => `<span class="${v === "Healthy" ? "pos" : "neg"}">${v}</span>` },
@@ -482,7 +482,7 @@ const TOOLS = [
   },
   {
     id: "diskhealth", name: "veagleDiskHealth", icon: "🩺", title: "veagleDiskHealth — Υγεία δίσκων",
-    sub: "Υγεία, θερμοκρασία και φθορά, όπου τις δίνουν τα Windows (DiskSmartView)",
+    sub: "Υγεία, θερμοκρασία και φθορά, όπου τις δίνουν τα Windows",
     endpoint: "/api/diskhealth",
     columns: [
       { k: "Name" }, { k: "Media" }, { k: "Bus" }, { k: "Size", num: 1, render: v => bytes(v) }, { k: "Health", render: v => `<span class="${v === "Healthy" ? "pos" : "neg"}">${esc(v)}</span>` }, { k: "Status" }, { k: "TempC", name: "°C", num: 1 }, { k: "WearPct", name: "Φθορά%", num: 1 }, { k: "PowerOnHours", name: "Ώρες λειτουργίας", num: 1 }, { k: "ReadErrors", name: "Σφάλματα ανάγνωσης", num: 1 }, { k: "Note" }
@@ -490,7 +490,7 @@ const TOOLS = [
   },
   {
     id: "folders", name: "veagleFolders", icon: "🗂️", title: "veagleFolders — Μέγεθος φακέλων",
-    sub: "Ποιοι φάκελοι πιάνουν τον χώρο (FoldersReport)",
+    sub: "Ποιοι φάκελοι πιάνουν τον χώρο",
     inputs: [
       { k: "path", type: "text", grow: 1, ph: "φάκελος, π.χ. C:\\Users (κενό = ο δικός σου φάκελος)" }
     ],
@@ -502,7 +502,7 @@ const TOOLS = [
   },
   {
     id: "hash", name: "veagleHash", icon: "#️⃣", title: "veagleHash — Αποτύπωμα αρχείου",
-    sub: "SHA256, SHA1, MD5 για έλεγχο ότι ένα αρχείο κατέβηκε σωστά (HashMyFiles)",
+    sub: "SHA256, SHA1, MD5 για έλεγχο ότι ένα αρχείο κατέβηκε σωστά",
     inputs: [
       { k: "path", type: "text", grow: 1, ph: "διαδρομή αρχείου ή φακέλου" },
       { k: "expect", type: "text", w: 220, ph: "αναμενόμενο (προαιρ.)" }
@@ -517,7 +517,7 @@ const TOOLS = [
   { group: "Καταγραφή πακέτων" },
   {
     id: "sniff", name: "VeagleSniff", icon: "🛰️", title: "VeagleSniff — Sniffer",
-    sub: "Καταγραφή IP πακέτων: συνομιλίες, στατιστικά, DNS, HTTP (SmartSniff/NetworkTrafficView). Χρειάζεται Administrator.",
+    sub: "Καταγραφή IP πακέτων: συνομιλίες, στατιστικά, DNS, HTTP. Χρειάζεται Administrator.",
     admin: 1, custom: renderSniffer
   }
 ];

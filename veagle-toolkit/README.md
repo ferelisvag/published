@@ -1,6 +1,6 @@
 # Veagle — τοπική σουίτα εργαλείων δικτύου
 
-Μια σουίτα εργαλείων δικτύου/συστήματος σε στυλ NirSoft, που τρέχει **τοπικά** ως web
+Μια σουίτα εργαλείων δικτύου/συστήματος, που τρέχει **τοπικά** ως web
 εφαρμογή. Backend σε **PowerShell 7**, frontend σε απλό HTML/JS. Χωρίς εγκατάσταση,
 χωρίς εξωτερικά εκτελέσιμα — άρα δεν το μπλοκάρει το antivirus.
 
@@ -36,59 +36,59 @@ Start-Process pwsh -Verb RunAs -ArgumentList '-File','Veagle/veagle.ps1'
 
 ## Εργαλεία (v1)
 
-| Veagle | Αντί για | Admin |
+| Veagle | Τι κάνει | Admin |
 |---|---|---|
-| **veaglePorts** | CurrPorts — θύρες TCP/UDP + διεργασία, kill / close | kill/close: ναι |
-| **veaglePing** | PingInfoView — πολλαπλό ping | — |
-| **veagleResolver** | FastResolver — ονόματα↔IP, MAC τοπικών | — |
-| **veagleDNS** | DNSDataView — A/AAAA/MX/NS/TXT/SOA… | — |
-| **veagleRoute** | NetRouteView — πίνακας δρομολόγησης | — |
-| **VeagleInfoNet** | AdapterWatch — κάρτες, IP, DNS, στατιστικά | — |
-| **veagleLatency** | NetworkLatencyView — latency ανά σύνδεση | — |
-| **veagleWifi** | WifiInfoView — Wi-Fi δίκτυα γύρω | — |
-| **veagleLAN** | Wireless Network Watcher — συσκευές /24 | — |
-| **veagleShares** | NetResView — κοινόχρηστοι πόροι | απομακρυσμένα: ναι |
-| **veagleWhois** | WhoisThisDomain / IPNetInfo — RDAP | — |
-| **veagleProcess** | CurrProcess — διεργασίες + path/cmdline/μνήμη, kill | kill: ναι |
-| **veagleServices** | ServiWin — υπηρεσίες Windows | — |
-| **veagleStartup** | WhatInStartup — αυτόματη εκκίνηση | — |
-| **veagleTasks** | TaskSchedulerView — προγραμματισμένες εργασίες | — |
-| **veagleDrivers** | DriverView — φορτωμένοι οδηγοί | — |
-| **veagleUSB** | USBDeview — παρούσες USB συσκευές | — |
-| **veagleInstalled** | UninstallView — εγκατεστημένα προγράμματα | — |
-| **veagleEvents** | FullEventLogView — Event Log (Security: admin) | Security: ναι |
-| **veagleDrives** | DriveLetterView — τόμοι, χώρος, υγεία | — |
-| **veagleSystem** | σύνοψη συστήματος & σουίτας | — |
-| **VeagleSniff** | SmartSniff / NetworkTrafficView — sniffer (συνομιλίες, στατιστικά, DNS, HTTP) | **ναι** |
-| **veagleWifiHistory** | WifiHistoryView — ιστορικό συνδέσεων Wi-Fi | — |
-| **veagleBattery** | BatteryInfoView — φθορά μπαταρίας | — |
-| **veagleMonitors** | MonitorInfoView — οθόνες | — |
-| **veagleSecurity** | SecuritySoftView / WinDefLogView — προστασία | ίσως |
-| **veagleAddons** | BrowserAddonsView — επεκτάσεις browser | — |
-| **veagleBlueScreen** | BlueScreenView — μπλε οθόνες | — |
-| **veagleCrashes** | AppCrashView — κρασαρίσματα | — |
-| **veagleOnTimes** | TurnedOnTimesView — άνοιγμα/κλείσιμο | — |
-| **veagleUpdates** | WinUpdatesView — ιστορικό ενημερώσεων | — |
-| **veagleBoot** | BootPerformanceView — καθυστέρηση εκκίνησης | **ναι** |
-| **veagleDiskHealth** | DiskSmartView — υγεία δίσκων | θερμοκρασία/φθορά: ναι |
-| **veagleFolders** | FoldersReport — μέγεθος φακέλων | — |
-| **veagleHash** | HashMyFiles — SHA256/SHA1/MD5 | — |
-| **veagleNetDoctor** | διάγνωση σύνδεσης: κάρτα, router, ίντερνετ, DNS | — |
-| **veagleTrace** | tracert — διαδρομή και καθυστέρηση | — |
-| **veagleHosts** | HostsFileView — αρχείο hosts και proxy | — |
-| **veagleServiceCheck** | υπηρεσίες με πλήρη δικαιώματα από φάκελο χρήστη, διαδρομές χωρίς εισαγωγικά | — |
-| **veagleListening** | θύρες που ακούν εκτός localhost, με εξήγηση | — |
-| **veagleVPN** | VPN εγκατεστημένα και αν είναι συνδεδεμένα | — |
-| **veaglePortCheck** | έλεγχος θυρών σε συσκευή του τοπικού δικτύου | — |
-| **veagleDeviceProblems** | συσκευές με σφάλμα και εξήγηση | — |
-| **veagleRAM** | MemoryView — μνήμη και υποδοχές | — |
-| **veaglePrinters** | εκτυπωτές και εργασίες σε αναμονή | — |
-| **veagleAccounts** | UserProfilesView — λογαριασμοί, διαχειριστές | — |
-| **veagleLicense** | κατάσταση ενεργοποίησης (χωρίς κλειδιά) | — |
-| **veagleRestore** | σημεία επαναφοράς | **ναι** |
-| **veagleBigFiles** | τα 100 μεγαλύτερα αρχεία | — |
-| **veagleDuplicates** | SearchMyFiles — διπλά αρχεία (μόνο εμφάνιση) | — |
-| **veagleRecent** | SearchMyFiles — νέα/αλλαγμένα αρχεία | — |
+| **veaglePorts** | Ανοιχτές θύρες TCP/UDP και ποιο πρόγραμμα τις άνοιξε. Μπορείς να τερματίσεις τη διεργασία ή να κλείσεις τη σύνδεση. | kill/close: ναι |
+| **veaglePing** | Ping σε πολλούς υπολογιστές ταυτόχρονα: ποιοι απαντούν και πόσο γρήγορα. | — |
+| **veagleResolver** | Μαζική μετατροπή ονομάτων σε IP και αντίστροφα, με διεύθυνση MAC για τις τοπικές IP. | — |
+| **veagleDNS** | Εγγραφές DNS ενός domain: A, AAAA, MX, NS, TXT, SOA, CNAME και άλλες. | — |
+| **veagleRoute** | Ο πίνακας δρομολόγησης: από πού βγαίνει η κίνηση του υπολογιστή. | — |
+| **VeagleInfoNet** | Οι κάρτες δικτύου: IP, πύλες, DNS και στατιστικά. | — |
+| **veagleLatency** | Η καθυστέρηση για κάθε ενεργή σύνδεση. | — |
+| **veagleWifi** | Τα δίκτυα Wi-Fi γύρω σου: σήμα, κανάλι, ασφάλεια. | — |
+| **veagleLAN** | Σάρωση του τοπικού σου δικτύου: συσκευές με MAC και όνομα. | — |
+| **veagleShares** | Κοινόχρηστοι φάκελοι και εκτυπωτές, μαζί με τους κρυφούς. | απομακρυσμένα: ναι |
+| **veagleWhois** | Στοιχεία για ένα domain ή μια IP μέσω της υπηρεσίας RDAP (θέλει internet). | — |
+| **veagleProcess** | Οι διεργασίες με τη θέση του αρχείου, τη γραμμή εντολών και τη μνήμη. Με δυνατότητα τερματισμού. | kill: ναι |
+| **veagleServices** | Οι υπηρεσίες των Windows: κατάσταση, τρόπος εκκίνησης, λογαριασμός. | — |
+| **veagleStartup** | Τα προγράμματα που ξεκινούν μόνα τους με τα Windows. | — |
+| **veagleTasks** | Οι προγραμματισμένες εργασίες των Windows. | — |
+| **veagleDrivers** | Οι οδηγοί συστήματος (drivers) και η κατάστασή τους. | — |
+| **veagleUSB** | Οι συσκευές USB που είναι συνδεδεμένες τώρα. | — |
+| **veagleInstalled** | Τα εγκατεστημένα προγράμματα. | — |
+| **veagleEvents** | Το αρχείο συμβάντων των Windows (System, Application, Security, Setup) με φίλτρα. | Security: ναι |
+| **veagleDrives** | Οι τόμοι: χώρος, υγεία και ποσοστό χρήσης. | — |
+| **veagleSystem** | Σύνοψη του υπολογιστή και της κατάστασης της σουίτας. | — |
+| **VeagleSniff** | Καταγραφή πακέτων IPv4: συνομιλίες, στατιστικά κίνησης, DNS, HTTP. Θέλει Administrator. Το περιεχόμενο HTTP φαίνεται μόνο σε μη κρυπτογραφημένη κίνηση. | **ναι** |
+| **veagleWifiHistory** | Πότε συνδέθηκε, αποσυνδέθηκε ή απέτυχε να συνδεθεί το Wi-Fi. | — |
+| **veagleBattery** | Φόρτιση και φθορά της μπαταρίας του laptop. | — |
+| **veagleMonitors** | Μοντέλο, μέγεθος και έτος κατασκευής των οθονών. | — |
+| **veagleSecurity** | Antivirus, τείχος προστασίας και εντοπισμοί του Microsoft Defender. | ίσως |
+| **veagleAddons** | Τα πρόσθετα των browsers σου, αν είναι ανοιχτά και οι άδειές τους. Χωρίς ιστορικό, cookies ή κωδικούς. | — |
+| **veagleBlueScreen** | Μπλε οθόνες και απότομα σβησίματα, με τον κωδικό σφάλματος. | — |
+| **veagleCrashes** | Προγράμματα που έκλεισαν απότομα ή κόλλησαν. | — |
+| **veagleOnTimes** | Πότε άνοιξε, έκλεισε ή κοιμήθηκε ο υπολογιστής. | — |
+| **veagleUpdates** | Το ιστορικό του Windows Update, με όσες απέτυχαν. | — |
+| **veagleBoot** | Πόσο άργησε η εκκίνηση και ποιος την καθυστέρησε. Θέλει Administrator. | **ναι** |
+| **veagleDiskHealth** | Υγεία των δίσκων και, όπου δίνονται, θερμοκρασία και φθορά (με Administrator). | θερμοκρασία/φθορά: ναι |
+| **veagleFolders** | Ποιοι φάκελοι πιάνουν τον χώρο. | — |
+| **veagleHash** | SHA256, SHA1 και MD5 ενός αρχείου, για να ελέγξεις ότι κατέβηκε σωστά. | — |
+| **veagleNetDoctor** | «Δεν έχω ίντερνετ»: ελέγχει κάρτα, router, ίντερνετ και DNS και βγάζει συμπέρασμα με απλά λόγια. | — |
+| **veagleTrace** | Από ποιους σταθμούς περνά η κίνηση ως έναν server και πού καθυστερεί. | — |
+| **veagleHosts** | Το αρχείο hosts και οι ρυθμίσεις proxy, για να δεις ύποπτες αλλαγές. | — |
+| **veagleServiceCheck** | Υπηρεσίες με πλήρη δικαιώματα από φάκελο χρήστη και διαδρομές χωρίς εισαγωγικά. Μόνο προβολή. | — |
+| **veagleListening** | Ποιες θύρες περιμένουν συνδέσεις από άλλους υπολογιστές, με απλή εξήγηση. | — |
+| **veagleVPN** | Ποια VPN έχεις και αν είναι συνδεδεμένα τώρα. | — |
+| **veaglePortCheck** | Αν μια συσκευή του τοπικού σου δικτύου απαντά σε συγκεκριμένες θύρες. | — |
+| **veagleDeviceProblems** | Οι συσκευές με κίτρινο θαυμαστικό, με εξήγηση του κωδικού. | — |
+| **veagleRAM** | Πόση μνήμη έχεις, τι τύπου, πόσο γρήγορη και πόσες υποδοχές δηλώνονται. | — |
+| **veaglePrinters** | Εκτυπωτές, κατάσταση και εργασίες σε αναμονή. | — |
+| **veagleAccounts** | Οι λογαριασμοί του υπολογιστή και ποιοι είναι διαχειριστές. Χωρίς κωδικούς. | — |
+| **veagleLicense** | Αν τα Windows είναι ενεργοποιημένα. Δεν εμφανίζει κλειδιά. | — |
+| **veagleRestore** | Τα σημεία επαναφοράς του συστήματος. Μόνο προβολή, θέλει Administrator. | **ναι** |
+| **veagleBigFiles** | Τα 100 μεγαλύτερα αρχεία ενός φακέλου. | — |
+| **veagleDuplicates** | Αρχεία με ίδιο ακριβώς περιεχόμενο. Μόνο εμφάνιση, χωρίς διαγραφή. | — |
+| **veagleRecent** | Ποια αρχεία είναι νέα ή άλλαξαν πρόσφατα. | — |
 
 Η αρχική οθόνη ρωτά «Τι πρόβλημα έχεις;» και προτείνει εργαλεία με σειρά. Τα αποτελέσματα μαζεύονται σε
 «Αναφορά για τεχνικό» (ένα αρχείο HTML, μόνο στη μνήμη μέχρι να αποθηκευτεί).
@@ -125,3 +125,11 @@ Veagle/
   **veagleNetDoctor** (ping σε 1.1.1.1 / 8.8.8.8, σελίδα δοκιμής msftconnecttest.com).
 - Ο server εξυπηρετεί ένα αίτημα τη φορά· μια αργή σάρωση (veagleLAN) μπλοκάρει στιγμιαία
   τα υπόλοιπα. Για v1 είναι αποδεκτό (ένας χρήστης, localhost).
+
+## Έμπνευση και ευχαριστίες
+
+Από το 2001, ο **Nir Sofer** προσφέρει μέσα από τη [NirSoft](https://www.nirsoft.net) μια εξαιρετική συλλογή από μικρά, γρήγορα και δωρεάν εργαλεία για Windows. Είναι η δουλειά ενός ανθρώπου, που με συνέπεια όλα αυτά τα χρόνια έχει βοηθήσει τεχνικούς και απλούς χρήστες να βλέπουν καθαρά τι συμβαίνει στον υπολογιστή τους.
+
+Αυτή η φιλοσοφία, ένα απλό εργαλείο για κάθε συγκεκριμένη δουλειά, ήταν η έμπνευση για το Veagle Toolkit. Του αξίζει ένα μεγάλο **ευχαριστώ**. Δες τα εργαλεία του στην [επίσημη σελίδα](https://www.nirsoft.net) και [την ιστορία της NirSoft](https://www.nirsoft.net/about_nirsoft_freeware.html) (στα αγγλικά).
+
+Το Veagle Toolkit είναι ανεξάρτητο έργο, με δικό του κώδικα. Δεν συνδέεται με τη NirSoft, δεν έχει την έγκρισή της και δεν περιέχει δικά της προγράμματα. Τα ονόματα τρίτων ανήκουν στους κατόχους τους.

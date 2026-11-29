@@ -1,6 +1,6 @@
 #requires -Version 7.0
 <#
-    Veagle — local network & system toolkit (NirSoft-style), served as a local web app.
+    Veagle — local network & system toolkit, served as a local web app.
     Backend: PowerShell 7 over a tiny TcpListener HTTP server bound to 127.0.0.1 only.
     No external executables, no install. Some tools need Administrator (marked in the UI).
 

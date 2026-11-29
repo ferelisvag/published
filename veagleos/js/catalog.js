@@ -64,7 +64,11 @@ window.VEAGLE = {
     { id: 'seismoi',folder: 'apps', name: 'Σεισμοί στην Ελλάδα',   desc: 'Χάρτης και χρονολόγιο σεισμών ≥5',      url: 'https://ferelisvag.github.io/published/seismoi/',          icon: 'pulse' },
     { id: 'egg',    folder: 'apps', name: 'Το Τέλειο Αυγό',        desc: 'Χρονόμετρο βρασμού αυγού',              url: 'https://ferelisvag.github.io/published/perfect-egg/',      icon: 'egg' },
     { id: 'notes',  folder: 'apps', name: 'Veagle Notes',          desc: 'Σημειώσεις σαν το OneNote',             url: 'https://ferelisvag.github.io/published/veagle-notes/',     icon: 'doc' },
-    { id: 'pccheck',folder: 'apps', name: 'VEAGLE PC Check',       desc: 'Έλεγχος υγείας για Windows',            url: 'https://ferelisvag.github.io/published/veagle-pc-check/',  icon: 'gauge', color: '#141414' },
+    { id: 'toolkit', folder: 'apps', name: 'Veagle Toolkit',        desc: '51 εργαλεία δικτύου και συστήματος για Windows', url: 'https://ferelisvag.github.io/published/veagle-toolkit/', icon: 'sliders', color: '#141414' },
+    { id: 'argos',  folder: 'apps', name: 'Veagle Argos',          desc: 'Όλες οι κάμερες του σπιτιού σε μία οθόνη (Windows)', url: 'https://ferelisvag.github.io/published/veagle-argos/', icon: 'play', color: '#141414' },
+    { id: 'handbk', folder: 'apps', name: 'Veagle Tech Handbook',  desc: 'Συντομεύσεις, εντολές cmd, καλώδια και θύρες, αναζητήσιμα', url: 'https://ferelis.gr/tips/', icon: 'doc', color: '#141414' },
+    { id: 'surv',    folder: 'apps', name: 'Veagle Survival Book',  desc: 'Εγχειρίδιο επιβίωσης 10 ημερών', url: 'https://ferelisvag.github.io/published/veaglesurvivalbook/', icon: 'box', color: '#141414' },
+    { id: 'pccheck',folder: 'apps', name: 'VEAGLE PC Check',       desc: 'Έλεγχος υγείας για Windows, αναφορά HTML',            url: 'https://ferelisvag.github.io/published/veagle-pc-check/',  icon: 'gauge', color: '#141414' },
     { id: 'gtl',    folder: 'apps', name: 'Google Timeline by Veagle', desc: 'Δες το δικό σου Timeline.json, τοπικά', url: 'https://ferelisvag.github.io/published/googletimelinebyveagle/', icon: 'pin' },
 
     /* Εργαλεία (ενσωματωμένα) */

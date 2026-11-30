@@ -19,4 +19,4 @@
 - [Veagle Toolkit](veagle-toolkit/) — 51 εργαλεία δικτύου & συστήματος για Windows, τοπικά στον browser του ίδιου του PC. Δωρεάν, χωρίς εγκατάσταση.
 - [Veagle Bookmarks](veagle-bookmarks/) — καθαριστής σελιδοδεικτών (Beta): διπλότυπα, φάκελοι, νεκρά links και νέο καθαρό αρχείο. Όλα στον browser σου, με οδηγίες για αρχάριους.
 
-`sitemap.xml` και τα SEO tags των σελίδων παράγονται από `tools/seo_tags.py`.
+`sitemap.xml` και τα SEO tags των σελίδων παράγονται από `tools/seo_tags.py`. Οι εικόνες προεπισκόπησης (`og-image.png`, 1200×627, για LinkedIn κ.λπ.) από `tools/og_images.py`.

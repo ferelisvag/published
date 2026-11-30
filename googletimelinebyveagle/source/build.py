@@ -13,7 +13,7 @@ head=re.sub(r'<meta name="theme-color"[^>]*>\n?','',head)
 SEO_TITLE='Google Timeline by Veagle · Google Maps Timeline viewer (Χρονολόγιο Χαρτών Google)'
 SEO_DESC='See where you have been: load your Google Maps Timeline.json and get a map, routes, countries and trips. Everything runs in your browser, nothing is uploaded. · Φόρτωσε το Timeline.json σου και δες σε χάρτη πού έχεις πάει: μέρη, διαδρομές, χώρες και ταξίδια. Τίποτα δεν ανεβαίνει πουθενά.'
 SEO_URL='https://ferelisvag.github.io/published/googletimelinebyveagle/'
-LD=json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"Google Timeline by Veagle","alternateName":["Πού έχω πάει","Χρονολόγιο Χαρτών Google"],"url":SEO_URL,"description":SEO_DESC,"applicationCategory":"TravelApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser (Chrome, Edge, Firefox, Safari 16.4+)","inLanguage":["el","en"],"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":SEO_URL+"icon-512.png","publisher":{"@type":"Person","name":"Vagelis Ferelis","url":"https://ferelis.gr/"}},ensure_ascii=False)
+LD=json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"Google Timeline by Veagle","alternateName":["Πού έχω πάει","Χρονολόγιο Χαρτών Google"],"url":SEO_URL,"description":SEO_DESC,"applicationCategory":"TravelApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser (Chrome, Edge, Firefox, Safari 16.4+)","inLanguage":["el","en"],"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":SEO_URL+"og-image.png","publisher":{"@type":"Person","name":"Vagelis Ferelis","url":"https://ferelis.gr/"}},ensure_ascii=False)
 def esc_attr(x):return x.replace('&','&amp;').replace('"','&quot;')
 SEO='\n'.join([
  '<title>%s</title>'%SEO_TITLE,
@@ -29,10 +29,11 @@ SEO='\n'.join([
  '<meta property="og:title" content="Google Timeline by Veagle">',
  '<meta property="og:description" content="%s">'%esc_attr(SEO_DESC),
  '<meta property="og:url" content="%s">'%SEO_URL,
- '<meta property="og:image" content="%sicon-512.png">'%SEO_URL,'<meta property="og:image:width" content="512">','<meta property="og:image:height" content="512">',
+ '<meta property="og:image" content="%sog-image.png">'%SEO_URL,'<meta property="og:image:type" content="image/png">',
+ '<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="627">','<meta property="og:image:alt" content="%s">'%esc_attr(SEO_TITLE),
  '<meta property="og:locale" content="el_GR">','<meta property="og:locale:alternate" content="en_GB">',
- '<meta name="twitter:card" content="summary">','<meta name="twitter:title" content="Google Timeline by Veagle">',
- '<meta name="twitter:description" content="%s">'%esc_attr(SEO_DESC),'<meta name="twitter:image" content="%sicon-512.png">'%SEO_URL,
+ '<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:title" content="Google Timeline by Veagle">',
+ '<meta name="twitter:description" content="%s">'%esc_attr(SEO_DESC),'<meta name="twitter:image" content="%sog-image.png">'%SEO_URL,
  '<link rel="icon" href="favicon.svg" type="image/svg+xml">','<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">',
  '<link rel="apple-touch-icon" href="apple-touch-icon.png">','<link rel="manifest" href="manifest.webmanifest">',
  '<script type="application/ld+json">%s</script>'%LD])

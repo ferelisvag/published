@@ -38,7 +38,7 @@ from urllib.parse import parse_qs, urlparse
 import psutil
 
 APP_NAME = "Veagle Eye"
-APP_VERSION = "2211 2205"
+APP_VERSION = "0512 2215"
 HOST = "127.0.0.1"          # ΜΟΝΟ αυτός ο υπολογιστής. Κανείς άλλος στο δίκτυο δεν το βλέπει.
 DEFAULT_PORT = 8765
 SAMPLE_SECONDS = 1.0         # κάθε πότε διαβάζονται τα στοιχεία
@@ -131,6 +131,17 @@ def run_cmd(args, timeout: float = 12.0) -> str:
         return (r.stdout or b"").decode("utf-8", errors="replace")
     except Exception:
         return ""
+
+
+def recent_events(minutes: int = 60, limit: int = 40):
+    """Windows: τα πρόσφατα σφάλματα/προειδοποιήσεις από τον Event Viewer (System, Application). ΜΟΝΟ ανάγνωση."""
+    minutes = max(1, min(int(minutes), 1440))
+    script = ("Get-WinEvent -FilterHashtable @{LogName='System','Application';Level=1,2,3;"
+              f"StartTime=(Get-Date).AddMinutes(-{minutes})}} -MaxEvents {int(limit)} -ErrorAction SilentlyContinue | "
+              "ForEach-Object { [pscustomobject]@{t=$_.TimeCreated.ToString('s');log=$_.LogName;lvl=$_.Level;"
+              "src=$_.ProviderName;id=$_.Id;msg=(($_.Message -split \"`n\")[0])} }")
+    res = ps_json(script, 25)
+    return res if res is not None else []
 
 
 def ps_json(script: str, timeout: float = 25.0):
@@ -829,6 +840,7 @@ class Handler(BaseHTTPRequestHandler):
     collector: Collector
     token: str
     port: int
+    stop_event: threading.Event = threading.Event()
 
     def log_message(self, fmt, *args):  # σιωπηλός server
         pass
@@ -859,6 +871,10 @@ class Handler(BaseHTTPRequestHandler):
                          "frame-ancestors 'self' https://ferelis.gr https://www.ferelis.gr https://ferelisvag.github.io")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
+        # Μόνο όταν το αίτημα έχει τον κωδικό μέσα στη διαδρομή, η σελίδα του Veagle OS μπορεί να διαβάσει την απάντηση.
+        if getattr(self, "_cors_ok", False) and self.headers.get("Origin"):
+            self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin"))
+            self.send_header("Vary", "Origin")
         self.end_headers()
         self.wfile.write(body)
 
@@ -876,6 +892,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(301, b"", "text/plain", {"Location": prefix + "/"})
         if by_path:
             path = path[len(prefix):]
+            self._cors_ok = True
         if not (by_path or self._token_ok(query)):
             return self._send(403, "Λείπει ο κωδικός. Άνοιξε τη σελίδα από το εικονίδιο του Veagle Eye.".encode())
 
@@ -898,6 +915,11 @@ class Handler(BaseHTTPRequestHandler):
             if ip not in self.collector.known_ips:          # μόνο διευθύνσεις που ήδη μιλούν με τον υπολογιστή σου
                 return self._send(400, b"{}", jt)
             return self._send(200, json.dumps(reverse_dns(ip)).encode("utf-8"), jt)
+        if path == "/api/events":
+            mins = int((query.get("min") or ["60"])[0] or 60)
+            return self._send(200, json.dumps(recent_events(mins), ensure_ascii=False).encode("utf-8"), jt)
+        if path == "/api/info":
+            return self._send(200, json.dumps({"name": APP_NAME, "version": APP_VERSION}).encode("utf-8"), jt)
         if path == "/api/ping":
             gw = (self.collector.extras.snapshot().get("gateway") or "")
             return self._send(200, json.dumps(ping_gateway(gw)).encode("utf-8"), jt)
@@ -916,6 +938,18 @@ class Handler(BaseHTTPRequestHandler):
         if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
             ctype += "; charset=utf-8"
         self._send(200, target.read_bytes(), ctype, cookie_hdr)
+
+    def do_POST(self):  # noqa: N802
+        """Μόνο ένα: /<κωδικός>/api/quit = κλείσιμο του Veagle Eye από το κουμπί του Veagle OS."""
+        if not self._host_ok():
+            return self._send(403, b"")
+        prefix = f"/{self.token}"
+        if self.path.split("?")[0] == prefix + "/api/quit":
+            self._cors_ok = True
+            self._send(200, b'{"ok":true}', "application/json")
+            self.stop_event.set()
+            return
+        self._send(404, b"404")
 
     def _stream(self) -> None:
         """Ζωντανή ροή δεδομένων (Server-Sent Events). Ο browser την ανανεώνει μόνος του."""
@@ -1055,7 +1089,7 @@ def main() -> int:
     if not args.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
 
-    stop = threading.Event()
+    stop = Handler.stop_event
     try:
         if args.no_tray or not run_tray(url, stop):
             while not stop.is_set():

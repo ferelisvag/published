@@ -2,7 +2,7 @@
 /* Veagle Eye: οι νέες οθόνες (Ασφάλεια, Ζωντανά, Το δίκτυό μου, Υλικό, Εργαλεία, Οδηγός).
    Διαβάζει ΜΟΝΟ από τον τοπικό πράκτορα (127.0.0.1). Ό,τι είναι προαιρετικό τρέχει μόνο όταν το πατήσεις εσύ. */
 (function () {
-  const VERSION = "2211 2205";
+  const VERSION = "0512 2215";
   const REPO = "https://github.com/ferelisvag/published/tree/main/veagle-eye";
   const SITE = "https://ferelis.gr";
   const PCCHECK = "https://ferelisvag.github.io/published/veagle-pc-check/";

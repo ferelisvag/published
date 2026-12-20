@@ -58,7 +58,7 @@ outline=json.load(open(H+'/outline.json'))
 cities=base64.b64encode(open(H+'/cities.json.gz','rb').read()).decode()
 EN_JSON=json.dumps(json.load(open(H+'/en.json')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 proc=open(H+'/proc.js').read().replace('</script>','<\\/script>')
-FOOT='<p class="app-foot">Google Timeline by Veagle · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · '+VER+'</p>'
+FOOT='<p class="app-foot">Google Timeline by Veagle · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">info@ferelis.gr</a> · '+VER+'</p>'
 css='''<style>
 #imp[hidden],#tools[hidden],#appwrap[hidden],#back[hidden],#imp [hidden]{display:none!important}
 #appwrap{padding-top:30px}

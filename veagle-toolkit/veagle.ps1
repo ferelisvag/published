@@ -10,12 +10,21 @@
 [CmdletBinding()]
 param(
     [int]$Port = 8642,
-    [switch]$NoBrowser
+    [switch]$NoBrowser,
+    $Listener,        # used only by the language button: the open port and the code carry over
+    [string]$Token
 )
 
 $ErrorActionPreference = 'Stop'
 $root   = $PSScriptRoot
 $webDir = Join-Path $root 'web'
+$otherLanguage = Join-Path $root 'en\veagle.ps1'
+
+# First start: English, unless Windows is set to Greek. The button on the page changes it.
+if (-not $Listener -and -not $NoBrowser -and $PSUICulture -notlike 'el*' -and $PSCulture -notlike 'el*' -and (Test-Path -LiteralPath $otherLanguage)) {
+    & $otherLanguage -Port $Port
+    return
+}
 
 # ---------------------------------------------------------------- native helpers
 try {
@@ -1525,17 +1534,17 @@ function Serve-Static ($path) {
 # other web pages open in the same browser cannot call the tools.
 $rand = [byte[]]::new(16)
 [System.Security.Cryptography.RandomNumberGenerator]::Fill($rand)
-$token = -join ($rand | ForEach-Object { $_.ToString('x2') })
+if (-not $Token) { $Token = -join ($rand | ForEach-Object { $_.ToString('x2') }) }
 # If the port is busy (for example Veagle is already open), try the next ones.
-$listener = $null
 foreach ($try in $Port..($Port + 9)) {
+    if ($Listener) { break }
     $candidate = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $try)
     try { $candidate.Start(); $listener = $candidate; $Port = $try; break } catch {}
 }
 if (-not $listener) { Write-Error "Could not open a local port near $Port."; exit 1 }
 $allowedHosts   = @("127.0.0.1:$Port", "localhost:$Port")
 $allowedOrigins = @($allowedHosts | ForEach-Object { "http://$_" })
-$postOnly = '^/api/(ports/(kill|close)|sniff/(start|stop|clear))$'
+$postOnly = '^/api/(ports/(kill|close)|sniff/(start|stop|clear)|language)$'
 
 # Returns $null when the request is allowed, otherwise the reason it is refused.
 function Test-Request ($r, $path) {
@@ -1629,6 +1638,7 @@ Write-Host "  To stop, close this window." -ForegroundColor DarkGray
 Write-Host ""
 
 if (-not $NoBrowser) { try { Start-Process $url } catch {} }
+$switchLanguage = $false
 
 while ($true) {
     $client = $listener.AcceptTcpClient()
@@ -1649,6 +1659,9 @@ while ($true) {
 
         if ($path -match $postOnly -and $r.Method -cne 'POST') {
             Write-Response $stream 405 'Method Not Allowed' 'text/plain' ([System.Text.Encoding]::UTF8.GetBytes('405'))
+        } elseif ($path -ceq '/api/language') {
+            $switchLanguage = Test-Path -LiteralPath $otherLanguage
+            Write-Response $stream 200 'OK' 'application/json; charset=utf-8' ([System.Text.Encoding]::UTF8.GetBytes('{"ok":true}'))
         } elseif ($path.StartsWith('/api/')) {
             $body = $null
             if ($r.Body) { try { $body = $r.Body | ConvertFrom-Json } catch { $body = $null } }
@@ -1666,4 +1679,5 @@ while ($true) {
     } finally {
         try { $client.Close() } catch {}
     }
+    if ($switchLanguage) { & $otherLanguage -Port $Port -NoBrowser -Listener $listener -Token $token; return }
 }

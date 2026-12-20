@@ -123,7 +123,10 @@ const I18N = {
   }
 };
 let LANG = "el";
+try { const q = new URLSearchParams(location.search), l = q.get("lang"); if (l === "en" || l === "el") { localStorage.setItem("veagleeye.lang", l); q.delete("lang"); history.replaceState(null, "", "?" + q + location.hash); } } catch (_) {}
 try { const s = localStorage.getItem("veagleeye.lang"); if (s === "en" || s === "el") LANG = s; else if ((navigator.language || "").toLowerCase().indexOf("el") !== 0) LANG = "en"; } catch (_) { if ((navigator.language || "").toLowerCase().indexOf("el") !== 0) LANG = "en"; }
+const PORTS_EN = {"FTP (αρχεία)": "FTP (files)", "SSH (απομακρυσμένη σύνδεση)": "SSH (remote access)", "Email (αποστολή)": "Email (sending)", "DNS (μετατροπή ονομάτων)": "DNS (name lookup)", "Ιστοσελίδα (HTTP)": "Web page (HTTP)", "Email (λήψη)": "Email (receiving)", "Ώρα (NTP)": "Time (NTP)", "Windows κοινή χρήση": "Windows sharing", "LDAP (κατάλογος)": "LDAP (directory)", "Ασφαλής ιστοσελίδα (HTTPS)": "Secure web page (HTTPS)", "Windows κοινή χρήση αρχείων": "Windows file sharing", "Email (ασφαλής)": "Email (secure)", "Email (IMAP ασφαλές)": "Email (secure IMAP)", "Email (POP3 ασφαλές)": "Email (secure POP3)", "Βάση δεδομένων SQL Server": "SQL Server database", "Βάση δεδομένων MySQL": "MySQL database", "Απομακρυσμένη επιφάνεια εργασίας": "Remote desktop", "Μηνύματα (XMPP)": "Messages (XMPP)", "mDNS (εύρεση συσκευών)": "mDNS (finding devices)", "Βάση δεδομένων PostgreSQL": "PostgreSQL database", "VNC (απομακρυσμένη οθόνη)": "VNC (remote screen)", "Ιστοσελίδα (εναλλακτική)": "Web page (alternative)", "Ασφαλής ιστοσελίδα (εναλλακτική)": "Secure web page (alternative)", "Παιχνίδια (Steam)": "Games (Steam)"};
+const portWords = (v) => (LANG === "en" && PORTS_EN[v]) || v;
 function t(key, vars) {
   let s = (I18N[LANG] && I18N[LANG][key]) || I18N.el[key] || key;
   if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);

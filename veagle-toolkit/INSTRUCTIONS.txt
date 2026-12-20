@@ -1,0 +1,35 @@
+﻿VEAGLE TOOLKIT · ferelis.gr
+
+HOW TO OPEN IT
+1. Right click the ZIP and choose "Extract All". Open the new folder, Veagle.
+2. Double click VEAGLE.bat
+   If Windows shows a blue window: "More info" and "Run anyway".
+3. If PowerShell 7 is missing, the black window asks you. Press Y to install it.
+4. Your browser opens. On the start screen press the problem you have (e.g. no internet)
+   or pick a tool on the left. Then press "Run".
+
+LANGUAGE
+The first time it follows Windows. Change it with the "English" or "Ελληνικά" button at the top left.
+
+HOW TO SEND RESULTS TO A TECHNICIAN
+1. After a tool has run, add its result to the report.
+2. Open the report on the left and save it.
+3. Send the file yourself from your Downloads folder. Nothing is sent automatically.
+
+HOW TO CLOSE IT
+Close the black window.
+
+ADMINISTRATOR
+Tools marked "admin" need a double click on VEAGLE-Admin.bat (and "Yes" when Windows asks).
+If you run it from an ordinary folder (e.g. Downloads), it warns you and asks whether to continue.
+
+SAFER INSTALLATION (OPTIONAL)
+Double click VEAGLE-Install.bat. It explains what it will do and asks you.
+It copies the program to "Program Files\VeagleToolkit", where only an administrator can change files.
+That way no ordinary program can tamper with what runs with full rights.
+To update: run VEAGLE-Install.bat of the new version and press E.
+To remove it: run it again and press A.
+
+BEFORE YOU SEND A FILE
+You get a warning before every save, with an optional anonymous export.
+It does not hide everything: open the file and look at it before you send it.

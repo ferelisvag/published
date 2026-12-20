@@ -406,3 +406,15 @@ body.simple .ring{width:9rem;height:9rem}
 .hm-tile{padding:.7rem;border-radius:10px;background:rgba(128,128,128,.12)}
 .hm-tile small{display:block;opacity:.7}.hm-tile b{font-size:1.4rem}.hm-tile.hot b{color:#f0b429}
 .hm-adv{text-align:center}
+
+/* ---------- Ο αετός στο κέντρο του HUD ---------- */
+#hudfx{opacity:1}#hudfx .r,#hudfx .core{opacity:.5}
+/* Στη Σύνοψη οι κάρτες είναι πάνω: το μάτι κατεβαίνει για να φαίνεται. Αλλού μένει αχνό, πίσω από τους πίνακες. */
+body:has(#v-home:not(.hide)) #hudfx{top:64%;width:min(68vmin,680px);height:min(68vmin,680px)}
+body:not(:has(#v-home:not(.hide))) #hudfx .eagle{opacity:.3}
+#hudfx .hd{fill:#d6f6ff;opacity:.82;filter:drop-shadow(0 0 5px rgba(25,227,255,.6))}
+#hudfx .ey{fill:#ff1e38;stroke:#ff1e38;stroke-width:1.6;filter:drop-shadow(0 0 3px #ff1e38)}
+#hudfx .eyeglow{animation:eyeglow 3.2s ease-in-out infinite}
+.dock button::after{display:none}  /* τη θέση του παίρνει το tips.js, με πλήρη εξήγηση */
+@keyframes eyeglow{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#hudfx .eyeglow{animation:none}}

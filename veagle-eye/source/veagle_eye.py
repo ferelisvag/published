@@ -38,7 +38,7 @@ from urllib.parse import parse_qs, urlparse
 import psutil
 
 APP_NAME = "Veagle Eye"
-APP_VERSION = "0512 2215"
+APP_VERSION = "2012 1350"
 HOST = "127.0.0.1"          # ΜΟΝΟ αυτός ο υπολογιστής. Κανείς άλλος στο δίκτυο δεν το βλέπει.
 DEFAULT_PORT = 8765
 SAMPLE_SECONDS = 1.0         # κάθε πότε διαβάζονται τα στοιχεία
@@ -882,7 +882,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         query = parse_qs(url.query)
         if not self._host_ok():
-            return self._send(403, "Μη επιτρεπτή διεύθυνση.".encode())
+            return self._send(403, "Μη επιτρεπτή διεύθυνση. / Address not allowed.".encode())
         # Είσοδος και με τον κωδικό μέσα στη διαδρομή (/<κωδικός>/): χρειάζεται όταν η σελίδα
         # ανοίγει μέσα σε παράθυρο του Veagle OS (άλλο site, άρα τα cookies δεν περνούν).
         path = url.path
@@ -894,7 +894,7 @@ class Handler(BaseHTTPRequestHandler):
             path = path[len(prefix):]
             self._cors_ok = True
         if not (by_path or self._token_ok(query)):
-            return self._send(403, "Λείπει ο κωδικός. Άνοιξε τη σελίδα από το εικονίδιο του Veagle Eye.".encode())
+            return self._send(403, "Λείπει ο κωδικός. Άνοιξε τη σελίδα από το εικονίδιο του Veagle Eye. / The code is missing. Open the page from the Veagle Eye icon.".encode())
 
         cookie_hdr = {"Set-Cookie": f"veagleeye={self.token}; Path=/; HttpOnly; SameSite=Strict"}
 

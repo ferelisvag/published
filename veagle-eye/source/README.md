@@ -9,6 +9,8 @@
 2. Άνοιξε το PowerShell μέσα στον φάκελο και γράψε: `py -m pip install -r requirements.txt`
 3. Διπλό κλικ στο `START-VEAGLE-EYE.bat`. Ο browser ανοίγει μόνος του.
 
+Ανοίγει με το θέμα HUD (αλλάζει πάνω δεξιά). Άφησε το ποντίκι σε ένα κουμπί για να δεις τι κάνει. Η γλώσσα αλλάζει με κουμπί, ελληνικά ή αγγλικά.
+
 Συντομεύσεις: **F** πλήρης οθόνη · **Space** παύση · **1–6** όψεις · **L** γλώσσα.
 
 ## Ιδιωτικότητα
@@ -28,7 +30,7 @@
 ## English
 Live monitoring of your PC in the browser, as a single-screen dashboard made for a second monitor: CPU, memory, disks, network, programs and who talks to the internet, in plain language, plus alternative views (World map, Cyber, Orbit, Wall, Mind Map).
 
-**Install (Windows):** install Python from python.org, run `py -m pip install -r requirements.txt`, then double-click `START-VEAGLE-EYE.bat`. Shortcuts: **F** fullscreen, **Space** pause, **1–6** views, **L** language.
+**Install (Windows):** install Python from python.org, run `py -m pip install -r requirements.txt`, then double-click `START-VEAGLE-EYE.bat`. It opens with the HUD theme (change it at the top right), hover over a button to see what it does, and switch between English and Greek with a button. Shortcuts: **F** fullscreen, **Space** pause, **1–6** views, **L** language.
 
 > **Everything runs locally on your computer. Nothing ever leaves your computer.**
 

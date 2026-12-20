@@ -2,7 +2,7 @@
 /* Veagle Eye: οι νέες οθόνες (Ασφάλεια, Ζωντανά, Το δίκτυό μου, Υλικό, Εργαλεία, Οδηγός).
    Διαβάζει ΜΟΝΟ από τον τοπικό πράκτορα (127.0.0.1). Ό,τι είναι προαιρετικό τρέχει μόνο όταν το πατήσεις εσύ. */
 (function () {
-  const VERSION = "0512 2215";
+  const VERSION = "2012 1350";
   const REPO = "https://github.com/ferelisvag/published/tree/main/veagle-eye";
   const SITE = "https://ferelis.gr";
   const PCCHECK = "https://ferelisvag.github.io/published/veagle-pc-check/";
@@ -35,7 +35,7 @@
     5900: ["VNC απομακρυσμένη οθόνη", "VNC remote screen"], 8080: ["Εναλλακτικές ιστοσελίδες / proxy", "Alternative web / proxy"], 27015: ["Steam και παιχνίδια", "Steam and games"], 6881: ["Torrent", "Torrent"]
   };
   const COMMON_OK = new Set([53, 80, 123, 143, 443, 465, 587, 853, 993, 995, 5228, 8443, 22, 110]);
-  const portText = (p, fallback) => (PORTDICT[p] ? PORTDICT[p][L()] : fallback || "");
+  const portText = (p, fallback) => (PORTDICT[p] ? PORTDICT[p][L()] : portWords(fallback || ""));
 
   /* ---------- βοηθητικά ---------- */
   const tag = (cls, txt) => "<span class=\"tag " + cls + "\">" + esc(txt) + "</span>";
@@ -469,7 +469,7 @@
       else if (tg.id === "b-pip") pipOpen();
       else if (tg.id === "b-beep") beep(660, 120);
       else if (tg.id === "b-csv") exportCSV(); else if (tg.id === "b-png") exportPNG(); else if (tg.id === "b-print") printReport();
-      else if (tg.id === "b-reset") { S.prefs = { big: false, simple: false, hide: [], adv: false }; savePrefs(); V().setTheme("classic", true); applyPrefs(); buildTools(); }
+      else if (tg.id === "b-reset") { S.prefs = { big: false, simple: false, hide: [], adv: false }; savePrefs(); V().setTheme("hud", true); applyPrefs(); buildTools(); }
     });
     document.addEventListener("change", (e) => {
       const el = e.target, id = el.id;

@@ -114,3 +114,4 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog h2{margin:0 0 8px;font-size:17px}
 dialog label.check{display:flex;gap:9px;align-items:center;cursor:pointer;margin-top:14px}
 .dlgbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#lang{margin-left:auto;padding:3px 9px;font-size:12px}

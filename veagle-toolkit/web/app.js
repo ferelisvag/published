@@ -1050,6 +1050,14 @@ async function renderSniffer(c) {
   obs.observe($("#content"), { childList: true });
 }
 
+/* ------------------------------------------------------- γλώσσα */
+$("#lang").onclick = async () => {
+  if (REPORT.size && !confirm("Η αναφορά που έχεις μαζέψει θα αδειάσει. Να αλλάξει η γλώσσα;")) return;
+  $("#lang").disabled = true;
+  try { await api("/api/language", { method: "POST" }); REPORT.clear(); location.reload(); }
+  catch (e) { $("#lang").disabled = false; alert(e.message); }
+};
+
 /* ------------------------------------------------------- boot */
 buildNav();
 welcome();

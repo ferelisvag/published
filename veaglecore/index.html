@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeagleCore · 70 everyday Windows tools in one program</title>
+<meta name="description" content="VeagleCore: one free Windows program with 70 everyday tools for photos, PDF, files, internet and computer checks. It runs on your PC and shows a preview before it changes anything. Δωρεάν, στα ελληνικά και στα αγγλικά.">
+<meta name="theme-color" content="#050708">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="../veagleos/fonts/fonts.css">
+<style>
+:root{--bg:#050708;--panel:#0a0d10;--line:#191d22;--line2:#262c34;--text:#e7ecf3;--dim:#8a95a6;--red:#ff1e38;--ok:#2ee6a6;--disp:'Space Grotesk',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body)}
+a{color:var(--red)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;gap:14px;padding:14px 0}
+header.top .brand{display:flex;align-items:center;gap:10px;font:700 14px var(--disp);letter-spacing:.18em}
+header.top .brand img{width:22px;height:23px}
+header.top .brand b{color:var(--red)}
+.sp{flex:1}
+.langbtn{font:600 12px var(--mono);background:none;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.langbtn:hover{border-color:var(--red)}
+.hero{padding:44px 0 30px;text-align:center}
+.hero h1{font:700 clamp(34px,7vw,64px)/1.05 var(--disp);letter-spacing:.04em;margin:0 0 14px}
+.hero h1 b{color:var(--red)}
+.hero p.lead{max-width:640px;margin:0 auto 26px;color:var(--dim);font-size:18px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px var(--disp);padding:14px 26px;border-radius:10px;margin:4px}
+.btn.ghost{background:none;border:1px solid var(--line2);color:var(--text)}
+.btn:hover{filter:brightness(1.12)}
+.meta{color:var(--dim);font:12px var(--mono);margin-top:12px}
+.shot{border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -40px var(--red)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font:700 24px var(--disp);letter-spacing:.04em;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font:600 16px var(--disp);margin:0 0 6px}.card p{margin:0;color:var(--dim);font-size:14.5px}
+.priv{border-color:#14573f;background:rgba(46,230,166,.06)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+code,.mono{font-family:var(--mono);font-size:.9em;background:#10151a;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font:12px var(--mono);text-align:center}
+footer a{color:var(--dim)}
+html[lang=en] .el,html[lang=el] .en{display:none!important}
+.card h3 em{float:right;font:600 15px var(--mono);color:var(--red)}
+.shot.on{box-shadow:0 30px 90px -30px var(--red)}.shot{margin:0}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:6px}
+.vs .card{padding:22px}.vs .card.me{border-color:var(--red);background:rgba(255,30,56,.07)}
+.vs h3{font-size:19px}.vs ul{margin:10px 0 0;padding-left:20px}.vs li{margin:7px 0}
+.big{font:700 clamp(22px,4vw,32px)/1.25 var(--disp);margin:0 0 10px}
+p.sub{color:var(--dim);max-width:720px;margin:0 0 18px}
+.hash{word-break:break-all}
+</style>
+<!-- SEO -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ferelisvag.github.io/published/veaglecore/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ferelis.gr">
+<meta property="og:title" content="VeagleCore · 70 everyday Windows tools in one program">
+<meta property="og:description" content="VeagleCore: one free Windows program with 70 everyday tools for photos, PDF, files, internet and computer checks. It runs on your PC and shows a preview before it changes anything. Δωρεάν, στα ελληνικά και στα αγγλικά.">
+<meta property="og:url" content="https://ferelisvag.github.io/published/veaglecore/">
+<meta property="og:image" content="https://ferelisvag.github.io/published/veaglecore/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="VeagleCore · 70 everyday Windows tools in one program">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VeagleCore · 70 everyday Windows tools in one program">
+<meta name="twitter:description" content="VeagleCore: one free Windows program with 70 everyday tools for photos, PDF, files, internet and computer checks. It runs on your PC and shows a preview before it changes anything. Δωρεάν, στα ελληνικά και στα αγγλικά.">
+<meta name="twitter:image" content="https://ferelisvag.github.io/published/veaglecore/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VeagleCore · 70 everyday Windows tools in one program", "url": "https://ferelisvag.github.io/published/veaglecore/", "description": "VeagleCore: one free Windows program with 70 everyday tools for photos, PDF, files, internet and computer checks. It runs on your PC and shows a preview before it changes anything. Δωρεάν, στα ελληνικά και στα αγγλικά.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": ["en", "el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veaglecore/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><img src="source/web/eagle-white.png" alt=""><span>VEAGLE<b>CORE</b></span></div>
+  <div class="sp"></div>
+  <a href="https://ferelis.gr/ferelisapps.html" class="en">All my apps</a><a href="https://ferelis.gr/el/ferelisapps.html" class="el">Όλες οι εφαρμογές μου</a>
+  <button class="langbtn" id="lang" type="button" aria-label="Switch language">EL</button>
+</header>
+
+<div class="hero">
+  <h1>VEAGLE<b>CORE</b></h1>
+  <p class="lead en">70 everyday tools for Windows, in one free program. Type what you want to do and it takes you there step by step.</p><p class="lead el">70 καθημερινά εργαλεία για Windows, σε ένα δωρεάν πρόγραμμα. Γράφεις τι θέλεις να κάνεις και σε πάει βήμα-βήμα.</p>
+  <a class="btn" href="download/VeagleCore.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
+  <a class="btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a>
+  <div class="meta"><span class="en">Windows 10 / 11 (64-bit) · 44 MB · free · no install · no account</span><span class="el">Windows 10 / 11 (64-bit) · 44 MB · δωρεάν · χωρίς εγκατάσταση · χωρίς λογαριασμό</span></div>
+</div>
+
+<figure class="shot on"><img class="en" src="shots/home-en.webp" alt="VeagleCore home page: search box and eight categories around the eagle" width="1440" height="900"><img class="el" src="shots/home-el.webp" alt="Η αρχική του VeagleCore: αναζήτηση και οκτώ κατηγορίες γύρω από τον αετό" width="1440" height="900"></figure>
+
+<section>
+  <h2><span class="en">How it differs from my other apps</span><span class="el">Σε τι διαφέρει από τις άλλες εφαρμογές μου</span></h2>
+  <div class="vs">
+    <div class="card"><h3><span class="en">The others</span><span class="el">Οι άλλες</span></h3>
+      <ul class="en"><li>Each one does a single job.</li><li>You need to know which one to open.</li><li>Most are web pages.</li></ul>
+      <ul class="el"><li>Η καθεμία κάνει μία δουλειά.</li><li>Πρέπει να ξέρεις ποια να ανοίξεις.</li><li>Οι περισσότερες είναι ιστοσελίδες.</li></ul></div>
+    <div class="card me"><h3>VeagleCore</h3>
+      <ul class="en"><li>One program for photos, PDF, files, internet and computer checks.</li><li>You type the problem, for example “disk is full”, and it finds the tool.</li><li>It works on the files of your own computer. <a href="../veagle-eye/">Eye</a>, <a href="../veagle-toolkit/">Toolkit</a> and <a href="../veagle-pc-check/">PC Check</a> are built in.</li></ul>
+      <ul class="el"><li>Ένα πρόγραμμα για φωτογραφίες, PDF, αρχεία, internet και έλεγχο του υπολογιστή.</li><li>Γράφεις το πρόβλημα, π.χ. «γέμισε ο δίσκος», και βρίσκει το εργαλείο.</li><li>Δουλεύει με τα αρχεία του δικού σου υπολογιστή. Έχει μέσα του το <a href="../veagle-eye/">Eye</a>, το <a href="../veagle-toolkit/">Toolkit</a> και το <a href="../veagle-pc-check/">PC Check</a>.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">What is inside</span><span class="el">Τι έχει μέσα</span></h2>
+  <div class="grid">
+    <div class="card"><h3><em>11</em><span class="en">Photos</span><span class="el">Φωτογραφίες</span></h3><p><span class="en">iPhone and RAW photos to JPG, smaller copies, names by date, copies without the location, ID photos.</span><span class="el">Φωτογραφίες iPhone και RAW σε JPG, μικρότερα αντίγραφα, ονόματα με ημερομηνία, αντίγραφα χωρίς τοποθεσία, φωτογραφίες ταυτότητας.</span></p></div>
+    <div class="card"><h3><em>6</em><span class="en">PDF and documents</span><span class="el">PDF και έγγραφα</span></h3><p><span class="en">Merge, split, photos to PDF, search inside documents, documents without your name.</span><span class="el">Ένωση, χωρισμός, φωτογραφίες σε PDF, αναζήτηση μέσα σε έγγραφα, έγγραφα χωρίς το όνομά σου.</span></p></div>
+    <div class="card"><h3><em>10</em><span class="en">Files and folders</span><span class="el">Αρχεία και φάκελοι</span></h3><p><span class="en">What takes up space, duplicates, backup, tidy Downloads, rename many files at once.</span><span class="el">Τι πιάνει χώρο, διπλά αρχεία, αντίγραφο ασφαλείας, τακτοποίηση των Λήψεων, μαζική μετονομασία.</span></p></div>
+    <div class="card"><h3><em>11</em><span class="en">Computer check</span><span class="el">Έλεγχος υπολογιστή</span></h3><p><span class="en">Health check, temperatures, drive speed, fake USB sticks, newer versions, keyboard, camera and screen test.</span><span class="el">Έλεγχος υγείας, θερμοκρασίες, ταχύτητα δίσκου, ψεύτικα στικάκια, νεότερες εκδόσεις, δοκιμή πληκτρολογίου, κάμερας και οθόνης.</span></p></div>
+    <div class="card"><h3><em>10</em><span class="en">Internet and network</span><span class="el">Internet και δίκτυο</span></h3><p><span class="en">Speed, outages, phone to computer, Wi-Fi code for guests, where a suspicious link goes.</span><span class="el">Ταχύτητα, διακοπές, από το κινητό στον υπολογιστή, κωδικός Wi-Fi για επισκέπτες, πού πάει ένα ύποπτο link.</span></p></div>
+    <div class="card"><h3><em>10</em><span class="en">Text and calculations</span><span class="el">Κείμενα και υπολογισμοί</span></h3><p><span class="en">Passwords, Greeklish, units, electricity and trip cost, days between dates, reminders.</span><span class="el">Κωδικοί, Greeklish, μονάδες, κόστος ρεύματος και ταξιδιού, ημέρες ανάμεσα σε ημερομηνίες, υπενθυμίσεις.</span></p></div>
+    <div class="card"><h3><em>5</em><span class="en">Windows settings</span><span class="el">Ρυθμίσεις Windows</span></h3><p><span class="en">90 hard-to-find Windows pages in one list, shutdown timer, stay awake.</span><span class="el">90 δύσκολες να βρεις σελίδες των Windows σε μία λίστα, χρονόμετρο τερματισμού, «μην κοιμάσαι».</span></p></div>
+    <div class="card"><h3><em>7</em><span class="en">Veagle apps</span><span class="el">Εφαρμογές Veagle</span></h3><p><span class="en">Shortcuts to my web apps and Argos: notes, bookmarks, cameras, Google Timeline, budget, investments, handbook. They open on the internet.</span><span class="el">Συντομεύσεις για τις υπόλοιπες εφαρμογές μου: σημειώσεις, σελιδοδείκτες, κάμερες, Google Timeline, προϋπολογισμός, επένδυση, εγχειρίδιο. Ανοίγουν στο internet.</span></p></div>
+  </div>
+  <div class="shots">
+    <figure class="shot"><img class="en" src="shots/files-en.webp" alt="The files and folders category, with a label for what each tool does to your files" width="1440" height="900" loading="lazy"><img class="el" src="shots/files-el.webp" alt="Η κατηγορία αρχείων, με ετικέτα για το τι κάνει κάθε εργαλείο στα αρχεία σου" width="1440" height="900" loading="lazy"></figure>
+    <figure class="shot"><img class="en" src="shots/tool-en.webp" alt="The duplicate files tool with its instructions at the side" width="1440" height="900" loading="lazy"><img class="el" src="shots/tool-el.webp" alt="Το εργαλείο για διπλά αρχεία, με τις οδηγίες του στο πλάι" width="1440" height="900" loading="lazy"></figure>
+  </div>
+</section>
+
+<section>
+  <div class="card priv">
+    <h2><span class="en">You decide, and your files stay with you</span><span class="el">Εσύ αποφασίζεις, και τα αρχεία σου μένουν σε σένα</span></h2>
+    <ul class="en"><li>Tools that touch files show a preview first. Nothing changes until you press the red button.</li><li>It never replaces an existing file. Originals go to the Recycle Bin only if you choose it.</li><li>There is no account and no tracking, and your files are not uploaded.</li><li>Only the tools labelled “Asks the internet” go online, and only when you start them, such as the speed test. The shortcuts to my other apps open web pages.</li><li>Phone to computer receives files over your home network while you are on its page. It is not encrypted, so use it at home only.</li></ul>
+    <ul class="el"><li>Τα εργαλεία που αγγίζουν αρχεία δείχνουν πρώτα τι θα γίνει. Τίποτα δεν αλλάζει πριν πατήσεις το κόκκινο κουμπί.</li><li>Δεν αντικαθιστά ποτέ υπάρχον αρχείο. Τα αρχικά πάνε στον Κάδο μόνο αν το επιλέξεις.</li><li>Δεν έχει λογαριασμό ούτε παρακολούθηση, και τα αρχεία σου δεν ανεβαίνουν πουθενά.</li><li>Στο internet βγαίνουν μόνο όσα γράφουν «Ρωτά το internet», και μόνο όταν τα ξεκινήσεις, όπως η μέτρηση ταχύτητας. Οι συντομεύσεις για τις άλλες εφαρμογές μου ανοίγουν ιστοσελίδες.</li><li>Το «από το κινητό στον υπολογιστή» δέχεται αρχεία από το δίκτυο του σπιτιού σου όσο είσαι στη σελίδα του. Δεν είναι κρυπτογραφημένο, γι' αυτό μόνο στο σπίτι.</li></ul>
+  </div>
+</section>
+
+<section id="how">
+  <h2><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιείς</span></h2>
+  <ol class="steps en">
+    <li>Click <b>Download for Windows</b> and save <span class="mono">VeagleCore.exe</span>, for example in your Downloads folder.</li>
+    <li>Double-click it and wait up to 10 seconds. It opens in your browser, but it runs on your own computer.</li>
+    <li>Type what you want to do, or pick a category. The <b>Guide</b> page explains all 70 tools.</li>
+    <li>To close it, press <b>Exit</b> at the top right, or right-click the eagle next to the clock.</li>
+  </ol>
+  <ol class="steps el">
+    <li>Πάτα <b>Λήψη για Windows</b> και αποθήκευσε το <span class="mono">VeagleCore.exe</span>, π.χ. στις Λήψεις.</li>
+    <li>Κάνε διπλό κλικ και περίμενε μέχρι 10 δευτερόλεπτα. Ανοίγει στον browser σου, αλλά τρέχει στον δικό σου υπολογιστή.</li>
+    <li>Γράψε τι θέλεις να κάνεις ή διάλεξε κατηγορία. Η σελίδα <b>Οδηγός</b> εξηγεί και τα 70 εργαλεία.</li>
+    <li>Για να κλείσει, πάτα <b>Έξοδος</b> πάνω δεξιά ή δεξί κλικ στον αετό δίπλα στο ρολόι.</li>
+  </ol>
+  <details>
+    <summary><span class="en">Windows shows a blue “Windows protected your PC” warning</span><span class="el">Τα Windows δείχνουν μπλε προειδοποίηση «Τα Windows προστάτευσαν τον υπολογιστή σου»</span></summary>
+    <p class="en">Windows shows this because the program is not signed with a paid certificate. If you downloaded it from this page and want to go on, click <b>More info</b>, then <b>Run anyway</b>. The source code is below, so anyone can check what it does.</p><p class="el">Εμφανίζεται επειδή το πρόγραμμα δεν έχει υπογραφή με πληρωμένο πιστοποιητικό. Αν το κατέβασες από αυτή τη σελίδα και θέλεις να συνεχίσεις, πάτα <b>Περισσότερες πληροφορίες</b> και μετά <b>Εκτέλεση ούτως ή άλλως</b>. Ο κώδικας είναι πιο κάτω, ώστε ο καθένας να ελέγξει τι κάνει.</p>
+  </details>
+  <details>
+    <summary><span class="en">Check that the file is the right one (optional)</span><span class="el">Έλεγξε ότι το αρχείο είναι το σωστό (προαιρετικό)</span></summary>
+    <p class="en">Open PowerShell in the download folder and run <span class="mono">Get-FileHash VeagleCore.exe</span>. The result should be:<br><code class="hash">8D4928FFB085C21FBADCE138E23A674F97A2CBCB0C8EA9813D00DDA38F09364A</code></p><p class="el">Άνοιξε το PowerShell στον φάκελο της λήψης και γράψε <span class="mono">Get-FileHash VeagleCore.exe</span>. Πρέπει να δεις:<br><code class="hash">8D4928FFB085C21FBADCE138E23A674F97A2CBCB0C8EA9813D00DDA38F09364A</code></p>
+  </details>
+  <details>
+    <summary><span class="en">Does it need anything else?</span><span class="el">Χρειάζεται κάτι άλλο;</span></summary>
+    <p class="en">No, except for the Toolkit, which needs the free PowerShell 7 from Microsoft. If it is missing, VeagleCore shows you what to do.</p><p class="el">Όχι, εκτός από το Toolkit, που θέλει το δωρεάν PowerShell 7 της Microsoft. Αν λείπει, το VeagleCore σου δείχνει τι να κάνεις.</p>
+  </details>
+  <details>
+    <summary><span class="en">How do I remove it?</span><span class="el">Πώς το αφαιρώ;</span></summary>
+    <p class="en">Close it and delete <span class="mono">VeagleCore.exe</span>. If you turned on the taskbar helper, turn it off first from its page. Your history is in <span class="mono">%LOCALAPPDATA%\VeagleNexus</span> and you can delete that folder too.</p><p class="el">Κλείσ' το και σβήσε το <span class="mono">VeagleCore.exe</span>. Αν άνοιξες τον βοηθό στη γραμμή εργασιών, κλείσ' τον πρώτα από τη σελίδα του. Το ιστορικό σου είναι στο <span class="mono">%LOCALAPPDATA%\VeagleNexus</span> και μπορείς να σβήσεις και αυτόν τον φάκελο.</p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="en">Why I made it</span><span class="el">Γιατί το έφτιαξα</span></h2>
+  <p class="big en">I like solving everyday problems. And above all, making my life easier.</p><p class="big el">Μου αρέσει να λύνω καθημερινά προβλήματα. Και κυρίως, να κάνω τη ζωή μου πιο εύκολη.</p>
+  <p class="sub en">My apps came about one at a time, usually for something that was giving me trouble. Over time there were a lot of them, so VeagleCore puts the everyday ones in one place. Vagelis Ferelis</p><p class="sub el">Οι εφαρμογές μου βγήκαν μία μία, συνήθως για κάτι που με δυσκόλευε. Με τον καιρό έγιναν πολλές, γι' αυτό το VeagleCore μαζεύει τις καθημερινές σε ένα μέρος. Βαγγέλης Φέρελης</p>
+</section>
+
+<section>
+  <h2><span class="en">Source code and licences</span><span class="el">Κώδικας και άδειες</span></h2>
+  <p class="en">The source code is free under the MIT licence: <a href="https://github.com/ferelisvag/published/tree/main/veaglecore/source">browse the code</a>. The ready-made .exe also contains libraries under the GPL and LGPL, so the .exe as a whole is given under the GNU GPL version 3. <a href="source/web/licenses.txt">All licences and sources</a>. It comes as it is, without warranty: keep a copy of anything you do not want to lose.</p>
+  <p class="el">Ο κώδικας είναι ελεύθερος με άδεια MIT: <a href="https://github.com/ferelisvag/published/tree/main/veaglecore/source">δες τον κώδικα</a>. Το έτοιμο .exe περιέχει και βιβλιοθήκες με άδεια GPL και LGPL, γι' αυτό ολόκληρο το .exe δίνεται με την άδεια GNU GPL, έκδοση 3. <a href="source/web/licenses.txt">Όλες οι άδειες και οι πηγές</a>. Δίνεται όπως είναι, χωρίς εγγύηση: κράτα αντίγραφο από ό,τι δεν θέλεις να χάσεις.</p>
+</section>
+</div>
+<footer>VeagleCore · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="el">Βοήθεια</span><span class="en">Help</span>: info@ferelis.gr</a> · <span class="en">Version</span><span class="el">Έκδοση</span> 2012 1939</footer>
+<script>
+(function(){var k='veaglecore.page.lang',l=null;try{l=localStorage.getItem(k)}catch(e){}
+if(l!=='el'&&l!=='en')l=String(navigator.language||'en').toLowerCase().indexOf('el')===0?'el':'en';
+function set(v){document.documentElement.lang=v;var b=document.getElementById('lang');b.textContent=v==='en'?'EL':'EN';b.setAttribute('aria-label',v==='en'?'Αλλαγή σε ελληνικά':'Switch to English');
+document.title=v==='en'?'VeagleCore · 70 everyday Windows tools in one program':'VeagleCore · 70 καθημερινά εργαλεία για Windows σε ένα πρόγραμμα'}
+set(l);document.getElementById('lang').addEventListener('click',function(){l=l==='en'?'el':'en';try{localStorage.setItem(k,l)}catch(e){}set(l)});})();
+</script>
+</body>
+</html>

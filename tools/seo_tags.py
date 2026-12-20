@@ -7,6 +7,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://ferelisvag.github.io/published/'
 # slug: (applicationCategory, operatingSystem, og:locale, εναλλακτική γλώσσα, inLanguage)
 APPS={
+ 'veaglecore':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
  'brokeometer':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
  'misthos':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
  'perfect-egg':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),

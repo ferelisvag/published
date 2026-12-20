@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # φάκελος: (τίτλος, υπότιτλος, χρώμα)
 CARDS={
+ 'veaglecore':('VeagleCore','70 everyday Windows tools in one free program','#FF1E38'),
  'brokeometer':('BrokeOMeter','Βγαίνεις τον μήνα ή όχι; Μηνιαίος προϋπολογισμός','#FFC83A'),
  'googletimelinebyveagle':('Google Timeline by Veagle','Δες σε χάρτη πού έχεις πάει · Your Maps Timeline','#4FD8C4'),
  'misthos':('Υπολόγισε τον μισθό σου','Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα','#3FD6A0'),

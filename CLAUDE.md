@@ -10,4 +10,4 @@
 - Καμία παρακολούθηση ή εξωτερικά αιτήματα χωρίς λόγο· οι σελίδες λένε «χωρίς παρακολούθηση».
 
 ## Δομή
-Κάθε φάκελος είναι μία εφαρμογή (π.χ. `veagleontheroad`, `route-planner`, `brokeometer`, `veagle-pc-check`, `veagle-eye`, `veagle-argos`, `veagle-toolkit`, `veagle-notes`, `seismoi`, `misthos`). Οι εφαρμογές με λήψη έχουν `download/` (το αρχείο) και `source/` (ο κώδικας). Τα `README.md` ανά εφαρμογή περιγράφουν τη χρήση και το χτίσιμο.
+Κάθε φάκελος είναι μία εφαρμογή (π.χ. `veaglecore`, `veagleontheroad`, `route-planner`, `brokeometer`, `veagle-pc-check`, `veagle-eye`, `veagle-argos`, `veagle-toolkit`, `veagle-notes`, `seismoi`, `misthos`). Οι εφαρμογές με λήψη έχουν `download/` (το αρχείο) και `source/` (ο κώδικας). Τα `README.md` ανά εφαρμογή περιγράφουν τη χρήση και το χτίσιμο.

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EinaiMegalo · Στείλε μεγάλα αρχεία</title>
+<meta name="description" content="Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.">
+<meta name="theme-color" content="#050708">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../veagleos/fonts/fonts.css">
+<style>
+:root{--bg:#050708;--panel:#0a0d10;--line2:#262c34;--text:#e7ecf3;--soft:#b6c0ce;--dim:#8a95a6;--red:#ff1e38;
+--disp:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:18px/1.5 var(--body);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3px}
+h1:focus{outline:none}
+.top{padding:18px 6vw;display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:15px;color:var(--dim)}
+.top b{font:700 21px var(--disp);color:var(--text)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:30px 6vw 50px}
+main.over{box-shadow:inset 0 0 0 4px var(--red)}
+h1{font:600 clamp(38px,7vw,104px)/.98 var(--body);letter-spacing:-.035em;margin:0;max-width:17ch;text-wrap:balance}
+.s0 h1{font-size:clamp(46px,10.5vw,158px);line-height:.92;max-width:11ch}
+p{margin:0;max-width:54ch;font-size:20px;color:var(--soft)}
+p.small{font-size:16px;color:var(--dim)}
+.tape{height:84px;margin-left:-6vw;position:relative;width:var(--w);background:
+ repeating-linear-gradient(90deg,#050708 0 2px,transparent 2px 60px) 0 0/100% 40px no-repeat,
+ repeating-linear-gradient(90deg,#050708 0 1px,transparent 1px 12px) 0 0/100% 20px no-repeat,var(--text)}
+.grow .tape{animation:grow 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{width:15vw}}
+.tape i{position:absolute;inset:0 auto 0 0;width:var(--p,0%);max-width:var(--pm,100%);background:var(--red);mix-blend-mode:multiply}
+.tape::after{content:"";position:absolute;right:-7px;top:-8px;bottom:-8px;width:8px;background:var(--red);border-radius:2px}
+.tape b{position:absolute;right:16px;bottom:4px;color:#050708;font:700 24px/1.3 var(--mono);white-space:nowrap}
+.tape.off b{right:auto;left:6vw}
+.stats{font:500 17px var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.go{background:var(--red);color:#050708;border:0;border-radius:8px;padding:14px 24px;font-weight:700;font-size:18px;display:inline-block;cursor:pointer;text-decoration:none}
+.go:hover{background:#ff4a5f}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.quiet{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:12px 6px;cursor:pointer;font-size:17px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+.way div{display:flex;flex-wrap:wrap;gap:8px}
+.way button{background:none;border:2px solid var(--dim);border-radius:8px;padding:9px 15px;min-height:46px}
+.way button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.way small{display:block;margin-top:8px;font-size:16px;color:var(--soft)}
+.share{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
+.share svg{width:190px;height:190px;background:#fff;border-radius:6px;flex:none}
+.share>div{display:grid;gap:12px;min-width:min(100%,280px);flex:1;max-width:620px}
+.link{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;width:100%;font:15px var(--mono)}
+.oath{display:grid;gap:2px}
+.oath label{display:flex;gap:12px;padding:8px 0;cursor:pointer;align-items:flex-start}
+.oath input{width:24px;height:24px;accent-color:var(--red);flex:none;margin:2px 0 0}
+.files{max-width:620px;font-size:16px;color:var(--soft)}
+.files summary{cursor:pointer;padding:6px 0}
+.files ul{margin:6px 0 0;padding-left:20px;max-height:220px;overflow:auto;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line2);padding:18px 6vw 26px;font-size:15px;color:var(--dim)}
+footer details{max-width:70ch}footer summary{cursor:pointer;color:var(--soft);padding:6px 0}
+footer li{margin:6px 0}
+@media(max-width:560px){main{padding:20px 20px 40px;gap:24px}.top,footer{padding-inline:20px}.tape{margin-left:-20px;height:72px}.tape.off b{left:20px}main .go{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<!-- SEO -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ferelisvag.github.io/published/einaimegalo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ferelis.gr">
+<meta property="og:title" content="EinaiMegalo · Στείλε μεγάλα αρχεία">
+<meta property="og:description" content="Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.">
+<meta property="og:url" content="https://ferelisvag.github.io/published/einaimegalo/">
+<meta property="og:image" content="https://ferelisvag.github.io/published/einaimegalo/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="EinaiMegalo · Στείλε μεγάλα αρχεία">
+<meta property="og:locale" content="el_GR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EinaiMegalo · Στείλε μεγάλα αρχεία">
+<meta name="twitter:description" content="Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.">
+<meta name="twitter:image" content="https://ferelisvag.github.io/published/einaimegalo/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EinaiMegalo · Στείλε μεγάλα αρχεία", "url": "https://ferelisvag.github.io/published/einaimegalo/", "description": "Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/einaimegalo/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+</head>
+<body>
+<header class="top"><b>EinaiMegalo</b><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές μου</a></header>
+<main id="app"></main>
+<footer>
+<details><summary>Σοβαρά τώρα: τι γίνεται με τα αρχεία μου;</summary>
+<ul>
+<li>Πάνε κρυπτογραφημένα, κατευθείαν από τον browser σου στον browser του άλλου. Δεν αποθηκεύονται σε server.</li>
+<li>Για να βρεθούν οι δύο browsers, η σελίδα χρησιμοποιεί τον δημόσιο διακομιστή γνωριμίας του PeerJS. Βλέπει τις διευθύνσεις IP που συνδέονται, όχι τα αρχεία ούτε τα ονόματά τους.</li>
+<li>Με την επιλογή «Μακριά», ρωτιούνται και οι διακομιστές STUN της Cloudflare και της Google, για να βρεθεί η εξωτερική σου διεύθυνση. Ο άλλος μπορεί να δει την IP σου.</li>
+<li>Όποιος έχει το link μπορεί να πάρει το αρχείο όσο η σελίδα σου είναι ανοιχτή. Στείλ’ το μόνο σε όποιον πρέπει.</li>
+<li>Χωρίς λογαριασμό, διαφημίσεις ή παρακολούθηση. Άνοιγε αρχεία μόνο από ανθρώπους που εμπιστεύεσαι.</li>
+</ul></details>
+<div>Έκδοση 2512 1603 · Beta · info@ferelis.gr</div>
+</footer>
+<script>
+'use strict';
+/* ---------- Βοηθητικά ---------- */
+const $=s=>document.querySelector(s),app=$('#app');
+const MB=1e6,GB=1e9,sleep=t=>new Promise(r=>setTimeout(r,t));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=b=>{const[u,d]=b>=GB?['GB',GB]:b>=MB?['MB',MB]:b>=1e3?['KB',1e3]:['bytes',1];const n=b/d;return n.toLocaleString('el',{maximumFractionDigits:n<10?1:0})+' '+u};
+const dur=s=>!isFinite(s)?'':s<60?'λιγότερο από 1 λεπτό':s<90?'1 λεπτό':s<3600?Math.round(s/60)+' λεπτά':Math.floor(s/3600)+' ώ. '+Math.round(s%3600/60)+' λ.';
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const rid=()=>[...rnd(12)].map(x=>x.toString(16).padStart(2,'0')).join('');
+
+/* ---------- QR (byte mode, διόρθωση M, εκδόσεις 1-10) ---------- */
+function qr(text){
+ const data=new TextEncoder().encode(text),EC=[0,10,16,26,18,24,16,18,22,22,26],BL=[0,1,1,1,2,2,4,4,4,5,5];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>1){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>6)r-=36}return r>>3};
+ let v=1;for(;;v++){if(v>10)return null;if(data.length+(v>9?3:2)<=raw(v)-EC[v]*BL[v])break}
+ const cap=raw(v)-EC[v]*BL[v],n=v*4+17,bits=[],put=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push(x>>>i&1)};
+ put(4,4);put(data.length,v>9?16:8);data.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));
+ for(let p=0xEC;cw.length<cap;p^=0xEC^0x11)cw.push(p);
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>>7)*0x11D;z^=(y>>>i&1)*x}return z};
+ const deg=EC[v],gen=Array(deg).fill(0);gen[deg-1]=1;for(let i=0,r=1;i<deg;i++){for(let j=0;j<deg;j++){gen[j]=mul(gen[j],r);if(j+1<deg)gen[j]^=gen[j+1]}r=mul(r,2)}
+ const nb=BL[v],short=nb-raw(v)%nb,sl=Math.floor(raw(v)/nb),blocks=[];
+ for(let i=0,k=0;i<nb;i++){const d=cw.slice(k,k+sl-deg+(i<short?0:1));k+=d.length;const e=Array(deg).fill(0);for(const b of d){const f=b^e.shift();e.push(0);gen.forEach((c,j)=>e[j]^=mul(c,f))}blocks.push([d,e])}
+ const all=[];for(let i=0;i<=sl-deg;i++)blocks.forEach(([d])=>{if(i<d.length)all.push(d[i])});for(let i=0;i<deg;i++)blocks.forEach(([,e])=>all.push(e[i]));
+ const M=Array.from({length:n},()=>Array(n).fill(0)),F=Array.from({length:n},()=>Array(n).fill(0));
+ const set=(x,y,d)=>{if(x>=0&&y>=0&&x<n&&y<n){M[y][x]=d?1:0;F[y][x]=1}};
+ for(let i=0;i<n;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+ [[3,3],[n-4,3],[3,n-4]].forEach(([cx,cy])=>{for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!=2&&d!=4)}});
+ if(v>1){const k=Math.floor(v/7)+2,step=k==2?n-13:Math.ceil((v*4+4)/(k*2-2))*2,pos=[6];for(let p=n-7;pos.length<k;p-=step)pos.splice(1,0,p);
+  pos.forEach((a,i)=>pos.forEach((b,j)=>{if(i==0&&j==0||i==0&&j==k-1||i==k-1&&j==0)return;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(a+x,b+y,Math.max(Math.abs(x),Math.abs(y))!=1)}))}
+ const format=m=>{let r=m;for(let i=0;i<10;i++)r=r<<1^(r>>>9)*0x537;const b=(m<<10|r)^0x5412,g=i=>b>>>i&1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,1)};
+ format(0);
+ if(v>6){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>>11)*0x1F25;const b=v<<12|r;for(let i=0;i<18;i++){const a=n-11+i%3,c=Math.floor(i/3);set(a,c,b>>>i&1);set(c,a,b>>>i&1)}}
+ let i=0;for(let right=n-1;right>=1;right-=2){if(right==6)right=5;for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,y=(right+1&2)==0?n-1-vert:vert;if(!F[y][x]&&i<all.length*8){M[y][x]=all[i>>3]>>>7-(i&7)&1;i++}}}
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&(x+y)%2==0)M[y][x]^=1;
+ let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));
+ return `<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="Κωδικός QR με το link" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`;
+}
+
+/* ---------- Γνωριμία: κανονικό πρωτόκολλο PeerJS ---------- */
+const SIGNAL='wss://0.peerjs.com/peerjs';
+class Signal{
+ constructor(id,token,onmsg,onstate){Object.assign(this,{id,token,onmsg,onstate,dead:false,inn:Promise.resolve()});this.open()}
+ open(){if(this.dead)return;const ws=this.ws=new WebSocket(`${SIGNAL}?key=peerjs&id=${this.id}&token=${this.token}&version=1.5.5`);
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+   if(m.type=='OPEN'){this.ready=true;this.onstate('open')}
+   else if(m.type=='EXPIRE')this.onstate('away');
+   else if(['OFFER','ANSWER','CANDIDATE'].includes(m.type)&&m.payload)this.inn=this.inn.then(()=>this.onmsg(m.type,m.src,m.payload)).catch(x=>console.warn('signal',x))};
+  ws.onclose=()=>{clearInterval(this.hb);this.ready=false;if(!this.dead){this.onstate('lost');setTimeout(()=>this.open(),3000)}};
+  this.hb=setInterval(()=>ws.readyState==1&&ws.send('{"type":"HEARTBEAT"}'),5000)}
+ send(type,dst,c,o){if(this.ws.readyState==1)this.ws.send(JSON.stringify({type,dst,payload:{...o,type:'data',connectionId:c}}))}
+ close(){this.dead=true;clearInterval(this.hb);this.ws.close()}
+}
+function peer(near,to,c){
+ const pc=new RTCPeerConnection({iceServers:near?[]:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]});
+ pc.onicecandidate=e=>e.candidate&&S.sig&&S.sig.send('CANDIDATE',to,c,{candidate:e.candidate.toJSON()});
+ return pc}
+// Απόδειξη ότι ο άλλος έχει το κλειδί του link και ότι κανείς δεν μπήκε ανάμεσα:
+// υπογράφονται τα αποτυπώματα των δύο άκρων της κρυπτογραφημένης σύνδεσης
+async function proof(pc,key,role,mine){
+ const f=d=>(/a=fingerprint:(\S+ \S+)/.exec(d.sdp)||[])[1]?.toLowerCase(),a=f(pc.localDescription),b=f(pc.remoteDescription);if(!a||!b)throw Error('fingerprint');
+ const k=await crypto.subtle.importKey('raw',unb64(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return b64(new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode([role,mine?a:b,mine?b:a].join('|')))))}
+
+/* ---------- Κατάσταση ---------- */
+const S={};
+function fresh(){Object.assign(S,{role:'send',step:0,files:[],total:0,near:false,done:0,note:'',err:'',up:false,url:'',spd:[]})}
+fresh();
+const active=()=>S.step==3||(S.role=='recv'&&S.step==4&&S.blob&&!S.saved);
+let lock;async function awake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.step==3)awake()});
+addEventListener('beforeunload',e=>{if(active())e.preventDefault()});
+const jsonTo=(ch,o)=>{if(ch&&ch.readyState=='open')ch.send(JSON.stringify(o))};
+function hang(){S.gen=null;try{S.pc&&S.pc.close()}catch{}S.pc=S.ch=null;S.up=false}
+function stop(){hang();clearInterval(S.loop);S.conns?.forEach(p=>p.close());S.conns=null;clearTimeout(S.retry);if(S.sig)S.sig.close();S.sig=null;lock?.release?.().catch(()=>{});lock=null}
+function fail(msg){stop();S.err=msg;S.step=5;draw()}
+
+/* ---------- Αποστολέας ---------- */
+async function choose(list){ // [{p,f}]
+ list=list.filter(x=>!/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(x.p));
+ if(!list.length){S.note='Δεν βρήκα αρχεία εκεί μέσα. Άδειο το έβγαλες;';draw();return}
+ const near=S.near;stop();fresh();S.near=near;S.files=list;S.total=list.reduce((a,x)=>a+x.f.size,0);S.step=1;draw()}
+async function share(){
+ const man=S.files.map(x=>({p:x.p,s:x.f.size}));
+ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(S.files.map(x=>[x.p,x.f.size,x.f.lastModified])))));
+ const fp=b64(h);let k;try{k=JSON.parse(localStorage.getItem('einaimegalo'))}catch{}
+ // Ίδια αρχεία μετά από κλείσιμο της σελίδας: ίδιο link, ώστε να συνεχίσει ο άλλος
+ if(!k||k.fp!=fp||k.near!=S.near||Date.now()-k.t>864e5)k={id:rid(),token:rid(),key:b64(rnd(16)),fp,near:S.near};
+ k.t=Date.now();try{localStorage.setItem('einaimegalo',JSON.stringify(k))}catch{}
+ S.man=JSON.stringify({files:man,total:S.total,fp});
+ S.url=location.href.split('#')[0]+'#'+(S.near?'n':'w')+k.id+'.'+k.key;S.step=2;
+ S.key=k.key;S.conns=new Map;S.sig=new Signal(k.id,k.token,sendMsg,st=>{if(st=='open')S.note='';else if(st=='lost'&&!S.up)S.note='Δεν βρίσκω internet για τη γνωριμία. Ξαναδοκιμάζω.';paint()});
+ draw()}
+async function sendMsg(type,src,m){
+ const g=m.connectionId;
+ if(type=='CANDIDATE')return S.conns.get(g)?.addIceCandidate(m.candidate);
+ if(type!='OFFER'||S.step<2||S.step>3||S.conns.size>8)return;
+ const pc=peer(S.near,src,g);S.conns.set(g,pc);
+ const drop=()=>{S.conns?.delete(g);pc.close();if(S.gen==g){hang();paint()}};
+ setTimeout(()=>{if(S.gen!=g)drop()},30000);
+ pc.onconnectionstatechange=()=>{if(pc.connectionState=='failed')drop()};
+ pc.ondatachannel=e=>{const ch=e.channel;ch.binaryType='arraybuffer';ch.bufferedAmountLowThreshold=2e6;
+  ch.onclose=drop;
+  ch.onmessage=async e=>{let d;try{d=JSON.parse(e.data)}catch{return}
+   if(d.t=='hi'&&S.gen!=g){
+    if(d.mac!=await proof(pc,S.key,'recv',false))return drop();
+    if(S.ch?.readyState=='open'&&S.who!=d.who){jsonTo(ch,{t:'busy'});return setTimeout(drop,1000)}
+    const old=S.gen;S.gen=g;if(S.pc){S.conns.delete(old);S.pc.close()}
+    Object.assign(S,{pc,ch,who:d.who,up:true,note:''});jsonTo(ch,{t:'hi',mac:await proof(pc,S.key,'send',true)});
+    for(let i=0;i<S.man.length;i+=8000)jsonTo(ch,{t:'man',d:S.man.slice(i,i+8000),end:i+8000>=S.man.length});return paint()}
+   if(S.gen!=g)return;
+   if(d.t=='go'){S.acked=S.done=d.off;S.spd=[];if(S.step!=3){S.step=3;awake();loop();draw()}pump(ch,g,d.off)}
+   else if(d.t=='ack'){S.acked=S.done=d.off;S.wake?.()}
+   else if(d.t=='done'){S.done=S.total;localStorage.removeItem('einaimegalo');stop();S.step=4;draw()}
+   else if(d.t=='bye'){localStorage.removeItem('einaimegalo');fail(d.w=='disk'?'Δεν του χώρεσε. Πες του να κάνει χώρο.':'Ο άλλος το μετάνιωσε.')}}};
+ await pc.setRemoteDescription(m.sdp);await pc.setLocalDescription(await pc.createAnswer());S.sig?.send('ANSWER',src,g,{sdp:pc.localDescription.toJSON()});
+}
+async function pump(ch,g,off){
+ const max=Math.min(S.pc.sctp?.maxMessageSize||65536,262144),ok=()=>S.gen==g&&ch.readyState=='open';let base=0;
+ const pause=()=>new Promise(r=>{let t;const f=()=>{clearTimeout(t);r()};S.wake=f;ch.onbufferedamountlow=f;t=setTimeout(f,1000)});
+ try{for(const {f} of S.files){
+  if(off>=base+f.size){base+=f.size;continue}
+  while(off<base+f.size){
+   const a=off-base,buf=await f.slice(a,Math.min(f.size,a+4194304)).arrayBuffer();if(!buf.byteLength)throw Error('changed');
+   for(let i=0;i<buf.byteLength;i+=max){
+    while(ok()&&(ch.bufferedAmount>8e6||off+i-S.acked>64e6))await pause(); // περιμένει δίκτυο και δίσκο
+    if(!ok())return;ch.send(new Uint8Array(buf,i,Math.min(max,buf.byteLength-i)))}
+   off+=buf.byteLength}
+  base+=f.size}
+ }catch(x){if(!ok())return;console.warn(x);jsonTo(ch,{t:'bye',w:'src'});await sleep(500);fail('Δεν μπορώ να διαβάσω το αρχείο. Μήπως άλλαξε, μετακινήθηκε ή βγήκε ο δίσκος;')}
+}
+
+/* ---------- Παραλήπτης: πού γράφονται τα αρχεία ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?c>>>1^0xEDB88320:c>>>1;t[i]=c}return t})();
+const hasPick=()=>typeof showSaveFilePicker=='function'&&typeof showDirectoryPicker=='function';
+const hasOPFS=()=>!!navigator.storage?.getDirectory&&typeof FileSystemFileHandle!='undefined'&&'createWritable' in FileSystemFileHandle.prototype;
+// Τα ονόματα έρχονται από άλλον υπολογιστή: κρατάμε μόνο ασφαλή κομμάτια
+function cleanPaths(files){const seen=new Set;return files.map(({p,s})=>{
+ let a=String(p).split(/[\/\\]/).map(x=>x.replace(/[<>:"|?*\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'_').replace(/[. ]+$/,'').replace(/^(con|prn|aux|nul|com\d|lpt\d)(?=\.|$)/i,'_$1').slice(0,180)).filter(Boolean);
+ if(!a.length)a=['arxeio'];let q=a.join('/'),i=2;while(seen.has(q.toLowerCase())){const l=a[a.length-1],d=l.lastIndexOf('.');q=[...a.slice(0,-1),d>0?`${l.slice(0,d)} (${i})${l.slice(d)}`:`${l} (${i})`].join('/');i++}
+ seen.add(q.toLowerCase());return{p:q,s}})}
+async function folderSink(dir){const tops={};let w;
+ const exists=async n=>{for(const k of ['getFileHandle','getDirectoryHandle'])try{await dir[k](n);return true}catch(e){if(e.name=='TypeMismatchError')return true}return false};
+ const top=async n=>{if(tops[n])return tops[n];let q=n,i=2;const d=n.lastIndexOf('.');while(await exists(q)){q=d>0?`${n.slice(0,d)} (${i})${n.slice(d)}`:`${n} (${i})`;i++}return tops[n]=q};
+ return{async start(f){const a=f.p.split('/');a[0]=await top(a[0]);let h=dir;for(const x of a.slice(0,-1))h=await h.getDirectoryHandle(x,{create:true});
+   const n=a[a.length-1];let fh;try{fh=await h.getFileHandle(n,{create:true})}catch(e){if(!(e instanceof TypeError))throw e;fh=await h.getFileHandle(n+'.metonomastike',{create:true});S.renamed=(S.renamed||0)+1}
+   w=await fh.createWritable()},
+  write:u=>w.write(u),end:()=>w.close(),async finish(){},abort:async()=>{try{await w?.abort()}catch{}}}}
+async function fileSink(fh){const w=await fh.createWritable();return{async start(){},write:u=>w.write(u),async end(){},finish:()=>w.close(),abort:async()=>{try{await w.abort()}catch{}}}}
+// Προσωρινή αποθήκευση για browsers χωρίς εγγραφή κατευθείαν στον δίσκο
+async function stage(){
+ if(hasOPFS())try{const root=await navigator.storage.getDirectory();
+  for await(const n of root.keys())if(/^em-\d+/.test(n)&&Date.now()-parseInt(n.slice(3))>864e5)await root.removeEntry(n).catch(()=>{});
+  const name='em-'+Date.now(),fh=await root.getFileHandle(name,{create:true}),w=await fh.createWritable();let pos=0;S.temp=name;
+  const add=async u=>{const at=pos;await w.write({type:'write',position:at,data:u});pos+=u.length;return at};
+  return{add,head:add,fix:(at,u)=>w.write({type:'write',position:at,data:u}),pos:()=>pos,async blob(){await w.close();return fh.getFile()},abort:async()=>{try{await w.abort()}catch{}await root.removeEntry(name).catch(()=>{})}}
+ }catch(e){console.warn('opfs',e)}
+ let parts=[],small=[],n=0,pos=0;const roll=()=>{if(small.length)parts.push(new Blob(small));small=[];n=0};
+ return{async add(u){small.push(u.slice());n+=u.length;pos+=u.length;if(n>32e6)roll()},async head(u){roll();parts.push(u);pos+=u.length;return parts.length-1},async fix(i,u){parts[i]=u},pos:()=>pos,async blob(){roll();return new Blob(parts)},async abort(){parts=small=[]}}}
+async function stageSink(zip){const T=await stage(),E=[];let e;const BIG=0xFFFFFFFF;
+ const pack=a=>{const u=new Uint8Array(a.reduce((s,[n])=>s+n,0)),v=new DataView(u.buffer);let o=0;for(const[n,x]of a){if(n==2)v.setUint16(o,x,true);else if(n==4)v.setUint32(o,x,true);else v.setBigUint64(o,BigInt(x),true);o+=n}return u};
+ const join=(...a)=>{const u=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let o=0;for(const x of a){u.set(x,o);o+=x.length}return u};
+ const now=new Date,tm=now.getHours()<<11|now.getMinutes()<<5|now.getSeconds()>>1,dt=now.getFullYear()-1980<<9|now.getMonth()+1<<5|now.getDate();
+ const local=()=>{const z=e.s>=BIG;return join(pack([[4,0x04034b50],[2,z?45:20],[2,0x800],[2,0],[2,tm],[2,dt],[4,(e.c^-1)>>>0],[4,z?BIG:e.s],[4,z?BIG:e.s],[2,e.n.length],[2,z?20:0]]),e.n,z?pack([[2,1],[2,16],[8,e.s],[8,e.s]]):new Uint8Array)};
+ return{async start(f){if(!zip)return;e={n:new TextEncoder().encode(f.p),s:f.s,c:-1,o:T.pos()};e.r=await T.head(local())},
+  async write(u){if(zip){let c=e.c;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^c>>>8;e.c=c}await T.add(u)},
+  async end(){if(zip){await T.fix(e.r,local());E.push(e)}},
+  async finish(){if(zip){const at=T.pos();
+    for(const x of E){const z=x.s>=BIG,y=x.o>=BIG,ex=[];if(z)ex.push([8,x.s],[8,x.s]);if(y)ex.push([8,x.o]);
+     await T.add(join(pack([[4,0x02014b50],[2,45],[2,z||y?45:20],[2,0x800],[2,0],[2,tm],[2,dt],[4,(x.c^-1)>>>0],[4,z?BIG:x.s],[4,z?BIG:x.s],[2,x.n.length],[2,ex.length?4+ex.length*8:0],[2,0],[2,0],[2,0],[4,0],[4,y?BIG:x.o]]),x.n,ex.length?pack([[2,1],[2,ex.length*8],...ex]):new Uint8Array))}
+    const end=T.pos(),n=E.length,z=n>=65535||at>=BIG||end-at>=BIG;
+    if(z)await T.add(pack([[4,0x06064b50],[8,44],[2,45],[2,45],[4,0],[4,0],[8,n],[8,n],[8,end-at],[8,at],[4,0x07064b50],[4,0],[8,end],[4,1]]));
+    await T.add(pack([[4,0x06054b50],[2,0],[2,0],[2,Math.min(n,65535)],[2,Math.min(n,65535)],[4,Math.min(end-at,BIG)],[4,Math.min(at,BIG)],[2,0]]))}
+   S.blob=await T.blob()},abort:()=>T.abort()}}
+
+/* ---------- Παραλήπτης: σύνδεση και λήψη ---------- */
+function receive(hash){
+ const m=/^#([nw])([0-9a-f]{24})\.([\w-]{22})$/.exec(hash);S.role='recv';S.step=1;
+ if(!m){S.err='Το link είναι κομμένο. Ζήτα το ξανά, ολόκληρο.';S.step=5;return draw()}
+ S.near=m[1]=='n';S.to=m[2];S.key=m[3];S.who=rid();S.note='';
+ S.sig=new Signal(rid(),rid(),recvMsg,st=>{if(st=='open'){if(!S.up)hello()}else if(st=='away'){if(!S.up){S.note='Ο άλλος δεν είναι εδώ. Πες του να ανοίξει τη σελίδα του. Εγώ περιμένω.';again(4000);paint()}}else if(!S.up){S.note='Δεν βρίσκω internet. Ξαναδοκιμάζω.';paint()}});
+ draw()}
+function again(ms){clearTimeout(S.retry);S.retry=setTimeout(hello,ms)}
+async function hello(){
+ clearTimeout(S.retry);if(!S.sig||S.up||S.role!='recv')return;hang();const g=S.gen='dc_'+rid(),pc=S.pc=peer(S.near,S.to,g);
+ S.retry=setTimeout(()=>{if(S.up)return;S.tries=(S.tries||0)+1;
+  if(S.tries>1&&S.met)S.note=S.near?'Δεν βρίσκεστε στο ίδιο δίκτυο ή το δίκτυο το εμποδίζει. Ζήτα του link με την επιλογή «Μακριά».':'Τα δίκτυά σας δεν αφήνουν απευθείας σύνδεση. Δοκιμάστε άλλο δίκτυο, π.χ. δεδομένα κινητού.';
+  hello();paint()},15000);
+ const lost=()=>{if(S.gen!=g)return;hang();paint();again(1000)};
+ pc.onconnectionstatechange=()=>{if(S.gen!=g)return;if(pc.connectionState=='failed')lost();else if(pc.connectionState=='disconnected')setTimeout(()=>{if(S.gen==g&&pc.connectionState!='connected')lost()},5000)};
+ const ch=S.ch=pc.createDataChannel(g);ch.binaryType='arraybuffer';let man='',known=false,ctl=Promise.resolve();
+ ch.onopen=async()=>jsonTo(ch,{t:'hi',who:S.who,mac:await proof(pc,S.key,'recv',true)});
+ ch.onclose=lost;
+ ch.onmessage=e=>{if(S.gen!=g)return;
+  if(typeof e.data!='string'){if(known){const u=new Uint8Array(e.data);S.q=S.q.then(()=>take(u,g)).catch(broke)}return}
+  ctl=ctl.then(async()=>{const d=JSON.parse(e.data);if(S.gen!=g)return;
+   if(d.t=='busy'){S.note='Είναι απασχολημένος με άλλον αυτή τη στιγμή. Περιμένω στη σειρά.';hang();paint();again(6000)}
+   else if(d.t=='hi'){if(d.mac!=await proof(pc,S.key,'send',false))return quit('Αυτός που απάντησε δεν είναι εκείνος που σου έστειλε το link.');
+    known=S.up=true;clearTimeout(S.retry);S.tries=0;S.note='';paint()}
+   else if(!known)return;
+   else if(d.t=='man'){man+=d.d;if(d.end)await offer(JSON.parse(man),ch,g)}
+   else if(d.t=='bye')quit(d.w=='src'?'Ο άλλος δεν μπορεί πια να διαβάσει το αρχείο του.':'Ο άλλος τραβήχτηκε.')}).catch(x=>console.warn(x))};
+ await pc.setLocalDescription(await pc.createOffer());
+ S.sig?.send('OFFER',S.to,g,{sdp:pc.localDescription.toJSON(),label:g,reliable:true,serialization:'raw'});
+}
+async function recvMsg(type,src,m){
+ if(src!=S.to||m.connectionId!=S.gen||!S.pc)return;
+ if(type=='ANSWER'){S.met=true;await S.pc.setRemoteDescription(m.sdp)}
+ else if(type=='CANDIDATE')await S.pc.addIceCandidate(m.candidate)}
+async function offer(man,ch,g){
+ if(S.step==3){ // επανασύνδεση
+  if(man.fp!=S.fp)return quit('Ο άλλος διάλεξε διαφορετικά αρχεία. Ζήτα του να ξαναρχίσετε.');
+  await S.q;if(S.gen==g){S.spd=[];jsonTo(ch,{t:'go',off:S.done})}return}
+ if(!Array.isArray(man.files)||!man.files.length||man.files.some(f=>!Number.isSafeInteger(f.s)||f.s<0))return quit('Το μήνυμα του αποστολέα δεν βγάζει νόημα.');
+ const same=S.fp==man.fp&&S.step==2;S.fp=man.fp;S.files=cleanPaths(man.files);S.total=man.files.reduce((a,f)=>a+f.s,0);S.step=2;if(!same)draw();else paint()}
+async function accept(){
+ const one=S.files.length==1&&!S.files[0].p.includes('/');let sink;
+ try{
+  if(hasPick())sink=one?await fileSink(await showSaveFilePicker({suggestedName:S.files[0].p})):await folderSink(await showDirectoryPicker({mode:'readwrite'}));
+  else{if(hasOPFS()){const e=await navigator.storage.estimate().catch(()=>({}));if(e.quota&&e.quota-e.usage<S.total){S.note=`Δεν χωράει. Ο browser δίνει ${fmt(e.quota-e.usage)} χώρο. Κάνε λίγο χώρο ή άνοιξε το link με Chrome ή Edge σε υπολογιστή.`;return paint()}}
+   sink=await stageSink(!one)}
+ }catch(x){if(x.name!='AbortError'){S.note='Δεν μπόρεσα να γράψω εκεί. Διάλεξε άλλο σημείο.';paint()}return}
+ if(S.step!=2){sink.abort();return}
+ S.sink=sink;S.one=one;S.fi=-1;S.left=0;S.done=0;S.buf=new Uint8Array(4194304);S.bn=0;S.step=3;S.spd=[];S.q=nextFile().catch(broke);await S.q;if(S.step!=3)return;
+ awake();loop();draw();if(S.total==0)return finish();jsonTo(S.ch,{t:'go',off:0})}
+async function nextFile(){for(;;){S.fi++;const f=S.files[S.fi];if(!f)return;await S.sink.start(f);S.left=f.s;if(f.s)return;await S.sink.end()}}
+async function flush(){if(S.bn){await S.sink.write(S.buf.subarray(0,S.bn));S.bn=0}}
+async function take(u,g){
+ while(u.length&&S.step==3&&S.fi<S.files.length){const n=Math.min(u.length,S.left,S.buf.length-S.bn);S.buf.set(u.subarray(0,n),S.bn);S.bn+=n;S.left-=n;S.done+=n;u=u.subarray(n);
+  if(S.bn==S.buf.length||!S.left){await flush();if(S.gen==g)jsonTo(S.ch,{t:'ack',off:S.done})}
+  if(!S.left){await S.sink.end();await nextFile()}}
+ if(S.step==3&&S.done==S.total)await finish()}
+async function finish(){await S.sink.finish();S.sink=null;S.step=4;jsonTo(S.ch,{t:'done'});await sleep(400);stop();draw()}
+function broke(x){console.warn(x);if(S.step!=3)return;const d=x?.name=='QuotaExceededError';jsonTo(S.ch,{t:'bye',w:'disk'});quit(d?'Δεν χωράει. Κάνε λίγο χώρο στον δίσκο.':'Δεν μπόρεσα να γράψω στον δίσκο. Δοκίμασε άλλο σημείο.')}
+function quit(msg){const k=S.sink;S.err=msg;S.sink=null;S.step=5;setTimeout(()=>{k?.abort();fail(msg)},300)}
+
+/* ---------- Οθόνη ---------- */
+const tier=()=>S.total<GB?0:S.total<10*GB?1:2;
+const name=()=>S.files.length==1?(S.files[0].p.split('/').pop()):S.files.length.toLocaleString('el')+' αρχεία';
+const btn=(t,a,c='go',x='')=>`<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`;
+const list=()=>`<details class="files"><summary>${esc(name())}, ${fmt(S.total)}. Δες τι έχει μέσα.</summary><ul>${S.files.slice(0,300).map(f=>`<li>${esc(f.p)}</li>`).join('')}${S.files.length>300?`<li>και άλλα ${S.files.length-300}</li>`:''}</ul></details>`;
+const tape=()=>{const off=S.total>=10*GB,w=!S.total?'max(130px,15vw)':off?'130vw':`max(150px,${(10+20*Math.log10(Math.max(1,S.total/MB))).toFixed(1)}vw)`;const pc=S.step==4?100:S.total?S.done/S.total*100:0;
+ return `<div class="tape ${off?'off':''}" style="--w:${w};--p:${off?`calc(${pc/1.3}%)`:pc+'%'}"><i></i><b>${S.total?fmt(S.total):'; GB'}</b></div>`};
+const phase=(...x)=>x[Math.min(x.length-1,Math.floor(S.done/S.total*x.length))];
+function rate(){const a=S.spd,n=performance.now();a.push([n,S.done]);while(a.length>2&&n-a[0][0]>8000)a.shift();const[t,d]=a[0];return n>t?(S.done-d)/(n-t)*1000:0}
+function stats(){const pc=S.total?Math.floor(S.done/S.total*100):100;if(!S.up)return `${pc}% · ${fmt(S.done)} από ${fmt(S.total)} · σε παύση`;const r=S.rate||0;return `${pc}% · ${fmt(S.done)} από ${fmt(S.total)}${r>1e3?` · ${fmt(r)}/δευτ. · ακόμα ${dur((S.total-S.done)/r)}`:''}`}
+function loop(){clearInterval(S.loop);S.loop=setInterval(()=>{if(S.up)S.rate=rate();paint()},500)}
+const running=()=>`<h1 tabindex="-1">${S.up?phase('Μόνο η άκρη ακόμα.','Σιγά σιγά. Μπαίνει.','Μη σταματάς τώρα.','Λίγο ακόμα. Λίγο ακόμα.'):'Βγήκε. Το ξαναβάζω από εκεί που ήμασταν.'}</h1>${tape()}<p class="stats">${stats()}</p>`;
+function view(){const t=tier(),z=fmt(S.total),note=`<p class="note" role="status">${esc(S.note)}</p>`;
+ if(S.step==5)return `<h1 tabindex="-1">Μας έπεσε.</h1><p>${esc(S.err)}</p><div class="acts">${btn('Πάμε από την αρχή','home')}</div>`;
+ if(S.role=='recv')switch(S.step){
+  case 1:return `<h1 tabindex="-1">Έλα πιο κοντά.</h1>${tape()}<p>Ψάχνω αυτόν που σου το έταξε.</p>${note}`;
+  case 2:return `<h1 tabindex="-1">${['Σε θέλει κάποιος. Μην περιμένεις πολλά.','Σε θέλει κάποιος. Και το έχει μεγάλο.','Σε θέλει κάποιος. Κάτσε πρώτα.'][t]}</h1>${tape()}${list()}
+   <fieldset class="oath"><legend>Δήλωση συγκατάθεσης: πρόκειται να δεχτείς ${z}.</legend>${['Το είδα και δεν τρόμαξα.','Έκανα χώρο. Αρκετό χώρο.','Το θέλω όλο, όχι μόνο την άκρη.'].map(x=>`<label><input type="checkbox" data-c>${x}</label>`).join('')}</fieldset>
+   <p class="small">${hasPick()?(S.files.length==1&&!S.files[0].p.includes('/')?'Μετά διαλέγεις πού θα αποθηκευτεί.':'Μετά διαλέγεις φάκελο. Αν ο browser δεν δέχεται τα «Έγγραφα» ή τις «Λήψεις», φτιάξε έναν νέο φάκελο μέσα τους.'):(S.files.length>1?'Θα το πάρεις ως ένα ZIP. ':'')+(S.total>2*GB?'Για τόσο μεγάλο, άνοιξε καλύτερα το link με Chrome ή Edge σε υπολογιστή. Εδώ μπορεί να μη χωρέσει.':'Κράτα την οθόνη ανοιχτή ως το τέλος.')}</p>${note}
+   <div class="acts">${btn('Βάλ’ το μου όλο','accept','go','disabled')}${btn('Με πονάει το κεφάλι μου','no','quiet')}</div>`;
+  case 3:return running()+`<p>Μην τραβηχτεί κανείς: κρατήστε και οι δύο τη σελίδα ανοιχτή.</p>${note}<div class="acts">${btn('Σταμάτα, δεν αντέχω','cancel','quiet')}</div>`;
+  case 4:return `<h1 tabindex="-1">Μπήκε όλο.</h1>${tape()}<p>${S.blob?'Ένα τελευταίο σπρώξιμο: πάτα το κουμπί για να αποθηκευτεί στις λήψεις σου.':'Είναι όλο μέσα, εκεί που το ήθελες. Μπορείς να τραβηχτείς με ασφάλεια.'}${S.renamed?` ${S.renamed} αρχεία πήραν την κατάληξη «.metonomastike», γιατί ο browser δεν δέχεται το αρχικό όνομα.`:''}</p><div class="acts">${S.blob?btn('Πάρ’ το','save'):''}${btn('Έχω κι εγώ μεγάλο','home',S.blob?'quiet':'go')}</div>`}
+ switch(S.step){
+  case 0:return `<h1 tabindex="-1">Πόσο μεγάλο το έχεις;</h1>${tape()}<p>Βγάλ’ το εδώ να το μετρήσουμε. Αρχείο ή ολόκληρος φάκελος, όσο μεγάλο κι αν είναι, εμείς το βάζουμε ολόκληρο.</p>${note}<div class="acts"><label class="go">Βγάλ’ το έξω<input type="file" multiple data-f></label><label class="quiet">Έχω ολόκληρο φάκελο<input type="file" webkitdirectory data-f></label></div>`;
+  case 1:return `<h1 tabindex="-1">${['Εντάξει. Σημασία έχει πώς το στέλνεις.','Μάλιστα. Αυτό θέλει δύο χέρια.','Παναγία μου. Βγήκε από την οθόνη.'][t]}</h1>${tape()}<p>${['Και τα μικρά κάνουν τη δουλειά τους. Και τελειώνουν γρήγορα.','Το email δεν το αντέχει. Βρες κάποιον που το αντέχει.','Προειδοποίησε τον άλλον. Να καθίσει κάπου αναπαυτικά και να μην έχει δουλειές το βράδυ.'][t]}</p>${list()}
+   <fieldset class="way"><legend>Πού είναι ο άλλος;</legend><div>${[[0,'Μακριά, με internet'],[1,'Ίδιο δίκτυο']].map(([k,l])=>`<button type="button" data-n="${k}" aria-pressed="${S.near==!!k}">${l}</button>`).join('')}</div><small>${S.near?'Στο ίδιο Wi‑Fi ή καλώδιο. Μπαίνει κατευθείαν, χωρίς να βγει στο internet.':'Σχέση εξ αποστάσεως. Μπαίνει από μακριά, όσο γρήγορα αντέχει το internet σας.'}</small></fieldset>
+   <div class="acts">${btn('Στείλ’ το σε κάποιον που αντέχει','share')}${btn('Έχω και μεγαλύτερο','home','quiet')}</div>`;
+  case 2:return `<h1 tabindex="-1">${S.up?'Το κοιτάει. Μην κουνιέσαι.':'Τώρα δώσ’ του το link.'}</h1>${tape()}<div class="share">${qr(S.url)||''}<div><input class="link" readonly aria-label="Το link" value="${esc(S.url)}"><div class="acts">${btn('Αντιγραφή link','copy')}${navigator.share?btn('Στείλ’ το με εφαρμογή','sys','quiet'):''}</div><p class="small">Στείλ’ το όπου θες ή δείξ’ του το τετράγωνο να το σκανάρει. Άσε τη σελίδα ανοιχτή και τον υπολογιστή ξύπνιο.</p></div></div>${note}<div class="acts">${btn('Τραβιέμαι','cancel','quiet')}</div>`;
+  case 3:return running()+`<p>Μην τραβηχτεί κανείς: κρατήστε και οι δύο τη σελίδα ανοιχτή.</p>${note}<div class="acts">${btn('Τράβα το έξω','cancel','quiet')}</div>`;
+  case 4:return `<h1 tabindex="-1">Μπήκε όλο.</h1>${tape()}<p>Και οι δύο ικανοποιημένοι. Μπορείς να κλείσεις τη σελίδα.</p><div class="acts">${btn('Δεύτερος γύρος','home')}</div>`}
+}
+function draw(still){const c=app.firstElementChild;app.className=(S.step==0?'s0':'')+(!still&&(S.step==1&&S.role=='send'||S.step==2&&S.role=='recv')?' grow':'');app.innerHTML=view();if(c&&!still)app.querySelector('h1').focus({preventScroll:true});scrollTo(0,still?scrollY:0)}
+// Αλλάζει μόνο τα κείμενα και τη μεζούρα, ώστε κουμπιά και τσεκαρίσματα να μένουν στη θέση τους
+function paint(){const n=document.createElement('div');n.innerHTML=view();const q='h1,p,.tape',a=app.querySelectorAll(q),b=n.querySelectorAll(q);if(a.length!=b.length)return draw(true);
+ a.forEach((e,i)=>{if(e.className=='tape'||e.classList.contains('tape')){if(e.style.cssText!=b[i].style.cssText)e.style.cssText=b[i].style.cssText}else if(e.innerHTML!=b[i].innerHTML)e.innerHTML=b[i].innerHTML})}
+
+function home(){if(S.temp&&navigator.storage?.getDirectory){const t=S.temp;navigator.storage.getDirectory().then(r=>r.removeEntry(t)).catch(()=>{})}
+ stop();history.replaceState(null,'',location.pathname);for(const k in S)delete S[k];fresh();draw()}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(b.dataset.n){S.near=b.dataset.n=='1';draw(true);$(`[data-n="${b.dataset.n}"]`).focus()}
+ else if(a=='home')home();else if(a=='share'){b.disabled=true;share()}else if(a=='accept')accept();
+ else if(a=='copy'){try{await navigator.clipboard.writeText(S.url)}catch{$('.link').select();document.execCommand('copy')}b.textContent='Το ’χεις στο χέρι'}
+ else if(a=='sys')navigator.share({title:'EinaiMegalo',text:'Σου έχω κάτι μεγάλο.',url:S.url}).catch(()=>{});
+ else if(a=='cancel'||a=='no'){if(a=='cancel'&&S.step==3&&!confirm('Να σταματήσει; Ό,τι μπήκε ως τώρα θα χαθεί.'))return;
+  jsonTo(S.ch,{t:'bye'});if(S.role=='send')localStorage.removeItem('einaimegalo');S.sink?.abort();S.step=0;await sleep(300);home()}
+ else if(a=='save'){const u=URL.createObjectURL(S.blob),l=document.createElement('a');l.href=u;l.download=S.one?S.files[0].p:'EinaiMegalo.zip';l.click();S.saved=true}});
+document.addEventListener('change',e=>{const i=e.target;
+ if('f' in i.dataset)choose([...i.files].map(f=>({p:f.webkitRelativePath||f.name,f})));
+ if('c' in i.dataset)$('[data-a=accept]').disabled=[...app.querySelectorAll('[data-c]')].some(c=>!c.checked)});
+async function walk(en,pre=''){if(en.isFile)return[{p:pre+en.name,f:await new Promise((r,j)=>en.file(r,j))}];const rd=en.createReader(),out=[];for(;;){const l=await new Promise((r,j)=>rd.readEntries(r,j));if(!l.length)return out;for(const x of l)out.push(...await walk(x,pre+en.name+'/'))}}
+const droppable=()=>S.role=='send'&&S.step<2;
+addEventListener('dragover',e=>{e.preventDefault();if(droppable())app.classList.add('over')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)app.classList.remove('over')});
+addEventListener('drop',async e=>{e.preventDefault();app.classList.remove('over');if(!droppable())return;
+ const en=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean),fl=[...e.dataTransfer.files];
+ try{choose(en.length?(await Promise.all(en.map(x=>walk(x)))).flat():fl.map(f=>({p:f.name,f})))}catch{S.note='Δεν μπόρεσα να διαβάσω κάποιο αρχείο. Ξαναδοκίμασε.';draw()}});
+addEventListener('hashchange',()=>{if(location.hash.length>1)location.reload()});
+if(!window.RTCPeerConnection||!crypto.subtle){S.err='Αυτός ο browser δεν μπορεί. Άνοιξέ το με πρόσφατο Chrome, Edge, Firefox ή Safari.';S.step=5;draw()}
+else if(location.hash.length>1)receive(location.hash);else draw();
+</script>
+</body>
+</html>

@@ -23,6 +23,7 @@ CARDS={
  'veaglefinancecalc':('Υπολογιστής Επένδυσης','Σύνθετος τόκος με μηνιαίες καταθέσεις και γράφημα','#34D399'),
  'veagleontheroad':('Veagle on the road','Διαδρομές με μηχανή και πολυήμερα ταξίδια','#D62828'),
  'veagleos':('Veagle OS','Ένα φανταστικό λειτουργικό σύστημα στον browser','#A78BFA'),
+ 'einaimegalo':('EinaiMegalo','Στείλε αρχεία πολλών GB. Μην αγχώνεσαι, θα χωρέσει.','#FF1E38'),
  'veaglesurvivalbook':('Veagle Survival Book','Εγχειρίδιο επιβίωσης 10 ημερών','#7AC96F'),
 }
 FONTS=os.path.join(R,'veagleos','fonts')

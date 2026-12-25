@@ -22,7 +22,10 @@ button{cursor:pointer}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3px}
 h1:focus{outline:none}
-.top{padding:18px 6vw;display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:15px;color:var(--dim)}
+.top{padding:18px 6vw;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:15px;color:var(--dim)}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:flex-end}
+.top nav button{background:none;border:1px solid var(--dim);border-radius:7px;padding:6px 12px;min-height:38px;color:var(--text)}
+.top nav button:hover{border-color:var(--text)}
 .top b{font:700 21px var(--disp);color:var(--text)}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:30px 6vw 50px}
 main.over{box-shadow:inset 0 0 0 4px var(--red)}
@@ -65,7 +68,7 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 footer{border-top:1px solid var(--line2);padding:18px 6vw 26px;font-size:15px;color:var(--dim)}
 footer details{max-width:70ch}footer summary{cursor:pointer;color:var(--soft);padding:6px 0}
 footer li{margin:6px 0}
-@media(max-width:560px){main{padding:20px 20px 40px;gap:24px}.top,footer{padding-inline:20px}.tape{margin-left:-20px;height:72px}.tape.off b{left:20px}main .go{width:100%;text-align:center}}
+@media(max-width:560px){.top nav{gap:8px}.top nav button{padding:6px 9px}.top nav a{order:3}.top{gap:10px}main{padding:20px 20px 40px;gap:24px}.top,footer{padding-inline:20px}.tape{margin-left:-20px;height:72px}.tape.off b{left:20px}main .go{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <!-- SEO -->
@@ -87,34 +90,115 @@ footer li{margin:6px 0}
 <meta name="twitter:title" content="EinaiMegalo · Στείλε μεγάλα αρχεία">
 <meta name="twitter:description" content="Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/einaimegalo/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EinaiMegalo · Στείλε μεγάλα αρχεία", "url": "https://ferelisvag.github.io/published/einaimegalo/", "description": "Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/einaimegalo/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EinaiMegalo · Στείλε μεγάλα αρχεία", "url": "https://ferelisvag.github.io/published/einaimegalo/", "description": "Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/einaimegalo/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<header class="top"><b>EinaiMegalo</b><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές μου</a></header>
+<header class="top"><b>EinaiMegalo</b><nav id="nav"></nav></header>
 <main id="app"></main>
-<footer>
-<details><summary>Σοβαρά τώρα: τι γίνεται με τα αρχεία μου;</summary>
-<ul>
-<li>Πάνε κρυπτογραφημένα, κατευθείαν από τον browser σου στον browser του άλλου. Δεν αποθηκεύονται σε server.</li>
-<li>Για να βρεθούν οι δύο browsers, η σελίδα χρησιμοποιεί τον δημόσιο διακομιστή γνωριμίας του PeerJS. Βλέπει τις διευθύνσεις IP που συνδέονται, όχι τα αρχεία ούτε τα ονόματά τους.</li>
-<li>Με την επιλογή «Μακριά», ρωτιούνται και οι διακομιστές STUN της Cloudflare και της Google, για να βρεθεί η εξωτερική σου διεύθυνση. Ο άλλος μπορεί να δει την IP σου.</li>
-<li>Όποιος έχει το link μπορεί να πάρει το αρχείο όσο η σελίδα σου είναι ανοιχτή. Στείλ’ το μόνο σε όποιον πρέπει.</li>
-<li>Χωρίς λογαριασμό, διαφημίσεις ή παρακολούθηση. Άνοιγε αρχεία μόνο από ανθρώπους που εμπιστεύεσαι.</li>
-</ul></details>
-<div>Έκδοση 2512 1603 · Beta · info@ferelis.gr</div>
-</footer>
+<footer id="foot">Έκδοση 2512 1619</footer>
 <script>
 'use strict';
 /* ---------- Βοηθητικά ---------- */
 const $=s=>document.querySelector(s),app=$('#app');
 const MB=1e6,GB=1e9,sleep=t=>new Promise(r=>setTimeout(r,t));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const fmt=b=>{const[u,d]=b>=GB?['GB',GB]:b>=MB?['MB',MB]:b>=1e3?['KB',1e3]:['bytes',1];const n=b/d;return n.toLocaleString('el',{maximumFractionDigits:n<10?1:0})+' '+u};
-const dur=s=>!isFinite(s)?'':s<60?'λιγότερο από 1 λεπτό':s<90?'1 λεπτό':s<3600?Math.round(s/60)+' λεπτά':Math.floor(s/3600)+' ώ. '+Math.round(s%3600/60)+' λ.';
+const fmt=b=>{const[u,d]=b>=GB?['GB',GB]:b>=MB?['MB',MB]:b>=1e3?['KB',1e3]:['bytes',1];const n=b/d;return n.toLocaleString(lang,{maximumFractionDigits:n<10?1:0})+' '+u};
+const dur=s=>!isFinite(s)?'':s<60?t('minLess'):s<90?t('min1'):s<3600?t('mins',Math.round(s/60)):t('hours',Math.floor(s/3600),Math.round(s%3600/60));
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 const rid=()=>[...rnd(12)].map(x=>x.toString(16).padStart(2,'0')).join('');
+
+/* ---------- Κείμενα: [ελληνικά πονηρά, ελληνικά σοβαρά, αγγλικά πονηρά, αγγλικά σοβαρά] · 0 = ίδιο με το πονηρό ---------- */
+const VERSION=/\d{4} \d{4}/.exec($('#foot').textContent)[0]; // η έκδοση γράφεται μόνο στο footer, τη διαβάζει και το ferelis.gr
+const X={
+ title:['EinaiMegalo · Στείλε μεγάλα αρχεία',0,'EinaiMegalo · Send big files',0],
+ apps:['Όλες οι εφαρμογές μου',0,'All my apps',0],
+ tone:['Σοβαρά τώρα','Πίσω στο πονηρό','Be serious','Back to naughty'],
+ langName:['English',0,'Ελληνικά',0],
+ min1:['1 λεπτό',0,'1 minute',0],minLess:['λιγότερο από 1 λεπτό',0,'under a minute',0],mins:['{0} λεπτά',0,'{0} minutes',0],hours:['{0} ώ. {1} λ.',0,'{0} h {1} min',0],
+ empty:['Δεν βρήκα αρχεία εκεί μέσα. Άδειο το έβγαλες;','Δεν βρέθηκαν αρχεία εκεί.','Nothing in there. Did you pull it out empty?','No files found there.'],
+ readErr:['Δεν μπόρεσα να διαβάσω κάποιο αρχείο. Ξαναδοκίμασε.',0,'I could not read one of the files. Try again.',0],
+ netSend:['Δεν βρίσκω internet για τη γνωριμία. Ξαναδοκιμάζω.','Δεν υπάρχει σύνδεση με τον διακομιστή γνωριμίας. Γίνεται νέα προσπάθεια.','No internet to make introductions. Trying again.','Cannot reach the pairing server. Trying again.'],
+ net:['Δεν βρίσκω internet. Ξαναδοκιμάζω.',0,'I cannot find any internet. Trying again.',0],
+ peerDisk:['Δεν του χώρεσε. Πες του να κάνει χώρο.','Ο παραλήπτης δεν μπόρεσε να το αποθηκεύσει. Ίσως δεν έχει αρκετό χώρο.','It did not fit. Tell them to make room.','The recipient could not save it. They may be out of space.'],
+ peerNo:['Ο άλλος το μετάνιωσε.','Ο παραλήπτης ακύρωσε τη λήψη.','They changed their mind.','The recipient cancelled.'],
+ srcErr:['Δεν μπορώ να διαβάσω το αρχείο. Μήπως άλλαξε, μετακινήθηκε ή βγήκε ο δίσκος;',0,'I cannot read the file. Was it changed or moved, or was the drive unplugged?',0],
+ badLink:['Το link είναι κομμένο. Ζήτα το ξανά, ολόκληρο.','Το link δεν είναι πλήρες. Ζήτησέ το ξανά.','The link got cut short. Ask for all of it.','The link is incomplete. Ask for it again.'],
+ away:['Ο άλλος δεν είναι εδώ. Πες του να ανοίξει τη σελίδα του. Εγώ περιμένω.','Ο αποστολέας δεν είναι συνδεδεμένος. Ζήτησέ του να ανοίξει τη σελίδα του. Η αναμονή συνεχίζεται.','They are not here. Tell them to open their page. I will wait.','The sender is not connected. Ask them to open their page. Still waiting.'],
+ nearFail:['Δεν βρίσκεστε στο ίδιο δίκτυο ή το δίκτυο το εμποδίζει. Ζήτα του link με την επιλογή «Μακριά».',0,'You are not on the same network, or it blocks this. Ask for a link made with “Far away”.',0],
+ farFail:['Τα δίκτυά σας δεν αφήνουν απευθείας σύνδεση. Δοκιμάστε άλλο δίκτυο, π.χ. δεδομένα κινητού.',0,'Your networks do not allow a direct connection. Try another one, such as mobile data.',0],
+ busy:['Είναι απασχολημένος με άλλον αυτή τη στιγμή. Περιμένω στη σειρά.','Ο αποστολέας στέλνει σε άλλον αυτή τη στιγμή. Αναμονή στη σειρά.','They are busy with someone else right now. Waiting in line.','The sender is sending to someone else. Waiting in line.'],
+ imposter:['Αυτός που απάντησε δεν είναι εκείνος που σου έστειλε το link.',0,'Whoever answered is not the person who sent you the link.',0],
+ peerSrc:['Ο άλλος δεν μπορεί πια να διαβάσει το αρχείο του.','Ο αποστολέας δεν μπορεί πια να διαβάσει το αρχείο.','They can no longer read their own file.','The sender can no longer read the file.'],
+ peerBye:['Ο άλλος τραβήχτηκε.','Ο αποστολέας ακύρωσε την αποστολή.','They pulled out.','The sender cancelled.'],
+ changed:['Ο άλλος διάλεξε διαφορετικά αρχεία. Ζήτα του να ξαναρχίσετε.',0,'They picked different files. Ask them to start over.',0],
+ nonsense:['Το μήνυμα του αποστολέα δεν βγάζει νόημα.',0,'The sender’s message makes no sense.',0],
+ quota:['Δεν χωράει. Ο browser δίνει {0} χώρο. Κάνε λίγο χώρο ή άνοιξε το link με Chrome ή Edge σε υπολογιστή.',0,'It does not fit. The browser allows {0}. Free some space or open the link in Chrome or Edge on a computer.',0],
+ cantWrite:['Δεν μπόρεσα να γράψω εκεί. Διάλεξε άλλο σημείο.',0,'I could not write there. Pick another place.',0],
+ full:['Δεν χωράει. Κάνε λίγο χώρο στον δίσκο.',0,'It does not fit. Free some disk space.',0],
+ writeErr:['Δεν μπόρεσα να γράψω στον δίσκο. Δοκίμασε άλλο σημείο.',0,'I could not write to the disk. Try another place.',0],
+ unsupported:['Αυτός ο browser δεν μπορεί. Άνοιξέ το με πρόσφατο Chrome, Edge, Firefox ή Safari.',0,'This browser is not up to it. Use a recent Chrome, Edge, Firefox or Safari.',0],
+ nfiles:['{0} αρχεία',0,'{0} files',0],inside:['{0}, {1}. Δες τι έχει μέσα.',0,'{0}, {1}. See what is inside.',0],more:['και άλλα {0}',0,'and {0} more',0],
+ paused:['{0}% · {1} από {2} · σε παύση',0,'{0}% · {1} of {2} · paused',0],prog:['{0}% · {1} από {2}',0,'{0}% · {1} of {2}',0],speed:[' · {0}/δευτ. · ακόμα {1}',0,' · {0}/s · {1} left',0],
+ run:[['Μόνο η άκρη ακόμα.','Σιγά σιγά. Μπαίνει.','Μη σταματάς τώρα.','Λίγο ακόμα. Λίγο ακόμα.'],['Η μεταφορά είναι σε εξέλιξη.'],['Just the tip so far.','Slowly. It is going in.','Do not stop now.','Almost. Almost.'],['Transfer in progress.']],
+ broken:['Βγήκε. Το ξαναβάζω από εκεί που ήμασταν.','Η σύνδεση διακόπηκε. Θα συνεχίσει από το ίδιο σημείο.','It slipped out. Putting it back where we were.','Connection lost. It will resume from the same point.'],
+ keep:['Μην τραβηχτεί κανείς: κρατήστε και οι δύο τη σελίδα ανοιχτή.','Κρατήστε και οι δύο τη σελίδα ανοιχτή μέχρι να ολοκληρωθεί.','Nobody pull out: both of you keep the page open.','Both of you need to keep the page open until it finishes.'],
+ failH:['Μας έπεσε.','Η μεταφορά σταμάτησε.','We lost it.','The transfer stopped.'],
+ restart:['Πάμε από την αρχή',0,'Start over',0],
+ rFindH:['Έλα πιο κοντά.','Σύνδεση με τον αποστολέα.','Come closer.','Connecting to the sender.'],
+ rFindP:['Ψάχνω αυτόν που σου το έταξε.','Αναζήτηση του αποστολέα.','Looking for the one who promised it to you.','Looking for the sender.'],
+ rH:[['Σε θέλει κάποιος. Μην περιμένεις πολλά.','Σε θέλει κάποιος. Και το έχει μεγάλο.','Σε θέλει κάποιος. Κάτσε πρώτα.'],['Σου στέλνουν αρχεία.'],['Someone wants you. Do not expect much.','Someone wants you. And it is big.','Someone wants you. Sit down first.'],['Someone is sending you files.']],
+ oath:['Δήλωση συγκατάθεσης: πρόκειται να δεχτείς {0}.',0,'Consent form: you are about to take {0}.',0],
+ oaths:[['Το είδα και δεν τρόμαξα.','Έκανα χώρο. Αρκετό χώρο.','Το θέλω όλο, όχι μόνο την άκρη.'],[],['I have seen it and I am not scared.','I made room. Plenty of room.','I want all of it, not just the tip.'],[]],
+ whereOne:['Μετά διαλέγεις πού θα αποθηκευτεί.',0,'Next you choose where to save it.',0],
+ whereDir:['Μετά διαλέγεις φάκελο. Αν ο browser δεν δέχεται τα «Έγγραφα» ή τις «Λήψεις», φτιάξε έναν νέο φάκελο μέσα τους.',0,'Next you choose a folder. If the browser refuses Documents or Downloads, make a new folder inside them.',0],
+ asZip:['Θα το πάρεις ως ένα ZIP. ',0,'You will get it as one ZIP. ',0],
+ bigWarn:['Για τόσο μεγάλο, άνοιξε καλύτερα το link με Chrome ή Edge σε υπολογιστή. Εδώ μπορεί να μη χωρέσει.',0,'For something this big, open the link in Chrome or Edge on a computer. It may not fit here.',0],
+ screenOn:['Κράτα την οθόνη ανοιχτή ως το τέλος.',0,'Keep the screen on until it finishes.',0],
+ accept:['Βάλ’ το μου όλο','Λήψη','Give me all of it','Download'],
+ decline:['Με πονάει το κεφάλι μου','Όχι, ευχαριστώ','I have a headache','No, thanks'],
+ rStop:['Σταμάτα, δεν αντέχω','Ακύρωση','Stop, I cannot take it','Cancel'],
+ doneH:['Μπήκε όλο.','Η μεταφορά ολοκληρώθηκε.','It is all in.','Transfer complete.'],
+ lastPush:['Ένα τελευταίο σπρώξιμο: πάτα το κουμπί για να αποθηκευτεί στις λήψεις σου.','Πάτα το κουμπί για να αποθηκευτεί στις λήψεις σου.','One last push: press the button to save it to your downloads.','Press the button to save it to your downloads.'],
+ rDone:['Είναι όλο μέσα, εκεί που το ήθελες. Μπορείς να τραβηχτείς με ασφάλεια.','Αποθηκεύτηκε στο σημείο που διάλεξες. Μπορείς να κλείσεις τη σελίδα.','It is all in, right where you wanted it. You can pull out safely.','Saved where you chose. You can close the page.'],
+ renamed:[' {0} αρχεία πήραν την κατάληξη «.metonomastike», γιατί ο browser δεν δέχεται το αρχικό όνομα.',0,' {0} files got the ending “.metonomastike”, because the browser refuses their original name.',0],
+ save:['Πάρ’ το','Αποθήκευση','Take it','Save'],
+ meToo:['Έχω κι εγώ μεγάλο','Θέλω να στείλω κι εγώ','I have a big one too','Send something myself'],
+ startH:['Πόσο μεγάλο το έχεις;','Στείλε μεγάλα αρχεία.','How big is it?','Send big files.'],
+ startP:['Βγάλ’ το εδώ να το μετρήσουμε. Αρχείο ή ολόκληρος φάκελος, όσο μεγάλο κι αν είναι, εμείς το βάζουμε ολόκληρο.','Διάλεξε ή σύρε εδώ αρχεία ή έναν φάκελο. Πάνε κατευθείαν στον παραλήπτη, χωρίς αποθήκευση σε server.','Whip it out and let us measure it. A file or a whole folder: however big it is, we get it all in.','Choose or drag files or a folder here. They go straight to the recipient and are not stored on a server.'],
+ pickF:['Βγάλ’ το έξω','Διάλεξε αρχεία','Whip it out','Choose files'],
+ pickD:['Έχω ολόκληρο φάκελο','Διάλεξε φάκελο','I have a whole folder','Choose a folder'],
+ sH:[['Εντάξει. Σημασία έχει πώς το στέλνεις.','Μάλιστα. Αυτό θέλει δύο χέρια.','Παναγία μου. Βγήκε από την οθόνη.'],['Έτοιμο για αποστολή.'],['Fine. It is how you send it that counts.','Well now. That takes two hands.','Good lord. It went off the screen.'],['Ready to send.']],
+ sP:[['Και τα μικρά κάνουν τη δουλειά τους. Και τελειώνουν γρήγορα.','Το email δεν το αντέχει. Βρες κάποιον που το αντέχει.','Προειδοποίησε τον άλλον. Να καθίσει κάπου αναπαυτικά και να μην έχει δουλειές το βράδυ.'],['Διάλεξε πού βρίσκεται ο παραλήπτης και φτιάξε το link.'],['Small ones get the job done too. And they finish quickly.','Email cannot take it. Find someone who can.','Warn them first. They should get comfortable and cancel their evening.'],['Choose where the recipient is and create the link.']],
+ where:['Πού είναι ο άλλος;','Πού είναι ο παραλήπτης;','Where are they?','Where is the recipient?'],
+ far:['Μακριά, με internet',0,'Far away, over the internet',0],near:['Ίδιο δίκτυο',0,'Same network',0],
+ farP:['Σχέση εξ αποστάσεως. Μπαίνει από μακριά, όσο γρήγορα αντέχει το internet σας.','Η ταχύτητα εξαρτάται από το internet και των δύο.','Long distance. It goes in from afar, as fast as your internet can take.','The speed depends on both internet connections.'],
+ nearP:['Στο ίδιο Wi‑Fi ή καλώδιο. Μπαίνει κατευθείαν, χωρίς να βγει στο internet.','Στο ίδιο Wi‑Fi ή καλώδιο. Τα αρχεία δεν βγαίνουν στο internet.','Same Wi‑Fi or cable. It goes straight in, without leaving the house.','Same Wi‑Fi or cable. The files do not go over the internet.'],
+ share:['Στείλ’ το σε κάποιον που αντέχει','Φτιάξε link','Send it to someone who can take it','Create link'],
+ bigger:['Έχω και μεγαλύτερο','Άλλα αρχεία','I have a bigger one','Choose other files'],
+ lookH:['Το κοιτάει. Μην κουνιέσαι.','Ο παραλήπτης συνδέθηκε.','They are looking at it. Hold still.','The recipient is connected.'],
+ linkH:['Τώρα δώσ’ του το link.','Στείλε το link στον παραλήπτη.','Now give them the link.','Send the link to the recipient.'],
+ linkLbl:['Το link',0,'The link',0],qrLbl:['Κωδικός QR με το link',0,'QR code with the link',0],
+ copy:['Αντιγραφή link',0,'Copy link',0],copied:['Το ’χεις στο χέρι','Αντιγράφηκε','It is in your hand','Copied'],
+ sys:['Στείλ’ το με εφαρμογή','Κοινοποίηση','Send it with an app','Share'],
+ sysText:['Σου έχω κάτι μεγάλο.','Σου στέλνω αρχεία με αυτό το link.','I have something big for you.','I am sending you files with this link.'],
+ linkP:['Στείλ’ το όπου θες ή δείξ’ του το τετράγωνο να το σκανάρει. Άσε τη σελίδα ανοιχτή και τον υπολογιστή ξύπνιο.','Στείλε το link ή δείξε τον κωδικό QR. Η σελίδα πρέπει να μείνει ανοιχτή και η συσκευή ενεργή.','Send it any way you like, or let them scan the square. Leave the page open and the computer awake.','Send the link or show the QR code. Keep this page open and the device awake.'],
+ sCancel:['Τραβιέμαι','Ακύρωση','I am pulling out','Cancel'],sStop:['Τράβα το έξω','Ακύρωση','Pull it out','Cancel'],
+ sDone:['Και οι δύο ικανοποιημένοι. Μπορείς να κλείσεις τη σελίδα.','Ο παραλήπτης τα πήρε όλα. Μπορείς να κλείσεις τη σελίδα.','Both satisfied. You can close the page.','The recipient has everything. You can close the page.'],
+ round2:['Δεύτερος γύρος','Νέα αποστολή','Round two','Send more'],
+ sure:['Να σταματήσει; Ό,τι μπήκε ως τώρα θα χαθεί.','Να ακυρωθεί; Ό,τι έχει μεταφερθεί θα χαθεί.','Stop? Whatever is in so far will be lost.','Cancel? Everything transferred so far will be lost.'],
+ footH:['Σοβαρά τώρα: τι γίνεται με τα αρχεία μου;','Τι γίνεται με τα αρχεία μου;','Seriously now: what happens to my files?','What happens to my files?'],
+ foot:[['Πάνε κρυπτογραφημένα, κατευθείαν από τον browser σου στον browser του άλλου. Δεν αποθηκεύονται σε server.','Για να βρεθούν οι δύο browsers, η σελίδα χρησιμοποιεί τον δημόσιο διακομιστή γνωριμίας του PeerJS. Βλέπει τις διευθύνσεις IP που συνδέονται, όχι τα αρχεία ούτε τα ονόματά τους.','Με την επιλογή «Μακριά», ρωτιούνται και οι διακομιστές STUN της Cloudflare και της Google, για να βρεθεί η εξωτερική σου διεύθυνση. Ο άλλος μπορεί να δει την IP σου.','Όποιος έχει το link μπορεί να πάρει το αρχείο όσο η σελίδα σου είναι ανοιχτή. Στείλ’ το μόνο σε όποιον πρέπει.','Χωρίς λογαριασμό, διαφημίσεις ή παρακολούθηση. Άνοιγε αρχεία μόνο από ανθρώπους που εμπιστεύεσαι.'],0,
+  ['They travel encrypted, straight from your browser to the other person’s browser. They are not stored on a server.','To find each other, the two browsers use the public PeerJS pairing server. It sees the IP addresses that connect, not the files or their names.','With “Far away”, the Cloudflare and Google STUN servers are also asked, to find your public address. The other person may be able to see your IP.','Anyone with the link can take the file while your page is open. Send it only to the right person.','No account, ads or tracking. Only open files from people you trust.'],0],
+ version:['Έκδοση',0,'Version',0]
+};
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let lang=store('einaimegalo-lang')||((navigator.languages||[navigator.language]).some(l=>/^el/i.test(l))?'el':'en'),serious=store('einaimegalo-tone')=='serious';
+const raw=k=>{const a=X[k],i=lang=='en'?2:0;return serious&&a[i+1]!==0?a[i+1]:a[i]};
+// Δέχεται κλειδί ή [κλειδί, τιμές…], ώστε τα μηνύματα να αλλάζουν γλώσσα και αφού εμφανιστούν
+const t=(k,...v)=>{if(!k)return'';if(Array.isArray(k))[k,...v]=k;return raw(k).replace(/\{(\d)\}/g,(_,i)=>v[i])};
+const pickT=(k,i)=>{const a=raw(k);return a[Math.min(i,a.length-1)]};
 
 /* ---------- QR (byte mode, διόρθωση M, εκδόσεις 1-10) ---------- */
 function qr(text){
@@ -144,7 +228,7 @@ function qr(text){
  let i=0;for(let right=n-1;right>=1;right-=2){if(right==6)right=5;for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,y=(right+1&2)==0?n-1-vert:vert;if(!F[y][x]&&i<all.length*8){M[y][x]=all[i>>3]>>>7-(i&7)&1;i++}}}
  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&(x+y)%2==0)M[y][x]^=1;
  let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));
- return `<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="Κωδικός QR με το link" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`;
+ return `<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="${t('qrLbl')}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`;
 }
 
 /* ---------- Γνωριμία: κανονικό πρωτόκολλο PeerJS ---------- */
@@ -188,7 +272,7 @@ function fail(msg){stop();S.err=msg;S.step=5;draw()}
 /* ---------- Αποστολέας ---------- */
 async function choose(list){ // [{p,f}]
  list=list.filter(x=>!/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(x.p));
- if(!list.length){S.note='Δεν βρήκα αρχεία εκεί μέσα. Άδειο το έβγαλες;';draw();return}
+ if(!list.length){S.note='empty';draw();return}
  const near=S.near;stop();fresh();S.near=near;S.files=list;S.total=list.reduce((a,x)=>a+x.f.size,0);S.step=1;draw()}
 async function share(){
  const man=S.files.map(x=>({p:x.p,s:x.f.size}));
@@ -198,8 +282,8 @@ async function share(){
  if(!k||k.fp!=fp||k.near!=S.near||Date.now()-k.t>864e5)k={id:rid(),token:rid(),key:b64(rnd(16)),fp,near:S.near};
  k.t=Date.now();try{localStorage.setItem('einaimegalo',JSON.stringify(k))}catch{}
  S.man=JSON.stringify({files:man,total:S.total,fp});
- S.url=location.href.split('#')[0]+'#'+(S.near?'n':'w')+k.id+'.'+k.key;S.step=2;
- S.key=k.key;S.conns=new Map;S.sig=new Signal(k.id,k.token,sendMsg,st=>{if(st=='open')S.note='';else if(st=='lost'&&!S.up)S.note='Δεν βρίσκω internet για τη γνωριμία. Ξαναδοκιμάζω.';paint()});
+ S.url=location.href.split('#')[0]+'#'+(S.near?'n':'w')+(serious?'s':'')+k.id+'.'+k.key;S.step=2;
+ S.key=k.key;S.conns=new Map;S.sig=new Signal(k.id,k.token,sendMsg,st=>{if(st=='open')S.note='';else if(st=='lost'&&!S.up)S.note='netSend';paint()});
  draw()}
 async function sendMsg(type,src,m){
  const g=m.connectionId;
@@ -222,7 +306,7 @@ async function sendMsg(type,src,m){
    if(d.t=='go'){S.acked=S.done=d.off;S.spd=[];if(S.step!=3){S.step=3;awake();loop();draw()}pump(ch,g,d.off)}
    else if(d.t=='ack'){S.acked=S.done=d.off;S.wake?.()}
    else if(d.t=='done'){S.done=S.total;localStorage.removeItem('einaimegalo');stop();S.step=4;draw()}
-   else if(d.t=='bye'){localStorage.removeItem('einaimegalo');fail(d.w=='disk'?'Δεν του χώρεσε. Πες του να κάνει χώρο.':'Ο άλλος το μετάνιωσε.')}}};
+   else if(d.t=='bye'){localStorage.removeItem('einaimegalo');fail(d.w=='disk'?'peerDisk':'peerNo')}}};
  await pc.setRemoteDescription(m.sdp);await pc.setLocalDescription(await pc.createAnswer());S.sig?.send('ANSWER',src,g,{sdp:pc.localDescription.toJSON()});
 }
 async function pump(ch,g,off){
@@ -237,7 +321,7 @@ async function pump(ch,g,off){
     if(!ok())return;ch.send(new Uint8Array(buf,i,Math.min(max,buf.byteLength-i)))}
    off+=buf.byteLength}
   base+=f.size}
- }catch(x){if(!ok())return;console.warn(x);jsonTo(ch,{t:'bye',w:'src'});await sleep(500);fail('Δεν μπορώ να διαβάσω το αρχείο. Μήπως άλλαξε, μετακινήθηκε ή βγήκε ο δίσκος;')}
+ }catch(x){if(!ok())return;console.warn(x);jsonTo(ch,{t:'bye',w:'src'});await sleep(500);fail('srcErr')}
 }
 
 /* ---------- Παραλήπτης: πού γράφονται τα αρχεία ---------- */
@@ -285,16 +369,16 @@ async function stageSink(zip){const T=await stage(),E=[];let e;const BIG=0xFFFFF
 
 /* ---------- Παραλήπτης: σύνδεση και λήψη ---------- */
 function receive(hash){
- const m=/^#([nw])([0-9a-f]{24})\.([\w-]{22})$/.exec(hash);S.role='recv';S.step=1;
- if(!m){S.err='Το link είναι κομμένο. Ζήτα το ξανά, ολόκληρο.';S.step=5;return draw()}
- S.near=m[1]=='n';S.to=m[2];S.key=m[3];S.who=rid();S.note='';
- S.sig=new Signal(rid(),rid(),recvMsg,st=>{if(st=='open'){if(!S.up)hello()}else if(st=='away'){if(!S.up){S.note='Ο άλλος δεν είναι εδώ. Πες του να ανοίξει τη σελίδα του. Εγώ περιμένω.';again(4000);paint()}}else if(!S.up){S.note='Δεν βρίσκω internet. Ξαναδοκιμάζω.';paint()}});
+ const m=/^#([nw])(s?)([0-9a-f]{24})\.([\w-]{22})$/.exec(hash);S.role='recv';S.step=1;
+ if(!m){S.err='badLink';S.step=5;return draw()}
+ S.near=m[1]=='n';serious=!!m[2];S.to=m[3];S.key=m[4];chrome_();S.who=rid();S.note='';
+ S.sig=new Signal(rid(),rid(),recvMsg,st=>{if(st=='open'){if(!S.up)hello()}else if(st=='away'){if(!S.up){S.note='away';again(4000);paint()}}else if(!S.up){S.note='net';paint()}});
  draw()}
 function again(ms){clearTimeout(S.retry);S.retry=setTimeout(hello,ms)}
 async function hello(){
  clearTimeout(S.retry);if(!S.sig||S.up||S.role!='recv')return;hang();const g=S.gen='dc_'+rid(),pc=S.pc=peer(S.near,S.to,g);
  S.retry=setTimeout(()=>{if(S.up)return;S.tries=(S.tries||0)+1;
-  if(S.tries>1&&S.met)S.note=S.near?'Δεν βρίσκεστε στο ίδιο δίκτυο ή το δίκτυο το εμποδίζει. Ζήτα του link με την επιλογή «Μακριά».':'Τα δίκτυά σας δεν αφήνουν απευθείας σύνδεση. Δοκιμάστε άλλο δίκτυο, π.χ. δεδομένα κινητού.';
+  if(S.tries>1&&S.met)S.note=S.near?'nearFail':'farFail';
   hello();paint()},15000);
  const lost=()=>{if(S.gen!=g)return;hang();paint();again(1000)};
  pc.onconnectionstatechange=()=>{if(S.gen!=g)return;if(pc.connectionState=='failed')lost();else if(pc.connectionState=='disconnected')setTimeout(()=>{if(S.gen==g&&pc.connectionState!='connected')lost()},5000)};
@@ -304,12 +388,12 @@ async function hello(){
  ch.onmessage=e=>{if(S.gen!=g)return;
   if(typeof e.data!='string'){if(known){const u=new Uint8Array(e.data);S.q=S.q.then(()=>take(u,g)).catch(broke)}return}
   ctl=ctl.then(async()=>{const d=JSON.parse(e.data);if(S.gen!=g)return;
-   if(d.t=='busy'){S.note='Είναι απασχολημένος με άλλον αυτή τη στιγμή. Περιμένω στη σειρά.';hang();paint();again(6000)}
-   else if(d.t=='hi'){if(d.mac!=await proof(pc,S.key,'send',false))return quit('Αυτός που απάντησε δεν είναι εκείνος που σου έστειλε το link.');
+   if(d.t=='busy'){S.note='busy';hang();paint();again(6000)}
+   else if(d.t=='hi'){if(d.mac!=await proof(pc,S.key,'send',false))return quit('imposter');
     known=S.up=true;clearTimeout(S.retry);S.tries=0;S.note='';paint()}
    else if(!known)return;
    else if(d.t=='man'){man+=d.d;if(d.end)await offer(JSON.parse(man),ch,g)}
-   else if(d.t=='bye')quit(d.w=='src'?'Ο άλλος δεν μπορεί πια να διαβάσει το αρχείο του.':'Ο άλλος τραβήχτηκε.')}).catch(x=>console.warn(x))};
+   else if(d.t=='bye')quit(d.w=='src'?'peerSrc':'peerBye')}).catch(x=>console.warn(x))};
  await pc.setLocalDescription(await pc.createOffer());
  S.sig?.send('OFFER',S.to,g,{sdp:pc.localDescription.toJSON(),label:g,reliable:true,serialization:'raw'});
 }
@@ -319,17 +403,17 @@ async function recvMsg(type,src,m){
  else if(type=='CANDIDATE')await S.pc.addIceCandidate(m.candidate)}
 async function offer(man,ch,g){
  if(S.step==3){ // επανασύνδεση
-  if(man.fp!=S.fp)return quit('Ο άλλος διάλεξε διαφορετικά αρχεία. Ζήτα του να ξαναρχίσετε.');
+  if(man.fp!=S.fp)return quit('changed');
   await S.q;if(S.gen==g){S.spd=[];jsonTo(ch,{t:'go',off:S.done})}return}
- if(!Array.isArray(man.files)||!man.files.length||man.files.some(f=>!Number.isSafeInteger(f.s)||f.s<0))return quit('Το μήνυμα του αποστολέα δεν βγάζει νόημα.');
+ if(!Array.isArray(man.files)||!man.files.length||man.files.some(f=>!Number.isSafeInteger(f.s)||f.s<0))return quit('nonsense');
  const same=S.fp==man.fp&&S.step==2;S.fp=man.fp;S.files=cleanPaths(man.files);S.total=man.files.reduce((a,f)=>a+f.s,0);S.step=2;if(!same)draw();else paint()}
 async function accept(){
  const one=S.files.length==1&&!S.files[0].p.includes('/');let sink;
  try{
   if(hasPick())sink=one?await fileSink(await showSaveFilePicker({suggestedName:S.files[0].p})):await folderSink(await showDirectoryPicker({mode:'readwrite'}));
-  else{if(hasOPFS()){const e=await navigator.storage.estimate().catch(()=>({}));if(e.quota&&e.quota-e.usage<S.total){S.note=`Δεν χωράει. Ο browser δίνει ${fmt(e.quota-e.usage)} χώρο. Κάνε λίγο χώρο ή άνοιξε το link με Chrome ή Edge σε υπολογιστή.`;return paint()}}
+  else{if(hasOPFS()){const e=await navigator.storage.estimate().catch(()=>({}));if(e.quota&&e.quota-e.usage<S.total){S.note=['quota',fmt(e.quota-e.usage)];return paint()}}
    sink=await stageSink(!one)}
- }catch(x){if(x.name!='AbortError'){S.note='Δεν μπόρεσα να γράψω εκεί. Διάλεξε άλλο σημείο.';paint()}return}
+ }catch(x){if(x.name!='AbortError'){S.note='cantWrite';paint()}return}
  if(S.step!=2){sink.abort();return}
  S.sink=sink;S.one=one;S.fi=-1;S.left=0;S.done=0;S.buf=new Uint8Array(4194304);S.bn=0;S.step=3;S.spd=[];S.q=nextFile().catch(broke);await S.q;if(S.step!=3)return;
  awake();loop();draw();if(S.total==0)return finish();jsonTo(S.ch,{t:'go',off:0})}
@@ -341,53 +425,62 @@ async function take(u,g){
   if(!S.left){await S.sink.end();await nextFile()}}
  if(S.step==3&&S.done==S.total)await finish()}
 async function finish(){await S.sink.finish();S.sink=null;S.step=4;jsonTo(S.ch,{t:'done'});await sleep(400);stop();draw()}
-function broke(x){console.warn(x);if(S.step!=3)return;const d=x?.name=='QuotaExceededError';jsonTo(S.ch,{t:'bye',w:'disk'});quit(d?'Δεν χωράει. Κάνε λίγο χώρο στον δίσκο.':'Δεν μπόρεσα να γράψω στον δίσκο. Δοκίμασε άλλο σημείο.')}
+function broke(x){console.warn(x);if(S.step!=3)return;const d=x?.name=='QuotaExceededError';jsonTo(S.ch,{t:'bye',w:'disk'});quit(d?'full':'writeErr')}
 function quit(msg){const k=S.sink;S.err=msg;S.sink=null;S.step=5;setTimeout(()=>{k?.abort();fail(msg)},300)}
 
 /* ---------- Οθόνη ---------- */
 const tier=()=>S.total<GB?0:S.total<10*GB?1:2;
-const name=()=>S.files.length==1?(S.files[0].p.split('/').pop()):S.files.length.toLocaleString('el')+' αρχεία';
+const name=()=>S.files.length==1?(S.files[0].p.split('/').pop()):t('nfiles',S.files.length.toLocaleString(lang));
 const btn=(t,a,c='go',x='')=>`<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`;
-const list=()=>`<details class="files"><summary>${esc(name())}, ${fmt(S.total)}. Δες τι έχει μέσα.</summary><ul>${S.files.slice(0,300).map(f=>`<li>${esc(f.p)}</li>`).join('')}${S.files.length>300?`<li>και άλλα ${S.files.length-300}</li>`:''}</ul></details>`;
+const list=()=>`<details class="files"><summary>${esc(t('inside',name(),fmt(S.total)))}</summary><ul>${S.files.slice(0,300).map(f=>`<li>${esc(f.p)}</li>`).join('')}${S.files.length>300?`<li>${t('more',S.files.length-300)}</li>`:''}</ul></details>`;
 const tape=()=>{const off=S.total>=10*GB,w=!S.total?'max(130px,15vw)':off?'130vw':`max(150px,${(10+20*Math.log10(Math.max(1,S.total/MB))).toFixed(1)}vw)`;const pc=S.step==4?100:S.total?S.done/S.total*100:0;
  return `<div class="tape ${off?'off':''}" style="--w:${w};--p:${off?`calc(${pc/1.3}%)`:pc+'%'}"><i></i><b>${S.total?fmt(S.total):'; GB'}</b></div>`};
-const phase=(...x)=>x[Math.min(x.length-1,Math.floor(S.done/S.total*x.length))];
+const phase=()=>{const a=raw('run');return a[Math.min(a.length-1,Math.floor(S.done/S.total*a.length))]};
 function rate(){const a=S.spd,n=performance.now();a.push([n,S.done]);while(a.length>2&&n-a[0][0]>8000)a.shift();const[t,d]=a[0];return n>t?(S.done-d)/(n-t)*1000:0}
-function stats(){const pc=S.total?Math.floor(S.done/S.total*100):100;if(!S.up)return `${pc}% · ${fmt(S.done)} από ${fmt(S.total)} · σε παύση`;const r=S.rate||0;return `${pc}% · ${fmt(S.done)} από ${fmt(S.total)}${r>1e3?` · ${fmt(r)}/δευτ. · ακόμα ${dur((S.total-S.done)/r)}`:''}`}
+function stats(){const pc=S.total?Math.floor(S.done/S.total*100):100,a=[pc,fmt(S.done),fmt(S.total)];if(!S.up)return t('paused',...a);const r=S.rate||0;return t('prog',...a)+(r>1e3?t('speed',fmt(r),dur((S.total-S.done)/r)):'')}
 function loop(){clearInterval(S.loop);S.loop=setInterval(()=>{if(S.up)S.rate=rate();paint()},500)}
-const running=()=>`<h1 tabindex="-1">${S.up?phase('Μόνο η άκρη ακόμα.','Σιγά σιγά. Μπαίνει.','Μη σταματάς τώρα.','Λίγο ακόμα. Λίγο ακόμα.'):'Βγήκε. Το ξαναβάζω από εκεί που ήμασταν.'}</h1>${tape()}<p class="stats">${stats()}</p>`;
-function view(){const t=tier(),z=fmt(S.total),note=`<p class="note" role="status">${esc(S.note)}</p>`;
- if(S.step==5)return `<h1 tabindex="-1">Μας έπεσε.</h1><p>${esc(S.err)}</p><div class="acts">${btn('Πάμε από την αρχή','home')}</div>`;
+const running=()=>`<h1 tabindex="-1">${S.up?phase():t('broken')}</h1>${tape()}<p class="stats">${stats()}</p>`;
+const h1=x=>`<h1 tabindex="-1">${x}</h1>`;
+function view(){const n=tier(),z=fmt(S.total),note=`<p class="note" role="status">${esc(t(S.note))}</p>`;
+ if(S.step==5)return `${h1(t('failH'))}<p>${esc(t(S.err))}</p><div class="acts">${btn(t('restart'),'home')}</div>`;
  if(S.role=='recv')switch(S.step){
-  case 1:return `<h1 tabindex="-1">Έλα πιο κοντά.</h1>${tape()}<p>Ψάχνω αυτόν που σου το έταξε.</p>${note}`;
-  case 2:return `<h1 tabindex="-1">${['Σε θέλει κάποιος. Μην περιμένεις πολλά.','Σε θέλει κάποιος. Και το έχει μεγάλο.','Σε θέλει κάποιος. Κάτσε πρώτα.'][t]}</h1>${tape()}${list()}
-   <fieldset class="oath"><legend>Δήλωση συγκατάθεσης: πρόκειται να δεχτείς ${z}.</legend>${['Το είδα και δεν τρόμαξα.','Έκανα χώρο. Αρκετό χώρο.','Το θέλω όλο, όχι μόνο την άκρη.'].map(x=>`<label><input type="checkbox" data-c>${x}</label>`).join('')}</fieldset>
-   <p class="small">${hasPick()?(S.files.length==1&&!S.files[0].p.includes('/')?'Μετά διαλέγεις πού θα αποθηκευτεί.':'Μετά διαλέγεις φάκελο. Αν ο browser δεν δέχεται τα «Έγγραφα» ή τις «Λήψεις», φτιάξε έναν νέο φάκελο μέσα τους.'):(S.files.length>1?'Θα το πάρεις ως ένα ZIP. ':'')+(S.total>2*GB?'Για τόσο μεγάλο, άνοιξε καλύτερα το link με Chrome ή Edge σε υπολογιστή. Εδώ μπορεί να μη χωρέσει.':'Κράτα την οθόνη ανοιχτή ως το τέλος.')}</p>${note}
-   <div class="acts">${btn('Βάλ’ το μου όλο','accept','go','disabled')}${btn('Με πονάει το κεφάλι μου','no','quiet')}</div>`;
-  case 3:return running()+`<p>Μην τραβηχτεί κανείς: κρατήστε και οι δύο τη σελίδα ανοιχτή.</p>${note}<div class="acts">${btn('Σταμάτα, δεν αντέχω','cancel','quiet')}</div>`;
-  case 4:return `<h1 tabindex="-1">Μπήκε όλο.</h1>${tape()}<p>${S.blob?'Ένα τελευταίο σπρώξιμο: πάτα το κουμπί για να αποθηκευτεί στις λήψεις σου.':'Είναι όλο μέσα, εκεί που το ήθελες. Μπορείς να τραβηχτείς με ασφάλεια.'}${S.renamed?` ${S.renamed} αρχεία πήραν την κατάληξη «.metonomastike», γιατί ο browser δεν δέχεται το αρχικό όνομα.`:''}</p><div class="acts">${S.blob?btn('Πάρ’ το','save'):''}${btn('Έχω κι εγώ μεγάλο','home',S.blob?'quiet':'go')}</div>`}
+  case 1:return `${h1(t('rFindH'))}${tape()}<p>${t('rFindP')}</p>${note}`;
+  case 2:{const o=raw('oaths'),one=S.files.length==1&&!S.files[0].p.includes('/');return `${h1(pickT('rH',n))}${tape()}${list()}
+   ${o.length?`<fieldset class="oath"><legend>${t('oath',z)}</legend>${o.map(x=>`<label><input type="checkbox" data-c>${x}</label>`).join('')}</fieldset>`:''}
+   <p class="small">${hasPick()?t(one?'whereOne':'whereDir'):(one?'':t('asZip'))+t(S.total>2*GB?'bigWarn':'screenOn')}</p>${note}
+   <div class="acts">${btn(t('accept'),'accept','go',o.length?'disabled':'')}${btn(t('decline'),'no','quiet')}</div>`}
+  case 3:return running()+`<p>${t('keep')}</p>${note}<div class="acts">${btn(t('rStop'),'cancel','quiet')}</div>`;
+  case 4:return `${h1(t('doneH'))}${tape()}<p>${t(S.blob?'lastPush':'rDone')}${S.renamed?t('renamed',S.renamed):''}</p><div class="acts">${S.blob?btn(t('save'),'save'):''}${btn(t('meToo'),'home',S.blob?'quiet':'go')}</div>`}
  switch(S.step){
-  case 0:return `<h1 tabindex="-1">Πόσο μεγάλο το έχεις;</h1>${tape()}<p>Βγάλ’ το εδώ να το μετρήσουμε. Αρχείο ή ολόκληρος φάκελος, όσο μεγάλο κι αν είναι, εμείς το βάζουμε ολόκληρο.</p>${note}<div class="acts"><label class="go">Βγάλ’ το έξω<input type="file" multiple data-f></label><label class="quiet">Έχω ολόκληρο φάκελο<input type="file" webkitdirectory data-f></label></div>`;
-  case 1:return `<h1 tabindex="-1">${['Εντάξει. Σημασία έχει πώς το στέλνεις.','Μάλιστα. Αυτό θέλει δύο χέρια.','Παναγία μου. Βγήκε από την οθόνη.'][t]}</h1>${tape()}<p>${['Και τα μικρά κάνουν τη δουλειά τους. Και τελειώνουν γρήγορα.','Το email δεν το αντέχει. Βρες κάποιον που το αντέχει.','Προειδοποίησε τον άλλον. Να καθίσει κάπου αναπαυτικά και να μην έχει δουλειές το βράδυ.'][t]}</p>${list()}
-   <fieldset class="way"><legend>Πού είναι ο άλλος;</legend><div>${[[0,'Μακριά, με internet'],[1,'Ίδιο δίκτυο']].map(([k,l])=>`<button type="button" data-n="${k}" aria-pressed="${S.near==!!k}">${l}</button>`).join('')}</div><small>${S.near?'Στο ίδιο Wi‑Fi ή καλώδιο. Μπαίνει κατευθείαν, χωρίς να βγει στο internet.':'Σχέση εξ αποστάσεως. Μπαίνει από μακριά, όσο γρήγορα αντέχει το internet σας.'}</small></fieldset>
-   <div class="acts">${btn('Στείλ’ το σε κάποιον που αντέχει','share')}${btn('Έχω και μεγαλύτερο','home','quiet')}</div>`;
-  case 2:return `<h1 tabindex="-1">${S.up?'Το κοιτάει. Μην κουνιέσαι.':'Τώρα δώσ’ του το link.'}</h1>${tape()}<div class="share">${qr(S.url)||''}<div><input class="link" readonly aria-label="Το link" value="${esc(S.url)}"><div class="acts">${btn('Αντιγραφή link','copy')}${navigator.share?btn('Στείλ’ το με εφαρμογή','sys','quiet'):''}</div><p class="small">Στείλ’ το όπου θες ή δείξ’ του το τετράγωνο να το σκανάρει. Άσε τη σελίδα ανοιχτή και τον υπολογιστή ξύπνιο.</p></div></div>${note}<div class="acts">${btn('Τραβιέμαι','cancel','quiet')}</div>`;
-  case 3:return running()+`<p>Μην τραβηχτεί κανείς: κρατήστε και οι δύο τη σελίδα ανοιχτή.</p>${note}<div class="acts">${btn('Τράβα το έξω','cancel','quiet')}</div>`;
-  case 4:return `<h1 tabindex="-1">Μπήκε όλο.</h1>${tape()}<p>Και οι δύο ικανοποιημένοι. Μπορείς να κλείσεις τη σελίδα.</p><div class="acts">${btn('Δεύτερος γύρος','home')}</div>`}
+  case 0:return `${h1(t('startH'))}${tape()}<p>${t('startP')}</p>${note}<div class="acts"><label class="go">${t('pickF')}<input type="file" multiple data-f></label><label class="quiet">${t('pickD')}<input type="file" webkitdirectory data-f></label></div>`;
+  case 1:return `${h1(pickT('sH',n))}${tape()}<p>${pickT('sP',n)}</p>${list()}
+   <fieldset class="way"><legend>${t('where')}</legend><div>${[[0,'far'],[1,'near']].map(([k,l])=>`<button type="button" data-n="${k}" aria-pressed="${S.near==!!k}">${t(l)}</button>`).join('')}</div><small>${t(S.near?'nearP':'farP')}</small></fieldset>
+   <div class="acts">${btn(t('share'),'share')}${btn(t('bigger'),'home','quiet')}</div>`;
+  case 2:return `${h1(t(S.up?'lookH':'linkH'))}${tape()}<div class="share">${qr(S.url)||''}<div><input class="link" readonly aria-label="${t('linkLbl')}" value="${esc(S.url)}"><div class="acts">${btn(t('copy'),'copy')}${navigator.share?btn(t('sys'),'sys','quiet'):''}</div><p class="small">${t('linkP')}</p></div></div>${note}<div class="acts">${btn(t('sCancel'),'cancel','quiet')}</div>`;
+  case 3:return running()+`<p>${t('keep')}</p>${note}<div class="acts">${btn(t('sStop'),'cancel','quiet')}</div>`;
+  case 4:return `${h1(t('doneH'))}${tape()}<p>${t('sDone')}</p><div class="acts">${btn(t('round2'),'home')}</div>`}
 }
+// Κεφαλίδα και υποσέλιδο
+function chrome_(){document.documentElement.lang=lang;document.title=t('title');
+ $('#nav').innerHTML=`<button type="button" data-tone>${t('tone')}</button><button type="button" data-lang lang="${lang=='el'?'en':'el'}">${t('langName')}</button><a href="https://ferelis.gr/${lang=='el'?'el/':''}ferelisapps.html">${t('apps')}</a>`;
+ const open=$('#foot details')?.open;$('#foot').innerHTML=`<details ${open?'open':''}><summary>${t('footH')}</summary><ul>${raw('foot').map(x=>`<li>${x}</li>`).join('')}</ul></details><div>${t('version')} ${VERSION} · info@ferelis.gr</div>`}
 function draw(still){const c=app.firstElementChild;app.className=(S.step==0?'s0':'')+(!still&&(S.step==1&&S.role=='send'||S.step==2&&S.role=='recv')?' grow':'');app.innerHTML=view();if(c&&!still)app.querySelector('h1').focus({preventScroll:true});scrollTo(0,still?scrollY:0)}
 // Αλλάζει μόνο τα κείμενα και τη μεζούρα, ώστε κουμπιά και τσεκαρίσματα να μένουν στη θέση τους
 function paint(){const n=document.createElement('div');n.innerHTML=view();const q='h1,p,.tape',a=app.querySelectorAll(q),b=n.querySelectorAll(q);if(a.length!=b.length)return draw(true);
  a.forEach((e,i)=>{if(e.className=='tape'||e.classList.contains('tape')){if(e.style.cssText!=b[i].style.cssText)e.style.cssText=b[i].style.cssText}else if(e.innerHTML!=b[i].innerHTML)e.innerHTML=b[i].innerHTML})}
 
 function home(){if(S.temp&&navigator.storage?.getDirectory){const t=S.temp;navigator.storage.getDirectory().then(r=>r.removeEntry(t)).catch(()=>{})}
- stop();history.replaceState(null,'',location.pathname);for(const k in S)delete S[k];fresh();draw()}
+ stop();history.replaceState(null,'',location.pathname);for(const k in S)delete S[k];fresh();serious=store('einaimegalo-tone')=='serious';chrome_();draw()}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if('lang' in b.dataset||'tone' in b.dataset){const w='lang' in b.dataset?'lang':'tone';
+  if(w=='lang')store('einaimegalo-lang',lang=lang=='el'?'en':'el');
+  else{serious=!serious;if(S.role=='send'){store('einaimegalo-tone',serious?'serious':'fun');if(S.url)S.url=S.url.replace(/#([nw])s?/,'#$1'+(serious?'s':''))}}
+  chrome_();draw(true);return $(`[data-${w}]`).focus()}
  if(b.dataset.n){S.near=b.dataset.n=='1';draw(true);$(`[data-n="${b.dataset.n}"]`).focus()}
  else if(a=='home')home();else if(a=='share'){b.disabled=true;share()}else if(a=='accept')accept();
- else if(a=='copy'){try{await navigator.clipboard.writeText(S.url)}catch{$('.link').select();document.execCommand('copy')}b.textContent='Το ’χεις στο χέρι'}
- else if(a=='sys')navigator.share({title:'EinaiMegalo',text:'Σου έχω κάτι μεγάλο.',url:S.url}).catch(()=>{});
- else if(a=='cancel'||a=='no'){if(a=='cancel'&&S.step==3&&!confirm('Να σταματήσει; Ό,τι μπήκε ως τώρα θα χαθεί.'))return;
+ else if(a=='copy'){try{await navigator.clipboard.writeText(S.url)}catch{$('.link').select();document.execCommand('copy')}b.textContent=t('copied')}
+ else if(a=='sys')navigator.share({title:'EinaiMegalo',text:t('sysText'),url:S.url}).catch(()=>{});
+ else if(a=='cancel'||a=='no'){if(a=='cancel'&&S.step==3&&!confirm(t('sure')))return;
   jsonTo(S.ch,{t:'bye'});if(S.role=='send')localStorage.removeItem('einaimegalo');S.sink?.abort();S.step=0;await sleep(300);home()}
  else if(a=='save'){const u=URL.createObjectURL(S.blob),l=document.createElement('a');l.href=u;l.download=S.one?S.files[0].p:'EinaiMegalo.zip';l.click();S.saved=true}});
 document.addEventListener('change',e=>{const i=e.target;
@@ -399,9 +492,10 @@ addEventListener('dragover',e=>{e.preventDefault();if(droppable())app.classList.
 addEventListener('dragleave',e=>{if(!e.relatedTarget)app.classList.remove('over')});
 addEventListener('drop',async e=>{e.preventDefault();app.classList.remove('over');if(!droppable())return;
  const en=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean),fl=[...e.dataTransfer.files];
- try{choose(en.length?(await Promise.all(en.map(x=>walk(x)))).flat():fl.map(f=>({p:f.name,f})))}catch{S.note='Δεν μπόρεσα να διαβάσω κάποιο αρχείο. Ξαναδοκίμασε.';draw()}});
+ try{choose(en.length?(await Promise.all(en.map(x=>walk(x)))).flat():fl.map(f=>({p:f.name,f})))}catch{S.note='readErr';draw()}});
 addEventListener('hashchange',()=>{if(location.hash.length>1)location.reload()});
-if(!window.RTCPeerConnection||!crypto.subtle){S.err='Αυτός ο browser δεν μπορεί. Άνοιξέ το με πρόσφατο Chrome, Edge, Firefox ή Safari.';S.step=5;draw()}
+chrome_();
+if(!window.RTCPeerConnection||!crypto.subtle){S.err='unsupported';S.step=5;draw()}
 else if(location.hash.length>1)receive(location.hash);else draw();
 </script>
 </body>

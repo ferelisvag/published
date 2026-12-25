@@ -65,6 +65,7 @@ window.VEAGLE = {
     { id: 'egg',    folder: 'apps', name: 'Το Τέλειο Αυγό',        desc: 'Χρονόμετρο βρασμού αυγού',              url: 'https://ferelisvag.github.io/published/perfect-egg/',      icon: 'egg' },
     { id: 'notes',  folder: 'apps', name: 'Veagle Notes',          desc: 'Σημειώσεις σαν το OneNote',             url: 'https://ferelisvag.github.io/published/veagle-notes/',     icon: 'doc' },
     { id: 'toolkit', folder: 'apps', name: 'Veagle Toolkit',        desc: '51 εργαλεία δικτύου και συστήματος για Windows', url: 'https://ferelisvag.github.io/published/veagle-toolkit/', icon: 'sliders', color: '#141414' },
+    { id: 'einmeg', folder: 'apps', name: 'EinaiMegalo',           desc: 'Στείλε αρχεία πολλών GB από browser σε browser', url: 'https://ferelisvag.github.io/published/einaimegalo/', icon: 'link', color: '#050708' },
     { id: 'argos',  folder: 'apps', name: 'Veagle Argos',          desc: 'Όλες οι κάμερες του σπιτιού σε μία οθόνη (Windows)', url: 'https://ferelisvag.github.io/published/veagle-argos/', icon: 'play', color: '#141414' },
     { id: 'handbk', folder: 'apps', name: 'Veagle Tech Handbook',  desc: 'Συντομεύσεις, εντολές cmd, καλώδια και θύρες, αναζητήσιμα', url: 'https://ferelis.gr/tips/', icon: 'doc', color: '#141414' },
     { id: 'surv',    folder: 'apps', name: 'Veagle Survival Book',  desc: 'Εγχειρίδιο επιβίωσης 10 ημερών', url: 'https://ferelisvag.github.io/published/veaglesurvivalbook/', icon: 'box', color: '#141414' },

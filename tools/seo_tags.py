@@ -20,7 +20,7 @@ APPS={
  'veagle-toolkit':('UtilitiesApplication','Windows 10, Windows 11','el_GR','en_US',['el','en']),
  'veagle-bookmarks':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-argos':('MultimediaApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
- 'einaimegalo':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'einaimegalo':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagleos':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagleontheroad':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
  'veaglesurvivalbook':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),

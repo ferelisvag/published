@@ -19,6 +19,6 @@
 - [Google Timeline by Veagle](googletimelinebyveagle/) — φόρτωσε το Timeline.json από το κινητό σου και δες σε χάρτη μέρη, διαδρομές, χώρες και ταξίδια. Όλα γίνονται στον browser σου, με οδηγίες για αρχάριους.
 - [Veagle Toolkit](veagle-toolkit/) — 51 εργαλεία δικτύου & συστήματος για Windows, τοπικά στον browser του ίδιου του PC. Δωρεάν, χωρίς εγκατάσταση.
 - [Veagle Bookmarks](veagle-bookmarks/) — καθαριστής σελιδοδεικτών (Beta): διπλότυπα, φάκελοι, νεκρά links και νέο καθαρό αρχείο. Όλα στον browser σου, με οδηγίες για αρχάριους.
-- [EinaiMegalo](einaimegalo/) — στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser (Beta), με link ή QR, από μακριά ή στο ίδιο δίκτυο. Χωρίς λογαριασμό, χωρίς αποθήκευση σε server, με πονηρό χιούμορ.
+- [EinaiMegalo](einaimegalo/) — στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser, με link ή QR, από μακριά ή στο ίδιο δίκτυο. Χωρίς λογαριασμό, χωρίς αποθήκευση σε server, με πονηρό χιούμορ και διακόπτη για σοβαρή λειτουργία. Ελληνικά και αγγλικά.
 
 `sitemap.xml` και τα SEO tags των σελίδων παράγονται από `tools/seo_tags.py`. Οι εικόνες προεπισκόπησης (`og-image.png`, 1200×627, για LinkedIn κ.λπ.) από `tools/og_images.py`.

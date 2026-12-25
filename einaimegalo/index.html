@@ -33,6 +33,20 @@ h1{font:600 clamp(38px,7vw,104px)/.98 var(--body);letter-spacing:-.035em;margin:
 .s0 h1{font-size:clamp(46px,10.5vw,158px);line-height:.92;max-width:11ch}
 p{margin:0;max-width:54ch;font-size:20px;color:var(--soft)}
 p.small{font-size:16px;color:var(--dim)}
+.guide{max-width:620px;font-size:17px;color:var(--soft)}
+.guide h2{font:600 24px/1.25 var(--body);color:var(--text);margin:0 0 8px}
+.guide>*+h2{margin-top:28px}
+.guide p{font-size:17px}
+.guide ol{list-style:none;counter-reset:n;margin:0;padding:0}
+.guide ol li{counter-increment:n;position:relative;padding:7px 0 7px 46px}
+.guide ol li::before{content:counter(n);position:absolute;left:0;top:7px;width:30px;font:700 24px/1.1 var(--mono);color:var(--red)}
+.guide b{color:var(--text);font-weight:600}
+.guide details{border-top:1px solid var(--line2)}
+.guide details:last-child{border-bottom:1px solid var(--line2)}
+.guide summary{cursor:pointer;padding:9px 0;color:var(--text)}
+.guide details p{padding:0 0 12px 18px}
+.left{display:flex;flex-direction:column;justify-content:center;gap:30px;min-width:0}
+@media(min-width:1000px){main.s0{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,520px);gap:5vw;align-items:center}main.s0 h1{font-size:clamp(46px,7vw,132px)}}
 .tape{height:84px;margin-left:-6vw;position:relative;width:var(--w);background:
  repeating-linear-gradient(90deg,#050708 0 2px,transparent 2px 60px) 0 0/100% 40px no-repeat,
  repeating-linear-gradient(90deg,#050708 0 1px,transparent 1px 12px) 0 0/100% 20px no-repeat,var(--text)}
@@ -95,7 +109,7 @@ footer li{margin:6px 0}
 <body>
 <header class="top"><b>EinaiMegalo</b><nav id="nav"></nav></header>
 <main id="app"></main>
-<footer id="foot">Έκδοση 2512 1619</footer>
+<footer id="foot">Έκδοση 2512 1711</footer>
 <script>
 'use strict';
 /* ---------- Βοηθητικά ---------- */
@@ -165,6 +179,18 @@ const X={
  renamed:[' {0} αρχεία πήραν την κατάληξη «.metonomastike», γιατί ο browser δεν δέχεται το αρχικό όνομα.',0,' {0} files got the ending “.metonomastike”, because the browser refuses their original name.',0],
  save:['Πάρ’ το','Αποθήκευση','Take it','Save'],
  meToo:['Έχω κι εγώ μεγάλο','Θέλω να στείλω κι εγώ','I have a big one too','Send something myself'],
+ gWhatH:['Τι είναι αυτό;','Τι κάνει η εφαρμογή','What is this?','What this does'],
+ gWhat:['Στέλνεις αρχεία που είναι πολύ μεγάλα για email ή Viber. Φεύγουν από τη δική σου συσκευή και μπαίνουν κατευθείαν στου άλλου. Δωρεάν, χωρίς εγκατάσταση και χωρίς λογαριασμό.','Στέλνει αρχεία που είναι πολύ μεγάλα για email, κατευθείαν από τη συσκευή σου στη συσκευή του παραλήπτη. Δωρεάν, χωρίς εγκατάσταση και χωρίς λογαριασμό.','It sends files that are too big for email or chat. They leave your device and go straight into the other person’s. Free, nothing to install, no account.','It sends files that are too big for email, straight from your device to the recipient’s. Free, nothing to install, no account.'],
+ gHowH:['Οδηγίες για ηλίθιους','Πώς στέλνω','Instructions for idiots','How to send'],
+ gHow:[['<b>Βγάλ’ το.</b> Πάτα το κόκκινο κουμπί και διάλεξε αρχείο. Για φάκελο, πάτα το διπλανό.','<b>Πες πού είναι ο άλλος.</b> Σε άλλο σπίτι; «Μακριά». Στο ίδιο Wi‑Fi; «Ίδιο δίκτυο». Αν δεν ξέρεις, «Μακριά».','<b>Δώσ’ του το link.</b> Πάτα «Αντιγραφή link» και κόλλησέ το στο Viber, σε email, όπου μιλάτε.','<b>Περίμενε να το δεχτεί.</b> Ο άλλος ανοίγει το link και πατάει «Βάλ’ το μου όλο».','<b>Μην κλείσεις τίποτα.</b> Σελίδα ανοιχτή και στους δύο, μέχρι να γράψει «Μπήκε όλο». Αν το κλείσεις νωρίτερα, φταις εσύ.'],
+  ['<b>Διάλεξε τι θα στείλεις.</b> Πάτα «Διάλεξε αρχεία» ή «Διάλεξε φάκελο».','<b>Πες πού βρίσκεται ο παραλήπτης.</b> Αν δεν είστε στο ίδιο Wi‑Fi ή δεν είσαι βέβαιος, επίλεξε «Μακριά».','<b>Στείλε το link.</b> Πάτα «Αντιγραφή link» και στείλ’ το με όποιον τρόπο θέλεις.','<b>Περίμενε τον παραλήπτη.</b> Ανοίγει το link και πατάει «Λήψη».','<b>Κρατήστε και οι δύο τη σελίδα ανοιχτή</b> μέχρι να γράψει ότι η μεταφορά ολοκληρώθηκε.'],
+  ['<b>Whip it out.</b> Press the red button and pick a file. For a folder, use the one next to it.','<b>Say where they are.</b> Another house? “Far away”. Same Wi‑Fi? “Same network”. No idea? “Far away”.','<b>Give them the link.</b> Press “Copy link” and paste it wherever you two talk.','<b>Wait for a yes.</b> They open the link and press “Give me all of it”.','<b>Do not close anything.</b> Both pages stay open until it says “It is all in”. Close it early and that one is on you.'],
+  ['<b>Choose what to send.</b> Press “Choose files” or “Choose a folder”.','<b>Say where the recipient is.</b> If you are not on the same Wi‑Fi, or not sure, choose “Far away”.','<b>Send the link.</b> Press “Copy link” and send it any way you like.','<b>Wait for the recipient.</b> They open the link and press “Download”.','<b>Both keep the page open</b> until it says the transfer is complete.']],
+ gFaqH:['Απορίες που ντρέπεσαι να κάνεις','Συχνές ερωτήσεις','Questions you are too shy to ask','Common questions'],
+ gFaq:[[['Πόσο μεγάλο χωράει;','Δεν βάζουμε όριο. Αυτό που μετράει είναι ο χώρος στον δίσκο του άλλου. Για πολλά GB, ας το ανοίξει με Chrome ή Edge σε υπολογιστή.'],['Κι αν βγει στη μέση;','Αν πέσει η σύνδεση, ξαναμπαίνει μόνο του και συνεχίζει. Αν έκλεισες εσύ τη σελίδα, διάλεξε ξανά τα ίδια αρχεία και πάτα πάλι αποστολή. Αν την έκλεισε ο άλλος, πάτε από την αρχή.'],['Μπορώ να κλείσω τον υπολογιστή και να το πάρει αργότερα;','Όχι. Το αρχείο δεν αποθηκεύεται πουθενά ενδιάμεσα. Πρέπει να είστε και οι δύο εκεί, όπως σε όλα τα ωραία.'],['Δεν συνδέεται. Τι κάνω;','Δοκιμάστε με «Μακριά». Αν πάλι δεν γίνεται, κάποιο δίκτυο το μπλοκάρει: ας αλλάξει ένας από τους δύο Wi‑Fi ή ας βάλει δεδομένα κινητού.']],
+  [['Υπάρχει όριο μεγέθους;','Η εφαρμογή δεν βάζει όριο. Χρειάζεται αρκετός χώρος στη συσκευή του παραλήπτη. Για πολλά GB προτίμησε Chrome ή Edge σε υπολογιστή.'],['Τι γίνεται αν διακοπεί;','Αν πέσει η σύνδεση, συνεχίζει μόνη της. Αν κλείσει η σελίδα του αποστολέα, διαλέγει ξανά τα ίδια αρχεία και φτιάχνει πάλι link. Αν κλείσει η σελίδα του παραλήπτη, η λήψη αρχίζει από την αρχή.'],['Μπορεί ο παραλήπτης να το πάρει αργότερα;','Μόνο όσο η σελίδα σου είναι ανοιχτή. Τα αρχεία δεν αποθηκεύονται σε server.'],['Δεν γίνεται σύνδεση. Τι κάνω;','Δοκιμάστε την επιλογή «Μακριά». Αν δεν αλλάξει κάτι, δοκιμάστε άλλο δίκτυο, π.χ. δεδομένα κινητού.']],
+  [['How big can it be?','We set no limit. What counts is the space on their disk. For many GB, they should use Chrome or Edge on a computer.'],['What if it slips out halfway?','If the connection drops, it goes back in by itself and carries on. If you closed the page, pick the same files and send again. If they closed theirs, you start over.'],['Can I shut down and let them get it later?','No. The file is not kept anywhere in between. You both have to be there, like with all good things.'],['It will not connect. Now what?','Try “Far away”. If that fails too, one of the networks blocks it: one of you should switch Wi‑Fi or use mobile data.']],
+  [['Is there a size limit?','The app sets no limit. The recipient’s device needs enough free space. For many GB, use Chrome or Edge on a computer.'],['What if it is interrupted?','If the connection drops, it resumes by itself. If the sender’s page closes, they choose the same files and create the link again. If the recipient’s page closes, the download starts over.'],['Can the recipient get it later?','Only while your page is open. The files are not stored on a server.'],['It does not connect. What can I do?','Try “Far away”. If nothing changes, try another network, such as mobile data.']]],
  startH:['Πόσο μεγάλο το έχεις;','Στείλε μεγάλα αρχεία.','How big is it?','Send big files.'],
  startP:['Βγάλ’ το εδώ να το μετρήσουμε. Αρχείο ή ολόκληρος φάκελος, όσο μεγάλο κι αν είναι, εμείς το βάζουμε ολόκληρο.','Διάλεξε ή σύρε εδώ αρχεία ή έναν φάκελο. Πάνε κατευθείαν στον παραλήπτη, χωρίς αποθήκευση σε server.','Whip it out and let us measure it. A file or a whole folder: however big it is, we get it all in.','Choose or drag files or a folder here. They go straight to the recipient and are not stored on a server.'],
  pickF:['Βγάλ’ το έξω','Διάλεξε αρχεία','Whip it out','Choose files'],
@@ -434,13 +460,14 @@ const name=()=>S.files.length==1?(S.files[0].p.split('/').pop()):t('nfiles',S.fi
 const btn=(t,a,c='go',x='')=>`<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`;
 const list=()=>`<details class="files"><summary>${esc(t('inside',name(),fmt(S.total)))}</summary><ul>${S.files.slice(0,300).map(f=>`<li>${esc(f.p)}</li>`).join('')}${S.files.length>300?`<li>${t('more',S.files.length-300)}</li>`:''}</ul></details>`;
 const tape=()=>{const off=S.total>=10*GB,w=!S.total?'max(130px,15vw)':off?'130vw':`max(150px,${(10+20*Math.log10(Math.max(1,S.total/MB))).toFixed(1)}vw)`;const pc=S.step==4?100:S.total?S.done/S.total*100:0;
- return `<div class="tape ${off?'off':''}" style="--w:${w};--p:${off?`calc(${pc/1.3}%)`:pc+'%'}"><i></i><b>${S.total?fmt(S.total):'; GB'}</b></div>`};
+ return `<div class="tape ${off?'off':''}" style="--w:${w};--p:${off?`calc(${pc/1.3}%)`:pc+'%'}"><i></i><b>${S.total?fmt(S.total):(lang=='en'?'?':';')+' GB'}</b></div>`};
 const phase=()=>{const a=raw('run');return a[Math.min(a.length-1,Math.floor(S.done/S.total*a.length))]};
 function rate(){const a=S.spd,n=performance.now();a.push([n,S.done]);while(a.length>2&&n-a[0][0]>8000)a.shift();const[t,d]=a[0];return n>t?(S.done-d)/(n-t)*1000:0}
 function stats(){const pc=S.total?Math.floor(S.done/S.total*100):100,a=[pc,fmt(S.done),fmt(S.total)];if(!S.up)return t('paused',...a);const r=S.rate||0;return t('prog',...a)+(r>1e3?t('speed',fmt(r),dur((S.total-S.done)/r)):'')}
 function loop(){clearInterval(S.loop);S.loop=setInterval(()=>{if(S.up)S.rate=rate();paint()},500)}
 const running=()=>`<h1 tabindex="-1">${S.up?phase():t('broken')}</h1>${tape()}<p class="stats">${stats()}</p>`;
 const h1=x=>`<h1 tabindex="-1">${x}</h1>`;
+const guide=()=>`<section class="guide"><h2>${t('gWhatH')}</h2><p>${t('gWhat')}</p><h2>${t('gHowH')}</h2><ol>${raw('gHow').map(x=>`<li>${x}</li>`).join('')}</ol><h2>${t('gFaqH')}</h2>${raw('gFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 function view(){const n=tier(),z=fmt(S.total),note=`<p class="note" role="status">${esc(t(S.note))}</p>`;
  if(S.step==5)return `${h1(t('failH'))}<p>${esc(t(S.err))}</p><div class="acts">${btn(t('restart'),'home')}</div>`;
  if(S.role=='recv')switch(S.step){
@@ -452,7 +479,7 @@ function view(){const n=tier(),z=fmt(S.total),note=`<p class="note" role="status
   case 3:return running()+`<p>${t('keep')}</p>${note}<div class="acts">${btn(t('rStop'),'cancel','quiet')}</div>`;
   case 4:return `${h1(t('doneH'))}${tape()}<p>${t(S.blob?'lastPush':'rDone')}${S.renamed?t('renamed',S.renamed):''}</p><div class="acts">${S.blob?btn(t('save'),'save'):''}${btn(t('meToo'),'home',S.blob?'quiet':'go')}</div>`}
  switch(S.step){
-  case 0:return `${h1(t('startH'))}${tape()}<p>${t('startP')}</p>${note}<div class="acts"><label class="go">${t('pickF')}<input type="file" multiple data-f></label><label class="quiet">${t('pickD')}<input type="file" webkitdirectory data-f></label></div>`;
+  case 0:return `<div class="left">${h1(t('startH'))}${tape()}<p>${t('startP')}</p>${note}<div class="acts"><label class="go">${t('pickF')}<input type="file" multiple data-f></label><label class="quiet">${t('pickD')}<input type="file" webkitdirectory data-f></label></div></div>${guide()}`;
   case 1:return `${h1(pickT('sH',n))}${tape()}<p>${pickT('sP',n)}</p>${list()}
    <fieldset class="way"><legend>${t('where')}</legend><div>${[[0,'far'],[1,'near']].map(([k,l])=>`<button type="button" data-n="${k}" aria-pressed="${S.near==!!k}">${t(l)}</button>`).join('')}</div><small>${t(S.near?'nearP':'farP')}</small></fieldset>
    <div class="acts">${btn(t('share'),'share')}${btn(t('bigger'),'home','quiet')}</div>`;

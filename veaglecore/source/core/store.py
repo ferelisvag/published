@@ -6,7 +6,7 @@ import threading
 from . import history
 from .lang import T
 
-NAMES = ("reminders", "sites", "devices", "speed", "outages", "stars", "recent", "panel", "motion")
+NAMES = ("reminders", "sites", "devices", "speed", "outages", "stars", "recent", "panel", "motion", "sets")
 OPEN = ("reminders", "devices", "stars", "recent", "panel", "motion")  # όσα γράφει η σελίδα. Τα υπόλοιπα τα γράφει μόνο το πρόγραμμα
 _lock = threading.Lock()
 

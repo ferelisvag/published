@@ -287,6 +287,95 @@ async function keysPage() {
   off();
 }
 
+/* ---------- Άνοιξέ τα όλα μαζί ---------- */
+async function togetherPage(edit) {  // edit: ποια ομάδα αλλάζει, -1 για νέα
+  const x = EXTRAS.together, me = ++view, { sets } = await api("sets"); if (me !== view) return;
+  const what = i => i.kind === "app" ? L("Πρόγραμμα", "Program") : i.kind === "web" ? L("Σελίδα", "Page") : i.value;
+  if (edit === undefined) {
+    const said = h("p", { class: "lead", role: "status" }, sets.length ? "" : L("Δεν έχεις ομάδα ακόμα. Φτιάξε την πρώτη.", "You have no group yet. Make the first one."));
+    const open = (s, n) => async () => { const r = await api("sets_open", { number: n }); said.className = r.failed.length ? "warn" : "lead"; said.textContent = r.failed.length ? L(`Άνοιξαν ${r.opened}. Δεν άνοιξαν: ${r.failed.join(", ")}`, `Opened ${r.opened}. Didn't open: ${r.failed.join(", ")}`) : L(`Ανοίγουν όλα: ${s.name}`, `Opening them all: ${s.name}`); };
+    const drop = (s, n) => async () => { if (confirm(L(`Να βγει η ομάδα «${s.name}»; Τα προγράμματα και τα αρχεία μένουν.`, `Remove the group “${s.name}”? The programs and files stay.`))) { await api("sets", { sets: sets.filter((_, k) => k !== n) }); await togetherPage(); } };
+    const named = (b, s) => { b.setAttribute("aria-label", `${b.textContent}: ${s.name}`); return b; };
+    show(true, x.name, extraHead(x), said, sets.map((s, n) => h("section", {}, h("h2", {}, s.name), h("p", { class: "lead" }, s.items.map(i => i.name).join(", ")), h("div", { class: "row" }, named(btn(L("Άνοιξέ τα", "Open them"), open(s, n), "red"), s), named(btn(L("Άλλαξέ την", "Edit"), () => togetherPage(n)), s), named(btn(t("Βγάλε"), drop(s, n)), s)))),
+      homeRow(btn(L("Νέα ομάδα", "New group"), () => togetherPage(-1), sets.length ? "" : "red")));
+    return;
+  }
+  const old = sets[edit], items = old ? [...old.items] : [], rows = h("ul", { class: "files" });
+  const name = h("input", { type: "text", maxlength: "60", autocomplete: "off", placeholder: L("Π.χ. Δουλειά", "E.g. Work"), value: old ? old.name : "" }), page = h("input", { type: "text", maxlength: "2000", autocomplete: "off", spellcheck: "false", placeholder: "www.example.gr" });
+  const draw = () => rows.replaceChildren(...(items.length ? items.map((i, n) => h("li", {}, h("div", { class: "size" }, h("div", {}, h("strong", {}, i.name), h("span", { class: "path" }, what(i)))),
+    h("button", { class: "btn small wide", type: "button", "aria-label": t("Βγάλε: ") + i.name, onclick: () => { items.splice(n, 1); draw(); } }, t("Βγάλε")))) : [h("li", {}, L("Άδεια ακόμα. Πρόσθεσε κάτι από κάτω.", "Still empty. Add something below."))]));
+  const add = i => { if (!items.some(o => o.kind === i.kind && o.value === i.value)) items.push(i); draw(); };
+  const path = p => add({ kind: "path", value: p, name: p.split("\\").filter(Boolean).pop() || p });
+  const list = h("div", { class: "form" });
+  const programs = async () => {
+    list.replaceChildren(h("p", { class: "lead", role: "status" }, L("Διαβάζω το μενού Έναρξη…", "Reading the Start menu…")));
+    let all; try { all = (await api("apps")).apps; } catch (e) { list.replaceChildren(); throw e; }
+    if (me !== view) return;
+    const box = h("select", { size: "8", "aria-label": L("Προγράμματα", "Programs") }), fill = q => box.replaceChildren(...all.filter(a => a.name.toLocaleLowerCase(LOCALE).includes(q.toLocaleLowerCase(LOCALE))).map(a => h("option", { value: a.id }, a.name)));
+    const put = async () => { const a = all.find(o => o.id === box.value); if (!a) throw new Error(L("Διάλεξε πρώτα ένα πρόγραμμα από τη λίστα", "Pick a program from the list first")); add({ kind: "app", value: a.id, name: a.name }); };
+    box.addEventListener("dblclick", act(put)); fill("");
+    const find = h("input", { type: "text", autocomplete: "off", oninput: e => fill(e.target.value) });
+    list.replaceChildren(h("label", { class: "num" }, L("Ψάξε το πρόγραμμα", "Find the program"), find), box, h("div", { class: "row" }, btn(L("Βάλ' το στην ομάδα", "Add to the group"), put))); find.focus();
+  };
+  draw();
+  show(true, x.name, extraHead(x), h("label", { class: "num" }, L("Όνομα ομάδας", "Group name"), name), h("section", {}, h("h2", {}, L("Τι θα ανοίγει", "What it will open")), rows),
+    h("section", {}, h("h2", {}, L("Πρόσθεσε", "Add")), h("div", { class: "row" }, btn(L("Πρόγραμμα", "Program"), programs), btn(L("Αρχείο", "File"), async () => { const r = await api("pick", { title: L("Διάλεξε αρχείο", "Pick a file"), file: true }); if (r.file) path(r.file); }), btn(L("Φάκελο", "Folder"), async () => { const r = await api("pick", { title: t("Διάλεξε φάκελο") }); if (r.folder) path(r.folder); })), list,
+      h("label", { class: "num" }, L("Διεύθυνση σελίδας", "Page address"), page), h("div", { class: "row" }, btn(L("Βάλε τη σελίδα", "Add the page"), async () => { const v = page.value.trim(); if (!v) throw new Error(L("Γράψε πρώτα τη διεύθυνση", "Type the address first")); add({ kind: "web", value: v, name: v }); page.value = ""; }))),
+    h("div", { class: "row ends" }, btn(L("Άκυρο", "Cancel"), () => togetherPage()), btn(t("Αποθήκευση"), async () => { const now = { name: name.value, items }; await api("sets", { sets: old ? sets.map((s, n) => n === edit ? now : s) : [...sets, now] }); await togetherPage(); }, "red")));
+}
+
+/* ---------- Ποντίκι και χειριστήριο ---------- */
+const TWICE = 80;  // κανείς δεν πατά δύο φορές σε λιγότερο από 80 χιλιοστά του δευτερολέπτου
+function mousePage() {
+  const x = EXTRAS.mouse, me = ++view, names = [L("Αριστερό", "Left"), L("Ροδέλα (πάτημα)", "Wheel (press)"), L("Δεξί", "Right"), L("Πίσω", "Back"), L("Μπροστά", "Forward")];
+  let count, twice, up, wheel;
+  const caps = names.map(() => h("span")), roll = [h("span"), h("span")], say = h("p", { class: "lead", role: "status" });
+  const paint = () => {
+    caps.forEach((c, i) => { c.textContent = `${names[i]}: ${count[i]}`; });
+    roll.forEach((c, i) => { c.textContent = `${i ? L("Ροδέλα κάτω", "Wheel down") : L("Ροδέλα πάνω", "Wheel up")}: ${wheel[i]}`; if (wheel[i]) c.className = "done"; });
+    const bad = twice.reduce((a, b) => a + b, 0);
+    say.className = bad > 1 ? "warn" : "lead";
+    say.textContent = bad ? L(`Ύποπτα διπλά κλικ: ${bad} (${names.filter((_, i) => twice[i]).join(", ")}). ${bad > 1 ? "Αν πατούσες μία φορά, ο διακόπτης του ποντικιού έχει φθαρεί." : "Συνέχισε με αργά κλικ για σιγουριά."}`, `Suspicious double clicks: ${bad} (${names.filter((_, i) => twice[i]).join(", ")}). ${bad > 1 ? "If you pressed only once, the switch in the mouse is worn." : "Go on with slow clicks to be sure."}`)
+      : count[0] >= 20 ? L("Καθαρό: 20 κλικ χωρίς διπλό.", "Clean: 20 clicks without a double.") : L("Κάνε 20 αργά κλικ μέσα στο πλαίσιο και δοκίμασε και τα άλλα κουμπιά.", "Click slowly 20 times inside the frame and try the other buttons too.");
+  };
+  const zero = () => { count = names.map(() => 0); twice = names.map(() => 0); up = names.map(() => -1e9); wheel = [0, 0]; [...caps, ...roll].forEach(c => { c.className = ""; }); paint(); };
+  const stop = e => e.preventDefault();
+  const pad = h("div", { class: "keys pad", role: "group", "aria-label": L("Δοκιμή ποντικιού", "Mouse test"), oncontextmenu: stop, onauxclick: stop,
+    onmousedown: e => { e.preventDefault(); if (e.button > 4) return; if (e.timeStamp - up[e.button] < TWICE) twice[e.button]++; count[e.button]++; caps[e.button].className = "down"; paint(); },
+    onmouseup: e => { e.preventDefault(); if (e.button > 4) return; up[e.button] = e.timeStamp; caps[e.button].className = "done"; },
+    onmouseleave: () => caps.forEach(c => { if (c.className === "down") c.className = "done"; }) }, h("div", {}, caps), h("div", {}, roll));
+  pad.addEventListener("wheel", e => { e.preventDefault(); if (e.deltaY) wheel[e.deltaY > 0 ? 1 : 0]++; paint(); }, { passive: false });
+  zero();
+
+  const none = L("Δεν βλέπω χειριστήριο. Σύνδεσέ το και πάτα ένα κουμπί του.", "I see no controller. Connect it and press one of its buttons.");
+  const title = h("p", { class: "lead", role: "status" }, none), box = h("div", { class: "form" }), result = h("p", { class: "lead", role: "status" });
+  const pads = () => [...navigator.getGamepads()].filter(Boolean), axisName = i => i < 4 ? L(`${i < 2 ? "Αριστερός" : "Δεξιός"} μοχλός, ${i % 2 ? "πάνω-κάτω" : "πλάγια"}`, `${i < 2 ? "Left" : "Right"} stick, ${i % 2 ? "up-down" : "sideways"}`) : L(`Άξονας ${i + 1}`, `Axis ${i + 1}`);
+  let shape = "", cells = [], bars = [];
+  const drift = btn(L("Μέτρησε αν ξεφεύγει ο μοχλός", "Measure stick drift"), async () => {
+    const g = pads()[0]; if (!g) throw new Error(none);
+    const worst = g.axes.map(() => 0);
+    result.className = "lead"; result.textContent = L("Μην αγγίζεις τους μοχλούς για 3 δευτερόλεπτα…", "Don't touch the sticks for 3 seconds…");
+    for (let i = 0; i < 60; i++) { await pause(50); if (me !== view) return; const now = pads()[0]; if (!now) { result.textContent = none; return; } now.axes.slice(0, 4).forEach((a, n) => { worst[n] = Math.max(worst[n], Math.abs(a)); }); }
+    const top = Math.round(Math.max(0, ...worst) * 100), where = axisName(worst.indexOf(Math.max(...worst)));
+    result.className = top > 15 ? "warn" : "lead";
+    result.textContent = top > 15 ? L(`Ξεφεύγει ${top}%: ${where}. Στα παιχνίδια θα φαίνεται σαν να τον σπρώχνεις.`, `It drifts ${top}%: ${where}. In games it will look as if you were pushing it.`) : top > 6 ? L(`Ξεφεύγει λίγο, ${top}%. Τα περισσότερα παιχνίδια το αγνοούν.`, `It drifts slightly, ${top}%. Most games ignore that.`) : L(`Εντάξει. Μένει στο κέντρο (${top}%).`, `Fine. It stays in the centre (${top}%).`);
+  });
+  const build = g => {
+    cells = g.buttons.map((_, i) => h("span", {}, String(i + 1))); bars = g.axes.map((_, i) => h("progress", { max: 200, value: 100, "aria-label": axisName(i) }));
+    box.replaceChildren(h("div", { class: "keys" }, h("div", {}, cells)), ...bars.map((b, i) => h("label", { class: "num" }, axisName(i), b)), h("div", { class: "row" }, drift), result);
+  };
+  show(false, x.name, extraHead(x), h("section", {}, h("h2", {}, L("Ποντίκι", "Mouse")), say, pad, h("div", { class: "row" }, btn(L("Μηδένισε", "Reset"), async () => zero()))),
+    h("section", {}, h("h2", {}, L("Χειριστήριο παιχνιδιών", "Game controller")), title, box), homeRow());
+  (async () => {
+    while (me === view && !closed) {
+      const g = pads()[0], now = g ? `${g.id}|${g.buttons.length}|${g.axes.length}` : "";
+      if (now !== shape) { shape = now; title.textContent = g ? g.id : none; result.textContent = ""; if (g) build(g); else box.replaceChildren(); }
+      if (g) { g.buttons.forEach((b, i) => { if (b.pressed) cells[i].className = "down"; else if (cells[i].className === "down") cells[i].className = "done"; }); g.axes.forEach((a, i) => { bars[i].value = 100 + a * 100; }); }
+      await pause(40);
+    }
+  })();
+}
+
 /* ---------- Καμένα pixel ---------- */
 function pixelsPage() {
   const x = EXTRAS.pixels; view++;
@@ -326,6 +415,12 @@ const EXTRA_TIPS = [
   [L("Πιο κοντά", "Closer"), L("Μεγαλώνει τον χάρτη. Μπορείς και να τον σύρεις.", "Zooms in. You can also drag the map.")], [L("Πιο μακριά", "Farther"), L("Μικραίνει τον χάρτη", "Zooms out")], [L("Όλοι οι τόποι", "All places"), L("Γυρίζει εκεί που φαίνονται όλοι", "Goes back to where all of them show")],
   [L("Παύση", "Pause"), L("Κρατά τον χρόνο που έμεινε", "Keeps the time that is left")], [L("Από την αρχή", "Start over"), L("Μηδενίζει το ρολόι", "Resets the clock")],
   [L("Διάλειμμα τώρα", "Break now"), L("Ξεκινά το διάλειμμα πριν τελειώσει η ώρα", "Starts the break before time is up")], [L("Πίσω στη δουλειά", "Back to work"), L("Τελειώνει το διάλειμμα τώρα", "Ends the break now")],
+  [L("Βρες ποιος το κρατά", "Find what holds it"), L("Κοιτάζει ποια προγράμματα έχουν ανοιχτό κάτι από τον δίσκο. Δεν κλείνει τίποτα.", "Looks for programs that have something open on the drive. Closes nothing.")],
+  [L("Βρες τι το κρατά", "Find what is holding it"), L("Κοιτάζει ποια προγράμματα το έχουν ανοιχτό. Δεν κλείνει τίποτα.", "Looks for programs that have it open. Closes nothing.")], [L("Σύγκρινέ τους", "Compare them"), L("Διαβάζει τους δύο φακέλους. Δεν αλλάζει κανέναν.", "Reads both folders. Changes neither.")],
+  [L("Μάζεψέ τα", "Collect them"), L("Φτιάχνει έναν νέο φάκελο. Δεν κάνει format.", "Makes a new folder. It doesn't reinstall Windows.")], [L("Βρες τι φταίει", "Find what is wrong"), L("Δοκιμάζει να γράψει ένα μικρό αρχείο, που σβήνεται αμέσως", "Tries to write a small file, removed at once")], [L("Εκτύπωση", "Print"), L("Ανοίγει το παράθυρο εκτύπωσης με όλη τη λίστα", "Opens the print window with the whole list")],
+  [L("Άνοιξέ τα", "Open them"), L("Ανοίγει τώρα όλα όσα έχει η ομάδα", "Opens everything in the group now")], [L("Άλλαξέ την", "Edit"), L("Προσθέτεις ή βγάζεις πράγματα από την ομάδα", "Add or remove things from the group")], [L("Νέα ομάδα", "New group"), L("Ξεκινά μια άδεια ομάδα", "Starts an empty group")],
+  [L("Βάλ' το στην ομάδα", "Add to the group"), L("Προσθέτει το πρόγραμμα που διάλεξες", "Adds the program you picked")], [L("Βάλε τη σελίδα", "Add the page"), L("Προσθέτει τη διεύθυνση στην ομάδα", "Adds the address to the group")], [L("Πρόγραμμα", "Program"), L("Διαλέγεις από το μενού Έναρξη", "Pick from the Start menu")], [L("Φάκελο", "Folder"), L("Θα ανοίγει σε παράθυρο των Windows", "It will open in a Windows window")],
+  [L("Μηδένισε", "Reset"), L("Ξεκινά το μέτρημα των κλικ από την αρχή", "Starts counting the clicks again")], [L("Μέτρησε αν ξεφεύγει ο μοχλός", "Measure stick drift"), L("Άφησε τους μοχλούς ήσυχους για 3 δευτερόλεπτα", "Leave the sticks alone for 3 seconds")],
   [L("Αριστερό", "Left"), L("Ένας ήχος μόνο από αριστερά", "A sound only from the left")], [L("Δεξί", "Right"), L("Ένας ήχος μόνο από δεξιά", "A sound only from the right")], [L("Και τα δύο", "Both"), L("Ένας ήχος και από τα δύο", "A sound from both")],
   [L("Δοκίμασε την κάμερα", "Test the camera"), L("Ο browser θα ζητήσει άδεια. Δεν γράφεται βίντεο.", "The browser will ask for permission. No video is recorded.")], [L("Δοκίμασε το μικρόφωνο", "Test the microphone"), L("Ο browser θα ζητήσει άδεια. Δεν γράφεται ήχος.", "The browser will ask for permission. No sound is recorded.")], [L("Κλείσ' τα", "Turn off"), L("Κλείνει κάμερα και μικρόφωνο", "Turns off camera and microphone")]
 ];

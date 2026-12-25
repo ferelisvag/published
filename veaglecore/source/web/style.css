@@ -216,3 +216,7 @@ body::after{animation:drift 50s linear infinite}.bus .pulse{animation:run 5.500s
 .inside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 28px;padding:6px 18px 18px}.inside section{gap:6px}.inside h4{margin:0;font-size:15px;color:var(--c)}.inside ul{max-height:none;overflow:visible;padding:0 0 0 18px;list-style:disc}.inside li::marker{color:var(--c)}
 main nav.row{flex:none;gap:10px}main nav.row .btn{gap:10px}main nav.row svg{width:20px;height:20px}
 @media(max-width:560px){.story{padding:24px 20px}.story img{width:96px}.tool summary .kind{display:none}}
+.pad{min-height:240px;justify-content:center;align-items:center;user-select:none;cursor:pointer}.pad div{justify-content:center}.pad span{min-width:130px}
+select[size]{width:100%;padding:8px;border-radius:12px;background:var(--panel);color:inherit;border:1px solid var(--line2);font:inherit}select[size] option{padding:6px 8px}
+.paper{display:none}
+@media print{.printing>:not(.paper){display:none!important}.printing{background:#fff!important}.printing .paper{display:block;color:#000;background:#fff;font-size:10pt}.paper h1{font-size:14pt;color:#000}.paper table{width:100%;border-collapse:collapse}.paper th,.paper td{border-bottom:1px solid #bbb;padding:3px 6px;text-align:left;color:#000;background:none;word-break:break-word}}

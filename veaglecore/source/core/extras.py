@@ -1,8 +1,8 @@
 """Ποιες εργασίες ξεκινά η σελίδα και τι επιτρέπεται να της δώσει ο χρήστης."""
-from . import machine, net, reports
+from . import folders, machine, net, prepare, reports
 from .lang import T
 
-FOLDER, DRIVE, YES = "folder", "drive", "yes"
+FOLDER, DRIVE, YES, NAME = "folder", "drive", "yes", "name"
 TASKS = {
     "old_files": (reports.old_files, {"folder": FOLDER, "years": (1, 30), "mb": (0, 100000)}),
     "long_paths": (reports.long_paths, {"folder": FOLDER, "length": (50, 400)}),
@@ -11,6 +11,12 @@ TASKS = {
     "photo_map": (reports.photo_map, {"folder": FOLDER, "deep": YES}),
     "disk_speed": (machine.disk_speed, {"drive": DRIVE}),
     "real_size": (machine.real_size, {"drive": DRIVE, "sure": YES}),
+    "holding": (machine.holding, {"drive": DRIVE}),
+    "locked": (machine.locked, {"folder": FOLDER, "name": NAME}),
+    "no_write": (machine.no_write, {"drive": DRIVE}),
+    "compare": (folders.compare, {"a": FOLDER, "b": FOLDER, "exact": YES}),
+    "listing": (folders.listing, {"folder": FOLDER, "deep": YES}),
+    "before_format": (prepare.before_format, {"folder": FOLDER, "winget": YES, "keys": YES, "drivers": YES}),
     "programs": (machine.programs, {}),
     "updates": (machine.updates, {}),
     "drivers": (machine.save_drivers, {"folder": FOLDER}),
@@ -35,6 +41,11 @@ def clean(kind, given, folder):
             out[name] = folder({"folder": value})
         elif rule == YES:
             out[name] = value is True
+        elif rule == NAME:  # ένα αρχείο μέσα στον φάκελο που διάλεξε, ή τίποτα
+            value = value or ""
+            if not isinstance(value, str) or value in (".", "..") or any(c in value for c in '\\/:*?"<>|') or len(value) > 255:
+                raise ValueError(T("Λάθος αίτημα"))
+            out[name] = value
         elif rule == DRIVE:
             if not isinstance(value, str) or len(value) != 3:
                 raise ValueError(T("Διάλεξε πρώτα δίσκο"))

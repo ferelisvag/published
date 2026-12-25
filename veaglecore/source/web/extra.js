@@ -33,10 +33,46 @@ const EXTRAS = {
     know: [READS, L("Μετρά όλη η διαδρομή, με τους φακέλους. Το όριο των παλιών προγραμμάτων είναι 259 χαρακτήρες.", "The whole path counts, folders included. Old programs stop at 259 characters.")],
     task: "long_paths", fields: [{ id: "folder", type: "folder" }, { id: "length", type: "number", label: L("Από πόσους χαρακτήρες;", "From how many characters?"), min: 50, max: 400, value: 240 }], go: L("Ψάξε", "Search") },
 
+  locked: { cat: FILES, icon: "key", name: L("Γιατί δεν σβήνεται αυτό", "Why this won't delete"), desc: L("Βρίσκει ποιο πρόγραμμα κρατά ένα αρχείο ή φάκελο", "Finds which program holds a file or folder"),
+    need: [L("Το αρχείο ή τον φάκελο που δεν σβήνεται, δεν μετακινείται ή δεν αλλάζει όνομα.", "The file or folder that won't delete, move or be renamed.")],
+    see: [L("Σέρνεις εδώ το αρχείο, ή διαλέγεις τον φάκελο που το έχει.", "You drag the file here, or pick the folder it is in."), L("Ποιο πρόγραμμα το κρατά και τι να κάνεις, ή αν φταίει κάτι άλλο.", "Which program holds it and what to do, or whether something else is to blame.")],
+    know: [READS, L("Δεν κλείνει προγράμματα και δεν ξεκλειδώνει με το ζόρι. Έτσι δεν χάνεται δουλειά που δεν αποθήκευσες.", "It doesn't close programs or force anything open. That way no unsaved work is lost."), L("Μερικά προγράμματα που τρέχουν ως διαχειριστής μπορεί να μη φαίνονται.", "Some programs that run as administrator may not show.")],
+    task: "locked", fields: [{ id: "folder", type: "folder", item: true }], go: L("Βρες τι το κρατά", "Find what is holding it") },
+  compare: { cat: FILES, icon: "twins", name: L("Σύγκριση δύο φακέλων", "Compare two folders"), desc: L("Τι λείπει και τι άλλαξε", "What is missing and what changed"),
+    need: [L("Δύο φακέλους, π.χ. τον αρχικό και το αντίγραφό του.", "Two folders, for example the original and its copy.")],
+    see: [L("Τρεις λίστες: μόνο στον πρώτο, μόνο στον δεύτερο, και όσα διαφέρουν.", "Three lists: only in the first, only in the second, and those that differ.")],
+    know: [READS, L("Κρυφά αρχεία και άδειοι φάκελοι δεν μετρούν.", "Hidden files and empty folders don't count."), L("Αρχεία που είναι μόνο στο cloud δεν τα κατεβάζει.", "It doesn't download files that are only in the cloud.")],
+    task: "compare", fields: [{ id: "a", type: "folder", label: L("Πρώτος φάκελος", "First folder") }, { id: "b", type: "folder", label: L("Δεύτερος φάκελος", "Second folder") }, { id: "exact", type: "check", label: L("Διάβασε και το περιεχόμενο όλων (πιο αργό, πιο σίγουρο)", "Read the contents of all of them too (slower, more certain)"), value: false }], go: L("Σύγκρινέ τους", "Compare them") },
+  list: { cat: FILES, icon: "list", name: L("Λίστα αρχείων ενός φακέλου", "List a folder's files"), desc: L("Για Excel ή για εκτύπωση", "For Excel or for printing"),
+    need: [L("Έναν φάκελο, π.χ. έναν εξωτερικό δίσκο με ταινίες.", "A folder, for example an external drive with films.")],
+    see: [L("Όνομα, είδος, μέγεθος και ημερομηνία για κάθε αρχείο.", "Name, type, size and date of every file."), L("Κουμπιά για αποθήκευση και εκτύπωση.", "Buttons to save and print.")], know: [READS, L("Τα κρυφά αρχεία δεν μπαίνουν στη λίστα.", "Hidden files aren't listed.")],
+    task: "listing", fields: [{ id: "folder", type: "folder" }, deep], go: L("Φτιάξε τη λίστα", "Make the list") },
+
+  "before-format": { cat: PC, icon: "refresh", name: L("Πριν το format", "Before you reinstall"), desc: L("Κρατά προγράμματα, Wi-Fi και οδηγούς σε έναν φάκελο", "Keeps programs, Wi-Fi and drivers in one folder"),
+    need: [L("Ένα στικάκι ή εξωτερικό δίσκο, όχι τον δίσκο των Windows.", "A USB stick or external drive, not the Windows drive."), L("Για τους οδηγούς: 1 έως 5 GB και την άδεια διαχειριστή.", "For the drivers: 1 to 5 GB and administrator permission.")],
+    see: [L("Έναν νέο φάκελο με λίστα προγραμμάτων, δίκτυα Wi-Fi και οδηγίες για μετά.", "A new folder with a list of programs, Wi-Fi networks and instructions for afterwards."), L("Μια λίστα με όσα πρέπει να ελέγξεις εσύ.", "A list of what you need to check yourself.")],
+    know: [L("Μόνο αντιγράφει. Δεν κάνει format και δεν σβήνει τίποτα.", "It only copies. It doesn't reinstall or delete anything."), L("Τα αρχεία σου δεν τα αντιγράφει. Γι' αυτά υπάρχει το «Αντίγραφο ασφαλείας».", "It doesn't copy your files. Use “Backup” for those.")],
+    task: "before_format", fields: [{ id: "folder", type: "folder", ask: L("Πού να μπουν;", "Where should they go?") }, { id: "drivers", type: "check", label: L("Και τους οδηγούς. Θα ζητηθεί άδεια διαχειριστή.", "The drivers too. Administrator permission will be asked."), value: true },
+      { id: "keys", type: "check", label: L("Και τους κωδικούς Wi-Fi. Όποιος ανοίξει τον φάκελο θα τους διαβάζει.", "The Wi-Fi passwords too. Anyone who opens the folder can read them."), value: false },
+      { id: "winget", type: "check", label: L("Και αρχείο που ξαναβάζει προγράμματα μόνο του. Ρωτά τη Microsoft, θέλει internet.", "Also a file that reinstalls programs by itself. It asks Microsoft and needs internet."), value: false }], go: L("Μάζεψέ τα", "Collect them"), fixed: true },
+  "no-write": { cat: PC, icon: "usb", name: L("Γιατί το στικάκι δεν δέχεται αρχεία", "Why the USB stick won't take files"), desc: L("Κλειδωμένο, γεμάτο ή χαλασμένο;", "Locked, full or broken?"),
+    need: [L("Το στικάκι, η κάρτα ή ο δίσκος USB να είναι συνδεδεμένα.", "The USB stick, card or drive plugged in.")],
+    see: [L("Τι φταίει και τι να κάνεις.", "What is wrong and what to do.")],
+    know: [L("Γράφει ένα μικρό δοκιμαστικό αρχείο, που σβήνεται αμέσως. Τα δικά σου δεν αγγίζονται.", "It writes a small test file, which is removed at once. Your own files aren't touched."), L("Αν το στικάκι δεν φαίνεται καν στη λίστα, τα Windows δεν μπορούν να το διαβάσουν. Μην κάνεις format αν θέλεις τα αρχεία του.", "If the stick isn't even listed, Windows can't read it. Don't format it if you want its files.")],
+    task: "no_write", fields: [{ id: "drive", type: "drive", stick: true }], go: L("Βρες τι φταίει", "Find what is wrong") },
+  together: { cat: QUICKLY, icon: "play", name: L("Άνοιξέ τα όλα μαζί", "Open them all together"), desc: L("Προγράμματα, αρχεία και σελίδες με ένα κλικ", "Programs, files and pages in one click"),
+    need: [L("Όσα ανοίγεις κάθε φορά που κάθεσαι στον υπολογιστή.", "What you open each time you sit at the computer.")],
+    see: [L("Φτιάχνεις μια ομάδα, π.χ. «Δουλειά», και της βάζεις προγράμματα, αρχεία, φακέλους και σελίδες.", "You make a group, for example “Work”, and add programs, files, folders and pages."), L("Μετά ανοίγουν όλα με ένα κουμπί.", "Then they all open with one button.")],
+    know: [L("Ανοίγουν μόνο όταν πατήσεις το κουμπί, ποτέ μόνα τους.", "They open only when you press the button, never by themselves."), L("Οι ομάδες μένουν στον υπολογιστή σου.", "The groups stay on your computer.")], page: () => togetherPage() },
   "disk-speed": { cat: PC, icon: "gauge", name: L("Ταχύτητα δίσκου", "Drive speed"), desc: L("Πόσο γρήγορα γράφει και διαβάζει", "How fast it writes and reads"),
     need: [L("2 GB ελεύθερα στον δίσκο.", "2 GB free on the drive."), L("Λιγότερο από μισό λεπτό.", "Less than half a minute.")], see: [L("Διαλέγεις δίσκο και βλέπεις τους αριθμούς με μια απλή εξήγηση.", "You pick a drive and see the numbers with a simple explanation.")],
     know: [L("Γράφει ένα δοκιμαστικό αρχείο έως 1 GB, που τα Windows σβήνουν μόλις τελειώσει.", "It writes a test file of up to 1 GB, which Windows deletes as soon as it ends."), L("Τα δικά σου αρχεία δεν αγγίζονται.", "Your own files aren't touched.")],
     task: "disk_speed", fields: [{ id: "drive", type: "drive" }], go: L("Μέτρησε", "Measure") },
+  eject: { cat: PC, icon: "usb", name: L("Γιατί δεν βγαίνει το στικάκι", "Why the USB stick won't eject"), desc: L("Βρίσκει ποιο πρόγραμμα το κρατά", "Finds which program is holding it"),
+    need: [L("Το στικάκι, η κάρτα ή ο δίσκος USB να είναι συνδεδεμένα.", "The USB stick, card or drive plugged in.")],
+    see: [L("Ποια προγράμματα έχουν ανοιχτό κάτι από μέσα του, ποιο αρχείο και τι να κάνεις.", "Which programs have something open on it, which file, and what to do."), L("Αν τα Windows αρνήθηκαν να το βγάλουν, ποιο πρόγραμμα σημείωσαν.", "If Windows refused to remove it, which program it recorded.")],
+    know: [READS, L("Δεν κλείνει προγράμματα και δεν βγάζει το στικάκι. Αυτά τα κάνεις εσύ.", "It doesn't close programs or remove the stick. You do that."), L("Μπορεί να μη βρει πάντα τον λόγο, π.χ. αν το κρατά κάτι δικό των Windows.", "It may not always find the reason, for example when Windows itself holds it.")],
+    task: "holding", fields: [{ id: "drive", type: "drive", stick: true }], go: L("Βρες ποιος το κρατά", "Find what holds it") },
   "real-size": { cat: PC, icon: "shield", name: L("Ψεύτικο στικάκι;", "Fake USB stick?"), desc: L("Ελέγχει αν χωρά όσα γράφει η συσκευασία", "Checks that it holds what the package says"),
     need: [L("Ένα άδειο στικάκι, κάρτα ή δίσκο USB.", "An empty USB stick, card or drive."), L("Ώρα: ένα αργό στικάκι 64 GB θέλει πάνω από μία ώρα.", "Time: a slow 64 GB stick needs over an hour.")],
     see: [L("Το γεμίζει με δοκιμαστικά αρχεία, τα διαβάζει πίσω και τα σβήνει.", "It fills it with test files, reads them back and removes them.")],
@@ -62,6 +98,10 @@ const EXTRAS = {
     need: [L("Για κάμερα και μικρόφωνο, την άδεια που ζητά ο browser.", "For camera and microphone, the permission the browser asks for.")],
     see: [L("Πατάς πλήκτρα και ανάβουν. Ακούς αριστερό και δεξί ηχείο. Βλέπεις την κάμερα και πόσο δυνατά σε ακούει το μικρόφωνο.", "You press keys and they light up. You hear the left and right speaker. You see the camera and how loud the microphone hears you.")],
     know: [L("Εικόνα και ήχος δεν αποθηκεύονται και δεν φεύγουν από τον υπολογιστή.", "Picture and sound aren't saved and don't leave the computer."), L("Κάμερα και μικρόφωνο κλείνουν μόλις φύγεις από τη σελίδα.", "Camera and microphone stop as soon as you leave the page.")], page: () => keysPage() },
+  mouse: { cat: PC, icon: "mouse", name: L("Δοκιμή ποντικιού και χειριστηρίου", "Test mouse and game controller"), desc: L("Διπλά κλικ που δεν έκανες, μοχλός που ξεφεύγει", "Double clicks you didn't make, a stick that drifts"),
+    need: [L("Για το χειριστήριο: σύνδεσέ το με καλώδιο ή Bluetooth και πάτα ένα κουμπί του.", "For the controller: connect it by cable or Bluetooth and press one of its buttons.")],
+    see: [L("Ποια κουμπιά πιάνουν, αν γυρίζει η ροδέλα και αν ένα κλικ μετρά για δύο.", "Which buttons work, whether the wheel turns and whether one click counts as two."), L("Κάθε κουμπί και μοχλό του χειριστηρίου, και πόσο ξεφεύγει ο μοχλός όταν δεν τον αγγίζεις.", "Every button and stick of the controller, and how far a stick drifts when you don't touch it.")],
+    know: [L("Κάνε αργά, μονά κλικ. Αν κάνεις γρήγορα διπλά, θα τα μετρήσει για ύποπτα.", "Click slowly, once at a time. Fast double clicks will be counted as suspicious."), L("Τίποτα δεν αποθηκεύεται.", "Nothing is saved.")], page: () => mousePage() },
   pixels: { cat: PC, icon: "grid", name: L("Καμένα pixel", "Dead pixels"), desc: L("Γεμίζει την οθόνη με ένα χρώμα", "Fills the screen with one colour"),
     need: [L("Ένα μαλακό πανί για να καθαρίσεις πρώτα την οθόνη.", "A soft cloth to clean the screen first.")], see: [L("Ολόκληρη οθόνη σε μαύρο, άσπρο, κόκκινο, πράσινο, μπλε. Ψάξε κουκκίδες που δεν αλλάζουν.", "Full screen in black, white, red, green, blue. Look for dots that don't change.")],
     know: [L("Κλικ ή κενό για το επόμενο χρώμα, Esc για έξοδο.", "Click or space for the next colour, Esc to leave."), L("Με δύο οθόνες, σύρε πρώτα τον browser σε αυτή που ελέγχεις.", "With two screens, drag the browser to the one you are checking.")], page: () => pixelsPage() },
@@ -123,14 +163,20 @@ function saveTable(name, table) {
   const cell = c => { c = String(c); if (/^[=+\-@\t]/.test(c) && isNaN(c)) c = "'" + c; return `"${c.replace(/"/g, '""')}"`; };  // για να μην τρέξει κάτι σαν τύπος στο Excel
   saveFile(`${name.replace(/[<>:"/\\|?*]/g, " ")} ${new Date().toISOString().slice(0, 10)}.csv`, ["\ufeff" + [table.heads, ...table.rows].map(r => r.map(cell).join(sep)).join("\r\n")], "text/csv");
 }
+function printTable(name, table) {  // ολόκληρη η λίστα, όχι μόνο όσα φαίνονται
+  const sheet = h("section", { class: "paper" }, h("h1", {}, name), h("table", {}, h("thead", {}, h("tr", {}, table.heads.map(c => h("th", {}, c)))), h("tbody", {}, table.rows.map(r => h("tr", {}, r.map(c => h("td", {}, c)))))));
+  document.body.append(sheet); document.body.classList.add("printing");
+  addEventListener("afterprint", () => { sheet.remove(); document.body.classList.remove("printing"); }, { once: true });
+  print();
+}
 function tableBox(x, table) {
   const extra = table.paths || table.links || table.copy, top = table.bar ? Math.max(...table.rows.map(r => Number(r[1]))) : 0;
   return h("section", {}, table.title && h("h2", {}, table.title), h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": table.title || x.name }, h("table", {},
     h("thead", {}, h("tr", {}, table.heads.map(c => h("th", { scope: "col" }, c)), extra && h("th", { scope: "col" }, h("span", { class: "hide" }, L("Ενέργεια", "Action"))))),
-    h("tbody", {}, table.rows.map((r, i) => h("tr", {}, r.map((c, n) => h("td", { class: table.warn && table.warn.includes(i) && n === Math.min(1, r.length - 1) && "bad" }, c, table.bar && n === 1 && h("progress", { max: top, value: Number(c), "aria-hidden": "true" }))),
+    h("tbody", {}, table.rows.slice(0, table.show || undefined).map((r, i) => h("tr", {}, r.map((c, n) => h("td", { class: table.warn && table.warn.includes(i) && n === Math.min(1, r.length - 1) && "bad" }, c, table.bar && n === 1 && h("progress", { max: top, value: Number(c), "aria-hidden": "true" }))),
       extra && h("td", {}, h("div", { class: "row" }, table.paths && table.paths[i] && btn(t("Δείξε"), () => api("task_show", { path: table.paths[i] }), "small"),
         table.links && table.links[i] && h("a", { class: "btn small", href: table.links[i], target: "_blank", rel: "noopener noreferrer" }, L("Άνοιξε", "Open")), table.copy && table.copy[i] && copyBtn(table.copy[i], L("Αντιγραφή εντολής", "Copy command"), r[0])))))))),
-    table.rows.length > 4 && h("div", { class: "row" }, btn(L("Αποθήκευση για Excel", "Save for Excel"), () => saveTable(table.title ? `${x.name} ${table.title}` : x.name, table), "small")));
+    table.rows.length > 4 && h("div", { class: "row" }, btn(L("Αποθήκευση για Excel", "Save for Excel"), () => saveTable(table.title ? `${x.name} ${table.title}` : x.name, table), "small"), table.print && table.rows.length <= 5000 && btn(L("Εκτύπωση", "Print"), async () => printTable(x.name, table), "small")));
 }
 const homeRow = (...more) => h("div", { class: "row ends" }, h("a", { class: "btn", href: "#home" }, t("Αρχική")), h("div", { class: "row" }, more));
 function qrPicture(matrix) {
@@ -153,10 +199,10 @@ async function extraPage(x) {
   if (me !== view) return;
   const field = f => {
     if (f.type === "folder") {
-      const name = h("strong", {}, v[f.id] || L("Δεν διάλεξες ακόμα", "Not chosen yet"));
-      const set = p => { v[f.id] = p; name.textContent = p; };
-      return h("section", {}, h("div", { class: "box" }, icon("folder"), h("div", {}, name), btn(t("Διάλεξε φάκελο"), async () => { const r = await api("pick", { title: f.ask || t("Διάλεξε φάκελο"), from: v[f.id] }); if (r.folder) set(r.folder); }, v[f.id] ? "" : "red")),
-        dropZone(t("Ή σύρε εδώ έναν φάκελο."), async r => set(oneFolder(r))));
+      const name = h("strong", {}, v[f.id] ? (f.item && v.name ? `${v[f.id]}\\${v.name}` : v[f.id]) : L("Δεν διάλεξες ακόμα", "Not chosen yet"));
+      const set = (p, file) => { v[f.id] = p; if (f.item) v.name = file || ""; name.textContent = file ? `${p}\\${file}` : p; };
+      return h("section", {}, f.label && h("h2", {}, f.label), h("div", { class: "box" }, icon("folder"), h("div", {}, name), btn(t("Διάλεξε φάκελο"), async () => { const r = await api("pick", { title: f.ask || t("Διάλεξε φάκελο"), from: v[f.id] }); if (r.folder) set(r.folder); }, v[f.id] ? "" : "red")),
+        f.item ? dropZone(L("Ή σύρε εδώ το ίδιο το αρχείο ή τον φάκελο.", "Or drag the file or folder itself here."), async r => { if (r.files.length > 1) throw new Error(L("Σύρε ένα αρχείο τη φορά.", "Drag one file at a time.")); set(r.files.length ? r.folders[0] : oneFolder(r), r.files[0]); }) : dropZone(t("Ή σύρε εδώ έναν φάκελο."), async r => set(oneFolder(r))));
     }
     if (f.type === "drive") return drives.length ? h("fieldset", {}, h("legend", {}, L("Ποιον δίσκο;", "Which drive?")), drives.map(d => h("label", { class: "opt" }, h("input", { type: "radio", name: "drive", checked: v[f.id] === d.path, onchange: () => { v[f.id] = d.path; } }),
       h("span", {}, h("strong", {}, `${d.path.slice(0, 2)} ${d.name}`), h("span", {}, L(`${bytes(d.total)}, ελεύθερα ${bytes(d.free)}`, `${bytes(d.total)}, ${bytes(d.free)} free`)))))) : h("p", { class: "warn" }, L("Δεν βλέπω στικάκι ή κάρτα. Σύνδεσέ το και άνοιξε ξανά αυτή τη σελίδα.", "I see no stick or card. Plug it in and open this page again."));

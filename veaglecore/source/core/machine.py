@@ -31,6 +31,8 @@ k32.SetFilePointerEx.argtypes = [wintypes.HANDLE, ctypes.c_int64, ctypes.c_void_
 k32.DeviceIoControl.argtypes = [wintypes.HANDLE, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p, ctypes.c_void_p]
 k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
 k32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+ntdll = ctypes.WinDLL("ntdll")
+ntdll.NtQueryInformationFile.argtypes = [wintypes.HANDLE, ctypes.c_void_p, ctypes.c_void_p, wintypes.ULONG, ctypes.c_int]
 BAD = ctypes.c_void_p(-1).value
 BLOCK = 4 << 20
 REMOVABLE = {7: "USB", 12: "SD", 13: "MMC"}
@@ -101,6 +103,268 @@ def drives():
         bus = struct.unpack_from("<I", info, 28)[0] if info and len(info) > 32 else 0
         out.append({"path": part.mountpoint, "name": _model(info) or part.mountpoint, "free": use.free, "total": use.total, "stick": bus in REMOVABLE})
     return out
+
+
+def users_of(path):
+    """Ποιες διεργασίες έχουν ανοιχτό αυτό το αρχείο ή τον φάκελο. None αν δεν απαντά ο δίσκος. Δεν ανοίγει το περιεχόμενο."""
+    handle = k32.CreateFileW(path, 0x80, 7, None, 3, 0x02200000, None)
+    if handle in (None, BAD):
+        return None
+    try:
+        status, out = (ctypes.c_void_p * 2)(), ctypes.create_string_buffer(1 << 14)
+        if ntdll.NtQueryInformationFile(handle, status, out, len(out), 47):  # FileProcessIdsUsingFileInformation
+            return None
+        count = min(struct.unpack_from("<I", out)[0], (len(out) - 8) // 8)
+        return {pid for pid in struct.unpack_from(f"<{count}Q", out, 8) if pid != os.getpid()}
+    finally:
+        k32.CloseHandle(handle)
+
+
+def _refused():
+    """Τι σημείωσαν τα Windows τις τελευταίες 24 ώρες, όταν αρνήθηκαν μια αφαίρεση: [(ώρα, πρόγραμμα)]."""
+    command = ("[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-Kernel-PnP';Id=225;"
+               "StartTime=(Get-Date).AddDays(-1)} -MaxEvents 20 -ErrorAction SilentlyContinue | ForEach-Object { $_.TimeCreated.ToString('HH:mm') + '|' + $_.Properties[2].Value }")
+    try:
+        text = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command], capture_output=True, encoding="utf-8", errors="replace", timeout=30, creationflags=HIDE).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+    return list(dict.fromkeys((when, path.split("\\")[-1].strip()) for when, _, path in (line.partition("|") for line in text.splitlines()) if path.strip()))
+
+
+def _advice(name):
+    name = name.lower()
+    if name == "explorer.exe":
+        return T("Κλείσε τα ανοιχτά παράθυρα φακέλων.")
+    if name in ("msmpeng.exe", "searchindexer.exe", "searchprotocolhost.exe", "system"):
+        return T("Είναι των Windows. Περίμενε ένα λεπτό και δοκίμασε ξανά.")
+    if name in ("cmd.exe", "powershell.exe", "pwsh.exe", "windowsterminal.exe"):
+        return T("Κλείσε το παράθυρο με τις εντολές.")
+    return T("Αποθήκευσε ό,τι έχεις ανοιχτό σε αυτό και κλείσ' το.")
+
+
+def busy(path):
+    """Γρήγορο κοίταγμα: το έχει κάποιος ανοιχτό; Ζητά για μια στιγμή να το έχει μόνο του, χωρίς να διαβάσει ή να αλλάξει κάτι. None αν δεν ξέρω."""
+    for access in (0x10000, 0x80000000):  # αν δεν επιτρέπεται το πρώτο, π.χ. σε κλειδωμένο στικάκι, δοκιμάζω το δεύτερο
+        handle = k32.CreateFileW(path, access, 0, None, 3, 0x02200000, None)
+        if handle not in (None, BAD):
+            k32.CloseHandle(handle)
+            return False
+        if ctypes.get_last_error() == 32:
+            return True
+    return None
+
+
+def _holders(task, root):
+    """{διεργασία: τι κρατά} για έναν δίσκο, φάκελο ή αρχείο, αν πρόλαβα να τα κοιτάξω όλα, και αν κάτι είναι πιασμένο χωρίς να ξέρω από ποιον."""
+    found, seen, stack, start, unknown = {}, 0, [root], time.monotonic(), False
+
+    def look(path):
+        nonlocal unknown
+        taken = busy(path)
+        if taken is False and path != root:
+            return
+        pids = users_of(path)  # αργεί, γι' αυτό μόνο για όσα είναι πιασμένα
+        unknown = unknown or bool(taken and not pids)
+        for pid in pids or ():
+            found.setdefault(pid, path)
+    while stack:
+        here = stack.pop()
+        look(here)
+        try:
+            entries = list(os.scandir(here)) if os.path.isdir(here) else []
+        except OSError:
+            continue
+        for e in entries:
+            seen += 1
+            if seen % 50 == 0:
+                task.step(T(t"Κοιτάζω τα αρχεία: {seen}"))
+            try:
+                inside = e.is_dir(follow_symlinks=False) and not e.is_junction()
+            except OSError:
+                continue
+            if inside:
+                stack.append(e.path)
+            else:
+                look(e.path)
+        if time.monotonic() - start > 40:
+            break
+    # Προγράμματα που τρέχουν από εκεί μέσα ή δουλεύουν σε αυτόν τον φάκελο. Τα ανοιχτά αρχεία τους αργούν πολύ, οπότε μόνο αν δεν απαντά ο δίσκος, π.χ. δικτύου.
+    slow, everyone, base = not found and users_of(root) is None, list(psutil.process_iter()), root.lower().rstrip("\\") + "\\"
+    for i, p in enumerate(everyone):
+        task.step(T("Ρωτάω τα προγράμματα που τρέχουν"), i, len(everyone))
+        if p.pid == os.getpid() or p.pid in found:
+            continue
+        for ask in (p.exe, p.cwd, *([lambda p=p: [f.path for f in p.open_files()]] if slow else [])):
+            try:
+                answer = ask()
+            except (psutil.Error, OSError):
+                continue
+            hit = next((x for x in ([answer] if isinstance(answer, str) else answer or ()) if x and (x.lower().rstrip("\\") + "\\").startswith(base)), None)
+            if hit:
+                found[p.pid] = hit
+                break
+    return found, not stack, unknown
+
+
+def _held_rows(found, root, itself):
+    rows = {}
+    for pid, path in found.items():
+        try:
+            name = psutil.Process(pid).name()
+        except psutil.Error:
+            continue
+        same = path.lower().rstrip("\\") == root.lower().rstrip("\\")
+        rows.setdefault((name, path), [name, itself if same else os.path.relpath(path, root), _advice(name)])
+    return sorted(rows.values(), key=lambda r: r[0].lower())
+
+
+def _held_table(rows):
+    return [{"title": T("Το κρατούν τώρα"), "heads": [T("Πρόγραμμα"), T("Τι έχει ανοιχτό"), T("Τι να κάνεις")], "rows": rows}] if rows else []
+
+
+def holding(task, args):
+    """Ποιο πρόγραμμα κρατά το στικάκι. Μόνο κοιτάζει: δεν κλείνει τίποτα και δεν αφαιρεί τον δίσκο."""
+    root = _drive(args["drive"], stick=True)["path"]
+    found, whole, unknown = _holders(task, root)
+    task.step(T("Διαβάζω τι σημείωσαν τα Windows"))
+    refused, rows = _refused(), _held_rows(found, root, T("Ο ίδιος ο δίσκος"))
+    notes = [T("Κλείσε τα προγράμματα του πίνακα και πάτα «Ξανά».")] if rows else [
+        T("Κάτι το κρατά, αλλά τα Windows δεν λένε ποιο πρόγραμμα. Κλείσε όσα έχεις ανοιχτά και δοκίμασε ξανά.")] if unknown else [
+        T("Αυτή τη στιγμή δεν βλέπω πρόγραμμα να το κρατά. Κάνε τώρα «Ασφαλή κατάργηση» από το εικονίδιο δίπλα στο ρολόι."),
+        T("Αν τα Windows αρνηθούν, έλα πίσω και πάτα «Ξανά». Συνήθως σημειώνουν ποιο πρόγραμμα έφταιγε και θα το δεις εδώ.")]
+    if not whole:
+        notes.append(T("Έχει πάρα πολλά αρχεία και δεν τα κοίταξα όλα."))
+    notes.append(T("Αν δεν βγαίνει με τίποτα, κλείσε τον υπολογιστή και βγάλ' το όταν σβήσει."))
+    tables = _held_table(rows)
+    if refused:
+        notes.append(T("Ο πίνακας με τις αρνήσεις αφορά όλες τις συσκευές, όχι μόνο αυτόν τον δίσκο."))
+        tables.append({"title": T("Αρνήσεις των Windows, τελευταίες 24 ώρες"), "heads": [T("Ώρα"), T("Πρόγραμμα")], "rows": [list(r) for r in refused]})
+    return {"facts": [[T("Δίσκος"), root], [T("Προγράμματα που τον κρατούν"), str(len({r[0] for r in rows}))]], "notes": notes, "tables": tables}
+
+
+def may_delete(path):
+    """Τι θα απαντούσαν τα Windows σε μια διαγραφή: 0 ναι, 5 δεν επιτρέπεται, 32 το κρατά άλλος. Ζητά μόνο το δικαίωμα, δεν σβήνει."""
+    handle = k32.CreateFileW(path, 0x10000, 7, None, 3, 0x02200000, None)
+    if handle in (None, BAD):
+        return ctypes.get_last_error()
+    k32.CloseHandle(handle)
+    return 0
+
+
+def locked(task, args):
+    """Γιατί δεν σβήνεται ή δεν μετακινείται ένα αρχείο ή φάκελος. Μόνο κοιτάζει."""
+    target = os.path.abspath(os.path.join(args["folder"], args["name"]) if args["name"] else args["folder"])
+    if not os.path.exists(target):
+        raise ValueError(T("Δεν υπάρχει πια σε αυτό το σημείο"))
+    folder, answer = os.path.isdir(target), may_delete(target)
+    found, whole, unknown = _holders(task, target)
+    rows, notes = _held_rows(found, target, T("Ο ίδιος ο φάκελος") if folder else os.path.basename(target)), []
+    windows = os.environ["SystemRoot"].lower()
+    if (target.lower() + "\\").startswith(windows + "\\") or len(os.path.splitdrive(target)[1]) < 2:
+        notes.append(T("Αυτό το χρειάζονται τα Windows. Μην το σβήσεις."))
+    elif rows:
+        notes.append(T("Κλείσε τα προγράμματα του πίνακα και δοκίμασε ξανά."))
+    elif answer == 32 or unknown:
+        notes.append(T("Κάτι το κρατά, αλλά τα Windows δεν λένε ποιο πρόγραμμα. Κάνε επανεκκίνηση και δοκίμασε πριν ανοίξεις οτιδήποτε."))
+    elif answer == 5:
+        notes.append(T("Δεν το κρατά πρόγραμμα. Δεν έχεις δικαίωμα να το σβήσεις: ανήκει σε άλλον χρήστη ή στα Windows. Αν δεν ξέρεις τι είναι, άφησέ το."))
+    else:
+        notes.append(T("Αυτή τη στιγμή δεν βλέπω κάτι να το κρατά. Δοκίμασε τώρα να το σβήσεις ή να το μετακινήσεις."))
+    if not folder and os.stat(target).st_file_attributes & 1:
+        notes.append(T("Είναι σημειωμένο «Μόνο για ανάγνωση». Δεξί κλικ, Ιδιότητες, και ξετσέκαρέ το."))
+    if len(target) > 259:
+        notes.append(T("Η διαδρομή του είναι πολύ μεγάλη. Δώσε πιο μικρό όνομα στον φάκελο που το έχει."))
+    if not whole:
+        notes.append(T("Έχει πάρα πολλά αρχεία και δεν τα κοίταξα όλα."))
+    return {"facts": [[T("Φάκελος") if folder else T("Αρχείο"), target], [T("Προγράμματα που το κρατούν"), str(len({r[0] for r in rows}))]], "notes": notes, "tables": _held_table(rows)}
+
+
+# --- Στικάκι που δεν δέχεται αρχεία
+def _policy(path, name):
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path, 0, winreg.KEY_READ | winreg.KEY_WOW64_64KEY) as key:
+            return winreg.QueryValueEx(key, name)[0] == 1
+    except OSError:
+        return False
+
+
+def forbidden():
+    """Απαγορεύουν τα ίδια τα Windows την εγγραφή σε στικάκια;"""
+    rules, disks = r"SOFTWARE\Policies\Microsoft\Windows\RemovableStorageDevices", r"\{53f5630d-b6bf-11d0-94f2-00a0c91efb8b}"
+    return (_policy(r"SYSTEM\CurrentControlSet\Control\StorageDevicePolicies", "WriteProtect") or _policy(rules, "Deny_All") or _policy(rules + disks, "Deny_Write")
+            or _policy(r"SYSTEM\CurrentControlSet\Policies\Microsoft\FVE", "RDVDenyWriteAccess"))
+
+
+def _volume(root):
+    """(σύστημα αρχείων, είναι μόνο για ανάγνωση)"""
+    kind, flags = ctypes.create_unicode_buffer(64), wintypes.DWORD()
+    if not k32.GetVolumeInformationW(ctypes.c_wchar_p(root), None, 0, None, None, ctypes.byref(flags), kind, 64):
+        return "", False
+    return kind.value, bool(flags.value & 0x80000)
+
+
+def protected(device):
+    """Λέει ο ίδιος ο δίσκος ότι είναι κλειδωμένος; (διακόπτης ή χαλασμένη μνήμη)"""
+    handle = k32.CreateFileW(device, 0, 3, None, 3, 0, None)
+    if handle in (None, BAD):
+        return False
+    try:
+        got = wintypes.DWORD()
+        return not k32.DeviceIoControl(handle, 0x70024, None, 0, None, 0, ctypes.byref(got), None) and ctypes.get_last_error() == 19
+    finally:
+        k32.CloseHandle(handle)
+
+
+def try_write(root):
+    """Γράφει ένα μικρό αρχείο, το διαβάζει πίσω και τα Windows το σβήνουν μόλις κλείσει. Επιστρέφει τον κωδικό λάθους ή 0."""
+    data, path = os.urandom(65536), os.path.join(root, f"veagle-test-{random.randrange(9000, 9999)}.bin")
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_BINARY | os.O_TEMPORARY)
+        try:
+            os.write(fd, data)
+            os.fsync(fd)
+            os.lseek(fd, 0, os.SEEK_SET)
+            return 0 if os.read(fd, len(data)) == data else 23
+        finally:
+            os.close(fd)
+    except OSError as error:
+        return error.winerror or {28: 112, 13: 5, 30: 19}.get(error.errno, -1)
+
+
+def no_write(task, args):
+    """Γιατί ένα στικάκι δεν δέχεται αρχεία."""
+    drive = _drive(args["drive"], stick=True)
+    root, free = drive["path"], drive["free"]
+    task.step(T("Ρωτάω τα Windows για τον δίσκο"))
+    kind, readonly = _volume(root)
+    rules, switch = forbidden(), protected("\\\\.\\" + root[:2])
+    task.step(T("Δοκιμάζω να γράψω ένα μικρό αρχείο"))
+    error = try_write(root) if free > 1 << 20 else 112
+    notes = []
+    if not error:
+        result = T("Γράφει κανονικά")
+        notes.append(T("Έγραψα ένα μικρό αρχείο, το διάβασα πίσω και σβήστηκε. Το στικάκι δέχεται αρχεία."))
+        if kind.upper() in ("FAT", "FAT32"):
+            notes.append(T(t"Είναι σε μορφή {kind}, που δεν δέχεται αρχείο πάνω από 4 GB. Αν σου λέει ότι το αρχείο είναι πολύ μεγάλο, αυτό φταίει. Με μορφή exFAT λύνεται, αλλά η αλλαγή σβήνει ό,τι έχει μέσα: αντίγραψέ τα πρώτα αλλού."))
+        notes.append(T("Αν δεν δέχεται ένα συγκεκριμένο αρχείο, δες αν χωρά και αν έχει πολύ μεγάλο όνομα."))
+    elif rules:
+        result = T("Το απαγορεύουν τα Windows")
+        notes.append(T("Ο υπολογιστής έχει κανόνα που δεν αφήνει εγγραφή σε στικάκια. Σε υπολογιστή δουλειάς τον βάζει ο διαχειριστής: ρώτησέ τον. Το στικάκι δεν φταίει."))
+    elif switch or readonly or error == 19:
+        result = T("Είναι κλειδωμένο")
+        notes += [T("Δες αν έχει μικρό διακόπτη στο πλάι, με λουκέτο ή τη λέξη Lock. Οι κάρτες SD τον έχουν στον προσαρμογέα. Σπρώξ' τον από την άλλη και βάλ' το ξανά."),
+                  T("Δοκίμασέ το σε άλλη θύρα και σε άλλον υπολογιστή."),
+                  T("Αν δεν έχει διακόπτη και κάνει παντού το ίδιο, μάλλον η μνήμη του τελειώνει και κλείδωσε μόνο του για να μη χαθούν τα αρχεία. Αντίγραψέ τα αλλού σήμερα και πάρε άλλο.")]
+    elif error in (112, 39):
+        result = T("Είναι γεμάτο")
+        notes.append(T("Δεν έχει χώρο. Μετακίνησε κάτι αλλού και άδειασε και τον Κάδο, γιατί όσα σβήνεις από εξωτερικό δίσκο μπορεί να μένουν εκεί."))
+    elif error == 5:
+        result = T("Δεν έχεις δικαίωμα")
+        notes.append(T("Ο δίσκος δεν αφήνει τον δικό σου χρήστη να γράψει στην αρχή του. Δοκίμασε μέσα σε έναν φάκελό του, ή ζήτα από όποιον τον ετοίμασε να σου δώσει δικαίωμα."))
+    else:
+        result = T("Μάλλον έχει χαλάσει")
+        notes.append(T(t"Τα Windows απάντησαν με λάθος {error}. Αντίγραψε πρώτα τα αρχεία σου αλλού. Μετά: δεξί κλικ στον δίσκο, Ιδιότητες, Εργαλεία, Έλεγχος."))
+    return {"facts": [[T("Αποτέλεσμα"), result], [T("Δίσκος"), f"{root[:2]} {drive['name']}"], [T("Ελεύθερος χώρος"), size(free)], *([[T("Μορφή"), kind]] if kind else [])], "notes": notes, "tables": []}
 
 
 def _drive(path, stick=False):

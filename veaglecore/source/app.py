@@ -15,11 +15,11 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
-from core import backup, companions, drop, extras, history, lang, machine, moves, net, phone, power, qr, quick, registry, space, store, tasks, tray
+from core import backup, companions, drop, extras, history, lang, machine, moves, net, phone, power, qr, quick, registry, space, store, tasks, together, tray
 from core.jobs import Job
 from core.lang import T
 
-APP_VERSION = "2012 1939"
+APP_VERSION = "2512 1807"
 ROOT = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "web")
 TYPES = {".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".txt": "text/plain"}
@@ -40,6 +40,7 @@ class Nexus:
         self.shutdown = quick.Shutdown(lambda: self.busy() or self.pc.running() or self.task_on())
         self.lock = threading.RLock()
         self.folders, self.plan, self.job = set(), None, None
+        self.picked = set()  # αρχεία που διάλεξε ο χρήστης για τις ομάδες του
         self.space = None
         self.task, self.outages, self.phone = None, net.Outages(), phone.Phone()
         self.pages, self.empty_since = 0, time.monotonic() + FIRST_PAGE
@@ -138,10 +139,13 @@ class Nexus:
             raise ValueError(T("Το παράθυρο επιλογής είναι ήδη ανοιχτό. Κοίταξε πίσω από τον browser."))
         try:
             answer = queue.Queue()
-            self.dialogs.put((data.get("title") or T("Διάλεξε φάκελο"), data.get("from"), answer))
+            self.dialogs.put((data.get("title") or T("Διάλεξε φάκελο"), data.get("from"), answer, data.get("file") is True))
             folder = answer.get()
         finally:
             self.dialog_open.release()
+        if folder and data.get("file") is True:
+            self.picked.add(os.path.abspath(folder))
+            return {"file": os.path.abspath(folder)}
         if folder:
             folder = os.path.abspath(folder)
             self.folders.add(folder)
@@ -457,6 +461,18 @@ class Nexus:
     def do_power_shortcut(self, data):
         return power.shortcut(data.get("cmd"))
 
+    # --- Άνοιξέ τα όλα μαζί
+    def do_sets(self, data):
+        if "sets" in data:
+            together.save(data["sets"], self.folders | self.picked)
+        return {"sets": store.get("sets")}
+
+    def do_apps(self, data):
+        return {"apps": sorted(({"id": k, "name": v} for k, v in together.apps().items()), key=lambda a: a["name"].lower())}
+
+    def do_sets_open(self, data):
+        return together.start(data.get("number"))
+
     def do_break(self, data):
         self.icon.say(T("Ώρα για διάλειμμα. Σήκω λίγο από την καρέκλα.") if data.get("rest") is True else T("Τέλος το διάλειμμα. Πίσω στη δουλειά."))
         return {}
@@ -563,7 +579,7 @@ def make_handler(nexus, token):
     return Handler
 
 
-def pick_folder(title, start):
+def pick_folder(title, start, file=False):
     import tkinter
     from tkinter import filedialog
     window = tkinter.Tk()
@@ -572,6 +588,8 @@ def pick_folder(title, start):
         window.attributes("-topmost", True)
         window.update()
         window.focus_force()
+        if file:
+            return filedialog.askopenfilename(parent=window, title=title)
         return filedialog.askdirectory(parent=window, title=title, mustexist=True,
                                        initialdir=start if start and os.path.isdir(start) else None)
     finally:
@@ -606,11 +624,11 @@ def main():
     # Το παράθυρο επιλογής φακέλου πρέπει να ανοίγει από το κύριο νήμα.
     while not nexus.stop.is_set():
         try:
-            title, start, answer = nexus.dialogs.get(timeout=0.3)
+            title, start, answer, file = nexus.dialogs.get(timeout=0.3)
         except queue.Empty:
             continue
         try:
-            answer.put(pick_folder(title, start))
+            answer.put(pick_folder(title, start, file))
         except Exception:
             history.log(T("Παράθυρο επιλογής: ") + traceback.format_exc())
             answer.put(None)

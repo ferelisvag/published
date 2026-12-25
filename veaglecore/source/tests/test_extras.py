@@ -15,7 +15,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_nexus import Base, app, jpg  # noqa: E402
 
-from core import extras, history, machine, net, phone, power, qr, reports, shortcuts, store, tasks  # noqa: E402
+from core import extras, folders, history, machine, net, phone, power, prepare, qr, reports, shortcuts, store, tasks, together  # noqa: E402
 
 
 def run(function, **args):
@@ -23,6 +23,214 @@ def run(function, **args):
     task.start()
     task.thread.join(60)
     return task
+
+
+class Holding(Base):
+    def test_finds_the_program(self):
+        import subprocess
+        root = self.dir + os.sep
+        with open(self.p("έκθεση.txt"), "w") as fp:
+            fp.write("x")
+        os.mkdir(self.p("μέσα"))
+        stick = {"path": root, "name": "x", "free": 1, "total": 2, "stick": True}
+        wait = "import sys,time;f=open(sys.argv[1]);print(1,flush=True);time.sleep(60)"
+        with mock.patch.object(machine, "drives", lambda: [stick]), mock.patch.object(machine, "_refused", lambda: [("10:15", "WINWORD.EXE")]):
+            p = subprocess.Popen([sys.executable, "-c", wait, self.p("έκθεση.txt")], cwd=self.p("μέσα"), stdout=subprocess.PIPE)
+            try:
+                p.stdout.readline()
+                out = run(machine.holding, drive=root).result
+                rows = out["tables"][0]["rows"]
+                self.assertTrue(rows and all("python" in r[0].lower() for r in rows), rows)
+                self.assertTrue({r[1] for r in rows} & {"έκθεση.txt", "μέσα"})
+                self.assertEqual(out["tables"][1]["rows"], [["10:15", "WINWORD.EXE"]])
+                few = [__import__("psutil").Process(x) for x in {p.pid, os.getpid(), *(c.pid for c in __import__("psutil").Process(p.pid).children())}]
+                with mock.patch.object(machine, "users_of", lambda path: None), mock.patch.object(machine.psutil, "process_iter", lambda: few):  # δίσκος που δεν απαντά: ο δεύτερος τρόπος
+                    self.assertTrue(run(machine.holding, drive=root).result["tables"][0]["rows"])
+                self.assertTrue(os.path.exists(self.p("έκθεση.txt")))
+                self.assertIsNone(p.poll())  # δεν έκλεισε τίποτα
+            finally:
+                for child in __import__("psutil").Process(p.pid).children():
+                    child.kill()
+                p.kill()
+                p.wait()
+                p.stdout.close()
+            with mock.patch.object(machine.psutil, "process_iter", lambda: []):
+                self.assertEqual([t["title"] for t in run(machine.holding, drive=root).result["tables"]], ["Αρνήσεις των Windows, τελευταίες 24 ώρες"])
+            stick["stick"] = False
+            self.assertTrue(run(machine.holding, drive=root).error)
+
+
+class Six(Base):
+    """Αρχείο που δεν σβήνεται, στικάκι που δεν γράφει, σύγκριση, λίστα, πριν το format, ομάδες."""
+
+    def write(self, *parts, data=b"x", when=1_700_000_000):
+        path = self.p(*parts)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as fp:
+            fp.write(data)
+        os.utime(path, (when, when))
+        return path
+
+    def test_locked(self):
+        import subprocess
+        path = self.write("a", "έκθεση.txt")
+        p = subprocess.Popen([sys.executable, "-c", "import sys,time;f=open(sys.argv[1]);print(1,flush=True);time.sleep(60)", path], stdout=subprocess.PIPE)
+        try:
+            p.stdout.readline()
+            for name in ("έκθεση.txt", ""):
+                out = run(machine.locked, folder=self.p("a"), name=name).result
+                self.assertIn("python", out["tables"][0]["rows"][0][0].lower())
+                self.assertEqual(out["tables"][0]["rows"][0][1], "έκθεση.txt")
+            self.assertEqual(machine.may_delete(path), 32)
+            self.assertTrue(machine.busy(path))
+            for i in range(3000):  # φάκελος με πολλά αρχεία: πρέπει να τελειώνει, όχι να μένει στη μέση
+                open(self.p("a", f"{i}.tmp"), "w").close()
+            begin = time.monotonic()
+            many = run(machine.locked, folder=self.p("a"), name="").result
+            self.assertLess(time.monotonic() - begin, 20)
+            self.assertEqual({r[1] for r in many["tables"][0]["rows"]}, {"έκθεση.txt"})
+            self.assertEqual(len(os.listdir(self.p("a"))), 3001)
+            self.assertFalse(machine.busy(self.p("a", "1.tmp")))
+            self.assertIsNone(p.poll())
+        finally:
+            for child in __import__("psutil").Process(p.pid).children():
+                child.kill()
+            p.kill()
+            p.wait()
+            p.stdout.close()
+        with mock.patch.object(machine.psutil, "process_iter", lambda: []):
+            free = run(machine.locked, folder=self.p("a"), name="έκθεση.txt").result
+            self.assertEqual(free["tables"], [])
+            self.assertIn("δεν βλέπω κάτι", free["notes"][0])
+            os.chmod(path, 0o444)
+            self.assertTrue(any("ανάγνωση" in n for n in run(machine.locked, folder=self.p("a"), name="έκθεση.txt").result["notes"]))
+            os.chmod(path, 0o666)
+            system = run(machine.locked, folder=os.path.join(os.environ["SystemRoot"], "System32", "drivers", "etc"), name="hosts").result
+            self.assertIn("Μην το σβήσεις", system["notes"][0])
+        self.assertTrue(os.path.exists(path))
+        self.assertTrue(run(machine.locked, folder=self.p("a"), name="λείπει.txt").error)
+        for bad in ("..", "a\\b", "c:x", 5):
+            with self.assertRaises(ValueError):
+                extras.clean("locked", {"folder": "x", "name": bad}, lambda d: "x")
+        self.assertEqual(extras.clean("locked", {"folder": "x"}, lambda d: "x"), {"folder": "x", "name": ""})
+
+    def test_no_write(self):
+        stick = {"path": self.dir + os.sep, "name": "x", "free": 1 << 30, "total": 1 << 31, "stick": True}
+        nothing = {"forbidden": False, "protected": False, "_volume": ("NTFS", False)}
+
+        def ask(**over):
+            with mock.patch.object(machine, "drives", lambda: [stick]):
+                patches = [mock.patch.object(machine, k, lambda *a, v=v: v) for k, v in {**nothing, **over}.items()]
+                for x in patches:
+                    x.start()
+                try:
+                    return run(machine.no_write, drive=stick["path"]).result
+                finally:
+                    for x in patches:
+                        x.stop()
+        self.assertEqual(ask()["facts"][0][1], "Γράφει κανονικά")
+        self.assertEqual(os.listdir(self.dir), [])  # το δοκιμαστικό έφυγε
+        self.assertTrue(any("4 GB" in n for n in ask(_volume=("FAT32", False))["notes"]))
+        for over, answer in (({"try_write": 5, "forbidden": True}, "Το απαγορεύουν τα Windows"), ({"try_write": 19}, "Είναι κλειδωμένο"), ({"try_write": 5, "protected": True}, "Είναι κλειδωμένο"),
+                             ({"try_write": 112}, "Είναι γεμάτο"), ({"try_write": 5}, "Δεν έχεις δικαίωμα"), ({"try_write": 1117}, "Μάλλον έχει χαλάσει")):
+            self.assertEqual(ask(**over)["facts"][0][1], answer)
+        stick["free"] = 0
+        self.assertEqual(ask()["facts"][0][1], "Είναι γεμάτο")
+        self.assertIn(machine.forbidden(), (True, False))
+        self.assertTrue(machine._volume(os.environ["SystemDrive"] + "\\")[0])
+        self.assertFalse(machine.protected("\\\\.\\" + os.environ["SystemDrive"]))
+
+    def test_compare(self):
+        for side in "ab":
+            self.write(side, "ίδιο.txt")
+            self.write(side, "υπο", "μέγεθος.txt", data=b"x" * (1 + (side == "b")))
+            self.write(side, "περιεχόμενο.txt", data=side.encode(), when=1_700_000_000 + 9000 * (side == "b"))
+            self.write(side, "ώρα.txt", when=1_700_000_000 + 9000 * (side == "b"))
+            self.write(side, "κρυμμένη αλλαγή.txt", data=side.encode())
+        self.write("a", "μόνο α.txt")
+        self.write("b", "νέος", "μόνο β.txt")
+        out = run(folders.compare, a=self.p("a"), b=self.p("b"), exact=False).result
+        left, right, differ = ([r[0] for r in t["rows"]] for t in out["tables"])
+        self.assertEqual((left, right), (["μόνο α.txt"], [os.path.join("νέος", "μόνο β.txt")]))
+        self.assertEqual(set(differ), {os.path.join("υπο", "μέγεθος.txt"), "περιεχόμενο.txt"})
+        self.assertEqual(out["facts"][2][1], "3")
+        exact = run(folders.compare, a=self.p("a"), b=self.p("b"), exact=True).result
+        self.assertIn("κρυμμένη αλλαγή.txt", [r[0] for r in exact["tables"][2]["rows"]])
+        self.assertTrue(run(folders.compare, a=self.p("a"), b=self.p("a"), exact=False).error)
+        self.assertTrue(run(folders.compare, a=self.dir, b=self.p("a"), exact=False).error)
+        with mock.patch.object(folders, "same", side_effect=PermissionError):
+            hidden = run(folders.compare, a=self.p("a"), b=self.p("b"), exact=True).result
+            self.assertTrue(any("δεν διαβάστηκαν" in n for n in hidden["notes"]))  # δεν λέει ποτέ «ίδιο» χωρίς να ξέρει
+            self.assertEqual(hidden["facts"][2][1], "0")
+
+    def test_listing(self):
+        for i in range(5):
+            self.write("υπο", f"{i}.JPG", data=b"x" * 2048)
+        self.write("α.txt")
+        with mock.patch.object(folders, "SHOWN", 3):
+            out = run(folders.listing, folder=self.dir, deep=True).result
+        table = out["tables"][0]
+        self.assertEqual((len(table["rows"]), table["show"]), (6, 3))
+        self.assertEqual(table["rows"][1][:3] + table["rows"][1][4:5], ["υπο", "0.JPG", "JPG", "2048"])
+        self.assertTrue(any("Excel" in n for n in out["notes"]))
+        self.assertEqual(len(run(folders.listing, folder=self.dir, deep=False).result["tables"][0]["rows"]), 1)
+        with mock.patch.object(folders, "LISTED", 2):
+            self.assertTrue(any("πάρα πολλά" in n for n in run(folders.listing, folder=self.dir, deep=True).result["notes"]))
+
+    def test_before_format(self):
+        asked = []
+
+        def netsh(command, **more):
+            asked.append(command)
+            clear = "key=clear" in command
+            with open(os.path.join(command.split('folder="')[1].split('"')[0], "Wi-Fi-Σπίτι.xml"), "w", encoding="utf-8") as fp:
+                fp.write("<protected>false</protected><keyMaterial>μυστικό</keyMaterial>" if clear else "<protected>true</protected>")
+        with mock.patch.object(prepare.subprocess, "run", netsh), mock.patch.object(prepare.machine, "save_drivers", side_effect=ValueError("Δεν δόθηκε άδεια")) as drivers, \
+                mock.patch.object(prepare, "save_winget") as winget, mock.patch.object(prepare.machine, "_installed", lambda: [("=κακό", {}), ("Πρόγραμμα", {"DisplayVersion": "1"})]):
+            out = run(prepare.before_format, folder=self.dir, winget=False, keys=False, drivers=False).result
+            home = out["facts"][0][1]
+            self.assertEqual(set(os.listdir(home)), {"Προγράμματα.csv", "Δίκτυα Wi-Fi", "Διάβασέ με.txt"})
+            self.assertNotIn("key=clear", asked[0])
+            winget.assert_not_called()  # χωρίς τσεκ δεν ρωτά κανέναν στο internet
+            drivers.assert_not_called()
+            with open(os.path.join(home, "Προγράμματα.csv"), encoding="utf-8-sig") as fp:
+                self.assertIn("'=κακό", fp.read())
+            shutil.move(home, self.p("παλιό"))
+            more = run(prepare.before_format, folder=self.dir, winget=True, keys=True, drivers=True).result
+            self.assertIn("key=clear", asked[1])
+            self.assertTrue(any("Μην τον στείλεις" in n for n in more["notes"]))
+            self.assertTrue(any("Δεν δόθηκε άδεια" in n for n in more["notes"]))
+            self.assertTrue(winget.called)
+        with mock.patch.object(prepare.subprocess, "run"):
+            self.assertEqual(prepare.save_wifi(self.p("κενό"), True), (0, 0))
+        self.assertFalse(os.path.exists(self.p("κενό")))
+
+    def test_together(self):
+        path, opened = self.write("α.txt"), []
+        app_item, web_item = {"kind": "app", "value": "Some.App!x", "name": "ό,τι"}, {"kind": "web", "value": "ferelis.gr", "name": ""}
+        sets = [{"name": " Δουλειά ", "items": [{"kind": "path", "value": path, "name": "α.txt"}, app_item, web_item, web_item]}]
+        with mock.patch.dict(together._apps, {"Some.App!x": "Εφαρμογή"}, clear=True), mock.patch.object(together.os, "startfile", opened.append):
+            with self.assertRaises(ValueError):
+                together.save(sets, set())  # διαδρομή που δεν διάλεξε ο χρήστης
+            saved = together.save(sets, {path})
+            self.assertEqual([(i["kind"], i["name"]) for i in saved[0]["items"]], [("path", "α.txt"), ("app", "Εφαρμογή"), ("web", "https://ferelis.gr")])
+            together.save(saved, set())  # όσα ήταν ήδη μέσα μένουν
+            self.assertEqual(opened, [])
+            self.assertEqual(together.start(0), {"opened": 3, "failed": []})
+            self.assertEqual(opened, [path, "shell:AppsFolder\\Some.App!x", "https://ferelis.gr"])
+            os.remove(path)
+            self.assertEqual(together.start(0)["failed"], ["α.txt"])
+            for bad in (1, -1, True, "0", None):
+                with self.assertRaises(ValueError):
+                    together.start(bad)
+            for bad in ("javascript:alert(1)", "file:///c:/x", "calc", "http://a b.gr", 'http://a.gr/"'):
+                with self.assertRaises(ValueError):
+                    together.web(bad)
+            for bad in ([{"name": "", "items": [web_item]}], [{"name": "α", "items": []}], [{"name": "α", "items": [{"kind": "app", "value": "άλλο"}]}], "x", [5]):
+                with self.assertRaises(ValueError):
+                    together.save(bad, set())
+        with self.assertRaises(ValueError):
+            store.clean("sets", [])  # γράφεται μόνο με τον έλεγχο του together
 
 
 class Files(Base):

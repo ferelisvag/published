@@ -26,9 +26,9 @@ Everything is in Greek and English. The first time it follows Windows. Change it
 ## What it does
 - **Photos:** RAW and HEIC to JPG, smaller copies, names by date, folders by month, copies without the location.
 - **PDF:** merge, split, pictures to PDF.
-- **Files:** backup, folder clean-up, duplicates, bulk rename, what takes up space.
+- **Files:** backup, folder clean-up, duplicates, bulk rename, what takes up space, compare two folders, list a folder's files, why a file won't delete.
 - **More for files and photos:** WEBP/PNG/JPG conversion, sizes for social media, ID photo sheets, thumbnail pages, RAW and JPG pairs, photos on an offline map, search inside documents, documents without your name, wrong extensions, broken shortcuts, old downloads.
-- **Checks:** drive speed, fake USB sticks, temperatures, keyboard, sound, camera and screen, list of programs, newer versions, driver backup.
+- **Checks:** drive speed, fake USB sticks, what stops a USB stick from ejecting or taking files, what to save before reinstalling Windows, temperatures, mouse and game controller, keyboard, sound, camera and screen, list of programs, newer versions, driver backup.
 - **Internet and network:** speed test with history, outage log, DNS comparison, Wi-Fi channel, are my sites up, where a link goes, broken links, phone to computer over Wi-Fi, Wi-Fi QR code, wake another computer.
 - **Powertools:** 90 Windows pages and admin tools that are hard to find, each with its command for a shortcut.
 - **Text and calculations:** passwords, text comparison, Greeklish, capitals, units, electricity and trip cost, days between dates, work timer, expiry reminders.

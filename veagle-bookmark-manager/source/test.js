@@ -1,0 +1,41 @@
+// Δοκιμές: τρέχουν μέσα στη σελίδα, σε άδειο browser (σβήνουν τη βιβλιοθήκη του)
+window.runTests=async()=>{
+window.__err=[];addEventListener('error',e=>__err.push(e.message));addEventListener('unhandledrejection',e=>__err.push(String(e.reason&&e.reason.stack||e.reason)));
+const T=[];const ok=(n,c)=>T.push((c?'ok ':'FAIL ')+n);const tick=()=>new Promise(r=>setTimeout(r,30));
+const dlg=async(set,yes=true)=>{await tick();set&&set([...$('#dlgExtra').querySelectorAll('input,select,textarea')]);$(yes?'#dlgOk':'#dlgNo').click();await tick();};
+const byT=t=>bookmarks().find(b=>b.n.title===t), fold=t=>folders().find(f=>f.n.name===t);
+const A=(t,u,x='')=>`<DT><A HREF="${u}" ADD_DATE="17000000${10+t.length}"${x}>${t}</A>\n`;
+const html=`<!DOCTYPE NETSCAPE-Bookmark-file-1><DL><p><DT><H3 PERSONAL_TOOLBAR_FOLDER="true">Γραμμή σελιδοδεικτών</H3><DL><p>${A('Ο καιρός σήμερα','https://weather.example/athens')}<DT><H3>Συνταγές</H3><DL><p>${A('Μουσακάς της γιαγιάς','https://recipes.example/mousakas',' TAGS="φαγητό,κυριακή"')}<DD>Λιγότερο αλάτι\n${A('Σπανακόπιτα','https://recipes.example/pita',' TAGS="φαγητό"')}${A('Κέικ λεμόνι','https://recipes.example/cake')}</DL><p><DT><H3>Δουλειά</H3><DL><p>${A('Οδηγός δικτύων','https://net.example/guide')}<HR>${A('Κατάσταση υπηρεσιών','https://status.example/')}<DT><H3>Παλιά</H3><DL><p>${A('Μουσακάς ξανά','http://www.recipes.example/mousakas/')}</DL><p></DL><p><DT><H3>Κενός</H3><DL><p></DL><p></DL><p>${A('Script','javascript:alert(1)')}</DL><p>`;
+root=null;removed=[];view={type:'all'};query='';loose=false;meta={backup:true,terms:true};
+let p,b;await importFile(new File([html],'d.html'));await tick();
+ok('import',bookmarks().length===8&&removed.length===0);
+ok('js link not anchor',!document.querySelector('#list a[href^="javascript"]'));
+ok('fixUrl',['abc','a b.gr','https://','http://a b'].every(x=>!fixUrl(x))&&fixUrl('ferelis.gr/x y')&&fixUrl('localhost:80')&&fixUrl('192.168.1.1')&&fixUrl('https://router')&&fixUrl('a.gr:8080/x')==='https://a.gr:8080/x');
+p=edit(0);await dlg(i=>{i[0].value='not a url at all'});ok('bad url blocked',$('#dlg').open&&$('#dlgErr').textContent!=='');
+await dlg(i=>{i[0].value='www.ferelis.gr';i[1].value='';i.find(x=>x.tagName==='SELECT').value=String(fold('Δουλειά').n.id);i.at(-2).value='δουλειά, Δουλεια, site'});await p;
+b=byT('ferelis.gr');ok('add',b&&b.n.url==='https://www.ferelis.gr'&&b.parent.name==='Δουλειά'&&tagsOf(b.n).join()==='δουλειά,site');
+p=edit(0);await tick();{const u=$('#dlgExtra input');u.value='http://ferelis.gr/';u.oninput()}ok('dup hint',$('#dlgExtra p').textContent.includes('Δουλειά'));await dlg(null,false);await p;
+p=edit(b.n.id);await dlg(i=>{i[1].value='Ferelis';i.find(x=>x.tagName==='SELECT').value='0';i.at(-1).value='σημείωση'});await p;b=byT('Ferelis');ok('edit+move',b.parent===root&&b.n.desc==='σημείωση');
+undo();ok('undo',byT('ferelis.gr')&&!byT('Ferelis'));
+query='μουσακας';ok('search',viewItems().length===2);query='αλατι';ok('search note',viewItems().length===1);query='';
+const s=fold('Συνταγές').n.id;show({type:'folder',id:s});await tick();
+const ids=()=>index().get(s).n.kids.map(k=>k.title);
+shift(new Set([byT('Κέικ λεμόνι').n.id]),-1);ok('shift up',ids().join()==='Μουσακάς της γιαγιάς,Κέικ λεμόνι,Σπανακόπιτα');
+moveTo(new Set([byT('Σπανακόπιτα').n.id]),s,byT('Μουσακάς της γιαγιάς').n.id);ok('drop before',ids()[0]==='Σπανακόπιτα');
+moveTo(new Set([fold('Δουλειά').n.id]),fold('Παλιά').n.id);ok('no self nest',fold('Δουλειά')&&$('#msg').textContent.includes('εαυτό'));
+moveTo(new Set([fold('Συνταγές').n.id]),0);ok('folder to root',fold('Συνταγές').parent===root);
+p=moveDialog(new Set([byT('Script').n.id]));await dlg(i=>{i[0].value='ζζζ';i[0].oninput()});ok('no folder blocked',$('#dlg').open);await dlg(i=>{i[0].value='παλια';i[0].oninput()});await p;ok('move by search',byT('Script').parent.name==='Παλιά');undo();
+sel=new Set([byT('Σπανακόπιτα').n.id,byT('Κέικ λεμόνι').n.id]);p=tagDialog();await dlg(i=>{i[0].value='τέστ';i[1].value='φαγητο'});await p;ok('bulk tags',tagsOf(byT('Σπανακόπιτα').n).join()==='τέστ'&&tagsOf(byT('Κέικ λεμόνι').n).join()==='τέστ');
+p=delFolder(fold('Δουλειά').n.id);await dlg();await p;ok('del folder',!fold('Δουλειά')&&removed.length===4);
+restore(removed.map(r=>r.id));ok('restore path',fold('Παλιά')?.path.join('>')==='Γραμμή σελιδοδεικτών>Δουλειά>Παλιά'&&removed.length===0);
+p=merge(fold('Παλιά').n.id);await dlg(i=>{i[0].value='ταγεσ συν';i[0].oninput();i[0].value='συνταγεσ';i[0].oninput();ok('folder filter',i[1].options.length===1&&i[1].value===String(s))});await p;ok('merge',!fold('Παλιά')&&byT('Μουσακάς ξανά').parent.id===s);
+loose=true;ok('loose dups',dupGroups().length===1);go('dups');[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Πρότεινε')).click();ok('suggest',dupSel.size===1);
+[...document.querySelectorAll('button.main')].find(x=>x.textContent.startsWith('Στον κάδο')).click();await dlg();ok('dup removed',removed.length===1&&dupGroups().length===0);
+p=importFile(new File([html.replace('Script</A>','Script</A><DT><A HREF="https://new.example">Νέο</A>')],'e.html'));await dlg();await p;ok('append skip',byT('Νέο')&&folders().filter(f=>isBar(f.n)).length===1);
+go('folders');[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Σβήσε τους')).click();await dlg();ok('empty folders',!fold('Κενός')&&fold('Συνταγές'));
+for(const t of TABS){go(t[0]);await tick()}
+await chain;const n=bookmarks().length;await load();ok('persist',bookmarks().length===n&&removed.length>0);
+rev--;snapshot();root.kids=[];done('x');await chain;ok('clash keeps other',bookmarks().length===n);
+go('file');[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Σβήσε τη βιβ')).click();await dlg();await chain;await tick();await load();ok('wipe',!root&&!removed.length);
+root=null;await importFile(new File([html],'d.html'));await chain;
+return [T,__err,failed]};

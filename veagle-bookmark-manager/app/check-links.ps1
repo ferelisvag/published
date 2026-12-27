@@ -1,4 +1,4 @@
-﻿# Veagle Bookmark Manager - έλεγχος links. Έκδοση 2712 2015
+﻿# Veagle Bookmark Manager - έλεγχος links. Έκδοση 2812 0051
 # Διαβάζει το αρχείο σελιδοδεικτών, ζητά κάθε διεύθυνση και γράφει το link-results.json.
 # Δεν αλλάζει και δεν σβήνει τίποτα.
 param([string]$Path, [string]$OutFile)
@@ -117,5 +117,5 @@ Write-Host "Ανοίγουν:      $(@($results | Where-Object status -eq 'ok').
 Write-Host "Δεν ανοίγουν:  $(@($results | Where-Object status -eq 'dead').Count)"
 Write-Host "Αβέβαια:       $(@($results | Where-Object status -eq 'unsure').Count)"
 Write-Host ''
-Write-Host "Έτοιμο. Φόρτωσε στη σελίδα (βήμα 4) το αρχείο:"
+Write-Host "Έτοιμο. Φόρτωσε στη σελίδα (καρτέλα «Νεκρά links») το αρχείο:"
 Write-Host $OutFile -ForegroundColor Green

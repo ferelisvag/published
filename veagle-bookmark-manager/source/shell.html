@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:">
+<title>Veagle Bookmark Manager</title>
+@@ICONLINK@@
+<link rel="stylesheet" href="../../veagle-os/fonts/fonts.css">
+<style>
+@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="top"><img id="logo" alt=""><h1>Veagle Bookmark Manager</h1>
+    <button id="undo" type="button" disabled>↶ Αναίρεση</button><button id="add" type="button" class="main" disabled>+ Νέος σελιδοδείκτης</button></div>
+  <nav id="nav" aria-label="Καρτέλες"></nav>
+  <div id="warnbar" role="alert" hidden></div>
+  <div id="msgbar"><span id="msg" role="status"></span></div>
+</header>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dlgText"><form id="dlgForm" novalidate><p id="dlgText"></p><div id="dlgExtra"></div><p id="dlgErr" role="alert"></p><div class="row end"><button type="button" id="dlgNo">Άκυρο</button><button type="submit" id="dlgOk" class="main">Ναι, συνέχισε</button></div></form></dialog>
+<footer>Veagle Bookmark Manager · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση @@VER@@ · Ιδέα και σχεδιασμός: Vagelis Ferelis<br>Όλα μένουν σε αυτόν τον browser. Η σελίδα δεν στέλνει τους σελιδοδείκτες σου πουθενά.</footer>
+<script>
+@@JS@@</script>
+</body>
+</html>

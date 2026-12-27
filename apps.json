@@ -143,7 +143,7 @@
    "status": "beta",
    "color": "#19c3a6",
    "ink": "#03221c",
-   "desc": {"en": "Clean up your bookmarks: find duplicates, tidy folders and check for dead links. Free, in your browser, with step-by-step guides. The app is in Greek.", "el": "Τακτοποιήστε τους σελιδοδείκτες σας: διπλότυπα, φάκελοι και νεκρά links. Δωρεάν, στον browser σας, με αναλυτικές οδηγίες για αρχάριους."},
+   "desc": {"en": "All your bookmarks in one library: folders, tags, notes and fast search. Finds duplicates and checks for dead links. Free, in your browser, with step-by-step guides. The app is in Greek.", "el": "Όλοι οι σελιδοδείκτες σας σε μία βιβλιοθήκη: φάκελοι, ετικέτες, σημειώσεις και γρήγορη αναζήτηση. Βρίσκει διπλότυπα και νεκρά links. Δωρεάν, στον browser σας, με αναλυτικές οδηγίες για αρχάριους."},
    "tags": {
     "en": ["Bookmarks", "Windows"],
     "el": ["Σελιδοδείκτες", "Windows"]

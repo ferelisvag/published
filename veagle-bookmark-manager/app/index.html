@@ -3,83 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:">
 <title>Veagle Bookmark Manager</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="../../veagle-os/fonts/fonts.css">
 <style>
-:root{color-scheme:light;--bg:#f3f5f8;--card:#fff;--ink:#0c1320;--mute:#566174;--line:#cfd6df;--acc:#0b6e5e;--accink:#fff;--bad:#b3261e;--ok:#1f7a45;--head:'Space Grotesk','IBM Plex Sans',system-ui,'Segoe UI',sans-serif}
-@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#02050a;--card:#080e17;--ink:#e7ecf3;--mute:#8d98aa;--line:#1f2a38;--acc:#19c3a6;--accink:#03221c;--bad:#ff6b7a;--ok:#5cc287}}
+:root{color-scheme:dark;--bg:#02050a;--card:#0a111b;--card2:#101a27;--ink:#e7ecf3;--body:#c3cad5;--mute:#8d98aa;--line:rgba(140,180,220,.16);--line2:rgba(140,180,220,.3);
+--app:#19c3a6;--appink:#03221c;--apptext:#19c3a6;--soft:rgba(25,195,166,.14);--red:#ff7a88;--redsoft:rgba(255,30,56,.12);
+--head:'Space Grotesk','IBM Plex Sans',system-ui,"Segoe UI",sans-serif;--font:'IBM Plex Sans',system-ui,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f5f8;--card:#fff;--card2:#eef2f6;--ink:#0c1320;--body:#2f3a4a;--mute:#566174;--line:rgba(20,40,70,.15);--line2:rgba(20,40,70,.32);--apptext:#0b6e5d;--soft:rgba(25,195,166,.16);--red:#b3152a;--redsoft:rgba(211,18,42,.07)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif}
-header,main{max-width:1000px;margin:0 auto;padding:16px}
-header h1{margin:0;font:700 clamp(24px,4vw,34px)/1.15 var(--head);letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font)}
+:focus-visible{outline:2px solid var(--apptext);outline-offset:2px}
+a{color:var(--apptext)}
+header,main,footer{max-width:1240px;margin:0 auto;padding:14px 20px}
+header{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.top img{width:40px;height:40px;border-radius:10px}
+h1{margin:0;font:700 21px/1.2 var(--head);letter-spacing:-.01em;margin-right:auto}
+h2{margin:0 0 8px;font:700 19px/1.3 var(--head)}h3{font:700 16px/1.3 var(--head);margin:16px 0 6px}
 .mute{color:var(--mute)}.small{font-size:13px}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-button,select,input[type=text],input[type=search],.filebtn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
-button,.filebtn{cursor:pointer}button:disabled{opacity:.45;cursor:default}
-button.main,.filebtn{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
-nav button[aria-current=page]{border-color:var(--acc);color:var(--acc);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:18px;padding:22px;margin-bottom:14px}
-.card h2{margin:0 0 6px;font:700 20px/1.3 var(--head)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.stats{display:flex;flex-wrap:wrap;gap:22px}.stats b{display:block;font-size:26px}
-.group{border-top:1px solid var(--line);padding:10px 0}
-.group .t{font-weight:600;overflow-wrap:anywhere}
-.u{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
-label.copy{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
-label.copy input{margin-top:5px}
-label.copy.on .path{text-decoration:line-through;color:var(--bad)}
-.folder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
-.folder .n{flex:1;min-width:200px;overflow-wrap:anywhere}
-.folder button{padding:3px 9px;font-size:13px}
-[hidden]{display:none!important}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:460px;width:92%}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-#msg{color:var(--ok);font-weight:600;min-height:1.5em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+button,select,input[type=text],input[type=search],input[type=url],textarea,.filebtn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;min-height:38px}
+button,.filebtn{cursor:pointer;border-radius:999px;font-weight:500}
+button:hover:not(:disabled),.filebtn:hover{border-color:var(--apptext)}
+button:disabled{opacity:.45;cursor:default}
+button.main,.filebtn{background:var(--app);border-color:var(--app);color:var(--appink);font-weight:600}
+button.danger{color:var(--red)}
+nav button{background:none;border-color:transparent}
+nav button[aria-current=page]{background:var(--soft);border-color:var(--apptext);font-weight:600}
+.filebtn{display:inline-flex;align-items:center;position:relative}.filebtn.off{opacity:.45;cursor:default}
+.filebtn:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-.filebtn:focus-within{outline:3px solid var(--ink)}
-details{border:1px solid var(--line);border-radius:18px;padding:8px 14px;margin:10px 0}
-summary{cursor:pointer;font-weight:600;padding:4px 0}
-li{margin:6px 0}
-.warn{border:2px solid var(--bad);border-radius:18px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
-.warn h2{margin:0 0 6px;font:700 20px/1.3 var(--head);color:var(--bad)}
-.agree{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:600;cursor:pointer}
-.agree input{width:20px;height:20px;flex:none}
-.filebtn.off{opacity:.45;cursor:default}
-kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:13px;white-space:nowrap}
-@media print{nav,.row,footer{display:none}}
-footer{text-align:center;padding:20px;color:var(--mute);font-size:12px}
+input[type=checkbox],input[type=radio]{accent-color:var(--app);width:18px;height:18px;flex:none;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:8px 0}.stats b{display:block;font:700 26px/1.2 var(--head)}
+#msgbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100% - 24px);background:var(--card2);border:1px solid var(--apptext);border-radius:14px;padding:10px 18px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);visibility:hidden;pointer-events:none}
+#msgbar.on{visibility:visible}
+main{padding-top:16px}
+#warnbar{background:var(--redsoft);border:1px solid var(--red);border-radius:12px;padding:10px 14px;margin:10px 0}
+/* βιβλιοθήκη */
+.lib{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:12px}
+.side summary{display:none}
+.side ul{list-style:none;margin:0;padding:0}.side ul ul{padding-left:14px}
+.side li{margin:0}
+.node{display:flex;align-items:center}
+.node .tw{width:26px;min-height:32px;padding:0;border:0;background:none;color:var(--mute);flex:none}
+.node .go{flex:1;min-width:0;display:flex;gap:8px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:9px;padding:4px 8px;min-height:32px;font-weight:400}
+.node .go span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .go:hover{background:var(--card2)}
+.node .go[aria-current=true]{background:var(--soft);font-weight:600}
+.node .go.over,.bm.over{border-color:var(--app)!important;background:var(--soft)}
+.node .c{color:var(--mute);font-size:12px}
+.side h3{font-size:12px;letter-spacing:.08em;color:var(--mute);margin:14px 8px 4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;padding:2px 9px;min-height:26px;background:var(--card2);border-color:var(--line)}
+.tag[aria-pressed=true]{background:var(--soft);border-color:var(--apptext)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar input[type=search]{flex:1;min-width:200px}
+.head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.head h2{margin:0 auto 0 0;overflow-wrap:anywhere}
+.head button,.bulk button{padding:4px 12px;min-height:34px;font-size:13.5px}
+.bulk{position:sticky;top:8px;z-index:5;background:var(--card2);border:1px solid var(--apptext);border-radius:14px;padding:8px 12px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.subs button{border-radius:10px;font-weight:400}
+.bm{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid transparent;border-top-color:var(--line);padding:8px 4px}
+.bm.sel{background:var(--soft)}
+.bm .ic{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;background:var(--card2);color:var(--mute);font:600 12px var(--head)}
+.bm .t{font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.bm a.t:hover{text-decoration:underline;color:var(--apptext)}
+.u{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.bm .note{font-size:13px;color:var(--body);overflow-wrap:anywhere;white-space:pre-line}
+.bm .tags{margin-top:4px}
+.icon{width:38px;padding:0;border-color:transparent;background:none}
+.icon[aria-pressed=true]{color:var(--apptext)}
+/* διάλογος */
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:16px;max-width:560px;width:calc(100% - 24px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#dlgText{margin:0 0 12px;font-weight:600;white-space:pre-line}
+#dlgErr{color:var(--red);font-weight:600;margin:8px 0 0}
+.field{display:block;margin:0 0 12px}.field>span{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.field input,.field select,.field textarea{width:100%}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.end{justify-content:flex-end;margin:16px 0 0}
+/* εργαλεία */
+.group{border-top:1px solid var(--line);padding:10px 0}.group .t{font-weight:600;overflow-wrap:anywhere}
+label.copy{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+label.copy.on .path{text-decoration:line-through;color:var(--red)}
+.folder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding:7px 0}
+.folder .n{flex:1;min-width:200px;overflow-wrap:anywhere}.folder button{padding:3px 11px;font-size:13px;min-height:32px}
+details.help{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0}
+details.help summary{cursor:pointer;font-weight:600;padding:4px 0}
+main ol li,main .ul li{margin:6px 0}
+.warn{border:2px solid var(--red);border-radius:16px;padding:16px 18px;margin-bottom:14px;background:var(--redsoft)}
+.warn h2{color:var(--red)}
+.mark{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--app);color:var(--appink);font-weight:600;text-decoration:none;cursor:grab}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:24px 20px}
+@media (max-width:820px){header,main{padding-left:12px;padding-right:12px}.lib{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side summary{display:block;cursor:pointer;font-weight:600;padding:4px}.card{padding:14px}.bm{gap:8px}nav button{padding:6px 10px}
+.bm .icon{width:34px}}
+@media print{:root{color-scheme:light;--bg:#fff;--card:#fff;--card2:#fff;--ink:#111;--body:#222;--mute:#444;--line:#ccc;--line2:#aaa;--apptext:#222;--red:#b3152a;--redsoft:#fff}header nav,.row,#msgbar,footer,.top button{display:none!important}body{background:#fff;color:#111}.card,.warn{border:0;background:none;color:#111}}
 </style>
 </head>
 <body>
 <header>
-  <h1><img src="data:image/png;base64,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" alt="" width="40" height="40" style="vertical-align:middle;border-radius:9px;margin-right:10px">Veagle Bookmark Manager</h1>
-  <div class="mute">Καθαρίζει τους σελιδοδείκτες σου. Τίποτα δεν σβήνεται αν δεν το διαλέξεις εσύ.</div>
-  <nav id="nav"></nav>
-  <div class="row"><button id="undo" disabled>↶ Αναίρεση τελευταίας αλλαγής</button><span id="msg" role="status"></span></div>
+  <div class="top"><img id="logo" alt=""><h1>Veagle Bookmark Manager</h1>
+    <button id="undo" type="button" disabled>↶ Αναίρεση</button><button id="add" type="button" class="main" disabled>+ Νέος σελιδοδείκτης</button></div>
+  <nav id="nav" aria-label="Καρτέλες"></nav>
+  <div id="warnbar" role="alert" hidden></div>
+  <div id="msgbar"><span id="msg" role="status"></span></div>
 </header>
 <main id="main"></main>
-<dialog id="dlg"><form method="dialog"><p id="dlgText"></p><div id="dlgExtra"></div><div class="row"><button value="no">Άκυρο</button><button value="yes" class="main">Ναι, συνέχισε</button></div></form></dialog>
-<footer>Veagle Bookmark Manager · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 2712 2015 · Ιδέα και σχεδιασμός: Vagelis Ferelis<br> Όλα γίνονται στον υπολογιστή σου. Η σελίδα δεν στέλνει τίποτα στο διαδίκτυο.</footer>
+<dialog id="dlg" aria-labelledby="dlgText"><form id="dlgForm" novalidate><p id="dlgText"></p><div id="dlgExtra"></div><p id="dlgErr" role="alert"></p><div class="row end"><button type="button" id="dlgNo">Άκυρο</button><button type="submit" id="dlgOk" class="main">Ναι, συνέχισε</button></div></form></dialog>
+<footer>Veagle Bookmark Manager · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2812 0051 · Ιδέα και σχεδιασμός: Vagelis Ferelis<br>Όλα μένουν σε αυτόν τον browser. Η σελίδα δεν στέλνει τους σελιδοδείκτες σου πουθενά.</footer>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-let root=null, fileName="", original=0, history=[], removed=[], tab="start", nextId=1;
-let dupSel=new Set(), linkSel=new Set(), links=null, page=0, query="", loose=false;
+const STAR="αγαπημένα";
+let root=null, removed=[], nextId=1, meta={}, rev=0;           // όλα αυτά αποθηκεύονται στον browser
+let undoStack=[], tab="lib", page=0, query="", loose=false, prefer="";
+let dupSel=new Set(), linkSel=new Set(), links=null;
+let view={type:"all"}, sel=new Set(), openIds=new Set(), sort="manual", limit=200, lastClick=null;
 
 function el(tag,props,...kids){
   const e=document.createElement(tag);
-  for(const[k,v]of Object.entries(props||{})){ if(k.startsWith("on"))e[k]=v; else if(k in e)e[k]=v; else e.setAttribute(k,v); }
-  for(const k of kids.flat()) if(k!=null&&k!==false) e.append(k);
+  for(const[k,v]of Object.entries(props||{})){ if(v==null)continue; if(k.startsWith("on"))e[k]=v; else if(k in e&&k!=="list")e[k]=v; else e.setAttribute(k,v); }
+  for(const k of kids.flat(3)) if(k!=null&&k!==false) e.append(k);
   return e;
 }
-const btn=(text,fn,main)=>el("button",{type:"button",onclick:fn,className:main?"main":""},text);
-const say=t=>{$("#msg").textContent=t};
-function ask(text,extra){
+const btn=(text,fn,main)=>el("button",{type:"button",onclick:fn,className:main===true?"main":main||""},text);
+let sayT=0;
+const say=t=>{clearTimeout(sayT);$("#msg").textContent=t;$("#msgbar").classList.toggle("on",!!t);if(t)sayT=setTimeout(()=>say(""),Math.max(6000,t.length*90))};
+/* check(): επιστρέφει κείμενο λάθους ή "" όταν όλα είναι εντάξει */
+function ask(text,extra,o={}){
   return new Promise(res=>{
-    const d=$("#dlg"); $("#dlgText").textContent=text; $("#dlgExtra").replaceChildren(...(extra?[extra]:[]));
-    d.returnValue="no"; d.onclose=()=>res(d.returnValue==="yes"); d.showModal();
+    const d=$("#dlg"); $("#dlgText").textContent=text; $("#dlgExtra").replaceChildren(...[].concat(extra||[])); $("#dlgErr").textContent="";
+    $("#dlgOk").textContent=o.ok||"Ναι, συνέχισε"; let open=true;
+    const end=v=>{if(!open)return;open=false;if(d.open)d.close();res(v)};
+    $("#dlgForm").onsubmit=e=>{e.preventDefault();const err=o.check?o.check():"";if(err){$("#dlgErr").textContent=err;return}end(true)};
+    $("#dlgNo").onclick=()=>end(false); d.onclose=()=>{if(!d.open)end(false)};
+    d.showModal(); const f=$("#dlgExtra").querySelector("[data-first]"); if(f){f.focus();f.select&&f.select()} else $("#dlgNo").focus();
   });
+}
+
+/* ---------- αποθήκευση μέσα στον browser ---------- */
+let dbP=null, pending=0, chain=Promise.resolve(), channel=null;
+function db(){return dbP||(dbP=new Promise((ok,no)=>{const r=indexedDB.open("veaglebookmarks",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error("blocked"))}))}
+async function readLib(){const d=await db();return new Promise((ok,no)=>{const r=d.transaction("kv").objectStore("kv").get("lib");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function writeLib(){
+  const d=await db();
+  return new Promise((ok,no)=>{
+    let clash=false; const t=d.transaction("kv","readwrite"), s=t.objectStore("kv"), g=s.get("lib");
+    g.onsuccess=()=>{ if((g.result?.rev||0)!==rev){clash=true;return} s.put({rev:rev+1,root,removed,nextId,meta},"lib") };
+    t.oncomplete=()=>{if(!clash)rev++;ok(!clash)}; t.onerror=t.onabort=()=>no(t.error);
+  });
+}
+function save(){
+  pending++;
+  chain=chain.then(async()=>{
+    try{
+      if(await writeLib()){warn("");channel?.postMessage(rev)}
+      else{await load();say("Η βιβλιοθήκη είχε αλλάξει σε άλλη καρτέλα. Φόρτωσα εκείνη την εκδοχή. Η τελευταία σου αλλαγή εδώ δεν κρατήθηκε, κάν' την ξανά.");render()}
+    }catch(e){warn("⚠ Ο browser δεν με αφήνει να αποθηκεύσω. Οι αλλαγές θα χαθούν αν κλείσεις τη σελίδα. Πήγαινε στο «Αρχείο και αντίγραφα» και κατέβασε το αρχείο σου τώρα.")}
+    finally{pending--}
+  });
+  return chain;
+}
+let failed=false;
+function warn(t){failed=!!t;const w=$("#warnbar");w.hidden=!t;w.textContent=t}
+async function load(){
+  const s=await readLib();
+  root=s?.root||null; removed=s?.removed||[]; nextId=s?.nextId||1; meta=s?.meta||{}; rev=s?.rev||0;
+  undoStack=[]; sel.clear(); dupSel.clear(); linkSel.clear(); undoState();
+  if(view.type==="folder"&&!(root&&index().has(view.id)))view={type:"all"};
+}
+async function refresh(){ // άλλαξε κάτι σε άλλη καρτέλα;
+  if(pending||failed||$("#dlg").open)return;
+  try{const s=await readLib();if((s?.rev||0)!==rev&&!pending&&!$("#dlg").open){await load();say("Ενημερώθηκε από άλλη καρτέλα.");render()}}catch(e){}
 }
 
 /* ---------- ανάγνωση αρχείου ---------- */
@@ -87,16 +189,15 @@ function attrsOf(e){const o={};for(const a of e.attributes)o[a.name]=a.value;ret
 function parse(text){
   const doc=new DOMParser().parseFromString(text,"text/html");
   const top={id:0,name:"",attrs:{},kids:[]};
-  const byDl=new Map(); let pending=null;
-  let last=null;
+  const byDl=new Map(); let pend=null, last=null;
   for(const n of doc.body.querySelectorAll("h3,dl,a,dd,hr")){
     let p=n.parentElement; while(p&&p.tagName!=="DL")p=p.parentElement;
     const parent=(p&&byDl.get(p))||top;
     if(n.tagName==="DD"){const t=[...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join("").trim();if(t&&last)last.desc=t}
     else if(n.tagName==="HR"){parent.kids.push({id:nextId++,sep:true})}
-    else if(n.tagName==="H3"){pending=last={id:nextId++,name:n.textContent,attrs:attrsOf(n),kids:[]};parent.kids.push(pending)}
-    else if(n.tagName==="DL"){byDl.set(n,pending||parent);pending=null}
-    else if(n.hasAttribute("href")){last={id:nextId++,title:n.textContent,url:n.getAttribute("href"),attrs:attrsOf(n)};parent.kids.push(last)}
+    else if(n.tagName==="H3"){pend=last={id:nextId++,name:n.textContent,attrs:attrsOf(n),kids:[]};parent.kids.push(pend)}
+    else if(n.tagName==="DL"){byDl.set(n,pend||parent);pend=null}
+    else if(n.hasAttribute("href")){last={id:nextId++,title:n.textContent,url:n.getAttribute("href"),attrs:attrsOf(n)};delete last.attrs.href;parent.kids.push(last)}
   }
   return top;
 }
@@ -106,11 +207,21 @@ function walk(node,path,fn){
 }
 function bookmarks(){const out=[];walk(root,[],(n,path,parent)=>{if(n.url!=null)out.push({n,path,parent})});return out}
 function folders(){const out=[];walk(root,[],(n,path,parent)=>{if(isFolder(n))out.push({n,path:path.concat(n.name),parent})});return out}
+function index(){const m=new Map([[0,{n:root,path:[],parent:null}]]);walk(root,[],(n,path,parent)=>m.set(n.id,{n,path,parent}));return m}
 const countIn=f=>f.kids.reduce((s,k)=>s+(isFolder(k)?countIn(k):k.sep?0:1),0);
 const pathText=p=>p.length?p.join(" › "):"(χωρίς φάκελο)";
-
-function key(url){
-  if(!loose||!/^https?:/i.test(url))return url;
+const isBar=n=>n.attrs?.personal_toolbar_folder==="true";
+const now=()=>String(Math.floor(Date.now()/1000));
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ς/g,"σ");
+const tagsOf=n=>(n.attrs.tags||"").split(",").map(t=>t.trim()).filter(Boolean);
+function setTags(n,list){
+  const seen=new Set(), out=[]; for(const t of list){const c=t.replace(/[,\s]+/g," ").trim(),k=norm(c);if(c&&!seen.has(k)){seen.add(k);out.push(c)}}
+  if(out.length)n.attrs.tags=out.join(","); else delete n.attrs.tags;
+}
+const hasTag=(n,t)=>tagsOf(n).some(x=>norm(x)===norm(t));
+function allTags(){const m=new Map();for(const b of bookmarks())for(const t of tagsOf(b.n)){const k=norm(t);const e=m.get(k)||{name:t,c:0};e.c++;m.set(k,e)}return [...m.values()].sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name,"el"))}
+function key(url,l=loose){
+  if(!l||!/^https?:/i.test(url))return url;
   try{const u=new URL(url);return u.host.replace(/^www\./,"")+u.pathname.replace(/\/+$/,"")+u.search+u.hash}catch(e){return url}
 }
 function dupGroups(){
@@ -120,90 +231,288 @@ function dupGroups(){
 }
 
 /* ---------- αλλαγές και αναίρεση ---------- */
-function snapshot(){
-  history.push({root:structuredClone(root),removed:removed.length});
-  if(history.length>15)history.shift();
-  $("#undo").disabled=false;
+const undoState=()=>{$("#undo").disabled=!undoStack.length};
+function snapshot(){ undoStack.push({root:structuredClone(root),removed:removed.slice()}); if(undoStack.length>15)undoStack.shift(); undoState() }
+function done(text){ meta.changes=(meta.changes||0)+1; save(); say(text); render() }
+function undo(){
+  const h=undoStack.pop(); if(!h)return;
+  root=h.root; removed=h.removed; dupSel.clear(); linkSel.clear(); sel.clear(); undoState();
+  if(view.type==="folder"&&!(root&&index().has(view.id)))view={type:"all"};
+  done("Η τελευταία αλλαγή αναιρέθηκε.");
 }
-$("#undo").onclick=()=>{
-  const h=history.pop(); if(!h)return;
-  root=h.root; removed.length=h.removed; dupSel.clear(); linkSel.clear();
-  $("#undo").disabled=!history.length; say("Η τελευταία αλλαγή αναιρέθηκε."); render();
-};
+function trash(n,path,reason){removed.push({id:nextId++,reason,path:path.slice(),node:n,at:Date.now()})}
 function removeIds(ids,reason){
-  snapshot(); let n=0;
+  snapshot(); let c=0;
   (function go(node,path){
     node.kids=node.kids.filter(k=>{
       if(isFolder(k)){go(k,path.concat(k.name));return true}
-      if(ids.has(k.id)){removed.push({reason,path:pathText(path),title:k.title,url:k.url});n++;return false}
+      if(ids.has(k.id)){trash(k,path,reason);c++;return false}
       return true;
     });
   })(root,[]);
-  return n;
+  return c;
+}
+function detach(ids){ // βγάζει τα στοιχεία από τη θέση τους, με τη σειρά που έχουν
+  const out=[];(function go(node){node.kids=node.kids.filter(k=>{if(ids.has(k.id)){out.push(k);return false}if(isFolder(k))go(k);return true})})(root);return out;
+}
+function moveTo(ids,targetId,beforeId){
+  const m=index(), t=m.get(targetId); if(!t||!isFolder(t.n))return say("Ο φάκελος δεν υπάρχει πια.");
+  ids=new Set([...ids].filter(i=>m.has(i)&&i!==0)); if(!ids.size||ids.has(beforeId))return;
+  for(const i of ids){const n=m.get(i).n;if(isFolder(n)){let bad=n===t.n;walk(n,[],k=>{if(k===t.n)bad=true});if(bad)return say("Ένας φάκελος δεν μπαίνει μέσα στον εαυτό του.")}}
+  snapshot(); const items=detach(ids);
+  const at=beforeId?t.n.kids.findIndex(k=>k.id===beforeId):-1;
+  t.n.kids.splice(at<0?t.n.kids.length:at,0,...items);
+  sel.clear(); done((items.length===1?"Μετακινήθηκε":"Μετακινήθηκαν "+items.length)+" στο «"+(targetId?t.n.name:"(χωρίς φάκελο)")+"».");
+}
+function shift(ids,dir){ // ένα βήμα πάνω ή κάτω, ανάμεσα σε όμοια στοιχεία
+  const m=index(), first=m.get([...ids][0]); if(!first)return;
+  const kids=first.parent.kids, kind=k=>isFolder(first.n)?isFolder(k):k.url!=null, line=kids.filter(kind);
+  const order=line.slice(); const idx=order.map((k,i)=>ids.has(k.id)?i:-1).filter(i=>i>=0); if(dir>0)idx.reverse();
+  let moved=false;
+  for(const i of idx){const j=i+dir;if(j<0||j>=order.length||ids.has(order[j].id))continue;[order[i],order[j]]=[order[j],order[i]];moved=true}
+  if(!moved)return say("Είναι ήδη στην άκρη.");
+  snapshot(); let i=0; for(let p=0;p<kids.length;p++)if(kind(kids[p]))kids[p]=order[i++];
+  done("Η σειρά άλλαξε.");
 }
 
 /* ---------- καρτέλες ---------- */
-const TABS=[["guide","📖 Οδηγίες"],["start","1. Αρχείο"],["dups","2. Διπλότυπα"],["folders","3. Φάκελοι"],["links","4. Νεκρά links"],["save","5. Αποθήκευση"]];
-function go(t){tab=t;page=0;query="";say("");render();scrollTo(0,0)}
+const TABS=[["lib","Βιβλιοθήκη"],["dups","Διπλότυπα"],["folders","Φάκελοι"],["links","Νεκρά links"],["trash","Κάδος"],["file","Αρχείο και αντίγραφα"],["guide","Οδηγίες"]];
+function go(t){tab=t;page=0;query="";limit=200;say("");render();scrollTo(0,0)}
 function render(){
-  $("#nav").replaceChildren(...TABS.map(([id,name])=>{const b=btn(name,()=>go(id));b.disabled=!root&&id!=="start"&&id!=="guide";if(id===tab)b.setAttribute("aria-current","page");return b}));
-  $("#main").replaceChildren(...[].concat(VIEWS[tab]()));
+  $("#nav").replaceChildren(...TABS.map(([id,name])=>{const b=btn(id==="trash"&&removed.length?name+" ("+removed.length+")":name,()=>go(id));b.disabled=!root&&!["lib","guide","file"].includes(id);if(id===tab)b.setAttribute("aria-current","page");return b}));
+  $("#add").disabled=false;
+  if(!root&&!["guide","file"].includes(tab))tab="lib";
+  $("#main").replaceChildren(...[].concat(VIEWS[tab]()).filter(Boolean));
 }
 const card=(title,...kids)=>el("section",{className:"card"},el("h2",{},title),...kids);
+const plural=(n,one,many)=>n+" "+(n===1?one:many);
+
+/* ---------- βιβλιοθήκη ---------- */
+const canOpen=u=>/^(https?|ftp|mailto):/i.test(u);
+const hostOf=u=>{try{return new URL(u).host.replace(/^www\./,"")||u}catch(e){return u}};
+function viewItems(){
+  const all=bookmarks(), q=norm(query).split(/\s+/).filter(Boolean); let list;
+  if(q.length)list=all.filter(b=>{const h=norm([b.n.title,b.n.url,b.n.attrs.tags,b.n.desc,b.path.join(" ")].join(" "));return q.every(w=>h.includes(w))});
+  else if(view.type==="folder")list=all.filter(b=>b.parent.id===view.id);
+  else if(view.type==="tag")list=all.filter(b=>hasTag(b.n,view.tag));
+  else if(view.type==="star")list=all.filter(b=>hasTag(b.n,STAR));
+  else if(view.type==="untagged")list=all.filter(b=>!tagsOf(b.n).length);
+  else if(view.type==="loose")list=all.filter(b=>b.parent===root);
+  else list=all;
+  const by={title:(a,b)=>a.n.title.localeCompare(b.n.title,"el"),new:(a,b)=>(+b.n.attrs.add_date||0)-(+a.n.attrs.add_date||0),old:(a,b)=>(+a.n.attrs.add_date||0)-(+b.n.attrs.add_date||0),site:(a,b)=>hostOf(a.n.url).localeCompare(hostOf(b.n.url))};
+  return by[sort]?list.sort(by[sort]):list;
+}
+function viewName(){
+  if(query.trim())return "Αναζήτηση σε όλη τη βιβλιοθήκη";
+  if(view.type==="folder")return index().get(view.id).n.name||"(χωρίς όνομα)";
+  return {all:"Όλοι οι σελιδοδείκτες",star:"★ Αγαπημένα",untagged:"Χωρίς ετικέτα",loose:"Χωρίς φάκελο",tag:"Ετικέτα: "+view.tag}[view.type];
+}
+function show(v){view=v;query="";limit=200;sel.clear();lastClick=null;if(v.type==="folder"){const m=index();let p=m.get(v.id)?.parent;while(p&&p.id){openIds.add(p.id);p=m.get(p.id)?.parent}}render()}
+function dropZone(e,fn){
+  e.ondragover=ev=>{if(ev.dataTransfer.types.includes("text/x-veagle")){ev.preventDefault();ev.stopPropagation();e.classList.add("over")}};
+  e.ondragleave=()=>e.classList.remove("over");
+  e.ondrop=ev=>{const d=ev.dataTransfer.getData("text/x-veagle");if(!d)return;ev.preventDefault();e.classList.remove("over");fn(new Set(JSON.parse(d)))};
+}
+const dragStart=(ev,ids)=>{ev.dataTransfer.setData("text/x-veagle",JSON.stringify([...ids]));ev.dataTransfer.effectAllowed="move"};
+function sideLink(name,count,on,fn){return el("div",{className:"node"},el("button",{type:"button",className:"go",onclick:fn,"aria-current":on?"true":null},el("span",{},name),el("span",{className:"c"},String(count))))}
+function treeOf(node){
+  return el("ul",{},node.kids.filter(isFolder).map(f=>{
+    const subs=f.kids.some(isFolder), open=openIds.has(f.id);
+    const g=el("button",{type:"button",className:"go",title:f.name,draggable:true,onclick:()=>show({type:"folder",id:f.id}),ondragstart:ev=>dragStart(ev,[f.id]),"aria-current":view.type==="folder"&&view.id===f.id&&!query?"true":null},el("span",{},f.name||"(χωρίς όνομα)"),el("span",{className:"c"},String(countIn(f))));
+    dropZone(g,ids=>moveTo(ids,f.id));
+    return el("li",{},el("div",{className:"node"},subs?el("button",{type:"button",className:"tw","aria-expanded":String(open),"aria-label":(open?"Κλείσε ":"Άνοιξε ")+f.name,"data-tw":f.id,onclick:()=>{open?openIds.delete(f.id):openIds.add(f.id);drawSide();$('[data-tw="'+f.id+'"]')?.focus()}},open?"▾":"▸"):el("span",{className:"tw"}),g),subs&&open?treeOf(f):null);
+  }));
+}
+let sideOpen=innerWidth>820;
+function drawSide(){
+  const s=$("#side"), y=s.scrollTop, all=bookmarks(), tags=allTags().filter(t=>norm(t.name)!==norm(STAR)), is=t=>view.type===t&&!query;
+  const looseN=all.filter(b=>b.parent===root).length;
+  s.replaceChildren(el("summary",{},"Φάκελοι και ετικέτες"),
+    sideLink("Όλοι",all.length,is("all"),()=>show({type:"all"})),
+    sideLink("★ Αγαπημένα",all.filter(b=>hasTag(b.n,STAR)).length,is("star"),()=>show({type:"star"})),
+    sideLink("Χωρίς ετικέτα",all.filter(b=>!tagsOf(b.n).length).length,is("untagged"),()=>show({type:"untagged"})),
+    looseN?sideLink("Χωρίς φάκελο",looseN,is("loose"),()=>show({type:"loose"})):"",
+    el("h3",{},"Φάκελοι"),treeOf(root),el("div",{className:"row"},btn("+ Νέος φάκελος",()=>newFolder(0),"tag")),
+    tags.length?el("h3",{},"Ετικέτες"):"",
+    el("div",{className:"tags"},tags.slice(0,60).map(t=>el("button",{type:"button",className:"tag","aria-pressed":String(is("tag")&&norm(view.tag)===norm(t.name)),onclick:()=>show({type:"tag",tag:t.name})},t.name+" "+t.c))));
+  s.scrollTop=y;
+}
+function rowOf(b,list,i){
+  const n=b.n, ordered=view.type==="folder"&&!query.trim()&&sort==="manual", icon=n.attrs.icon||"";
+  const box=el("input",{type:"checkbox",checked:sel.has(n.id),"aria-label":"Επιλογή: "+(n.title||n.url),onclick:ev=>{
+    const on=box.checked, a=ev.shiftKey&&lastClick!=null?list.findIndex(x=>x.n.id===lastClick):-1;
+    for(const x of a<0?[b]:list.slice(Math.min(a,i),Math.max(a,i)+1))on?sel.add(x.n.id):sel.delete(x.n.id);
+    lastClick=n.id; drawList(); $('[data-box="'+n.id+'"]')?.focus();
+  },"data-box":n.id});
+  const starred=hasTag(n,STAR);
+  const r=el("div",{className:"bm"+(sel.has(n.id)?" sel":""),draggable:true,ondragstart:ev=>dragStart(ev,sel.has(n.id)?sel:[n.id])},box,
+    icon.startsWith("data:image/")?el("img",{className:"ic",src:icon,alt:"",loading:"lazy"}):el("span",{className:"ic","aria-hidden":"true"},(hostOf(n.url)[0]||"?").toUpperCase()),
+    el("div",{},canOpen(n.url)?el("a",{className:"t",href:n.url,target:"_blank",rel:"noopener noreferrer",draggable:false},n.title||n.url):el("span",{className:"t"},n.title||n.url),
+      el("div",{className:"u"},(canOpen(n.url)?hostOf(n.url):short(n.url)+" (δεν ανοίγει από εδώ)")+(ordered?"":" · "+pathText(b.path))),
+      n.desc?el("div",{className:"note"},n.desc):null,
+      tagsOf(n).some(t=>norm(t)!==norm(STAR))?el("div",{className:"tags"},tagsOf(n).filter(t=>norm(t)!==norm(STAR)).map(t=>btn(t,()=>show({type:"tag",tag:t}),"tag"))):null),
+    el("div",{},el("button",{type:"button",className:"icon","aria-pressed":String(starred),"aria-label":(starred?"Βγάλε από τα αγαπημένα: ":"Βάλε στα αγαπημένα: ")+(n.title||n.url),title:"Αγαπημένο",onclick:()=>{
+        snapshot();const x=index().get(n.id).n;setTags(x,starred?tagsOf(x).filter(t=>norm(t)!==norm(STAR)):[...tagsOf(x),STAR]);done(starred?"Βγήκε από τα αγαπημένα.":"Μπήκε στα αγαπημένα.")}},starred?"★":"☆"),
+      el("button",{type:"button",className:"icon","aria-label":"Επεξεργασία: "+(n.title||n.url),title:"Επεξεργασία",onclick:()=>edit(n.id)},"✎")));
+  if(ordered)dropZone(r,ids=>{const x=index().get(n.id);if(x)moveTo(ids,x.parent.id,n.id)});
+  return r;
+}
+function drawList(){
+  const list=viewItems(), inFolder=view.type==="folder"&&!query.trim(), f=inFolder?index().get(view.id):null, box=$("#list"), out=[];
+  out.push(el("div",{className:"head"},el("h2",{},viewName()+" ",el("span",{className:"mute small"},"("+list.length+")")),
+    f?[btn("+ Υποφάκελος",()=>newFolder(view.id)),btn("Μετονομασία",()=>rename(view.id)),btn("Μετακίνηση",()=>moveDialog(new Set([view.id]))),btn("Συγχώνευση",()=>merge(view.id)),
+      el("button",{type:"button","aria-label":"Ο φάκελος πιο πάνω",onclick:()=>shift(new Set([view.id]),-1)},"↑"),el("button",{type:"button","aria-label":"Ο φάκελος πιο κάτω",onclick:()=>shift(new Set([view.id]),1)},"↓"),btn("Διαγραφή",()=>delFolder(view.id),"danger")]:null));
+  if(f&&f.path.length)out.push(el("div",{className:"u"},"Μέσα στο: "+pathText(f.path)));
+  if(f&&f.n.kids.some(isFolder))out.push(el("div",{className:"subs"},f.n.kids.filter(isFolder).map(k=>{const b=btn("📁 "+(k.name||"(χωρίς όνομα)")+" ("+countIn(k)+")",()=>show({type:"folder",id:k.id}));dropZone(b,ids=>moveTo(ids,k.id));return b})));
+  if(sel.size)out.push(el("div",{className:"row bulk"},el("b",{},plural(sel.size,"επιλεγμένος","επιλεγμένοι")),
+    btn("Μετακίνηση",()=>moveDialog(new Set(sel))),btn("Ετικέτες",()=>tagDialog()),
+    inFolder&&sort==="manual"?[el("button",{type:"button","aria-label":"Πιο πάνω",onclick:()=>shift(new Set(sel),-1)},"↑"),el("button",{type:"button","aria-label":"Πιο κάτω",onclick:()=>shift(new Set(sel),1)},"↓")]:null,
+    btn("Στον κάδο",()=>binSelected(),"danger"),btn("Ακύρωση επιλογής",()=>{sel.clear();drawList()})));
+  if(list.length){
+    const allOn=list.every(b=>sel.has(b.n.id));
+    out.push(el("label",{className:"opt small"},el("input",{type:"checkbox",checked:allOn,onchange:()=>{for(const b of list)allOn?sel.delete(b.n.id):sel.add(b.n.id);drawList()}}),"Επιλογή όλων ("+list.length+")"));
+    out.push(...list.slice(0,limit).map((b,i)=>rowOf(b,list,i)));
+    if(list.length>limit)out.push(el("div",{className:"row"},btn("Δείξε περισσότερους ("+(list.length-limit)+" ακόμα)",()=>{limit+=200;drawList()})));
+  }else out.push(el("p",{className:"mute"},query.trim()?"Δεν βρέθηκε κάτι. Δοκίμασε λιγότερα γράμματα.":view.type==="folder"?"Δεν υπάρχει σελιδοδείκτης κατευθείαν σε αυτόν τον φάκελο.":view.type==="star"?"Πάτησε το ☆ δίπλα σε έναν σελιδοδείκτη για να τον βάλεις εδώ.":"Δεν υπάρχει κάτι εδώ ακόμα. Πάτησε «+ Νέος σελιδοδείκτης»."));
+  box.replaceChildren(...out);
+}
+function binSelected(){if(!sel.size)return;const c=removeIds(sel,"διαγραφή");sel.clear();done((c===1?"Ο σελιδοδείκτης πήγε":c+" σελιδοδείκτες πήγαν")+" στον Κάδο. Μπορείς να πατήσεις Αναίρεση.")}
+function folderSelect(chosen,banned){
+  return el("select",{},el("option",{value:"0",selected:!chosen},"(χωρίς φάκελο)"),folders().filter(f=>!banned||!banned.has(f.n.id)).map(f=>el("option",{value:String(f.n.id),selected:f.n.id===chosen,"data-path":pathText(f.path)},"\u00a0\u00a0".repeat(f.path.length-1)+(f.n.name||"(χωρίς όνομα)"))));
+}
+/* λίστα φακέλων με πεδίο: γράφεις λίγα γράμματα και μένουν όσοι ταιριάζουν */
+function folderField(label,s,first){
+  const all=[...s.options], out=el("span",{className:"small mute",role:"status"});
+  const q=el("input",{type:"text",autocomplete:"off",placeholder:"Γράψε λίγα γράμματα για να βρεις φάκελο","aria-label":label+": αναζήτηση",oninput:()=>{
+    const w=norm(q.value).split(/\s+/).filter(Boolean), was=s.value;
+    const hit=w.length?all.filter(o=>{const p=norm(o.dataset.path||o.textContent);return w.every(x=>p.includes(x))}):all;
+    s.replaceChildren(...hit.map(o=>{o.dataset.label??=o.textContent;o.textContent=w.length?o.dataset.path||o.dataset.label:o.dataset.label;return o}));
+    s.size=w.length?Math.min(8,Math.max(2,hit.length)):1; s.style.height=w.length?"auto":"";
+    if(hit.length)s.value=hit.some(o=>o.value===was)?was:hit[0].value;
+    out.textContent=w.length?(hit.length?plural(hit.length,"φάκελος ταιριάζει","φάκελοι ταιριάζουν"):"Δεν βρέθηκε φάκελος"):"";
+  }});
+  if(first)q.setAttribute("data-first",""); s.setAttribute("aria-label",label);
+  return el("div",{className:"field"},el("span",{},label),q,el("div",{style:"height:6px"}),s,out);
+}
+const noFolder=s=>s.value===""?"Διάλεξε έναν φάκελο.":"";
+const field=(label,input)=>el("label",{className:"field"},el("span",{},label),input);
+function banOf(ids){const b=new Set(),m=index();for(const i of ids){const x=m.get(i)?.n;if(x&&isFolder(x)){b.add(i);walk(x,[],k=>b.add(k.id))}}return b}
+async function moveDialog(ids){
+  const s=folderSelect(view.type==="folder"&&!ids.has(view.id)?view.id:0,banOf(ids));
+  if(await ask("Πού να μετακινηθεί;",folderField("Φάκελος",s,true),{ok:"Μετακίνηση",check:()=>noFolder(s)}))moveTo(ids,Number(s.value));
+}
+function tagPicker(input){
+  const top=allTags().filter(t=>norm(t.name)!==norm(STAR)).slice(0,14);
+  return top.length?el("div",{className:"tags",style:"margin:-6px 0 12px"},top.map(t=>btn("+ "+t.name,()=>{const cur=input.value.split(",").map(x=>x.trim()).filter(Boolean);if(!cur.some(x=>norm(x)===norm(t.name)))cur.push(t.name);input.value=cur.join(", ")},"tag"))):"";
+}
+async function tagDialog(){
+  const ids=new Set(sel), add=el("input",{type:"text","data-first":"",placeholder:"π.χ. δουλειά, συνταγές"}), rem=el("input",{type:"text"});
+  if(!await ask("Ετικέτες για "+plural(ids.size,"σελιδοδείκτη","σελιδοδείκτες"),[field("Πρόσθεσε (χώρισέ τες με κόμμα)",add),tagPicker(add),field("Αφαίρεσε (χώρισέ τες με κόμμα)",rem)],{ok:"Αποθήκευση",check:()=>add.value.trim()||rem.value.trim()?"":"Γράψε μια ετικέτα."}))return;
+  const out=new Set(rem.value.split(",").map(norm).map(x=>x.trim()).filter(Boolean)), m=index();
+  snapshot(); for(const i of ids){const n=m.get(i)?.n;if(n)setTags(n,[...tagsOf(n),...add.value.split(",")].filter(t=>!out.has(norm(t).trim())))}
+  done("Οι ετικέτες άλλαξαν.");
+}
+function fixUrl(v){
+  v=v.trim(); if(!v)return "";
+  const bare=!/^[a-z][a-z0-9+.-]*:/i.test(v)||/^[^/:]+\.[^/:]+:\d+/.test(v)||/^localhost:/i.test(v); if(bare)v="https://"+v;
+  try{const u=new URL(v);if(!/^https?:$/.test(u.protocol))return v;
+    if(!u.hostname||/%|\s/.test(u.hostname)||(bare&&!/\.|^localhost$/.test(u.hostname)))return "";return v}catch(e){return ""}
+}
+async function edit(id,pre){
+  if(!root){root={id:0,name:"",attrs:{},kids:[]}}
+  const cur=id?index().get(id):null; if(id&&!cur)return say("Ο σελιδοδείκτης δεν υπάρχει πια.");
+  const n=cur?.n, url=el("input",{type:"text",inputMode:"url",autocomplete:"off",spellcheck:false,placeholder:"https://…",value:n?n.url:pre?.url||""}), title=el("input",{type:"text",value:n?n.title:pre?.title||""}),
+    tags=el("input",{type:"text",value:n?tagsOf(n).filter(t=>norm(t)!==norm(STAR)).join(", "):"",placeholder:"π.χ. δουλειά, συνταγές"}), note=el("textarea",{rows:3,value:n?.desc||""}),
+    fol=folderSelect(n?cur.parent.id:view.type==="folder"?view.id:0), dup=el("p",{className:"small mute",role:"status"});
+  const checkDup=()=>{const u=fixUrl(url.value),k=u&&key(u,true),hit=k&&bookmarks().filter(b=>b.n.id!==id&&key(b.n.url,true)===k);dup.textContent=hit&&hit.length?"Υπάρχει ήδη στο: "+hit.slice(0,3).map(b=>pathText(b.path)).join(", ")+". Μπορείς να τον βάλεις ξανά αν θέλεις.":""};
+  url.oninput=checkDup; checkDup(); (n||pre?title:url).setAttribute("data-first","");
+  const ok=await ask(n?"Επεξεργασία σελιδοδείκτη":"Νέος σελιδοδείκτης",[field("Διεύθυνση",url),dup,field("Τίτλος",title),folderField("Φάκελος",fol),field("Ετικέτες (χώρισέ τες με κόμμα)",tags),tagPicker(tags),field("Σημείωση",note)],
+    {ok:"Αποθήκευση",check:()=>(n&&url.value===n.url)||fixUrl(url.value)?noFolder(fol):"Η διεύθυνση δεν είναι σωστή. Γράψε κάτι σαν www.ferelis.gr"});
+  if(!ok){render();return}
+  const m=index(), target=(m.get(Number(fol.value))||m.get(0)).n, x=id?m.get(id):null; if(id&&!x)return say("Ο σελιδοδείκτης δεν υπάρχει πια.");
+  snapshot();
+  const b=x?x.n:{id:nextId++,title:"",url:"",attrs:{add_date:now()}}, u=n&&url.value===n.url?n.url:fixUrl(url.value), star=x&&hasTag(b,STAR);
+  if(x&&hostOf(u)!==hostOf(b.url)){delete b.attrs.icon;delete b.attrs.icon_uri}
+  b.url=u; b.title=title.value.trim()||hostOf(u); if(note.value.trim())b.desc=note.value.trim(); else delete b.desc;
+  setTags(b,[...tags.value.split(","),...(star?[STAR]:[])]);
+  if(!x)target.kids.push(b); else if(x.parent!==target){x.parent.kids.splice(x.parent.kids.indexOf(b),1);target.kids.push(b)}
+  if(!x&&tab!=="lib")tab="lib";
+  done(x?"Αποθηκεύτηκε.":"Ο σελιδοδείκτης μπήκε στο «"+(target.id?target.name:"(χωρίς φάκελο)")+"».");
+}
+async function newFolder(parentId){
+  const name=el("input",{type:"text","data-first":""}), s=folderSelect(parentId);
+  if(!await ask("Νέος φάκελος",[field("Όνομα",name),folderField("Μέσα στον φάκελο",s)],{ok:"Δημιουργία",check:()=>name.value.trim()?noFolder(s):"Γράψε ένα όνομα."}))return;
+  const p=index().get(Number(s.value)); if(!p)return say("Ο φάκελος δεν υπάρχει πια.");
+  snapshot(); const f={id:nextId++,name:name.value.trim(),attrs:{add_date:now(),last_modified:now()},kids:[]}; p.n.kids.push(f); if(p.n.id)openIds.add(p.n.id);
+  done("Ο φάκελος «"+f.name+"» δημιουργήθηκε.");
+}
 
 const VIEWS={
 guide(){return guideView()},
-start(){
-  const input=el("input",{type:"file",accept:".html,.htm",disabled:!(agreed.backup&&agreed.terms),onchange:async e=>{
-    const f=e.target.files[0]; if(!f)return;
-    if(root&&removed.length&&!await ask("Θα χαθούν οι αλλαγές που έκανες στο προηγούμενο αρχείο. Να φορτωθεί το νέο;"))return;
-    const t=parse(await f.text());
-    root=t; if(!bookmarks().length){root=null;say("Δεν βρήκα σελιδοδείκτες. Διάλεξε το αρχείο HTML που έβγαλες από τον browser.");render();return}
-    fileName=f.name; original=bookmarks().length; history=[]; removed=[]; dupSel.clear(); linkSel.clear(); links=null; $("#undo").disabled=true;
-    say("Το αρχείο φορτώθηκε."); render();
-  }});
-  const ok=agreed.backup&&agreed.terms;
-  const out=[disclaimer(),card("Βήμα 1: Φόρτωσε το αρχείο σου",
-    help("s1",true,STEP.file),
-    el("p",{},btn("Δεν ξέρω πώς βγάζω το αρχείο: δείξε μου",()=>go("guide"))),
+lib(){
+  if(!root)return welcome();
+  const search=el("input",{id:"q",type:"search",placeholder:"Αναζήτηση σε τίτλο, διεύθυνση, ετικέτες, σημειώσεις",value:query,"aria-label":"Αναζήτηση",oninput:e=>{query=e.target.value;limit=200;sel.clear();drawList();drawSide()}});
+  const s=el("select",{"aria-label":"Ταξινόμηση",onchange:e=>{sort=e.target.value;drawList()}},[["manual","Δική μου σειρά"],["title","Αλφαβητικά"],["new","Νεότεροι πρώτα"],["old","Παλιότεροι πρώτα"],["site","Ανά ιστότοπο"]].map(([v,t])=>el("option",{value:v,selected:sort===v},t)));
+  const side=el("details",{id:"side",className:"card side",open:sideOpen,ontoggle:()=>{sideOpen=side.open}});
+  queueMicrotask(()=>{if($("#side")===side){drawSide();drawList()}});
+  return el("div",{className:"lib"},side,el("div",{},el("div",{className:"bar"},search,s),el("section",{className:"card",id:"list"})));
+},
+file(){
+  const ok=agreed.backup&&agreed.terms, out=[];
+  if(root)out.push(card("Κατέβασε τη βιβλιοθήκη σου",
+    el("div",{className:"stats"},stat(bookmarks().length,"σελιδοδείκτες"),stat(folders().length,"φάκελοι"),stat(allTags().length,"ετικέτες"),stat(meta.changes||0,"αλλαγές από το τελευταίο κατέβασμα")),
+    el("p",{},"Το αρχείο ανοίγει σε κάθε browser και είναι και το αντίγραφο ασφαλείας σου. "+(meta.exported?"Τελευταίο κατέβασμα: "+when(meta.exported)+".":"Δεν το έχεις κατεβάσει ακόμα.")),
+    el("div",{className:"row"},btn("Κατέβασε το αρχείο",()=>{download("veagle-bookmarks-"+stamp()+".html",exportHtml(),"text/html");meta.changes=0;meta.exported=Date.now();save();render()},true),btn("Πώς το βάζω στον browser μου;",()=>go("guide"))),
+    help("s5",false,STEP.save)));
+  else out.push(card("Δεν υπάρχει βιβλιοθήκη ακόμα",el("p",{},"Φόρτωσε αρχείο από κάτω ή πάτησε «+ Νέος σελιδοδείκτης».")));
+  if(!ok)out.push(disclaimer());
+  const input=el("input",{type:"file",accept:".html,.htm",disabled:!ok,onchange:async e=>{const f=e.target.files[0];e.target.value="";if(f)await importFile(f)}});
+  out.push(card(root?"Πρόσθεσε ή αντικατάστησε από αρχείο":"Φόρτωσε το αρχείο του browser σου",help("s1",!root,STEP.file),
     ok?null:el("p",{},el("b",{},"Το κουμπί ανοίγει μόλις τσεκάρεις και τα δύο κουτάκια στο κόκκινο πλαίσιο.")),
-    el("label",{className:"filebtn"+(ok?"":" off")},"Διάλεξε αρχείο…",input),
-    el("p",{className:"small mute"},"Το αρχικό σου αρχείο μένει όπως είναι. Στο τέλος κατεβάζεις ένα καινούργιο."))];
-  if(root){
-    const g=dupGroups(), all=bookmarks();
-    out.push(card(fileName,el("div",{className:"stats"},
-      stat(all.length,"σελιδοδείκτες"),stat(new Set(all.map(b=>b.n.url)).size,"διαφορετικές διευθύνσεις"),
-      stat(g.length,"με διπλότυπα"),stat(folders().length,"φάκελοι")),
-      el("div",{className:"row"},btn("Επόμενο: Διπλότυπα →",()=>go("dups"),true))));
+    el("div",{className:"row"},el("label",{className:"filebtn"+(ok?"":" off")},"Διάλεξε αρχείο…",input),btn("Δεν ξέρω πώς βγάζω το αρχείο",()=>go("guide"))),
+    el("p",{className:"small mute"},"Το αρχικό σου αρχείο δεν αλλάζει ποτέ.")));
+  if(ok)out.push(el("details",{className:"help"},el("summary",{},"Αντίγραφο ασφαλείας και αποποίηση ευθύνης (τα έχεις αποδεχτεί)"),disclaimer()));
+  if(/^https?:$/.test(location.protocol)){
+    const a=el("a",{className:"mark",onclick:e=>{e.preventDefault();say("Μην το πατάς εδώ: σύρε το με το ποντίκι στη γραμμή σελιδοδεικτών.")}},"+ Στο Veagle");
+    a.setAttribute("href","javascript:(()=>{window.open("+JSON.stringify(location.origin+location.pathname+"#add=")+"+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'_blank','noopener')})()");
+    out.push(card("Κουμπί για γρήγορη προσθήκη (προαιρετικό)",el("p",{},"Σύρε το κουμπί στη γραμμή σελιδοδεικτών του browser σου. Μετά, όταν βλέπεις μια σελίδα που σου αρέσει, πάτησέ το: ανοίγει η βιβλιοθήκη με τη διεύθυνση έτοιμη και εσύ πατάς Αποθήκευση."),el("p",{},a),
+      el("p",{className:"small mute"},"Η διεύθυνση μένει στον υπολογιστή σου, δεν στέλνεται σε server. Σε λίγες σελίδες με αυστηρή ασφάλεια το κουμπί δεν δουλεύει.")));
   }
+  out.push(card("Πού βρίσκεται η βιβλιοθήκη μου;",el("ul",{className:"ul"},[
+    "Μέσα **σε αυτόν τον browser, σε αυτόν τον υπολογιστή**. Αποθηκεύεται μετά από κάθε αλλαγή που κάνεις και δεν ανεβαίνει πουθενά.",
+    "Όποιος χρησιμοποιεί τον ίδιο λογαριασμό υπολογιστή και browser μπορεί να τη δει.",
+    "**Χάνεται** αν καθαρίσεις τα δεδομένα ιστότοπων του browser ή αν δουλεύεις σε ανώνυμο παράθυρο. Το Safari μπορεί να τη σβήσει αν δεν ανοίξεις τη σελίδα για μέρες. Γι' αυτό κατέβαζε αντίγραφο.",
+    "Οι σελιδοδείκτες του ίδιου του browser **δεν αλλάζουν μόνοι τους**. Για να περάσουν εκεί, κατεβάζεις το αρχείο και κάνεις εισαγωγή."].map(li)),
+    el("div",{className:"row"},navigator.storage?.persist?btn("Ζήτα από τον browser να μην τη σβήσει μόνος του",async()=>say(await navigator.storage.persist()?"Ο browser δέχτηκε να κρατά τη βιβλιοθήκη.":"Ο browser δεν το δέχτηκε. Κατέβαζε αντίγραφο τακτικά.")):null,
+      root?btn("Σβήσε τη βιβλιοθήκη από αυτόν τον browser",wipe,"danger"):null)));
   return out;
 },
 dups(){
   const groups=dupGroups();
-  const prefer=el("select",{},el("option",{value:""},"Δεν έχω προτίμηση (κράτα το πρώτο)"),
-    folders().filter(f=>f.path.length<=2).map(f=>el("option",{value:String(f.n.id)},pathText(f.path)+" ("+countIn(f.n)+")")));
+  const pref=el("select",{"aria-label":"Φάκελος που προτιμάς",onchange:e=>{prefer=e.target.value}},el("option",{value:""},"Δεν έχω προτίμηση (κράτα το πρώτο)"),
+    folders().filter(f=>f.path.length<=2).map(f=>el("option",{value:String(f.n.id),selected:prefer===String(f.n.id)},pathText(f.path)+" ("+countIn(f.n)+")")));
   const suggest=()=>{
-    const f=folders().find(x=>String(x.n.id)===prefer.value);
+    const f=folders().find(x=>String(x.n.id)===prefer);
     const inside=new Set(); if(f)walk(f.n,[],n=>inside.add(n.id));
     dupSel.clear();
     for(const g of groups){const keep=g.find(b=>inside.has(b.n.id))||g[0];for(const b of g)if(b!==keep)dupSel.add(b.n.id)}
     say("Τσεκάρισα "+dupSel.size+" αντίγραφα. Δεν σβήστηκε ακόμα τίποτα, έλεγξέ τα πρώτα."); render();
   };
-  const q=query.toLowerCase();
-  const shown=groups.filter(g=>!q||g.some(b=>(b.n.title+" "+b.n.url+" "+pathText(b.path)).toLowerCase().includes(q)));
-  const del=btn("Σβήσε τα τσεκαρισμένα ("+dupSel.size+")",async()=>{
+  const q=norm(query);
+  const shown=groups.filter(g=>!q||g.some(b=>norm(b.n.title+" "+b.n.url+" "+pathText(b.path)).includes(q)));
+  const del=btn("Στον κάδο τα τσεκαρισμένα ("+dupSel.size+")",async()=>{
     const full=groups.filter(g=>g.every(b=>dupSel.has(b.n.id))).length;
-    if(!await ask("Θα σβηστούν "+dupSel.size+" σελιδοδείκτες."+(full?" Προσοχή: σε "+full+" διευθύνσεις έχεις τσεκάρει ΟΛΑ τα αντίγραφα, άρα θα χαθούν τελείως.":" Από κάθε διεύθυνση μένει τουλάχιστον ένα αντίγραφο.")+" Μπορείς να το αναιρέσεις."))return;
-    const n=removeIds(dupSel,"διπλότυπο"); dupSel.clear(); say("Σβήστηκαν "+n+" αντίγραφα."); render();
+    if(!await ask("Στον Κάδο: "+plural(dupSel.size,"σελιδοδείκτης","σελιδοδείκτες")+"."+(full?" Προσοχή: σε "+plural(full,"διεύθυνση","διευθύνσεις")+" έχεις τσεκάρει ΟΛΑ τα αντίγραφα.":" Από κάθε διεύθυνση μένει τουλάχιστον ένα αντίγραφο.")+" Μπορείς να το αναιρέσεις."))return;
+    const n=removeIds(dupSel,"διπλότυπο"); dupSel.clear(); done("Στον Κάδο: "+plural(n,"αντίγραφο","αντίγραφα")+".");
   },true);
   del.disabled=!dupSel.size;
-  return [card("Βήμα 2: Διπλότυπα",
+  return [card("Διπλότυπα",
     help("s2",false,STEP.dups),
-    el("p",{},"Βρήκα "+groups.length+" διευθύνσεις που υπάρχουν πάνω από μία φορά. Όποιο τσεκάρεις θα σβηστεί, τα άλλα μένουν."),
+    el("p",{},"Βρήκα "+plural(groups.length,"διεύθυνση που υπάρχει","διευθύνσεις που υπάρχουν")+" πάνω από μία φορά. Όποιο τσεκάρεις πάει στον Κάδο, τα άλλα μένουν."),
     el("label",{className:"copy"},el("input",{type:"checkbox",checked:loose,onchange:e=>{loose=e.target.checked;dupSel.clear();page=0;render()}}),
       el("span",{},"Θεώρησε ίδια και όσα διαφέρουν μόνο σε http/https, www ή τελική κάθετο /. Συνήθως είναι η ίδια σελίδα, όχι όμως πάντα.")),
     el("p",{},"Θέλεις να σου προτείνω; Διάλεξε από ποιον φάκελο προτιμάς να κρατηθούν τα αντίγραφα:"),
-    el("div",{className:"row"},prefer,btn("Πρότεινε τι να σβηστεί",suggest),btn("Ξετσεκάρισμα όλων",()=>{dupSel.clear();render()})),
+    el("div",{className:"row"},pref,btn("Πρότεινε τι να σβηστεί",suggest),btn("Ξετσεκάρισμα όλων",()=>{dupSel.clear();render()})),
     el("div",{className:"row"},del)),
     card("Λίστα",...pagedList(shown,g=>el("div",{className:"group"},
       el("div",{className:"t"},g[0].n.title||"(χωρίς τίτλο)"),el("div",{className:"u"},short(g[0].n.url)),
@@ -211,45 +520,45 @@ dups(){
 },
 folders(){
   const all=folders();
-  const empty=all.filter(f=>!countIn(f.n)&&f.n.attrs.personal_toolbar_folder!=="true");
-  const names=new Map(); for(const f of all){const k=f.n.name.trim().toLowerCase();names.set(k,(names.get(k)||0)+1)}
-  const q=query.toLowerCase();
-  const shown=all.filter(f=>!q||pathText(f.path).toLowerCase().includes(q)||(q==="ίδια"&&names.get(f.n.name.trim().toLowerCase())>1));
+  const empty=all.filter(f=>!countIn(f.n)&&!isBar(f.n));
+  const names=new Map(); for(const f of all){const k=norm(f.n.name.trim());names.set(k,(names.get(k)||0)+1)}
+  const q=norm(query);
+  const shown=all.filter(f=>!q||norm(pathText(f.path)).includes(q)||(q==="ιδια"&&names.get(norm(f.n.name.trim()))>1));
   const drop=btn("Σβήσε τους άδειους φακέλους ("+empty.length+")",async()=>{
-    if(!await ask("Θα σβηστούν οι άδειοι φάκελοι. Δεν περιέχουν κανέναν σελιδοδείκτη."))return;
-    snapshot(); (function go(n){n.kids=n.kids.filter(k=>{if(!isFolder(k))return true;go(k);return countIn(k)>0||k.attrs.personal_toolbar_folder==="true"})})(root);
-    say("Οι άδειοι φάκελοι σβήστηκαν."); render();
+    if(!await ask("Άδειοι φάκελοι που θα σβηστούν: "+empty.length+". Δεν περιέχουν κανέναν σελιδοδείκτη."))return;
+    snapshot(); (function rec(n){n.kids=n.kids.filter(k=>{if(!isFolder(k))return true;rec(k);return countIn(k)>0||isBar(k)||k.kids.some(isFolder)})})(root);
+    if(view.type==="folder"&&!index().has(view.id))view={type:"all"};
+    done("Οι άδειοι φάκελοι σβήστηκαν.");
   }); drop.disabled=!empty.length;
-  return [card("Βήμα 3: Φάκελοι",
+  return [card("Τακτοποίηση φακέλων",
     help("s3",false,STEP.folders),
-    el("p",{},"«Μετονομασία» αλλάζει το όνομα. «Συγχώνευση» μεταφέρει όλο το περιεχόμενο σε άλλο φάκελο. «Διαγραφή» σβήνει τον φάκελο με όσα έχει μέσα."),
-    el("p",{className:"small mute"},"Γράψε «ίδια» στην αναζήτηση για να δεις φακέλους με το ίδιο όνομα. Μετά από συγχώνευση, ξαναδές το βήμα 2 για νέα διπλότυπα."),
+    el("p",{},"«Συγχώνευση» μεταφέρει όλο το περιεχόμενο σε άλλο φάκελο. «Διαγραφή» σβήνει τον φάκελο και στέλνει στον Κάδο όσα έχει μέσα."),
+    el("p",{className:"small mute"},"Γράψε «ίδια» στην αναζήτηση για να δεις φακέλους με το ίδιο όνομα. Μετά από συγχώνευση, ξαναδές τα Διπλότυπα."),
     el("div",{className:"row"},drop)),
     card("Λίστα",...pagedList(shown,f=>el("div",{className:"folder"},
       el("span",{className:"n"},pathText(f.path)+" ",el("span",{className:"mute"},"("+countIn(f.n)+")")),
-      btn("Μετονομασία",()=>rename(f)),btn("Συγχώνευση",()=>merge(f)),btn("Διαγραφή",()=>delFolder(f)))))];
+      btn("Άνοιγμα",()=>{tab="lib";show({type:"folder",id:f.n.id})}),btn("Μετονομασία",()=>rename(f.n.id)),btn("Συγχώνευση",()=>merge(f.n.id)),btn("Διαγραφή",()=>delFolder(f.n.id),"danger"))))];
 },
 links(){
   const input=el("input",{type:"file",accept:".json",onchange:async e=>{
     const f=e.target.files[0]; if(!f)return;
-    try{const d=JSON.parse((await f.text()).replace(/^﻿/,""));
+    try{const d=JSON.parse((await f.text()).replace(/^\ufeff/,""));
       if(!Array.isArray(d.results))throw 0;
       links=new Map(d.results.map(r=>[r.url,r])); linkSel.clear(); say("Φορτώθηκαν αποτελέσματα για "+links.size+" διευθύνσεις."); render();
     }catch(err){say("Αυτό δεν είναι αρχείο αποτελεσμάτων. Διάλεξε το link-results.json.")}
   }});
-  const out=[card("Βήμα 4: Νεκρά links (προαιρετικό)",
-    help("s4",true,STEP.links),
-    el("label",{className:"filebtn"},"Φόρτωσε αποτελέσματα…",input),
-    el("p",{className:"small mute"},"Το βήμα είναι προαιρετικό. Μπορείς να πας κατευθείαν στην αποθήκευση."))];
+  const out=[card("Νεκρά links (προαιρετικό)",
+    help("s4",!links,STEP.links),
+    el("label",{className:"filebtn"},"Φόρτωσε αποτελέσματα…",input))];
   if(links){
-    const hit=s=>bookmarks().filter(b=>links.get(b.n.url)?.status===s);
+    const all=bookmarks(), hit=s=>all.filter(b=>links.get(b.n.url)?.status===s);
     const dead=hit("dead"), unsure=hit("unsure");
-    const del=btn("Σβήσε τα τσεκαρισμένα ("+linkSel.size+")",async()=>{
-      if(!await ask("Θα σβηστούν "+linkSel.size+" σελιδοδείκτες. Μπορείς να το αναιρέσεις."))return;
-      const n=removeIds(linkSel,"link που δεν ανοίγει"); linkSel.clear(); say("Σβήστηκαν "+n+"."); render();
+    const del=btn("Στον κάδο τα τσεκαρισμένα ("+linkSel.size+")",async()=>{
+      if(!await ask("Στον Κάδο: "+plural(linkSel.size,"σελιδοδείκτης","σελιδοδείκτες")+". Μπορείς να το αναιρέσεις."))return;
+      const n=removeIds(linkSel,"link που δεν ανοίγει"); linkSel.clear(); done("Στον Κάδο: "+n+".");
     },true); del.disabled=!linkSel.size;
-    const q=query.toLowerCase();
-    const shown=dead.concat(unsure).filter(b=>!q||(b.n.title+" "+b.n.url).toLowerCase().includes(q));
+    const q=norm(query);
+    const shown=dead.concat(unsure).filter(b=>!q||norm(b.n.title+" "+b.n.url).includes(q));
     out.push(card("Αποτελέσματα",
       el("div",{className:"stats"},stat(hit("ok").length,"ανοίγουν"),stat(dead.length,"δεν ανοίγουν"),stat(unsure.length,"αβέβαια")),
       el("p",{},"«Αβέβαιο» σημαίνει ότι ο ιστότοπος αρνήθηκε ή άργησε. Συχνά δουλεύει κανονικά, γι' αυτό άνοιξέ το πριν το σβήσεις."),
@@ -261,31 +570,70 @@ links(){
   }
   return out;
 },
-save(){
-  return card("Βήμα 5: Αποθήκευση",
-    el("div",{className:"stats"},stat(original,"στην αρχή"),stat(removed.length,"σβήστηκαν"),stat(bookmarks().length,"μένουν")),
-    el("div",{className:"row"},btn("Κατέβασε το καθαρό αρχείο",()=>download("bookmarks-katharo.html",exportHtml(),"text/html"),true),
-      btn("Κατέβασε λίστα με όσα σβήστηκαν",()=>download("svismena.txt","﻿"+removed.map(r=>[r.reason,r.path,r.title,r.url].join("\t")).join("\r\n")+"\r\nΔημιουργήθηκε με Veagle Bookmark Manager · ferelis.gr\r\n","text/plain"))),
-    help("s5",true,STEP.save),
-    el("div",{className:"row"},btn("Οδηγίες εισαγωγής για τον browser μου →",()=>go("guide"),true)));
+trash(){
+  const q=norm(query), shown=removed.slice().reverse().filter(r=>!q||norm(r.node.title+" "+r.node.url+" "+r.path.join(" ")).includes(q));
+  const all=btn("Επαναφορά όλων",()=>restore(removed.map(r=>r.id)),true), empty=btn("Άδειασμα κάδου",async()=>{
+    if(!await ask("Οριστική διαγραφή από τον Κάδο: "+plural(removed.length,"σελιδοδείκτης","σελιδοδείκτες")+".\nΜετά το κλείσιμο της σελίδας δεν γίνεται αναίρεση.",null,{ok:"Άδειασμα"}))return;
+    snapshot(); removed=[]; done("Ο Κάδος άδειασε.")},"danger"), list=btn("Κατέβασε λίστα",()=>download("kados-"+stamp()+".txt","\ufeff"+removed.map(r=>[r.reason,pathText(r.path),r.node.title,r.node.url].join("\t")).join("\r\n")+"\r\nΔημιουργήθηκε με Veagle Bookmark Manager · ferelis.gr\r\n","text/plain"));
+  all.disabled=empty.disabled=list.disabled=!removed.length;
+  return card("Κάδος",el("p",{},"Ό,τι σβήνεις έρχεται εδώ και μένει μέχρι να αδειάσεις εσύ τον Κάδο. Η επαναφορά το γυρίζει στον φάκελό του."),el("div",{className:"row"},all,list,empty),
+    ...pagedList(shown,r=>el("div",{className:"folder"},el("div",{className:"n"},el("div",{},el("b",{},r.node.title||"(χωρίς τίτλο)")),el("div",{className:"u"},short(r.node.url)),el("div",{className:"u"},pathText(r.path)+" · "+r.reason+" · "+when(r.at))),btn("Επαναφορά",()=>restore([r.id])))));
 }
 };
+function restore(ids){
+  const want=new Set(ids), back=removed.filter(r=>want.has(r.id)); if(!back.length)return;
+  snapshot();
+  for(const r of back){let f=root;for(const name of r.path){let k=f.kids.find(x=>isFolder(x)&&x.name===name);if(!k){k={id:nextId++,name,attrs:{add_date:now()},kids:[]};f.kids.push(k)}f=k}f.kids.push(structuredClone(r.node))}
+  removed=removed.filter(r=>!want.has(r.id)); done(back.length===1?"Ο σελιδοδείκτης γύρισε στο «"+pathText(back[0].path)+"».":"Γύρισαν "+back.length+" σελιδοδείκτες.");
+}
+function welcome(){
+  return [card("Όλοι οι σελιδοδείκτες σου σε ένα μέρος",
+    el("p",{},"Οργάνωσέ τους σε φακέλους, βάλε ετικέτες και σημειώσεις, βρες αμέσως ό,τι ψάχνεις και καθάρισε διπλότυπα και νεκρά links. Όλα μένουν σε αυτόν τον browser."),
+    el("div",{className:"row"},btn("Φέρε τους σελιδοδείκτες μου",()=>go("file"),true),btn("Ξεκίνα με άδεια βιβλιοθήκη",()=>{root={id:0,name:"",attrs:{},kids:[]};save();say("Η βιβλιοθήκη σου είναι έτοιμη.");render()}),btn("Οδηγίες",()=>go("guide"))))];
+}
+async function importFile(f){
+  const t=parse(await f.text()); let count=0; walk(t,[],n=>{if(n.url!=null)count++});
+  if(!count)return say("Δεν βρήκα σελιδοδείκτες. Διάλεξε το αρχείο HTML που έβγαλες από τον browser.");
+  if(root&&bookmarks().length){
+    const add=el("input",{type:"radio",name:"how",checked:true}), rep=el("input",{type:"radio",name:"how"}), skip=el("input",{type:"checkbox",checked:true});
+    if(!await ask("Το αρχείο «"+f.name+"» έχει "+plural(count,"σελιδοδείκτη","σελιδοδείκτες")+". Τι να κάνω;",[
+      el("label",{className:"opt"},add,"Πρόσθεσέ τους σε νέο φάκελο, δίπλα σε όσους έχω"),
+      el("label",{className:"opt",style:"margin-left:28px"},skip,"Μην προσθέσεις διευθύνσεις που έχω ήδη"),
+      el("label",{className:"opt"},rep,"Αντικατάστησε τη βιβλιοθήκη μου με το αρχείο")],{ok:"Συνέχισε"}))return;
+    if(rep.checked){
+      if(!await ask("Η βιβλιοθήκη που έχεις τώρα ("+plural(bookmarks().length,"σελιδοδείκτης","σελιδοδείκτες")+") θα αντικατασταθεί από το αρχείο ("+count+").\nΑναιρείται μόνο μέχρι να κλείσεις τη σελίδα.",null,{ok:"Αντικατάσταση"}))return;
+      snapshot(); root=t; view={type:"all"};
+    }else{
+      const have=new Set(bookmarks().map(b=>b.n.url)); let skipped=0;
+      (function rec(n){delete n.attrs.personal_toolbar_folder;n.kids=n.kids.filter(k=>{if(isFolder(k)){const was=countIn(k);rec(k);return !was||countIn(k)>0}if(skip.checked&&k.url!=null&&have.has(k.url)){skipped++;return false}return true})})(t);
+      if(skipped===count)return say("Τους έχεις ήδη όλους. Δεν προστέθηκε τίποτα.");
+      snapshot(); const box={id:nextId++,name:"Εισαγωγή "+new Date().toLocaleDateString("el-GR"),attrs:{add_date:now()},kids:t.kids}; root.kids.push(box); view={type:"folder",id:box.id}; openIds.add(box.id);
+      tab="lib"; return done("Προστέθηκαν "+(count-skipped)+"."+(skipped?" Παραλείφθηκαν "+skipped+" που είχες ήδη.":""));
+    }
+  }else{const had=!!root;if(had)snapshot();root=t;view={type:"all"};if(!had){undoStack=[];undoState()}}
+  sel.clear();dupSel.clear();linkSel.clear();links=null;sort="manual";query="";tab="lib";
+  for(const k of root.kids)if(isFolder(k)&&root.kids.length<4)openIds.add(k.id);
+  done("Στη βιβλιοθήκη: "+plural(count,"σελιδοδείκτης","σελιδοδείκτες")+".");
+}
+async function wipe(){
+  if(!await ask("Θα σβηστούν οριστικά από αυτόν τον browser η βιβλιοθήκη ("+plural(bookmarks().length,"σελιδοδείκτης","σελιδοδείκτες")+") και ο Κάδος.\nΔεν γίνεται αναίρεση. Οι σελιδοδείκτες του browser σου και τα αρχεία που κατέβασες δεν πειράζονται.",null,{ok:"Σβήσε τα όλα"}))return;
+  root=null;removed=[];meta={backup:agreed.backup,terms:agreed.terms};undoStack=[];sel.clear();view={type:"all"};links=null;undoState();await save();go("lib");say("Η βιβλιοθήκη σβήστηκε από αυτόν τον browser.");
+}
 
 /* ---------- αποποίηση και οδηγίες ---------- */
-const agreed={backup:false,terms:false}, opened=new Map();
+const agreed={get backup(){return !!meta.backup},get terms(){return !!meta.terms}}, opened=new Map();
 const li=t=>{const e=el("li",{});t.split("**").forEach((x,i)=>e.append(i%2?el("b",{},x):x));return e};
 const steps=a=>el("ol",{},a.map(li));
 function help(key,start,items){
-  const open=opened.has(key)?opened.get(key):start;
-  const d=el("details",{},el("summary",{},"Αναλυτικές οδηγίες, βήμα προς βήμα"),steps(items));
-  d.open=open; d.ontoggle=()=>opened.set(key,d.open); return d;
+  const d=el("details",{className:"help"},el("summary",{},"Αναλυτικές οδηγίες, βήμα προς βήμα"),steps(items));
+  d.open=opened.has(key)?opened.get(key):start; d.ontoggle=()=>opened.set(key,d.open); return d;
 }
 function disclaimer(){
-  const box=(k,text)=>el("label",{className:"agree"},el("input",{type:"checkbox",checked:agreed[k],onchange:e=>{agreed[k]=e.target.checked;render()}}),el("span",{},text));
+  const box=(k,text)=>el("label",{className:"opt"},el("input",{type:"checkbox",checked:agreed[k],onchange:e=>{meta[k]=e.target.checked;save();const y=scrollY;render();scrollTo(0,y)}}),el("b",{},text));
   return el("section",{className:"warn"},
     el("h2",{},"⚠ ΠΡΙΝ ΚΑΝΕΙΣ ΟΤΙΔΗΠΟΤΕ: ΚΡΑΤΑ ΑΝΤΙΓΡΑΦΟ ΑΣΦΑΛΕΙΑΣ"),
     el("p",{},el("b",{},"Αυτό είναι το πιο σημαντικό από όλα. Αν σβηστούν σελιδοδείκτες και δεν έχεις αντίγραφο, μπορεί να μην ξαναβρεθούν ποτέ.")),
-    steps(["Βγάλε από τον browser σου το αρχείο των σελιδοδεικτών (δες την καρτέλα **📖 Οδηγίες**).",
+    steps(["Βγάλε από τον browser σου το αρχείο των σελιδοδεικτών (δες την καρτέλα **Οδηγίες**).",
       "Άνοιξε τον φάκελο όπου αποθηκεύτηκε (συνήθως **Λήψεις** ή **Downloads**).",
       "Κάνε **αντίγραφο** του αρχείου: κλικ πάνω του, μετά Ctrl+C και μετά Ctrl+V (σε Mac ⌘C και ⌘V). Θα εμφανιστεί δεύτερο αρχείο.",
       "Μετονόμασε το αντίγραφο σε **ANTIGRAFO-ASFALEIAS** μαζί με τη σημερινή ημερομηνία.",
@@ -304,28 +652,38 @@ function disclaimer(){
 }
 const STEP={
 file:["Βεβαιώσου ότι έχεις το αντίγραφο ασφαλείας από το κόκκινο πλαίσιο.",
-  "Τσεκάρισε **και τα δύο** κουτάκια του πλαισίου (κλικ πάνω στο μικρό τετράγωνο).",
-  "Πάτησε το κόκκινο κουμπί **Διάλεξε αρχείο…**. Θα ανοίξει ένα παράθυρο με τα αρχεία σου.",
+  "Τσεκάρισε **και τα δύο** κουτάκια του πλαισίου (κλικ πάνω στο μικρό τετράγωνο). Χρειάζεται μόνο την πρώτη φορά.",
+  "Πάτησε **Διάλεξε αρχείο…**. Θα ανοίξει ένα παράθυρο με τα αρχεία σου.",
   "Πήγαινε στον φάκελο **Λήψεις** (Downloads) και κάνε διπλό κλικ στο αρχείο των σελιδοδεικτών. Το όνομά του τελειώνει σε **.html** και συνήθως περιέχει τη λέξη bookmarks ή favorites.",
-  "Θα εμφανιστούν αριθμοί, π.χ. πόσους σελιδοδείκτες έχεις. Αν τους βλέπεις, όλα πήγαν καλά. Πάτησε **Επόμενο**.",
-  "**Μην κλείσεις και μην ανανεώσεις τη σελίδα** πριν κατεβάσεις το νέο αρχείο στο βήμα 5. Αλλιώς οι αλλαγές σου χάνονται (το αρχικό αρχείο δεν παθαίνει τίποτα)."],
+  "Αν έχεις ήδη βιβλιοθήκη, θα σε ρωτήσει αν θέλεις **προσθήκη** ή **αντικατάσταση**. Αν δεν είσαι σίγουρος, διάλεξε προσθήκη.",
+  "Θα δεις τους σελιδοδείκτες σου στη **Βιβλιοθήκη**. Μένουν εκεί και όταν κλείσεις τη σελίδα."],
+lib:["**Προσθήκη:** πάτησε πάνω δεξιά **+ Νέος σελιδοδείκτης**, επικόλλησε τη διεύθυνση και πάτησε Αποθήκευση.",
+  "**Άνοιγμα:** κλικ στον τίτλο. Ανοίγει σε νέα καρτέλα.",
+  "**Επεξεργασία:** πάτησε το μολύβι ✎ για να αλλάξεις τίτλο, διεύθυνση, φάκελο, ετικέτες ή σημείωση.",
+  "**Αγαπημένα:** πάτησε το ☆. Θα τα βρίσκεις όλα μαζί αριστερά, στο ★ Αγαπημένα.",
+  "**Ετικέτες:** λέξεις που βάζεις εσύ, π.χ. «συνταγές». Ένας σελιδοδείκτης είναι σε έναν φάκελο, αλλά μπορεί να έχει πολλές ετικέτες.",
+  "**Αναζήτηση:** ψάχνει παντού, και στις σημειώσεις. Δεν πειράζει αν ξεχάσεις τους τόνους.",
+  "**Πολλοί μαζί:** τσέκαρε όσους θέλεις (με Shift πιάνεις ολόκληρη σειρά). Εμφανίζονται κουμπιά για μετακίνηση, ετικέτες και κάδο. Στη μετακίνηση γράφεις λίγα γράμματα και βρίσκεις αμέσως τον φάκελο.",
+  "**Σύρσιμο:** πιάσε έναν σελιδοδείκτη με το ποντίκι και άφησέ τον πάνω σε φάκελο. Μέσα σε φάκελο, με «Δική μου σειρά», άφησέ τον πάνω σε άλλον για να μπει πριν από αυτόν. Το ίδιο κάνουν τα κουμπιά ↑ και ↓.",
+  "**Πλήκτρα:** / πάει στην αναζήτηση, N φτιάχνει νέο σελιδοδείκτη, Delete στέλνει τους επιλεγμένους στον Κάδο, Ctrl+Z κάνει αναίρεση.",
+  "**Λάθος;** Πάτησε **Αναίρεση**. Θυμάται τις τελευταίες 15 αλλαγές, μέχρι να κλείσεις τη σελίδα. Ό,τι έσβησες μένει στον **Κάδο** και μετά."],
 dups:["**Διπλότυπο** είναι η ίδια διεύθυνση αποθηκευμένη δύο ή περισσότερες φορές.",
   "Στη λίστα, κάθε γραμμή με κουτάκι είναι ένα αντίγραφο και δείχνει σε ποιον φάκελο βρίσκεται.",
   "**Τσεκαρισμένο σημαίνει: θα σβηστεί.** Ατσέκαριστο σημαίνει: θα μείνει.",
   "Ο εύκολος τρόπος: στο αναπτυσσόμενο κουτί διάλεξε τον φάκελο που θεωρείς «σωστό» και πάτησε **Πρότεινε τι να σβηστεί**. Ακόμα δεν σβήνεται τίποτα.",
   "Κοίτα τη λίστα. Με **Επόμενα** αλλάζεις σελίδα και με την αναζήτηση βρίσκεις κάτι συγκεκριμένο. Ξετσεκάρισε ό,τι θέλεις να κρατήσεις.",
-  "Πάτησε **Σβήσε τα τσεκαρισμένα**, διάβασε το μήνυμα και πάτησε **Ναι, συνέχισε**. Αν διστάζεις, πάτησε **Άκυρο**.",
-  "Μετάνιωσες; Πάτησε πάνω αριστερά **Αναίρεση τελευταίας αλλαγής**. Θυμάται τις τελευταίες 15 αλλαγές."],
+  "Πάτησε **Στον κάδο τα τσεκαρισμένα**, διάβασε το μήνυμα και πάτησε **Ναι, συνέχισε**. Αν διστάζεις, πάτησε **Άκυρο**.",
+  "Μετάνιωσες; Πάτησε **Αναίρεση** ή βρες τα στον **Κάδο**."],
 folders:["Αυτό το βήμα δεν είναι υποχρεωτικό.",
   "Ο αριθμός σε παρένθεση δείχνει πόσους σελιδοδείκτες έχει μέσα ο φάκελος, μαζί με τους υποφακέλους του.",
-  "**Μετονομασία:** γράψε το νέο όνομα και πάτησε Ναι, συνέχισε.",
+  "**Μετονομασία:** γράψε το νέο όνομα και πάτησε Αποθήκευση.",
   "**Συγχώνευση:** διάλεξε σε ποιον φάκελο θα πάνε τα περιεχόμενα. Ο παλιός φάκελος εξαφανίζεται, τα περιεχόμενά του όχι. Υποφάκελοι με ίδιο όνομα ενώνονται.",
-  "**Διαγραφή:** προσοχή, σβήνεται ο φάκελος **και όλα όσα έχει μέσα**.",
+  "**Διαγραφή:** σβήνεται ο φάκελος **και όλα όσα έχει μέσα** πηγαίνουν στον Κάδο.",
   "Τον φάκελο της γραμμής σελιδοδεικτών του browser (Bookmarks bar, Αγαπημένα) καλύτερα **μην τον σβήσεις και μην τον συγχωνεύσεις** σε άλλον.",
-  "Αν έκανες συγχωνεύσεις, γύρνα στο βήμα 2: μπορεί να δημιουργήθηκαν νέα διπλότυπα."],
+  "Αν έκανες συγχωνεύσεις, ξαναδές τα **Διπλότυπα**: μπορεί να δημιουργήθηκαν νέα."],
 links:["Ο βοηθός δουλεύει **μόνο σε Windows**. Σε Mac, Linux ή κινητό προσπέρασε αυτό το βήμα.",
-  "Προτείνεται πρώτα: πήγαινε στο βήμα 5, κατέβασε το καθαρό αρχείο και έλεγξε εκείνο. Έτσι ο έλεγχος τελειώνει πολύ πιο γρήγορα. **Μην κλείσεις τη σελίδα.**",
-  "Πρέπει να έχεις κάνει αποσυμπίεση του zip: δεξί κλικ στο zip, **Εξαγωγή όλων** (Extract All), **Εξαγωγή**. Δεν δουλεύει σωστά μέσα από το zip.",
+  "Κατέβασε πρώτα το ZIP της εφαρμογής από τη σελίδα της στο ferelis.gr, αν δεν το έχεις. Κάνε αποσυμπίεση: δεξί κλικ στο zip, **Εξαγωγή όλων** (Extract All), **Εξαγωγή**.",
+  "Από την καρτέλα **Αρχείο και αντίγραφα** κατέβασε το αρχείο της βιβλιοθήκης σου. Αυτό θα ελεγχθεί.",
   "Βεβαιώσου ότι είσαι στο δίκτυο του σπιτιού σου και **όχι** σε δίκτυο δουλειάς.",
   "Στον φάκελο **VeagleBookmarkManager** κάνε διπλό κλικ στο **Check-Links** (ή Check-Links.bat). Θα ανοίξει ένα μαύρο παράθυρο.",
   "Αν τα Windows βγάλουν προειδοποίηση ασφαλείας, σταμάτα και σκέψου: συνέχισε **μόνο** αν ξέρεις από πού πήρες το αρχείο και το εμπιστεύεσαι. Αν δεν είσαι σίγουρος, κλείσε το. Σε υπολογιστή εταιρείας μπορεί να είναι κλειδωμένο: μην προσπαθήσεις να το παρακάμψεις.",
@@ -333,19 +691,19 @@ links:["Ο βοηθός δουλεύει **μόνο σε Windows**. Σε Mac, Li
   "Περίμενε. Με πολλούς σελιδοδείκτες μπορεί να χρειαστούν αρκετά λεπτά. Μην κλείσεις το παράθυρο.",
   "Όταν γράψει «Έτοιμο», γύρνα εδώ, πάτησε **Φόρτωσε αποτελέσματα…** και διάλεξε το **link-results.json** από τον φάκελο VeagleBookmarkManager.",
   "**✖** σημαίνει ότι δεν ανοίγει. **?** σημαίνει αβέβαιο: κάνε κλικ στη διεύθυνση για να τη δεις πριν αποφασίσεις. Μην ανοίγεις διευθύνσεις που δεν εμπιστεύεσαι."],
-save:["Πάτησε **Κατέβασε το καθαρό αρχείο**. Θα αποθηκευτεί στις **Λήψεις** με όνομα **bookmarks-katharo.html**. Αν ο browser ρωτήσει, διάλεξε Αποθήκευση.",
-  "Πάτησε και **Κατέβασε λίστα με όσα σβήστηκαν** και κράτησέ τη. Ανοίγει με το Σημειωματάριο.",
-  "Άνοιξε το καθαρό αρχείο με διπλό κλικ. Θα δεις τη λίστα με τους σελιδοδείκτες σου. Έλεγξε ότι υπάρχουν όσα θέλεις.",
-  "**Ο browser σου δεν έχει αλλάξει ακόμα.** Για να περάσεις το καθαρό αρχείο μέσα του, ακολούθησε την καρτέλα **📖 Οδηγίες**.",
-  "Κράτησε το αντίγραφο ασφαλείας για αρκετούς μήνες, ακόμα κι αν όλα φαίνονται σωστά."]
+save:["Πάτησε **Κατέβασε το αρχείο**. Θα αποθηκευτεί στις **Λήψεις** με όνομα **veagle-bookmarks** και τη σημερινή ημερομηνία.",
+  "Κράτησέ το σαν αντίγραφο ασφαλείας, καλύτερα και σε USB. Με το ίδιο αρχείο μεταφέρεις τη βιβλιοθήκη σε άλλον υπολογιστή: το φορτώνεις εκεί από αυτή την καρτέλα.",
+  "**Ο browser σου δεν αλλάζει μόνος του.** Για να περάσεις το αρχείο μέσα του, ακολούθησε την καρτέλα **Οδηγίες**.",
+  "Οι ετικέτες και οι σημειώσεις γράφονται στο αρχείο και διαβάζονται ξανά εδώ. Ο Chrome και άλλοι browsers μπορεί να τις **αγνοήσουν** στη δική τους εισαγωγή. Οι διευθύνσεις και οι φάκελοι περνούν.",
+  "Ο Κάδος δεν μπαίνει στο αρχείο."]
 };
 const BROWSERS=[
 ["Google Chrome",
  ["Άνοιξε τον Chrome στον υπολογιστή.","Πάνω δεξιά πάτησε **⋮ (Περισσότερα)**, μετά **Σελιδοδείκτες και λίστες**, μετά **Διαχείριση σελιδοδεικτών**. Συντόμευση: Ctrl+Shift+O (Mac: ⌘+Option+B).","Στη σελίδα που άνοιξε πάτησε το **⋮** πάνω δεξιά (το δεύτερο, της σελίδας) και **Εξαγωγή σελιδοδεικτών**.","Διάλεξε **Λήψεις** και πάτησε **Αποθήκευση**."],
- ["Άνοιξε τη **Διαχείριση σελιδοδεικτών**, πάτησε **⋮** και **Εισαγωγή σελιδοδεικτών**. Διάλεξε το **bookmarks-katharo.html**.","Οι νέοι μπαίνουν συνήθως σε νέο φάκελο (π.χ. «Εισηγμένα»). Σύρε από εκεί τους φακέλους στη θέση που θέλεις."]],
+ ["Άνοιξε τη **Διαχείριση σελιδοδεικτών**, πάτησε **⋮** και **Εισαγωγή σελιδοδεικτών**. Διάλεξε το **veagle-bookmarks….html**.","Οι νέοι μπαίνουν συνήθως σε νέο φάκελο (π.χ. «Εισηγμένα»). Σύρε από εκεί τους φακέλους στη θέση που θέλεις."]],
 ["Microsoft Edge",
  ["Πάτησε Ctrl+Shift+O για να ανοίξουν τα **Αγαπημένα**.","Πάτησε **⋯** στο παράθυρο των αγαπημένων και **Εξαγωγή αγαπημένων**.","Διάλεξε **Λήψεις** και **Αποθήκευση**."],
- ["Πάνω δεξιά **⋯ (Ρυθμίσεις και πολλά άλλα)**, **Ρυθμίσεις**, **Προφίλ**, **Εισαγωγή δεδομένων προγράμματος περιήγησης**.","Διάλεξε **Εισαγωγή από αρχείο**, για αγαπημένα σε HTML, και μετά το **bookmarks-katharo.html**."]],
+ ["Πάνω δεξιά **⋯ (Ρυθμίσεις και πολλά άλλα)**, **Ρυθμίσεις**, **Προφίλ**, **Εισαγωγή δεδομένων προγράμματος περιήγησης**.","Διάλεξε **Εισαγωγή από αρχείο**, για αγαπημένα σε HTML, και μετά το **veagle-bookmarks….html**."]],
 ["Mozilla Firefox",
  ["Πάτησε **☰** πάνω δεξιά, **Σελιδοδείκτες**, **Διαχείριση σελιδοδεικτών** (ή Ctrl+Shift+O, Mac: ⌘+Shift+O).","Πάτησε **Εισαγωγή και αντίγραφα ασφαλείας** και **Αντίγραφο ασφαλείας…**. Αποθήκευσε το αρχείο .json: είναι **δεύτερο αντίγραφο** με το οποίο ο Firefox επαναφέρει τα πάντα.","Από το ίδιο μενού διάλεξε **Εξαγωγή σελιδοδεικτών σε HTML…** και αποθήκευσε. Αυτό το αρχείο φορτώνεις στην εφαρμογή."],
  ["Στη Διαχείριση σελιδοδεικτών: **Εισαγωγή και αντίγραφα ασφαλείας**, **Εισαγωγή σελιδοδεικτών από HTML…**, διάλεξε το καθαρό αρχείο.","Ο Firefox τους **προσθέτει** κάτω από το μενού σελιδοδεικτών. Δεν αντικαθιστά τους παλιούς."]],
@@ -363,8 +721,8 @@ const BROWSERS=[
  ["**File (Αρχείο)** και την εντολή εισαγωγής από αρχείο HTML (το όνομα αλλάζει ανά έκδοση, π.χ. Import From, Bookmarks HTML File).","Οι νέοι μπαίνουν σε ξεχωριστό φάκελο εισαγωγής στο τέλος της λίστας."]]
 ];
 function guideView(){
-  return [disclaimer(),
-    card("Δουλεύει στον browser μου;",el("ul",{},[
+  return [card("Πώς δουλεύει η Βιβλιοθήκη",steps(STEP.lib)),
+    card("Δουλεύει στον browser μου;",el("ul",{className:"ul"},[
       "Η σελίδα είναι φτιαγμένη για τους **σύγχρονους browsers σε υπολογιστή**: Chrome, Edge, Firefox, Brave, Opera, Vivaldi και Safari. Κράτα τον ενημερωμένο.",
       "Δοκιμάστηκε αυτόματα **μόνο σε Chromium** (η βάση του Chrome). Στους υπόλοιπους δεν έχει δοκιμαστεί ακόμα.",
       "Μπορείς να βγάλεις το αρχείο από έναν browser, να το καθαρίσεις σε άλλον και να το εισαγάγεις όπου θέλεις.",
@@ -372,7 +730,7 @@ function guideView(){
       "Ο έλεγχος νεκρών links χρειάζεται **Windows**. Όλα τα άλλα βήματα δεν χρειάζονται Windows."].map(li))),
     card("Α. Πώς βγάζω το αρχείο και πώς το ξαναβάζω",
       el("p",{},"Κάνε κλικ στο όνομα του browser σου. Τα ονόματα των μενού μπορεί να διαφέρουν λίγο ανάλογα με την έκδοση και τη γλώσσα."),
-      BROWSERS.map(([name,out,inn])=>{const d=el("details",{},el("summary",{},name),el("h3",{},"Εξαγωγή (βγάζω το αρχείο)"),steps(out),el("h3",{},"Εισαγωγή (βάζω το καθαρό αρχείο)"),steps(inn));
+      BROWSERS.map(([name,out,inn])=>{const d=el("details",{className:"help"},el("summary",{},name),el("h3",{},"Εξαγωγή (βγάζω το αρχείο)"),steps(out),el("h3",{},"Εισαγωγή (βάζω το καθαρό αρχείο)"),steps(inn));
         d.open=!!opened.get(name); d.ontoggle=()=>opened.set(name,d.open); return d})),
     card("Β. Ασφαλής εισαγωγή του καθαρού αρχείου",
       el("p",{},el("b",{},"Η εισαγωγή προσθέτει σελιδοδείκτες. Δεν σβήνει τους παλιούς. Αν απλώς κάνεις εισαγωγή, θα έχεις ακόμα περισσότερα διπλότυπα.")),
@@ -380,36 +738,40 @@ function guideView(){
         "**Δοκιμή πρώτα:** φτιάξε νέο προφίλ στον browser (χωρίς σύνδεση με λογαριασμό) και κάνε εκεί εισαγωγή του καθαρού αρχείου. Έλεγξε φακέλους και σελίδες.",
         "Στο κανονικό σου προφίλ σκέψου τον **συγχρονισμό**: ό,τι σβήσεις θα σβηστεί και στις άλλες συσκευές σου.",
         "Μόνο όταν η δοκιμή σε ικανοποιεί, άνοιξε τη διαχείριση σελιδοδεικτών του κανονικού προφίλ και σβήσε τους παλιούς (σε κάθε φάκελο: επίλεξέ τους και πάτησε Delete).",
-        "Κάνε εισαγωγή του **bookmarks-katharo.html** και βάλε τους φακέλους στη θέση τους."])),
+        "Κάνε εισαγωγή του **veagle-bookmarks….html** και βάλε τους φακέλους στη θέση τους."])),
     card("Γ. Κάτι πήγε στραβά!",
       steps(["**Μην πανικοβληθείς** και μη σβήσεις κανένα αρχείο.",
-        "Μέσα στην εφαρμογή: πάτησε **Αναίρεση** ή κλείσε τη σελίδα και ξεκίνα από την αρχή. Το αρχικό σου αρχείο δεν αλλάζει.",
+        "Μέσα στην εφαρμογή: πάτησε **Αναίρεση** ή βρες ό,τι έσβησες στον **Κάδο**. Το αρχικό σου αρχείο δεν αλλάζει, μπορείς πάντα να το ξαναφορτώσεις.",
         "Μέσα στον browser: κάνε **εισαγωγή του αντιγράφου ασφαλείας**. Θα προστεθούν πίσω όλοι οι σελιδοδείκτες σου.",
         "Στον Firefox μπορείς και: Διαχείριση σελιδοδεικτών, Εισαγωγή και αντίγραφα ασφαλείας, **Επαναφορά**, και διάλεξε το αρχείο .json. Η επαναφορά **αντικαθιστά** τους τωρινούς σελιδοδείκτες."]),
-      el("div",{className:"row"},btn("Εκτύπωση αυτής της σελίδας",()=>{document.querySelectorAll("details").forEach(d=>d.open=true);print()}),btn("Πήγαινε στο βήμα 1 →",()=>go("start"),true)))];
+      el("div",{className:"row"},btn("Εκτύπωση αυτής της σελίδας",()=>{document.querySelectorAll("details").forEach(d=>d.open=true);print()}),btn("Αρχείο και αντίγραφα →",()=>go("file"),true)))];
 }
 
 /* ---------- βοηθητικά ---------- */
 const stat=(n,t)=>el("div",{},el("b",{},String(n)),el("span",{className:"mute"},t));
 const short=u=>u.length>160?u.slice(0,157)+"…":u;
+const when=t=>new Date(t).toLocaleString("el-GR",{dateStyle:"short",timeStyle:"short"});
+const stamp=()=>{const d=new Date(),p=x=>String(x).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 function check(set,b,extra){
   const lab=el("label",{className:"copy"+(set.has(b.n.id)?" on":"")});
-  const box=el("input",{type:"checkbox",checked:set.has(b.n.id),onchange:()=>{box.checked?set.add(b.n.id):set.delete(b.n.id);const y=scrollY;render();scrollTo(0,y)}});
-  lab.append(box,el("span",{},el("span",{className:"path"},"Σβήσε: "+pathText(b.path)),extra?el("div",{className:"u"},extra):null));
+  const box=el("input",{type:"checkbox","data-ck":b.n.id,checked:set.has(b.n.id),onchange:()=>{box.checked?set.add(b.n.id):set.delete(b.n.id);const y=scrollY;render();scrollTo(0,y);$('[data-ck="'+b.n.id+'"]')?.focus({preventScroll:true})}});
+  lab.append(box,el("span",{},el("span",{className:"path"},"Σβήσε: "+pathText(b.path)),extra?el("div",{className:"u"},extra):""));
   return lab;
 }
 function pagedList(items,draw){
   const size=40, pages=Math.max(1,Math.ceil(items.length/size)); page=Math.min(page,pages-1);
-  const search=el("input",{type:"search",placeholder:"Αναζήτηση και Enter",value:query,onchange:e=>{query=e.target.value;page=0;render()}});
+  const search=el("input",{type:"search",placeholder:"Αναζήτηση και Enter","aria-label":"Αναζήτηση στη λίστα",value:query,onchange:e=>{query=e.target.value;page=0;render()}});
   const prev=btn("← Προηγούμενα",()=>{page--;render()}), next=btn("Επόμενα →",()=>{page++;render()});
   prev.disabled=!page; next.disabled=page>=pages-1;
   return [el("div",{className:"row"},search),...(items.length?items.slice(page*size,(page+1)*size).map(draw):[el("p",{className:"mute"},"Δεν υπάρχει κάτι εδώ.")]),
-    el("div",{className:"row"},prev,el("span",{},"Σελίδα "+(page+1)+" από "+pages),next)];
+    pages>1?el("div",{className:"row"},prev,el("span",{},"Σελίδα "+(page+1)+" από "+pages),next):""];
 }
-async function rename(f){
-  const input=el("input",{type:"text",value:f.n.name});
-  if(!await ask("Νέο όνομα για τον φάκελο:",input)||!input.value.trim())return;
-  snapshot(); folders().find(x=>x.n.id===f.n.id).n.name=input.value.trim(); say("Ο φάκελος μετονομάστηκε."); render();
+async function rename(id){
+  const f=index().get(id); if(!f)return;
+  const input=el("input",{type:"text",value:f.n.name,"data-first":""});
+  if(!await ask("Μετονομασία φακέλου",field("Νέο όνομα",input),{ok:"Αποθήκευση",check:()=>input.value.trim()?"":"Γράψε ένα όνομα."}))return;
+  const x=index().get(id); if(!x)return say("Ο φάκελος δεν υπάρχει πια.");
+  snapshot(); x.n.name=input.value.trim(); done("Ο φάκελος μετονομάστηκε.");
 }
 function mergeInto(src,dst){
   for(const k of src.kids){
@@ -418,20 +780,25 @@ function mergeInto(src,dst){
   }
   src.kids=[];
 }
-async function merge(f){
-  const banned=new Set([f.n.id]); walk(f.n,[],n=>banned.add(n.id));
-  const targets=folders().filter(x=>!banned.has(x.n.id));
-  const sel=el("select",{style:"max-width:100%"},targets.map(x=>el("option",{value:String(x.n.id)},pathText(x.path))));
+async function merge(id){
+  const f=index().get(id); if(!f)return;
+  const ban=banOf([id]), targets=folders().filter(x=>!ban.has(x.n.id));
   if(!targets.length)return say("Δεν υπάρχει άλλος φάκελος.");
-  if(!await ask("Μεταφορά όλου του περιεχομένου του «"+f.n.name+"» στον φάκελο:",sel))return;
-  snapshot(); const all=folders(), s=all.find(x=>x.n.id===f.n.id), d=all.find(x=>x.n.id===Number(sel.value));
-  s.parent.kids.splice(s.parent.kids.indexOf(s.n),1); mergeInto(s.n,d.n); say("Η συγχώνευση έγινε."); render();
+  const s=el("select",{},targets.map(x=>el("option",{value:String(x.n.id),"data-path":pathText(x.path)},pathText(x.path))));
+  if(!await ask("Μεταφορά όλου του περιεχομένου του «"+f.n.name+"» σε άλλο φάκελο. Ο «"+f.n.name+"» μετά φεύγει.",folderField("Στον φάκελο",s,true),{ok:"Συγχώνευση",check:()=>noFolder(s)}))return;
+  const m=index(), a=m.get(id), b=m.get(Number(s.value)); if(!a||!b)return say("Ο φάκελος δεν υπάρχει πια.");
+  snapshot(); a.parent.kids.splice(a.parent.kids.indexOf(a.n),1); mergeInto(a.n,b.n);
+  if(view.type==="folder"&&!index().has(view.id))view={type:"folder",id:b.n.id};
+  done("Η συγχώνευση έγινε.");
 }
-async function delFolder(f){
-  if(!await ask("Θα σβηστεί ο φάκελος «"+f.n.name+"» μαζί με "+countIn(f.n)+" σελιδοδείκτες. Μπορείς να το αναιρέσεις."))return;
-  snapshot(); const s=folders().find(x=>x.n.id===f.n.id);
-  walk(s.n,s.path,(n,path)=>{if(n.url!=null)removed.push({reason:"διαγραφή φακέλου",path:pathText(path),title:n.title,url:n.url})});
-  s.parent.kids.splice(s.parent.kids.indexOf(s.n),1); say("Ο φάκελος σβήστηκε."); render();
+async function delFolder(id){
+  const f=index().get(id); if(!f)return;
+  if(!await ask("Θα σβηστεί ο φάκελος «"+f.n.name+"». Στον Κάδο: "+plural(countIn(f.n),"σελιδοδείκτης","σελιδοδείκτες")+"."+(isBar(f.n)?"\nΠροσοχή: είναι η γραμμή σελιδοδεικτών του browser σου.":"")+"\nΜπορείς να το αναιρέσεις."))return;
+  const s=index().get(id); if(!s)return;
+  snapshot(); walk(s.n,s.path.concat(s.n.name),(n,path)=>{if(n.url!=null)trash(n,path,"διαγραφή φακέλου")});
+  s.parent.kids.splice(s.parent.kids.indexOf(s.n),1);
+  if(view.type==="folder"&&!index().has(view.id))view=s.parent.id?{type:"folder",id:s.parent.id}:{type:"all"};
+  done("Ο φάκελος σβήστηκε.");
 }
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function exportHtml(){
@@ -446,8 +813,31 @@ function download(name,text,type){
   const a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"})),download:name});
   document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); say("Κατέβηκε το αρχείο "+name+".");
 }
-addEventListener("beforeunload",e=>{if(removed.length||history.length)e.preventDefault()});
-render();
+
+/* ---------- εκκίνηση ---------- */
+$("#logo").src=$("link[rel=icon]").href;
+$("#undo").onclick=undo; $("#add").onclick=()=>edit(0);
+addEventListener("beforeunload",e=>{if(pending||(failed&&root))e.preventDefault()});
+addEventListener("keydown",e=>{
+  if($("#dlg").open||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="checkbox")return;
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.code==="KeyZ"){e.preventDefault();undo();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==="KeyN"){e.preventDefault();edit(0)}
+  else if(tab==="lib"&&root&&e.key==="/"){e.preventDefault();$("#q").focus()}
+  else if(tab==="lib"&&e.key==="Delete"&&sel.size)binSelected();
+});
+try{channel=new BroadcastChannel("veaglebookmarks");channel.onmessage=refresh}catch(e){}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+function fromHash(){ // από το κουμπί «+ Στο Veagle»: το # δεν φεύγει ποτέ προς τον server
+  if(!location.hash.startsWith("#add="))return;
+  const p=new URLSearchParams(location.hash.slice(1)), url=p.get("add")||""; history.replaceState(null,"",location.pathname+location.search);
+  if(/^https?:\/\//i.test(url)&&!$("#dlg").open)edit(0,{url,title:(p.get("title")||"").slice(0,300)});
+}
+addEventListener("hashchange",fromHash);
+(async()=>{
+  try{await load()}catch(e){warn("⚠ Ο browser δεν επιτρέπει αποθήκευση σε αυτή τη σελίδα (π.χ. ανώνυμο παράθυρο). Μπορείς να δουλέψεις, αλλά κατέβασε το αρχείο σου πριν κλείσεις.")}
+  render(); fromHash();
+})();
 </script>
 </body>
 </html>

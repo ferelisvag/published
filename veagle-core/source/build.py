@@ -57,9 +57,9 @@ except PermissionError:
 os.makedirs("build", exist_ok=True)
 with open("build/version_info.txt", "w", encoding="utf-8") as fp:
     fp.write(f"""VSVersionInfo(ffi=FixedFileInfo(), kids=[StringFileInfo([StringTable('040904B0', [
-    StringStruct('CompanyName', 'VEAGLE - ferelis.gr'), StringStruct('FileDescription', 'VeagleCore'),
+    StringStruct('CompanyName', 'VEAGLE - ferelis.gr'), StringStruct('FileDescription', 'Veagle Core'),
     StringStruct('FileVersion', '{version}'), StringStruct('OriginalFilename', '{name}.exe'),
-    StringStruct('ProductName', 'VeagleCore'), StringStruct('ProductVersion', '{version}')])]),
+    StringStruct('ProductName', 'Veagle Core'), StringStruct('ProductVersion', '{version}')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])])""")
 
 
@@ -69,7 +69,7 @@ def data(name):
 
 # Τα εργαλεία φορτώνονται δυναμικά, γι' αυτό δηλώνονται εδώ οι βιβλιοθήκες τους.
 hidden = ["rawpy", "PIL.Image", "PIL.ImageOps", "core.photo", "core.recycle", "send2trash", "psutil", "pypdf", "core.moves", "core.pdf", "core.backup", "core.space", "core.drop", "core.lang", "pillow_heif", "PIL.ImageFilter", "PIL.ImageDraw", "PIL.ImageFont", "core.tidy", "core.kinds", "core.shortcuts"]
-# Το Veagle Eye είναι αρχείο δεδομένων, οπότε οι βιβλιοθήκες του βρίσκονται από τα import του.
+# Το Veagle PC Pulse είναι αρχείο δεδομένων, οπότε οι βιβλιοθήκες του βρίσκονται από τα import του.
 with open("apps/eye/veagle_eye.py", encoding="utf-8") as fp:
     for node in ast.walk(ast.parse(fp.read())):
         names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module] if isinstance(node, ast.ImportFrom) else []

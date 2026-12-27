@@ -1,5 +1,5 @@
-// VeagleCore: το μικρό εικονίδιο δίπλα στο ρολόι.
-//   NexusTray.exe --nexus <pid>   όσο είναι ανοιχτό το VeagleCore: Άνοιγμα και Έξοδος
+// Veagle Core: το μικρό εικονίδιο δίπλα στο ρολόι.
+//   NexusTray.exe --nexus <pid>   όσο είναι ανοιχτό το Veagle Core: Άνοιγμα και Έξοδος
 //   NexusTray.exe --background    βοηθός: ειδοποιεί για χώρο, Λήψεις και αντίγραφο ασφαλείας
 // Δεν αλλάζει, δεν σβήνει και δεν στέλνει τίποτα. Χτίζεται με το csc που έχουν τα Windows (C# 5, .NET Framework 4).
 using System;
@@ -16,10 +16,10 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("VeagleCore")]
-[assembly: AssemblyProduct("VeagleCore")]
+[assembly: AssemblyTitle("Veagle Core")]
+[assembly: AssemblyProduct("Veagle Core")]
 [assembly: AssemblyCompany("VEAGLE - ferelis.gr")]
-[assembly: AssemblyDescription("Εικονίδιο του VeagleCore δίπλα στο ρολόι")]
+[assembly: AssemblyDescription("Εικονίδιο του Veagle Core δίπλα στο ρολόι")]
 
 static class Program
 {
@@ -82,7 +82,7 @@ static class Names
         return "Local\\VeagleNexus" + what + hash.ToString("x8");
     }
 
-    // Ό,τι διάλεξε ο χρήστης στο VeagleCore, αλλιώς ελληνικά μόνο αν τα Windows είναι ή γράφουν στα ελληνικά. Ίδιο με το core/lang.py.
+    // Ό,τι διάλεξε ο χρήστης στο Veagle Core, αλλιώς ελληνικά μόνο αν τα Windows είναι ή γράφουν στα ελληνικά. Ίδιο με το core/lang.py.
     public static string T(string greek, string english)
     {
         string choice = Environment.GetEnvironmentVariable("NEXUS_LANG") ?? "";
@@ -179,7 +179,7 @@ class Tray : ApplicationContext
             Say(Names.T("Είμαι εδώ, δίπλα στο ρολόι. Αν δεν με βλέπεις, πάτα το βελάκι ^. Με δεξί κλικ βρίσκεις την Έξοδο.", "I am here, next to the clock. If you don't see me, press the arrow ^. Right-click to find Exit."), delegate { Open(""); });
     }
 
-    // ---------------------------------------------------------------- VeagleCore
+    // ---------------------------------------------------------------- Veagle Core
     static bool Session(out string url)
     {
         var session = Names.Read("session.txt");
@@ -201,7 +201,7 @@ class Tray : ApplicationContext
             if (exe != "" && File.Exists(exe)) { Process.Start(exe, page == "" ? "" : "--page " + page); return; }
         }
         catch (System.ComponentModel.Win32Exception) { }
-        Say(Names.T("Δεν βρίσκω το VeagleCore. Ίσως μετακινήθηκε. Άνοιξέ το μία φορά εσύ και θα το θυμάμαι.", "I can't find VeagleCore. It may have been moved. Open it once yourself and I will remember it."), null);
+        Say(Names.T("Δεν βρίσκω το Veagle Core. Ίσως μετακινήθηκε. Άνοιξέ το μία φορά εσύ και θα το θυμάμαι.", "I can't find Veagle Core. It may have been moved. Open it once yourself and I will remember it."), null);
     }
 
     void Quit()
@@ -222,7 +222,7 @@ class Tray : ApplicationContext
             }
             catch (WebException error)
             {
-                problem = Names.T("Το VeagleCore δεν απαντά.", "VeagleCore is not responding.");
+                problem = Names.T("Το Veagle Core δεν απαντά.", "Veagle Core is not responding.");
                 if (error.Response != null)
                     using (var reader = new StreamReader(error.Response.GetResponseStream(), Encoding.UTF8))
                     {
@@ -239,7 +239,7 @@ class Tray : ApplicationContext
     {
         if (string.IsNullOrEmpty(text)) return;
         onBalloon = click;
-        icon.ShowBalloonTip(10000, "VeagleCore", text, ToolTipIcon.None);
+        icon.ShowBalloonTip(10000, "Veagle Core", text, ToolTipIcon.None);
     }
 
     static bool Once(string key)
@@ -355,15 +355,15 @@ class Tray : ApplicationContext
     // ---------------------------------------------------------------- κατανάλωση
     void Title()
     {
-        string text = background ? Names.T("VeagleCore, βοηθός", "VeagleCore, helper") : Names.T("VeagleCore, είναι ανοιχτό", "VeagleCore, open");
+        string text = background ? Names.T("Veagle Core, βοηθός", "Veagle Core, helper") : Names.T("Veagle Core, είναι ανοιχτό", "Veagle Core, open");
         if (icon.Text != text) icon.Text = text;
     }
 
     void Refresh()
     {
         Title();
-        open.Text = Names.T("Άνοιγμα του VeagleCore", "Open VeagleCore");
-        quit.Text = Names.T("Έξοδος από το VeagleCore", "Exit VeagleCore");
+        open.Text = Names.T("Άνοιγμα του Veagle Core", "Open Veagle Core");
+        quit.Text = Names.T("Έξοδος από το Veagle Core", "Exit Veagle Core");
         close.Text = Names.T("Κλείσιμο του βοηθού", "Close the helper");
         string url;
         quit.Visible = Session(out url);
@@ -400,7 +400,7 @@ class Tray : ApplicationContext
             memory.Flags = 0x100;
             memory.ProcessMemory = (UIntPtr)(150u << 20);
             SetInformationJobObject(job, 9, ref memory, Marshal.SizeOf(typeof(Extended)));
-            // Ό,τι ανοίγει ο βοηθός (VeagleCore, browser) δεν πρέπει να κληρονομεί τα όρια.
+            // Ό,τι ανοίγει ο βοηθός (Veagle Core, browser) δεν πρέπει να κληρονομεί τα όρια.
             memory.Flags |= 0x1000;
             SetInformationJobObject(job, 9, ref memory, Marshal.SizeOf(typeof(Extended)));
             AssignProcessToJobObject(job, me.Handle);

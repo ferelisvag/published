@@ -1,4 +1,4 @@
-"""Τα Veagle Eye, Toolkit και PC Check, που ταξιδεύουν μέσα στο VeagleCore. Κανένα δεν ξεκινά μόνο του."""
+"""Τα Veagle PC Pulse, Toolkit και PC Check, που ταξιδεύουν μέσα στο Veagle Core. Κανένα δεν ξεκινά μόνο του."""
 import ctypes
 import glob
 import json
@@ -39,7 +39,7 @@ class _Extended(ctypes.Structure):
 
 
 def _new_job():
-    """Ομάδα διεργασιών: αν κλείσει το VeagleCore, με όποιον τρόπο, κλείνουν κι αυτές."""
+    """Ομάδα διεργασιών: αν κλείσει το Veagle Core, με όποιον τρόπο, κλείνουν κι αυτές."""
     job = k32.CreateJobObjectW(None, None)
     info = _Extended()
     info.basic.LimitFlags = 0x2000  # KILL_ON_JOB_CLOSE
@@ -111,7 +111,7 @@ class Local:
 
 
 class Eye(Local):
-    title = "Veagle Eye"
+    title = "Veagle PC Pulse"
 
     def address(self):
         return f"{self.url}&lang={current()}"
@@ -130,13 +130,13 @@ class Eye(Local):
                 break
             try:
                 with urllib.request.urlopen(address + "/api/info", timeout=2) as answer:
-                    if json.load(answer)["name"] == "Veagle Eye":
+                    if json.load(answer)["name"] in ("Veagle PC Pulse", "Veagle Eye"):  # το δεύτερο είναι το όνομα ως τις 27/12/2026
                         self.url = f"http://127.0.0.1:{port}/?t={token}"
                         return
             except (OSError, ValueError, KeyError):
                 time.sleep(0.2)
         self.stop()
-        raise ValueError(T("Το Veagle Eye δεν ξεκίνησε. Δοκίμασε ξανά."))
+        raise ValueError(T("Το Veagle PC Pulse δεν ξεκίνησε. Δοκίμασε ξανά."))
 
 
 def run_eye(root, port):
@@ -211,7 +211,7 @@ def _read(path):
 
 
 def report_page(content, language):
-    """Η αναφορά ανοίγει στη γλώσσα του VeagleCore. Αν έχεις πατήσει το κουμπί γλώσσας μέσα της, ισχύει αυτό."""
+    """Η αναφορά ανοίγει στη γλώσσα του Veagle Core. Αν έχεις πατήσει το κουμπί γλώσσας μέσα της, ισχύει αυτό."""
     old = b"(/^el\\b/i.test(navigator.language || ''))"
     if content.count(old) != 1:
         raise ValueError("report language")
@@ -219,7 +219,7 @@ def report_page(content, language):
 
 
 class PcCheck:
-    """Οι αναφορές μένουν στον φάκελο δεδομένων του VeagleCore, για να συγκρίνονται μεταξύ τους."""
+    """Οι αναφορές μένουν στον φάκελο δεδομένων του Veagle Core, για να συγκρίνονται μεταξύ τους."""
 
     def __init__(self, root):
         self.source = os.path.join(root, "pc_check", "app")

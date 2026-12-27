@@ -1,5 +1,5 @@
 "use strict";
-/* Εξηγήσεις για τα κουμπιά του Veagle Eye: [επιλογέας, ελληνικά, αγγλικά]. Ισχύει η πρώτη που ταιριάζει. */
+/* Εξηγήσεις για τα κουμπιά του Veagle PC Pulse: [επιλογέας, ελληνικά, αγγλικά]. Ισχύει η πρώτη που ταιριάζει. */
 const EYE_TIPS = [
   ["[data-view=home]", "Σύνοψη: αν όλα είναι καλά και τι αξίζει να δεις", "Overview: whether all is well and what deserves a look"],
   ["[data-view=dash]", "Dashboard: επεξεργαστής, μνήμη, δίσκος και δίκτυο σε μία οθόνη", "Dashboard: processor, memory, disk and network on one screen"],

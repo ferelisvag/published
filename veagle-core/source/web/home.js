@@ -86,7 +86,7 @@ const door = cat => h("a", { class: "cat hud c-" + cat.id, href: "#c/" + cat.id 
 
 /* ---------- Το λογότυπο στο κέντρο ---------- */
 // Η κίνηση είναι στο style.css, κάτω από το .play. Με το requestAnimationFrame περιμένει μέχρι να φαίνεται η καρτέλα.
-// Παίζει μία φορά όταν ανοίγει το VeagleCore και ξανά αν πατήσεις τον αετό.
+// Παίζει μία φορά όταν ανοίγει το Veagle Core και ξανά αν πατήσεις τον αετό.
 let eagle = null;
 function emblem() {
   if (eagle) { eagle.classList.remove("play"); return eagle; }

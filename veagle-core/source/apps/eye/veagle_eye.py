@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-VEAGLE EYE - ζωντανή παρακολούθηση του υπολογιστή σου μέσα στον browser.
+VEAGLE PC PULSE (πρώην Veagle Eye) - ζωντανή παρακολούθηση του υπολογιστή σου μέσα στον browser.
 
 Τι κάνει:  διαβάζει στοιχεία του υπολογιστή (επεξεργαστής, μνήμη, δίσκοι, δίκτυο,
            προγράμματα) και τα δείχνει ζωντανά σε μια σελίδα στον browser σου.
@@ -37,8 +37,8 @@ from urllib.parse import parse_qs, urlparse
 
 import psutil
 
-APP_NAME = "Veagle Eye"
-APP_VERSION = "2012 1350"
+APP_NAME = "Veagle PC Pulse"
+APP_VERSION = "2712 1842"
 HOST = "127.0.0.1"          # ΜΟΝΟ αυτός ο υπολογιστής. Κανείς άλλος στο δίκτυο δεν το βλέπει.
 DEFAULT_PORT = 8765
 SAMPLE_SECONDS = 1.0         # κάθε πότε διαβάζονται τα στοιχεία
@@ -766,7 +766,7 @@ class Collector(threading.Thread):
                     self.seq += 1
                     self.cond.notify_all()
             except Exception as exc:  # δεν πρέπει ποτέ να σταματήσει η συλλογή
-                print(f"[Veagle Eye] προσωρινό σφάλμα / temporary error: {exc}", file=sys.stderr)
+                print(f"[Veagle PC Pulse] προσωρινό σφάλμα / temporary error: {exc}", file=sys.stderr)
             time.sleep(max(0.05, SAMPLE_SECONDS - (time.time() - started)))
 
 
@@ -834,7 +834,7 @@ def ping_gateway(gw: str) -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "VeagleEye"
+    server_version = "VeaglePCPulse"
     protocol_version = "HTTP/1.1"
 
     collector: Collector
@@ -894,7 +894,7 @@ class Handler(BaseHTTPRequestHandler):
             path = path[len(prefix):]
             self._cors_ok = True
         if not (by_path or self._token_ok(query)):
-            return self._send(403, "Λείπει ο κωδικός. Άνοιξε τη σελίδα από το εικονίδιο του Veagle Eye. / The code is missing. Open the page from the Veagle Eye icon.".encode())
+            return self._send(403, "Λείπει ο κωδικός. Άνοιξε τη σελίδα από το εικονίδιο του Veagle PC Pulse. / The code is missing. Open the page from the Veagle PC Pulse icon.".encode())
 
         cookie_hdr = {"Set-Cookie": f"veagleeye={self.token}; Path=/; HttpOnly; SameSite=Strict"}
 
@@ -940,7 +940,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, target.read_bytes(), ctype, cookie_hdr)
 
     def do_POST(self):  # noqa: N802
-        """Μόνο ένα: /<κωδικός>/api/quit = κλείσιμο του Veagle Eye από το κουμπί του Veagle OS."""
+        """Μόνο ένα: /<κωδικός>/api/quit = κλείσιμο του Veagle PC Pulse από το κουμπί του Veagle OS."""
         if not self._host_ok():
             return self._send(403, b"")
         prefix = f"/{self.token}"
@@ -1004,9 +1004,7 @@ def run_tray(url: str, stop_event: threading.Event) -> bool:
     except Exception:
         return False
     try:
-        icon_img = Image.open(STATIC / "eagle-white.png").convert("RGBA").resize((64, 64))
-        bg = Image.new("RGBA", (64, 64), (0, 0, 0, 255))
-        bg.alpha_composite(icon_img)
+        icon_img = Image.open(STATIC / "icon.png").convert("RGBA").resize((64, 64))
 
         def open_page(icon=None, item=None):
             webbrowser.open(url)
@@ -1016,10 +1014,10 @@ def run_tray(url: str, stop_event: threading.Event) -> bool:
             icon.stop()
 
         menu = pystray.Menu(
-            pystray.MenuItem("Άνοιγμα Veagle Eye", open_page, default=True),
+            pystray.MenuItem("Άνοιγμα Veagle PC Pulse", open_page, default=True),
             pystray.MenuItem("Έξοδος", quit_app),
         )
-        pystray.Icon("veagleeye", bg, "Veagle Eye", menu).run()
+        pystray.Icon("veagleeye", icon_img, "Veagle PC Pulse", menu).run()
         return True
     except Exception:
         return False
@@ -1070,7 +1068,7 @@ def main() -> int:
     print(f"  Διεύθυνση / Address: {url}", flush=True)
     print(line, flush=True)
     print("  ΕΛΛΗΝΙΚΑ", flush=True)
-    print("  Αυτό το μαύρο παράθυρο είναι ο «κινητήρας» του Veagle Eye. Η σελίδα με τα", flush=True)
+    print("  Αυτό το μαύρο παράθυρο είναι ο «κινητήρας» του Veagle PC Pulse. Η σελίδα με τα", flush=True)
     print("  γραφήματα ανοίγει στον browser σου. Αν δεν άνοιξε, αντίγραψε τη διεύθυνση", flush=True)
     print("  παραπάνω στον browser. ΜΗΝ το κλείσεις όσο θέλεις να βλέπεις τη σελίδα.", flush=True)
     print("  Για έξοδο: κλείσε αυτό το παράθυρο (ή πάτα Ctrl+C).", flush=True)
@@ -1078,7 +1076,7 @@ def main() -> int:
     print("  και δεν αλλάζει τίποτα στον υπολογιστή σου.", flush=True)
     print("", flush=True)
     print("  ENGLISH", flush=True)
-    print("  This black window is the engine of Veagle Eye. The page with the charts", flush=True)
+    print("  This black window is the engine of Veagle PC Pulse. The page with the charts", flush=True)
     print("  opens in your browser. If it did not open, copy the address above into", flush=True)
     print("  your browser. DO NOT close this window while you want to see the page.", flush=True)
     print("  To quit: close this window (or press Ctrl+C).", flush=True)

@@ -1,4 +1,4 @@
-"""Όσα αλλάζει το VeagleCore στα αντίγραφα του Veagle Eye και του Veagle Toolkit.
+"""Όσα αλλάζει το Veagle Core στα αντίγραφα του Veagle PC Pulse και του Veagle Toolkit.
 
 Το Eye ανοίγει με το θέμα HUD και έχει στο κέντρο το κεφάλι του αετού. Και τα δύο εξηγούν τα κουμπιά τους (web/tips.js, looks/).
 Το τρέχει το update_apps.py μετά από κάθε ανανέωση από το published. Ό,τι υπάρχει ήδη δεν μπαίνει δεύτερη φορά.
@@ -39,7 +39,7 @@ def change(path, pairs):
     text = text.replace("\r\n", "\n")
     for old, new in pairs:
         if text.count(old) != 1:
-            raise SystemExit(f"Η εφαρμογή άλλαξε και η αλλαγή του VeagleCore δεν ταιριάζει πια: {path}, {old[:60]}")
+            raise SystemExit(f"Η εφαρμογή άλλαξε και η αλλαγή του Veagle Core δεν ταιριάζει πια: {path}, {old[:60]}")
         text = text.replace(old, new)
     with open(path, "w", encoding="utf-8", newline="\r\n" if windows else "") as fp:
         fp.write(text)
@@ -74,7 +74,7 @@ PORTS = {
 
 
 def eye_language(eye):
-    """Το VeagleCore βάζει τη γλώσσα στη διεύθυνση (&lang=). Μετά ισχύει ό,τι διαλέξεις μέσα στο Eye."""
+    """Το Veagle Core βάζει τη γλώσσα στη διεύθυνση (&lang=). Μετά ισχύει ό,τι διαλέξεις μέσα στο Eye."""
     path = os.path.join(eye, "static", "js", "i18n.js")
     with open(path, encoding="utf-8") as fp:
         if '.get("lang")' in fp.read():
@@ -85,7 +85,7 @@ def eye_language(eye):
     change(os.path.join(eye, "static", "js", "app.js"), [("ingest(JSON.parse(e.data))", 'ingest(JSON.parse(e.data, (k, v) => (k === "what" ? portWords(v) : v)))')])
     change(os.path.join(eye, "static", "js", "extra.js"), [('PORTDICT[p][L()] : fallback || "")', 'PORTDICT[p][L()] : portWords(fallback || ""))')])
     change(os.path.join(eye, "veagle_eye.py"), [('"Μη επιτρεπτή διεύθυνση."', '"Μη επιτρεπτή διεύθυνση. / Address not allowed."'),
-                                                ('από το εικονίδιο του Veagle Eye."', 'από το εικονίδιο του Veagle Eye. / The code is missing. Open the page from the Veagle Eye icon."')])
+                                                ('από το εικονίδιο του Veagle PC Pulse."', 'από το εικονίδιο του Veagle PC Pulse. / The code is missing. Open the page from the Veagle PC Pulse icon."')])
 
 
 def tips(page, scripts, after, own):

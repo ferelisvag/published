@@ -1,4 +1,4 @@
-"""Φέρνει στο apps/ τα Veagle Eye, Toolkit και PC Check όπως είναι δημοσιευμένα στο repo published.
+"""Φέρνει στο apps/ τα Veagle PC Pulse (πρώην Eye), Toolkit και PC Check όπως είναι δημοσιευμένα στο repo published.
    py update_apps.py [διαδρομή του published]      (διαβάζει μόνο, δεν αλλάζει το published)"""
 import io
 import json
@@ -12,10 +12,10 @@ import tarfile
 import app_looks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "published")
+REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "..", "published")
 REF = "origin/main"
 APPS = {
-    "eye": ("veagle-eye/source", ["veagle_eye.py", "static", "geo", "LICENSE"], "veagle_eye.py", r'APP_VERSION = "([^"]+)"'),
+    "eye": ("veagle-pc-pulse/source", ["veagle_eye.py", "static", "geo", "LICENSE"], "veagle_eye.py", r'APP_VERSION = "([^"]+)"'),
     "toolkit": ("veagle-toolkit", ["veagle.ps1", "lib", "web"], "web/index.html", r"Έκδοση (\d{4} \d{4})"),
     "pc_check": ("veagle-pc-check/source", ["app"], "app/collector.ps1", r"\$script:Version = '([\d.]+)'"),
 }

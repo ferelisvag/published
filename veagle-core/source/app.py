@@ -1,4 +1,4 @@
-"""VeagleCore: τοπική εφαρμογή. Ο server ακούει μόνο στο 127.0.0.1, με νέο κωδικό σε κάθε εκκίνηση."""
+"""Veagle Core: τοπική εφαρμογή. Ο server ακούει μόνο στο 127.0.0.1, με νέο κωδικό σε κάθε εκκίνηση."""
 import hmac
 import json
 import mimetypes
@@ -19,7 +19,7 @@ from core import backup, companions, drop, extras, history, lang, machine, moves
 from core.jobs import Job
 from core.lang import T
 
-APP_VERSION = "2512 1807"
+APP_VERSION = "2712 1845"
 ROOT = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "web")
 TYPES = {".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".txt": "text/plain"}
@@ -98,7 +98,7 @@ class Nexus:
             return T("κρατάω ανοιχτή την οθόνη")
         if self.outages.on:
             return T("σημειώνω τις διακοπές του internet")
-        return T("χρησιμοποιείς το ") + next((p.title for p in self.local.values() if p.running()), "Veagle Eye")
+        return T("χρησιμοποιείς το ") + next((p.title for p in self.local.values() if p.running()), "Veagle PC Pulse")
 
     # --- ενέργειες
     def api(self, name, data):
@@ -244,7 +244,7 @@ class Nexus:
             os.startfile(self.folder(data))
         return {}
 
-    # --- Veagle Eye, Toolkit, PC Check
+    # --- Veagle PC Pulse, Toolkit, PC Check
     def do_pc(self, data):
         return {"state": self.pc.state, "message": lang.retell(self.pc.message), "last": self.pc.last(),
                 "open": [name for name, program in self.local.items() if program.running()]}
@@ -521,7 +521,7 @@ def make_handler(nexus, token):
         def do_GET(self):
             path = self._path()
             if path is None:
-                return self._send(403, "Άνοιξε ξανά το VeagleCore από το εικονίδιό του.\nPlease open VeagleCore again from its icon.".encode(), "text/plain; charset=utf-8")
+                return self._send(403, "Άνοιξε ξανά το Veagle Core από το εικονίδιό του.\nPlease open Veagle Core again from its icon.".encode(), "text/plain; charset=utf-8")
             if path == "api/alive":
                 return self._alive()
             full = os.path.abspath(os.path.join(WEB, path or "index.html"))
@@ -613,7 +613,7 @@ def main():
     threading.Thread(target=nexus.watch, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}/{token}/"
     if sys.stdout:
-        print("VeagleCore:", url, flush=True)
+        print("Veagle Core:", url, flush=True)
     nexus.icon.start(url)
     if testing:
         os.makedirs(history.DATA, exist_ok=True)
@@ -654,5 +654,5 @@ if __name__ == "__main__":
     except Exception:
         history.log(T("Δεν ξεκίνησε: ") + traceback.format_exc())
         import ctypes
-        ctypes.windll.user32.MessageBoxW(0, T("Το VeagleCore δεν μπόρεσε να ξεκινήσει.\nΛεπτομέρειες: ") + history.LOG, "VeagleCore", 0x10)
+        ctypes.windll.user32.MessageBoxW(0, T("Το Veagle Core δεν μπόρεσε να ξεκινήσει.\nΛεπτομέρειες: ") + history.LOG, "Veagle Core", 0x10)
         sys.exit(1)

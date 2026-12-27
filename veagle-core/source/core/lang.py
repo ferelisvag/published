@@ -77,7 +77,7 @@ def deep(value):
 
 
 def existing(folder, greek):
-    """Όνομα φακέλου που φτιάχνει το VeagleCore: αν υπάρχει ήδη σε μία γλώσσα, συνεχίζει σε αυτόν."""
+    """Όνομα φακέλου που φτιάχνει το Veagle Core: αν υπάρχει ήδη σε μία γλώσσα, συνεχίζει σε αυτόν."""
     return next((name for name in both(greek) if os.path.isdir(os.path.join(folder, name))), T(greek))
 
 

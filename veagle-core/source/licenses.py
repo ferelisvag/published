@@ -1,4 +1,4 @@
-"""Γράφει το web/licenses.txt: οι άδειες του VeagleCore και όσων έχει μέσα του το .exe. Το τρέχει το build.py."""
+"""Γράφει το web/licenses.txt: οι άδειες του Veagle Core και όσων έχει μέσα του το .exe. Το τρέχει το build.py."""
 import glob
 import importlib.metadata
 import os
@@ -6,17 +6,17 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACKAGES = ("pillow", "pillow_heif", "rawpy", "numpy", "pypdf", "psutil", "send2trash", "pyinstaller")
-INTRO = """VeagleCore - licences / άδειες
+INTRO = """Veagle Core - licences / άδειες
 
-The source code of VeagleCore is free under the MIT licence:
-  https://github.com/ferelisvag/published/tree/main/veaglecore/source
+The source code of Veagle Core is free under the MIT licence:
+  https://github.com/ferelisvag/published/tree/main/veagle-core/source
 
 The ready-made VeagleCore.exe also contains the x265 library (GPL version 2 or later) and
 libheif / libde265 (LGPL version 3), which read iPhone photos. For that reason the .exe as a
 whole is given to you under the GNU General Public License, version 3. You may use it, copy it,
 share it and change it. There is NO WARRANTY.
 
-Ο κώδικας του VeagleCore είναι ελεύθερος με άδεια MIT. Το έτοιμο .exe περιέχει και βιβλιοθήκες
+Ο κώδικας του Veagle Core είναι ελεύθερος με άδεια MIT. Το έτοιμο .exe περιέχει και βιβλιοθήκες
 με άδεια GPL και LGPL, γι' αυτό ολόκληρο το .exe δίνεται με την άδεια GNU GPL, έκδοση 3.
 Μπορείς να το χρησιμοποιείς, να το αντιγράφεις, να το μοιράζεσαι και να το αλλάζεις.
 Δεν υπάρχει καμία εγγύηση.
@@ -33,7 +33,7 @@ Source code of the libraries inside the .exe:
   pypdf, psutil, Send2Trash, PyInstaller, Python: https://pypi.org  https://python.org
 
 Data and fonts:
-  Country of each address (Veagle Eye): IP geolocation by DB-IP, https://db-ip.com, CC BY 4.0
+  Country of each address (Veagle PC Pulse): IP geolocation by DB-IP, https://db-ip.com, CC BY 4.0
   Place names on the photo map: GeoNames, https://geonames.org, CC BY 4.0
   Map outline: Natural Earth, public domain
   Fonts: Space Grotesk, IBM Plex Sans, IBM Plex Mono, SIL Open Font License 1.1
@@ -43,7 +43,7 @@ The full texts follow.
 
 
 def write():
-    parts = [("VeagleCore (source code, MIT)", os.path.join(HERE, "LICENSE"))]
+    parts = [("Veagle Core (source code, MIT)", os.path.join(HERE, "LICENSE"))]
     parts += [(os.path.basename(p)[:-4], p) for p in sorted(glob.glob(os.path.join(HERE, "assets", "licenses", "*.txt")))]
     parts += [("Python", os.path.join(sys.base_prefix, "LICENSE.txt"))]
     parts += [("Font: " + os.path.basename(p)[8:-4], p) for p in sorted(glob.glob(os.path.join(HERE, "web", "fonts", "LICENSE*.txt")))]

@@ -26,7 +26,7 @@ def scan(folder):
 
 
 def names(folder):
-    """Στη γλώσσα του VeagleCore, εκτός αν ο φάκελος έχει ήδη την άλλη: τότε συνεχίζει σε αυτήν."""
+    """Στη γλώσσα του Veagle Core, εκτός αν ο φάκελος έχει ήδη την άλλη: τότε συνεχίζει σε αυτήν."""
     here = lambda name: os.path.isdir(os.path.join(folder, name))
     greek, english = (any(here(kind[i]) for kind in [*KINDS, OTHER]) for i in (0, 1))
     english = english and (not greek or current() == "en") or not greek and current() == "en"

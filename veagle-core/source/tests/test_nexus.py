@@ -229,7 +229,7 @@ class Companions(unittest.TestCase):
             self.get(url)
 
     def test_eye(self):
-        self.check(companions.Eye(self.APPS), "Veagle Eye")
+        self.check(companions.Eye(self.APPS), "Veagle PC Pulse")
 
     @unittest.skipUnless(companions.find_pwsh(), "λείπει το PowerShell 7")
     def test_toolkit(self):

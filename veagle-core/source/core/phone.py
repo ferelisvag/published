@@ -1,6 +1,6 @@
 """Αρχεία από το κινητό στον υπολογιστή, μέσα στο ίδιο Wi-Fi.
 
-Είναι το μόνο σημείο του VeagleCore που ακούει έξω από τον ίδιο τον υπολογιστή. Ανοίγει μόνο με κουμπί, με τυχαίο κωδικό στη διεύθυνση,
+Είναι το μόνο σημείο του Veagle Core που ακούει έξω από τον ίδιο τον υπολογιστή. Ανοίγει μόνο με κουμπί, με τυχαίο κωδικό στη διεύθυνση,
 μόνο για παραλαβή, και κλείνει όταν φύγεις από τη σελίδα ή μετά από 15 λεπτά χωρίς κίνηση.
 """
 import hmac
@@ -21,7 +21,7 @@ from . import history
 from .lang import T, current
 
 IDLE = 15 * 60
-PAGE = """<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VeagleCore</title>
+PAGE = """<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veagle Core</title>
 <style>body{{margin:0;padding:24px;background:#050708;color:#e7ecf3;font:18px/1.5 system-ui,sans-serif}}h1{{font-size:26px}}label,button{{display:block;width:100%;box-sizing:border-box;padding:20px;border-radius:12px;background:#c8102e;color:#fff;font:600 19px system-ui;text-align:center;border:0}}
 input{{position:absolute;opacity:0;width:1px;height:1px}}input:focus-visible+label{{outline:3px solid #ff8a97}}li{{padding:8px 0;overflow-wrap:anywhere}}ul{{padding-left:20px}}p{{color:#b4becb}}</style>
 <h1>{title}</h1><p>{lead}</p><input id="f" type="file" multiple><label for="f">{pick}</label><ul id="l" aria-live="polite"></ul>

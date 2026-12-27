@@ -44,10 +44,10 @@ const ICONS = {
   star: ["M12 3.500l2.600 5.400 5.900 .800-4.300 4.100 1.050 5.900L12 16.900l-5.250 2.800 1.050-5.900L3.500 9.700l5.900-.800z"],
   key: ["M4 15a4 4 0 1 0 8 0a4 4 0 0 0-8 0", "M11 12l8-8M16 7l3 3"]
 };
-// Προγράμματα που είναι μέσα στο VeagleCore.
+// Προγράμματα που είναι μέσα στο Veagle Core.
 const LOCAL = [
   ["pc-check", t("Έλεγχος υγείας"), t("Πλήρης έλεγχος με βαθμό και συμβουλές"), "VEAGLE PC Check"],
-  ["eye", t("Τι κάνει τώρα"), t("Επεξεργαστής, μνήμη, δίκτυο ζωντανά"), "Veagle Eye"],
+  ["eye", t("Τι κάνει τώρα"), t("Επεξεργαστής, μνήμη, δίκτυο ζωντανά"), "Veagle PC Pulse"],
   ["toolkit", t("Κάτι δεν πάει καλά"), t("Εργαλεία για δίκτυο, δίσκους και σφάλματα"), "Veagle Toolkit"]
 ];
 const QUICK = [
@@ -60,11 +60,11 @@ const QUICK = [
 // Εφαρμογές που ανοίγουν τη σελίδα τους στο internet.
 const APPS = [
   [t("Οι άλλες εφαρμογές σου"), "notes", t("Σημειώσεις"), t("Κείμενο, εικόνες και Print Screen"), "Veagle Notes"],
-  [t("Οι άλλες εφαρμογές σου"), "bookmarks", t("Σελιδοδείκτες"), t("Καθάρισμα από διπλά και νεκρά links"), "Veagle Bookmarks"],
+  [t("Οι άλλες εφαρμογές σου"), "bookmarks", t("Σελιδοδείκτες"), t("Καθάρισμα από διπλά και νεκρά links"), "Veagle Bookmark Manager"],
   [t("Οι άλλες εφαρμογές σου"), "argos", t("Κάμερες"), t("Όλες οι κάμερες σε μία οθόνη"), "Veagle Argos"],
-  [t("Οι άλλες εφαρμογές σου"), "timeline", t("Πού έχω πάει"), t("Τα ταξίδια σου σε χάρτη, από το Google Maps"), "Google Timeline by Veagle"],
-  [t("Οι άλλες εφαρμογές σου"), "brokeometer", t("Βγαίνω τον μήνα;"), t("Έσοδα, έξοδα και τι περισσεύει"), "BrokeOMeter"],
-  [t("Οι άλλες εφαρμογές σου"), "invest", t("Υπολογιστής επένδυσης"), t("Πόσο μεγαλώνουν τα χρήματα με τον ανατοκισμό"), "Veagle Finance"],
+  [t("Οι άλλες εφαρμογές σου"), "timeline", t("Πού έχω πάει"), t("Τα ταξίδια σου σε χάρτη, από το Google Maps"), "Veagle Timeline"],
+  [t("Οι άλλες εφαρμογές σου"), "brokeometer", t("Βγαίνω τον μήνα;"), t("Έσοδα, έξοδα και τι περισσεύει"), "Veagle BrokeOMeter"],
+  [t("Οι άλλες εφαρμογές σου"), "invest", t("Υπολογιστής επένδυσης"), t("Πόσο μεγαλώνουν τα χρήματα με τον ανατοκισμό"), "Veagle Investment Calculator"],
   [t("Οι άλλες εφαρμογές σου"), "handbook", t("Τεχνικό εγχειρίδιο"), t("Συντομεύσεις, εντολές, καλώδια και θύρες"), "Veagle Tech Handbook"]
 ];
 let tools = [], wizard = null, running = false, view = 0, closed = false, exe = null;
@@ -93,7 +93,7 @@ async function api(name, data) {
   try {
     res = await fetch("api/" + name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data || {}) });
   } catch (e) {
-    throw new Error(t("Το VeagleCore έχει κλείσει. ") + reopen());
+    throw new Error(t("Το Veagle Core έχει κλείσει. ") + reopen());
   }
   const out = await res.json().catch(() => ({ error: t("Κάτι δεν πήγε καλά. ") + reopen() }));
   if (!res.ok) throw new Error(out.error);
@@ -117,7 +117,7 @@ function show(narrow, title, ...kids) {
   const guide = guideNow(), parts = kids.flat().filter(Boolean), tool = guide && items().get(location.hash.slice(1));
   main.className = guide ? "guided" : narrow ? "narrow" : "";
   main.replaceChildren(...(guide ? [h("div", { class: "page" }, tool && h("p", { class: "where" }, back("#c/" + tool.cat.id, tool.cat.name), location.hash.startsWith("#tool/") && h("strong", {}, tool.name)), parts), guidePanel(guide)] : parts));
-  document.title = title + " · VeagleCore";
+  document.title = title + " · Veagle Core";
   const head = main.querySelector("h1");
   if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
   scrollTo(0, 0);
@@ -125,7 +125,7 @@ function show(narrow, title, ...kids) {
 const heading = (name, p) => h("div", {}, h("h1", {}, name), p && h("p", { class: "lead" }, p));
 
 /* ---------- Drag & drop ---------- */
-// Ο browser δίνει μόνο ονόματα. Το πού βρίσκονται το βρίσκει το VeagleCore από τα ανοιχτά παράθυρα των Windows.
+// Ο browser δίνει μόνο ονόματα. Το πού βρίσκονται το βρίσκει το Veagle Core από τα ανοιχτά παράθυρα των Windows.
 function dropZone(text, use) {
   const zone = h("div", { class: "drop" }, text);
   zone.use = use;
@@ -526,7 +526,7 @@ async function agentPage() {
   const save = on => async () => { await api("agent_set", { on, ...want }); await agentPage(); };
   const tickBox = (id, name, help) => h("label", { class: "opt" }, h("input", { type: "checkbox", checked: want[id], onchange: e => { want[id] = e.target.checked; } }), h("span", {}, h("strong", {}, name), h("span", {}, help)));
   const u = s.usage;
-  show(true, t("Βοηθός στην μπάρα"), heading(t("Βοηθός στην μπάρα"), t("Ένα μικρό εικονίδιο δίπλα στο ρολόι, που μένει και όταν το VeagleCore είναι κλειστό. Μόνο ειδοποιεί: δεν σβήνει και δεν μετακινεί τίποτα.")),
+  show(true, t("Βοηθός στην μπάρα"), heading(t("Βοηθός στην μπάρα"), t("Ένα μικρό εικονίδιο δίπλα στο ρολόι, που μένει και όταν το Veagle Core είναι κλειστό. Μόνο ειδοποιεί: δεν σβήνει και δεν μετακινεί τίποτα.")),
     h("div", { class: "box" }, icon("bell"), h("div", {}, h("strong", {}, !s.on ? t("Ο βοηθός είναι κλειστός") : s.running ? t("Ο βοηθός είναι ανοιχτός") : t("Ο βοηθός έχει κλείσει από το εικονίδιο")),
       h("span", { class: "path" }, t("Αν δεν βλέπεις το εικονίδιο, πάτα το βελάκι ^ δίπλα στο ρολόι.")))),
     h("fieldset", {}, h("legend", {}, t("Για τι να σε ειδοποιεί")),
@@ -545,7 +545,7 @@ async function historyPage() {
   const me = ++view, { entries } = await api("history");
   if (me !== view) return;
   const when = s => new Date(s).toLocaleString(LOCALE, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-  show(false, t("Ιστορικό"), heading(t("Τι έχει γίνει"), t("Κάθε αλλαγή που έκανες από το VeagleCore. Το αρχείο μένει μόνο στον υπολογιστή σου.")),
+  show(false, t("Ιστορικό"), heading(t("Τι έχει γίνει"), t("Κάθε αλλαγή που έκανες από το Veagle Core. Το αρχείο μένει μόνο στον υπολογιστή σου.")),
     entries.length ? h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": t("Ιστορικό"), style: null }, h("table", {}, h("thead", {}, h("tr", {}, [t("Πότε"), t("Τι έγινε"), t("Αποτέλεσμα"), t("Αναίρεση")].map(t => h("th", { scope: "col" }, t)))),
       h("tbody", {}, entries.map(e => h("tr", {}, h("td", {}, when(e.when)), h("td", {}, e.title, h("span", { class: "path" }, e.folder)), h("td", {}, e.result),
         h("td", {}, e.can_undo ? btn(t("Αναίρεση"), async () => { await api("undo", { id: e.id }); await historyPage(); }, "small") : "")))))) : h("p", { class: "lead" }, t("Δεν έχεις κάνει ακόμα κάποια αλλαγή.")),
@@ -588,7 +588,7 @@ $("quit").addEventListener("click", act(async () => {
 }));
 addEventListener("hashchange", route);
 addEventListener("beforeunload", e => { if (running) e.preventDefault(); });
-// Μία σύνδεση που μένει ανοιχτή όσο υπάρχει η σελίδα: έτσι το VeagleCore ξέρει σίγουρα πότε την έκλεισες.
+// Μία σύνδεση που μένει ανοιχτή όσο υπάρχει η σελίδα: έτσι το Veagle Core ξέρει σίγουρα πότε την έκλεισες.
 let line = null;
 function connect() {
   line = new EventSource("api/alive");
@@ -598,7 +598,7 @@ function connect() {
 }
 function ended(helper) {
   closed = true; view++; running = false; line.close(); alertBox();
-  show(true, t("Έκλεισε"), heading(t("Το VeagleCore έκλεισε"), t("Μπορείς να κλείσεις αυτή τη σελίδα. ") + reopen(helper)));
+  show(true, t("Έκλεισε"), heading(t("Το Veagle Core έκλεισε"), t("Μπορείς να κλείσεις αυτή τη σελίδα. ") + reopen(helper)));
   for (const el of document.querySelectorAll("nav, #quit, #lang, .local")) el.remove();
 }
 $("copymail").onclick = async () => {
@@ -613,7 +613,7 @@ addEventListener("pageshow", e => { if (e.persisted && !closed) connect(); });
     const s = await api("start");
     tools = s.tools; stars = s.stars; recent = s.recent; panelOpen = !s.panel.length; setStill(!!s.motion.length); exe = s.exe; $("footversion").textContent = t("Έκδοση ") + s.version;
     // Το email ανοίγει έτοιμο με την έκδοση. Στέλνεται μόνο αν το στείλει ο χρήστης.
-    $("mail").href += "?subject=" + encodeURIComponent("VeagleCore " + s.version) + "&body=" + encodeURIComponent(t("Τι έκανα:") + "\r\n\r\n" + t("Τι είδα:") + "\r\n\r\n");
+    $("mail").href += "?subject=" + encodeURIComponent("Veagle Core " + s.version) + "&body=" + encodeURIComponent(t("Τι έκανα:") + "\r\n\r\n" + t("Τι είδα:") + "\r\n\r\n");
     if (s.busy) { history.replaceState(null, "", "#run"); watchJob(null); } else route();
   } catch (e) { alertBox(e.message); }
 })();

@@ -63,7 +63,7 @@ def _signal(what):
 
 
 def visible():
-    """Υπάρχει εικονίδιο τώρα, από αυτό το VeagleCore ή από τον βοηθό;"""
+    """Υπάρχει εικονίδιο τώρα, από αυτό το Veagle Core ή από τον βοηθό;"""
     handle = k32.OpenMutexW(0x100000, False, _name("Tray"))
     if handle:
         k32.CloseHandle(handle)
@@ -77,7 +77,7 @@ def _wait(state, seconds=5):
     return visible() == state
 
 
-# ---------------------------------------------------------------- ποιο VeagleCore είναι ανοιχτό
+# ---------------------------------------------------------------- ποιο Veagle Core είναι ανοιχτό
 def alive(pid):
     handle = k32.OpenProcess(0x1000, False, pid)
     if not handle:
@@ -96,7 +96,7 @@ def _ask(url, name):
 
 
 def other_nexus(version):
-    """Η διεύθυνση ενός VeagleCore που τρέχει ήδη, ή None. Παλιότερη έκδοση κλείνει, εκτός αν έχει δουλειά."""
+    """Η διεύθυνση ενός Veagle Core που τρέχει ήδη, ή None. Παλιότερη έκδοση κλείνει, εκτός αν έχει δουλειά."""
     session = _read("session.txt")
     try:
         pid, url = int(session["pid"]), session["url"]
@@ -118,7 +118,7 @@ def other_nexus(version):
 
 
 class Icon:
-    """Το εικονίδιο όσο είναι ανοιχτό αυτό το VeagleCore."""
+    """Το εικονίδιο όσο είναι ανοιχτό αυτό το Veagle Core."""
 
     def __init__(self, root):
         # στον κώδικα το χτίζει το build.py μέσα στο build/
@@ -167,7 +167,7 @@ class Icon:
         return os.path.join(history.DATA, "agent", "NexusTray.exe")
 
     def _refresh_helper(self):
-        """Μετά από νέα έκδοση του VeagleCore ανανεώνεται και ο βοηθός, αν τον έχει ανοίξει ο χρήστης."""
+        """Μετά από νέα έκδοση του Veagle Core ανανεώνεται και ο βοηθός, αν τον έχει ανοίξει ο χρήστης."""
         target = self._installed()
         if self.exe and _read("agent.txt").get("on") == "1" and not (os.path.isfile(target) and filecmp.cmp(self.exe, target, False)):
             was = visible()
@@ -220,7 +220,7 @@ def _launch(args):
     if frozen:
         k32.SetDllDirectoryW(None)
     try:
-        # Καθαρό περιβάλλον, ώστε ό,τι ανοίξει αργότερα το εικονίδιο να μη νομίζει ότι είναι μέσα στο VeagleCore.
+        # Καθαρό περιβάλλον, ώστε ό,τι ανοίξει αργότερα το εικονίδιο να μη νομίζει ότι είναι μέσα στο Veagle Core.
         env = {k: v for k, v in os.environ.items() if not k.startswith(("_PYI", "_MEI"))}
         return subprocess.Popen(args, env=env, cwd=os.environ.get("SystemRoot"), close_fds=True)
     finally:

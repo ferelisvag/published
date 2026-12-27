@@ -1,7 +1,7 @@
-/* Veagle Eye μέσα στο Veagle OS: παράθυρο που δείχνει τον πίνακα του Veagle Eye.
-   Το Veagle Eye τρέχει στον δικό σου υπολογιστή (127.0.0.1). Εδώ δεν στέλνεται τίποτα στο internet:
+/* Veagle PC Pulse μέσα στο Veagle OS: παράθυρο που δείχνει τον πίνακα του Veagle PC Pulse.
+   Το Veagle PC Pulse τρέχει στον δικό σου υπολογιστή (127.0.0.1). Εδώ δεν στέλνεται τίποτα στο internet:
    το παράθυρο απλώς δείχνει τη σελίδα που σερβίρει το πρόγραμμα στον ίδιο σου τον υπολογιστή.
-   Ανοίγει ΜΟΝΟ όταν το ζητήσεις εσύ και βάλεις τη διεύθυνση από το μαύρο παράθυρο του Veagle Eye. */
+   Ανοίγει ΜΟΝΟ όταν το ζητήσεις εσύ και βάλεις τη διεύθυνση από το μαύρο παράθυρο του Veagle PC Pulse. */
 (function () {
   'use strict';
   var OS = window.OS, h = OS.h;
@@ -41,7 +41,7 @@
     var p = h('p', '', T('Το Veagle PC Pulse είναι ένα δωρεάν πρόγραμμα για Windows που δείχνει τι κάνει ο υπολογιστής σου και με ποιους συνδέεται. Τρέχει μόνο στον δικό σου υπολογιστή και δεν στέλνει τίποτα πουθενά.', 'Veagle PC Pulse is a free Windows program that shows what your computer is doing and who it connects to. It runs only on your own computer and sends nothing anywhere.'));
     p.style.cssText = 'color:var(--dim);font-size:13px;line-height:1.55'; a.appendChild(p);
     var ol = h('ol'); ol.style.cssText = 'color:var(--dim);font-size:13px;line-height:1.7;padding-left:20px;margin:10px 0';
-    [T('Άνοιξε το Veagle PC Pulse (διπλό κλικ στο VeagleEye.exe).', 'Start Veagle PC Pulse (double-click VeagleEye.exe).'),
+    [T('Άνοιξε το Veagle PC Pulse (διπλό κλικ στο VeaglePCPulse.exe).', 'Start Veagle PC Pulse (double-click VeaglePCPulse.exe).'),
      T('Στο μαύρο παράθυρο που ανοίγει, δες τη γραμμή «Διεύθυνση / Address» και αντίγραψέ την.', 'In the black window, find the “Διεύθυνση / Address” line and copy it.'),
      T('Επικόλλησέ την εδώ και πάτα «Άνοιγμα».', 'Paste it here and press “Open”.')].forEach(function (t) { ol.appendChild(h('li', '', t)); });
     a.appendChild(ol);

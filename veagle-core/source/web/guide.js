@@ -4,7 +4,7 @@
 const STORY = [
   L("Μου αρέσει να λύνω καθημερινά προβλήματα. Και κυρίως, να κάνω τη ζωή μου πιο εύκολη.", "I like solving everyday problems. And above all, making my life easier."),
   L("Έτσι βγήκαν αυτές οι εφαρμογές: μία μία, συνήθως για κάτι που δυσκόλευε εμένα. Μια φωτογραφία που δεν ανοίγει, ένας γεμάτος δίσκος, ένα internet που κολλάει: μικρά πράγματα που τρώνε την ώρα μας.", "That is how these apps came about: one at a time, usually for something that was giving me trouble. A photo that won't open, a full drive, internet that gets stuck: small things that eat up our time."),
-  L("Με τον καιρό μαζεύτηκαν πολλές. Το VeagleCore τις βάζει όλες σε ένα μέρος, για να μη χρειάζεται να θυμάσαι πού είναι η καθεμία.", "Over time there were a lot of them. VeagleCore puts them all in one place, so you don't have to remember where each one is."),
+  L("Με τον καιρό μαζεύτηκαν πολλές. Το Veagle Core τις βάζει όλες σε ένα μέρος, για να μη χρειάζεται να θυμάσαι πού είναι η καθεμία.", "Over time there were a lot of them. Veagle Core puts them all in one place, so you don't have to remember where each one is."),
   L("Θέλω να είναι για όλους, όχι μόνο για όσους ξέρουν από υπολογιστές. Γι' αυτό μιλά απλά, σου δείχνει τι θα γίνει πριν γίνει και αφήνει εσένα να αποφασίσεις.", "I want it to be for everyone, not only for people who know computers. That is why it speaks plainly, shows you what will happen before it happens, and leaves the decision to you.")
 ];
 const KIND_HELP = {
@@ -39,7 +39,7 @@ function guidePage() {
     const g = groups.find(g => g.dataset.cat === cat.id); g.scrollIntoView(); g.querySelector("h3").focus({ preventScroll: true });
   } }, icon(cat.icon), cat.name);
   const count = all.length;
-  show(false, L("Οδηγός", "Guide"), heading(L("Οδηγός", "Guide"), L(`Όλα μαζεμένα: γιατί υπάρχει το VeagleCore, πώς δουλεύει και τι κάνει το καθένα από τα ${count} εργαλεία.`, `Everything in one place: why VeagleCore exists, how it works and what each of the ${count} tools does.`)),
+  show(false, L("Οδηγός", "Guide"), heading(L("Οδηγός", "Guide"), L(`Όλα μαζεμένα: γιατί υπάρχει το Veagle Core, πώς δουλεύει και τι κάνει το καθένα από τα ${count} εργαλεία.`, `Everything in one place: why Veagle Core exists, how it works and what each of the ${count} tools does.`)),
     h("section", { class: "story hud", "aria-labelledby": "story" }, h("img", { src: "eagle-white.png", alt: "" }), h("div", {}, h("h2", { id: "story" }, L("Γιατί τις έφτιαξα", "Why I made them")), STORY.map(p => h("p", {}, p)), h("p", { class: "sign" }, "Vagelis Ferelis"))),
     h("section", {}, h("h2", {}, L("Πώς δουλεύει", "How it works")), h("ol", { class: "how" }, [
       [L("Βρες το εργαλείο", "Find the tool"), L("Γράψε στην αρχική τι θέλεις με δικά σου λόγια ή διάλεξε κατηγορία. Με το αστεράκι κρατάς μπροστά όσα χρησιμοποιείς.", "On the home page, type what you want in your own words or pick a category. The star keeps the ones you use up front.")],

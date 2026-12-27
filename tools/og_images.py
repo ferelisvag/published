@@ -15,6 +15,7 @@ CARDS={
  'route-planner':('Ο δικός μου δρόμος','Βέλτιστη διαδρομή για έως 30 στάσεις','#6C9BFF'),
  'seismoi':('Σεισμοί στην Ελλάδα','Χάρτης και χρονολόγιο, 5 Ρίχτερ και πάνω από το 1964','#FF7A59'),
  'veagle-argos':('Veagle Argos','All your home cameras on one screen','#FF3B4E'),
+ 'veagle-argos/pro':('Veagle Argos Pro · Beta','Records by itself when something moves','#FF3B4E'),
  'veagle-bookmarks':('Veagle Bookmarks','Καθαριστής σελιδοδεικτών (Beta)','#FF1E38'),
  'veagle-eye':('Veagle Eye','See what your PC is doing, locally','#FF3B4E'),
  'veagle-notes':('Veagle Notes','Σημειώσεις με εικόνες, με τα δεδομένα στα χέρια σου','#FFD166'),

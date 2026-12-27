@@ -1,0 +1,9 @@
+.venv/
+build/
+dist/
+__pycache__/
+recordings/
+snapshots/
+argos_pro_config.json*
+argos_pro_library.json*
+*.spec

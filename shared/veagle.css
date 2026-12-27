@@ -1,0 +1,147 @@
+/* Veagle: κοινό ύφος για τις σελίδες του published. Πηγή του ύφους: ferelis.gr/ferelisapps.html
+   Κάθε σελίδα φορτώνει πρώτα το ../veagle-os/fonts/fonts.css, μετά αυτό, και μετά ορίζει το δικό της χρώμα:
+     :root{ --app:#3d8bff; --app-ink:#04101f; --app-text:#6aa6ff }
+   --app       γέμισμα (κουμπιά, γραμμή κάρτας), --app-ink τα γράμματα πάνω του
+   --app-text  το ίδιο χρώμα για κείμενο, με αντίθεση 4,5:1 στο φόντο
+   Σκούρο πάντα: <html class="vt">. Φωτεινό ή σκούρο κατά το σύστημα: <html class="vt vt-auto">.
+   Όλες οι κλάσεις αρχίζουν από vt-, για να μη μπερδεύονται με τις κλάσεις της εφαρμογής. */
+:root{
+  --vt-bg:#02050a; --vt-panel:rgba(8,14,23,.78); --vt-nav:rgba(2,5,10,.86);
+  --vt-line:rgba(140,180,220,.13); --vt-line2:rgba(140,180,220,.26);
+  --vt-text:#e7ecf3; --vt-body:#c3cad5; --vt-muted:#8d98aa; --vt-red:#ff1e38; --vt-red-soft:rgba(255,30,56,.14);
+  --vt-rail:rgba(231,236,243,.6); --vt-rail2:rgba(140,180,220,.3); --vt-eagle:none; --vt-stars:1;
+  --app:#ff1e38; --app-ink:#fff; --app-text:#ff5a6d;
+  --vt-head:'Space Grotesk','IBM Plex Sans',system-ui,sans-serif;
+  --vt-font:'IBM Plex Sans',system-ui,'Segoe UI',sans-serif;
+  --vt-mono:'IBM Plex Mono',ui-monospace,Consolas,Menlo,monospace;
+}
+html.vt{color-scheme:dark;-webkit-text-size-adjust:100%;overflow-x:clip}
+@media (prefers-color-scheme:light){
+  html.vt-auto{
+    color-scheme:light;
+    --vt-bg:#f3f5f8; --vt-panel:#fff; --vt-nav:rgba(255,255,255,.9);
+    --vt-line:rgba(20,40,70,.14); --vt-line2:rgba(20,40,70,.28);
+    --vt-text:#0c1320; --vt-body:#2f3a4a; --vt-muted:#566174; --vt-red:#d3122a; --vt-red-soft:rgba(211,18,42,.08);
+    --vt-rail:rgba(20,40,70,.45); --vt-rail2:rgba(20,40,70,.2); --vt-eagle:invert(1); --vt-stars:0;
+  }
+}
+.vt body{margin:0;background:var(--vt-bg);color:var(--vt-text);font:16px/1.65 var(--vt-font)}
+.vt ::selection{background:#d3122a;color:#fff}
+.vt :focus-visible{outline:2px solid var(--app-text);outline-offset:3px}
+.vt-wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
+.vt-skip{position:absolute;left:16px;top:-80px;z-index:100;padding:10px 16px;border-radius:10px;background:#d3122a;color:#fff;font:600 14px var(--vt-head);text-decoration:none}
+.vt-skip:focus{top:12px}
+.vt main:focus{outline:none}
+
+/* αστέρια και αχνό πλέγμα: ακίνητα, χωρίς κώδικα */
+.vt-sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.vt-sky::before,.vt-sky::after{content:'';position:absolute;inset:0}
+.vt-sky::before{opacity:var(--vt-stars);background:
+  radial-gradient(1.1px 1.1px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 180px 210px,#9fb0c8,transparent),
+  radial-gradient(1.4px 1.4px at 310px 120px,#cfe0ff,transparent),radial-gradient(1px 1px at 90px 330px,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 400px 380px,#ff8793,transparent),radial-gradient(1px 1px at 250px 440px,#9fb0c8,transparent);
+  background-size:460px 480px}
+.vt-sky::after{background-image:linear-gradient(var(--vt-line) 1px,transparent 1px),linear-gradient(90deg,var(--vt-line) 1px,transparent 1px);background-size:64px 64px;opacity:.45;
+  -webkit-mask-image:radial-gradient(ellipse 75% 65% at 72% 12%,#000,transparent 78%);mask-image:radial-gradient(ellipse 75% 65% at 72% 12%,#000,transparent 78%)}
+
+/* κορυφή */
+.vt-nav{position:sticky;top:0;z-index:50;background:var(--vt-nav);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--vt-line)}
+.vt-nav .vt-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.vt-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--vt-text);font:700 15px var(--vt-head);letter-spacing:.14em;white-space:nowrap}
+.vt-brand img{width:30px;height:32px;object-fit:contain;filter:var(--vt-eagle)}
+.vt-brand small{font-size:10px;font-weight:500;letter-spacing:.3em;color:var(--vt-muted);margin-left:6px}
+.vt-links{display:flex;align-items:center;gap:10px}
+.vt-pill{display:inline-flex;align-items:center;min-height:38px;font:500 14px var(--vt-head);color:var(--vt-text);background:none;text-decoration:none;padding:0 16px;border:1px solid var(--vt-line2);border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+.vt-pill:hover{border-color:var(--vt-red);background:var(--vt-red-soft)}
+
+/* επικεφαλίδα σελίδας παρουσίασης */
+.vt-hero{padding:72px 0 0;position:relative}
+.vt-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center}
+.vt-eyebrow{display:flex;align-items:center;gap:12px;font:500 13px var(--vt-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--app-text)}
+.vt-eyebrow img{width:52px;height:52px;border-radius:13px}
+.vt h1.vt-h1{font:700 clamp(36px,5.4vw,62px)/1.05 var(--vt-head);letter-spacing:-.025em;margin:20px 0 18px}
+.vt-lede{font-size:18px;color:var(--vt-muted);max-width:600px;margin:0 0 26px}
+.vt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:var(--app);color:var(--app-ink);font:700 15px var(--vt-head);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.vt-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px var(--app)}
+.vt-btn.ghost{background:none;border-color:var(--vt-line2);color:var(--vt-text)}
+.vt-btn.ghost:hover{border-color:var(--app-text);box-shadow:none}
+.vt-btns{display:flex;flex-wrap:wrap;gap:12px}
+.vt-meta{font:12.5px/1.6 var(--vt-mono);color:var(--vt-muted);margin:18px 0 0}
+
+/* ο αετός μπροστά στη σφαίρα, με κόκκινη λάμψη */
+.vt-logo{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto;background:radial-gradient(circle,rgba(255,30,56,.3),rgba(255,30,56,.07) 48%,transparent 70%)}
+.vt-logo img{position:absolute}
+.vt-logo .s{inset:0;width:100%;height:100%}
+.vt-logo .e{left:29.17%;top:28.06%;width:41.67%;height:auto}
+
+/* γραμμές κυκλώματος */
+.vt-bus{display:block;width:100%;height:auto;margin:34px 0 44px;overflow:visible}
+.vt-bus path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--vt-rail);stroke-width:1.5}
+.vt-bus .r2{stroke:var(--vt-rail2);stroke-width:1.2}
+.vt-bus .p{stroke:#ff1e38;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:70 930;animation:vt-run 6s linear infinite}
+.vt-bus circle{fill:#ff1e38;stroke:var(--vt-text);stroke-width:1.5}
+@keyframes vt-run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+
+/* κάρτες */
+.vt-card{position:relative;overflow:hidden;padding:26px;border:1px solid var(--vt-line);border-radius:18px;background:var(--vt-panel);transition:border-color .3s,box-shadow .3s}
+.vt-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--app)}
+.vt-card::after{content:'';position:absolute;width:260px;height:260px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,var(--app),transparent 70%);opacity:.14;pointer-events:none}
+.vt-card:hover{border-color:var(--app);box-shadow:0 24px 60px -34px var(--app)}
+.vt-card>*{position:relative;z-index:1}
+.vt-card h3{font:700 18px/1.3 var(--vt-head);margin:0 0 8px}
+.vt-card p{margin:0;color:var(--vt-body);font-size:15px}
+.vt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.vt-sec{padding:0 0 64px;scroll-margin-top:84px}
+.vt-sec h2{font:700 clamp(24px,3vw,32px)/1.2 var(--vt-head);letter-spacing:-.02em;margin:0 0 20px}
+.vt-shot{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--vt-line2);box-shadow:0 30px 80px -44px var(--app)}
+
+/* υποσέλιδο */
+.vt-foot{border-top:1px solid var(--vt-line);background:linear-gradient(transparent,var(--vt-red-soft));padding:40px 0 48px;color:var(--vt-muted);font-size:14px}
+.vt-foot .vt-wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.vt-foot a{color:var(--vt-text);text-underline-offset:3px}
+.vt-foot a:hover{color:var(--app-text)}
+.vt-foot .vt-ver{font:12.5px var(--vt-mono)}
+
+@media (max-width:900px){.vt-hero-grid{grid-template-columns:1fr;gap:28px}.vt-logo{max-width:230px}}
+@media (max-width:760px){
+  .vt-wrap{padding:0 18px}.vt-nav .vt-wrap{height:58px}.vt-hero{padding-top:44px}.vt-card{padding:22px}
+  .vt-brand{font-size:13px;gap:9px}.vt-brand img{width:26px;height:28px}.vt-pill{padding:0 12px;font-size:13px}.vt-links{gap:6px}
+}
+@media (max-width:400px){.vt-brand small{display:none}}
+@media (prefers-reduced-motion:reduce){.vt *,.vt *::before,.vt *::after{animation:none!important;transition:none!important}.vt-bus .p{display:none}}
+@media print{.vt-sky,.vt-nav,.vt-bus,.vt-foot a.vt-pill{display:none!important}.vt-foot{background:none;color:#444}.vt-foot a{color:#000}}
+
+/* σελίδες παρουσίασης εφαρμογών: <html class="vt vt-page">. Δύο γλώσσες με .en / .el */
+html.vt-page{scroll-behavior:smooth;scroll-padding-top:84px}
+html.vt-page[lang=en] .el,html.vt-page[lang=el] .en{display:none!important}
+.vt-page main a:not(.vt-btn){color:var(--app-text)}
+.vt-page .vt-lede b{color:var(--vt-text)}
+.vt-page .was{color:var(--vt-muted);font-size:15px;margin:22px 0 0}
+.vt-page .shot{margin:0;border:1px solid var(--vt-line2);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px -44px var(--app)}
+.vt-page .shot img{display:block;width:100%;height:auto}
+.vt-page .vt-hero+.shot,.vt-page .vt-first{margin-bottom:64px}
+.vt-page .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px;align-items:start}
+.vt-page .cap{color:var(--vt-muted);font-size:14px;margin:10px 2px 0}
+.vt-page .shot+.cap{margin-bottom:0}
+.vt-page .priv{--app:#2ee6a6;--app-text:#2ee6a6}
+.vt-page .steps{padding-left:22px;margin:0 0 20px}
+.vt-page .steps li{margin:8px 0;color:var(--vt-body)}
+.vt-page .steps b{color:var(--vt-text)}
+.vt-page code,.vt-page .mono{font-family:var(--vt-mono);font-size:.9em;background:rgba(140,180,220,.1);border:1px solid var(--vt-line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.vt-page details{background:var(--vt-panel);border:1px solid var(--vt-line);border-radius:18px;padding:14px 20px;margin:12px 0}
+.vt-page details[open]{border-color:var(--vt-line2)}
+.vt-page summary{cursor:pointer;font-weight:600}
+.vt-page details p,.vt-page details li,.vt-page .vt-sec>p,.vt-page .vt-sec>ul{color:var(--vt-body)}
+.vt-page .vt-card ul{margin:10px 0 0;padding-left:20px;color:var(--vt-body)}
+.vt-page .vt-card li{margin:7px 0}
+.vt-page .ic{display:block;font-size:22px;line-height:1;margin-bottom:12px;color:var(--app-text)}
+.vt-page .sha,.vt-page .hash{font:12.5px/1.6 var(--vt-mono);color:var(--vt-muted);overflow-wrap:anywhere}
+.vt-page .beta{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--vt-mono);letter-spacing:.08em;text-transform:uppercase;color:#ffc65c;border:1px solid rgba(255,198,92,.4);border-radius:999px;padding:4px 12px}
+.vt-page .beta i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.vt-page .beta.live{color:#3dff9a;border-color:rgba(61,255,154,.4)}
+.vt-page .vt-hero .beta{margin-bottom:16px}
+.vt-page .scroll{overflow-x:auto}
+.vt-page table.keys{border-collapse:collapse;width:100%;font-size:15px}
+.vt-page table.keys td{border-top:1px solid var(--vt-line);padding:9px 10px;vertical-align:top;color:var(--vt-body)}
+.vt-page table.keys td:first-child{white-space:nowrap;color:var(--vt-text);font-family:var(--vt-mono);font-size:13.5px;width:1%}
+@media (prefers-reduced-motion:reduce){html.vt-page{scroll-behavior:auto}}

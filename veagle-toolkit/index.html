@@ -1,51 +1,21 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" class="vt vt-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veagle Toolkit · 51 εργαλεία δικτύου &amp; συστήματος για Windows</title>
 <meta name="description" content="Veagle Toolkit: 51 δωρεάν εργαλεία δικτύου και συστήματος για Windows, τοπικά στον browser του ίδιου του PC. Χωρίς εγκατάσταση. Free, local network tools.">
-<meta name="theme-color" content="#050708">
+<meta name="theme-color" content="#02050a">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
-:root{--bg:#050708;--panel:#0a0d10;--line:#191d22;--line2:#262c34;--text:#e7ecf3;--dim:#8a95a6;--red:#ff1e38;--ok:#2ee6a6;--disp:'Space Grotesk',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body)}
-a{color:var(--red)}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;gap:14px;padding:14px 0}
-header.top .brand{display:flex;align-items:center;gap:10px;font:700 14px var(--disp);letter-spacing:.18em}
-header.top .brand img{width:28px;height:28px;border-radius:7px}
-header.top .brand b{color:var(--red)}
-.sp{flex:1}
-.langbtn{font:600 12px var(--mono);background:none;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;cursor:pointer}
-.langbtn:hover{border-color:var(--red)}
-.hero{padding:44px 0 30px;text-align:center}
-.hero h1{font:700 clamp(34px,7vw,64px)/1.05 var(--disp);letter-spacing:.04em;margin:0 0 14px}
-.hero h1 b{color:var(--red)}
-.hero p.lead{max-width:640px;margin:0 auto 26px;color:var(--dim);font-size:18px}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px var(--disp);padding:14px 26px;border-radius:10px;margin:4px}
-.btn.ghost{background:none;border:1px solid var(--line2);color:var(--text)}
-.btn:hover{filter:brightness(1.12)}
-.meta{color:var(--dim);font:12px var(--mono);margin-top:12px}
-.shot{border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -40px var(--red)}
-.shot img{display:block;width:100%;height:auto}
-section{padding:34px 0;border-top:1px solid var(--line)}
-h2{font:700 24px var(--disp);letter-spacing:.04em;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{font:600 16px var(--disp);margin:0 0 6px}.card p{margin:0;color:var(--dim);font-size:14.5px}
-.priv{border-color:#14573f;background:rgba(46,230,166,.06)}
-ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
-code,.mono{font-family:var(--mono);font-size:.9em;background:#10151a;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font:12px var(--mono);text-align:center}
-footer a{color:var(--dim)}
-html[lang=en] .el,html[lang=el] .en{display:none!important}
-h2 small{font:500 13px var(--mono);color:var(--red)}.thanks p+p{margin-top:12px}.thanks .small{color:var(--dim);font-size:13.5px}code{overflow-wrap:anywhere}.cap{color:var(--dim);font:12px var(--mono);text-align:center;margin:10px 0 30px}.btn:focus-visible,.langbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+:root{--app:#ff4d5e;--app-ink:#2a0508;--app-text:#ff6b79}
+.vt-sec h2 small{font:500 14px var(--vt-mono);color:var(--app-text);margin-left:6px}
+.vt-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.vt-cards .vt-card{padding:18px 20px}.vt-cards h3{font-size:16px;overflow-wrap:anywhere}
+.vt-card p+p{margin-top:12px}.thanks .small{color:var(--vt-muted);font-size:14px}
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -69,116 +39,134 @@ h2 small{font:500 13px var(--mono);color:var(--red)}.thanks p+p{margin-top:12px}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Toolkit · 51 εργαλεία δικτύου & συστήματος για Windows", "url": "https://ferelisvag.github.io/published/veagle-toolkit/", "description": "Veagle Toolkit: 51 δωρεάν εργαλεία δικτύου και συστήματος για Windows, τοπικά στον browser του ίδιου του PC. Χωρίς εγκατάσταση. Free, local network tools.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-toolkit/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><img src="icon-192.png" alt=""><span>VEAGLE <b>TOOLKIT</b></span></div>
-  <div class="sp"></div>
-  <a href="../veagle-os/" class="en">Open Veagle OS</a><a href="../veagle-os/" class="el">Άνοιγμα Veagle OS</a>
-  <button class="langbtn" id="lang" type="button" aria-label="Switch to English">EN</button>
-</header>
-
-<div class="hero">
-  <h1>VEAGLE <b>TOOLKIT</b></h1>
-  <p class="lead el">51 εργαλεία δικτύου και συστήματος για Windows. Τρέχουν στον δικό σου υπολογιστή και τα βλέπεις στον browser. Δωρεάν.</p>
-  <p class="lead en">51 network and system tools for Windows. They run on your own PC and you use them in your browser. Free.</p>
-  <a class="btn" href="download/VeagleToolkit.zip" download><span class="el">Κατέβασμα ZIP</span><span class="en">Download ZIP</span></a>
-  <a class="btn ghost" href="#how"><span class="el">Πώς τρέχει</span><span class="en">How to run it</span></a>
-  <div class="meta"><span class="el">Windows 10 / 11 · PowerShell 7 · δωρεάν · χωρίς λογαριασμό · ελληνικά και αγγλικά</span><span class="en">Windows 10 / 11 · PowerShell 7 · free · no account · English and Greek</span></div>
+<a class="vt-skip" href="#main"><span class="en">Skip to main content</span><span class="el">Μετάβαση στο περιεχόμενο</span></a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand en" href="https://ferelis.gr/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a><a class="vt-brand el" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links">
+    <a class="vt-pill" href="../veagle-os/">Veagle OS</a>
+    <button class="vt-pill" id="lang" type="button" aria-label="Switch to English">EN</button>
+  </div>
+</div></nav>
+<main id="main" tabindex="-1">
+<div class="vt-wrap">
+<div class="vt-hero">
+  <div class="vt-hero-grid">
+    <div>
+  <div class="vt-eyebrow"><img src="icon-192.png" alt=""><span class="en">For your Windows PC</span><span class="el">Για τον υπολογιστή με Windows</span></div>
+  <h1 class="vt-h1">Veagle Toolkit</h1>
+  <p class="vt-lede el">51 εργαλεία δικτύου και συστήματος για Windows. Τρέχουν στον δικό σου υπολογιστή και τα βλέπεις στον browser. Δωρεάν.</p>
+  <p class="vt-lede en">51 network and system tools for Windows. They run on your own PC and you use them in your browser. Free.</p>
+  <div class="vt-btns">
+    <a class="vt-btn" href="download/VeagleToolkit.zip" download><span class="el">Κατέβασμα ZIP</span><span class="en">Download ZIP</span></a>
+    <a class="vt-btn ghost" href="#how"><span class="el">Πώς τρέχει</span><span class="en">How to run it</span></a>
+  </div>
+  <div class="vt-meta"><span class="el">Windows 10 / 11 · PowerShell 7 · δωρεάν · χωρίς λογαριασμό · ελληνικά και αγγλικά</span><span class="en">Windows 10 / 11 · PowerShell 7 · free · no account · English and Greek</span></div>
+    </div>
+    <div class="vt-logo" aria-hidden="true"><img class="s" src="../shared/sphere.svg" alt=""><img class="e" src="../shared/eagle-white.png" alt=""></div>
+  </div>
+<svg class="vt-bus" viewBox="0 0 1124 100" aria-hidden="true" focusable="false">
+  <path class="r2" d="M0 88H260L286 62H520L546 88H760L786 62H1000L1026 88H1124"/><path d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/><path d="M182 38V12M672 38V10M452 70V96"/>
+  <path class="p" pathLength="1000" d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/>
+  <circle cx="182" cy="12" r="4.5"/><circle cx="672" cy="10" r="4.5"/><circle cx="452" cy="96" r="4.5"/><circle cx="300" cy="38" r="5.5"/><circle cx="786" cy="62" r="5.5"/>
+</svg>
 </div>
 
+<div class="vt-first">
 <div class="shot"><img src="shots/ports.webp" alt="Veagle Toolkit: veaglePorts (sample data)" width="1280" height="760"></div>
 <p class="cap"><span class="el">Το veaglePorts με δεδομένα παραδείγματος</span><span class="en">veaglePorts with sample data</span></p>
+</div>
 
-<section id="easy">
+<section class="vt-sec" id="easy">
   <h2><span class="el">Δεν ξέρεις ποιο εργαλείο θέλεις;</span><span class="en">Not sure which tool you need?</span></h2>
   <p class="el">Η αρχική ρωτά <b>«Τι πρόβλημα έχεις;»</b>. Διαλέγεις, π.χ. «Δεν έχω ίντερνετ» ή «Γέμισε ο δίσκος», και βλέπεις τα κατάλληλα εργαλεία με τη σειρά. Ό,τι αποτέλεσμα θέλεις το βάζεις στην <b>Αναφορά για τεχνικό</b> και το αποθηκεύεις σε ένα αρχείο, για να το στείλεις εσύ.</p>
   <p class="en">The start screen asks <b>what problem you have</b>. Pick one, such as no internet or a full disk, and you get the right tools in order. Add any result to a <b>report for a technician</b> and save it as one file that you send yourself.</p>
   <div class="shot"><img src="shots/home.webp" alt="Veagle Toolkit: start screen" width="1280" height="800" loading="lazy"></div>
 </section>
 
-<section id="tools">
+<section class="vt-sec" id="tools">
   <h2><span class="el">Δίκτυο</span><span class="en">Network</span> <small>16</small></h2>
-  <div class="grid">
-    <div class="card"><h3>veagleNetDoctor</h3><p class="el">«Δεν έχω ίντερνετ»: ελέγχει κάρτα, router, ίντερνετ και DNS και βγάζει συμπέρασμα με απλά λόγια.</p><p class="en">"I have no internet": checks adapter, router, internet and DNS and gives a plain verdict.</p></div>
-    <div class="card"><h3>veagleTrace</h3><p class="el">Από ποιους σταθμούς περνά η κίνηση ως έναν server και πού καθυστερεί.</p><p class="en">Which hops your traffic takes to a server and where it slows down.</p></div>
-    <div class="card"><h3>veagleHosts</h3><p class="el">Το αρχείο hosts και οι ρυθμίσεις proxy, για να δεις ύποπτες αλλαγές.</p><p class="en">The hosts file and proxy settings, to spot suspicious changes.</p></div>
-    <div class="card"><h3>veaglePortCheck</h3><p class="el">Αν μια συσκευή του τοπικού σου δικτύου απαντά σε συγκεκριμένες θύρες.</p><p class="en">Whether a device on your local network answers on given ports.</p></div>
-    <div class="card"><h3>veaglePorts</h3><p class="el">Ανοιχτές θύρες TCP/UDP και ποιο πρόγραμμα τις άνοιξε. Μπορείς να τερματίσεις τη διεργασία ή να κλείσεις τη σύνδεση.</p><p class="en">Open TCP/UDP ports and which program opened them. You can end the process or close the connection.</p></div>
-    <div class="card"><h3>veaglePing</h3><p class="el">Ping σε πολλούς υπολογιστές ταυτόχρονα: ποιοι απαντούν και πόσο γρήγορα.</p><p class="en">Ping many hosts at once: who replies and how fast.</p></div>
-    <div class="card"><h3>veagleResolver</h3><p class="el">Μαζική μετατροπή ονομάτων σε IP και αντίστροφα, με διεύθυνση MAC για τις τοπικές IP.</p><p class="en">Bulk name to IP and back, with MAC addresses for local IPs.</p></div>
-    <div class="card"><h3>veagleDNS</h3><p class="el">Εγγραφές DNS ενός domain: A, AAAA, MX, NS, TXT, SOA, CNAME και άλλες.</p><p class="en">DNS records of a domain: A, AAAA, MX, NS, TXT, SOA, CNAME and more.</p></div>
-    <div class="card"><h3>veagleRoute</h3><p class="el">Ο πίνακας δρομολόγησης: από πού βγαίνει η κίνηση του υπολογιστή.</p><p class="en">The routing table: which way your PC sends its traffic.</p></div>
-    <div class="card"><h3>VeagleInfoNet</h3><p class="el">Οι κάρτες δικτύου: IP, πύλες, DNS και στατιστικά.</p><p class="en">Network adapters: IP, gateways, DNS and statistics.</p></div>
-    <div class="card"><h3>veagleLatency</h3><p class="el">Η καθυστέρηση για κάθε ενεργή σύνδεση.</p><p class="en">Latency for every active connection.</p></div>
-    <div class="card"><h3>veagleWifi</h3><p class="el">Τα δίκτυα Wi-Fi γύρω σου: σήμα, κανάλι, ασφάλεια.</p><p class="en">Wi-Fi networks around you: signal, channel, security.</p></div>
-    <div class="card"><h3>veagleLAN</h3><p class="el">Σάρωση του τοπικού σου δικτύου: συσκευές με MAC και όνομα.</p><p class="en">Scan of your local network: devices with MAC and name.</p></div>
-    <div class="card"><h3>veagleShares</h3><p class="el">Κοινόχρηστοι φάκελοι και εκτυπωτές, μαζί με τους κρυφούς.</p><p class="en">Shared folders and printers, hidden ones included.</p></div>
-    <div class="card"><h3>veagleWhois</h3><p class="el">Στοιχεία για ένα domain ή μια IP μέσω της υπηρεσίας RDAP (θέλει internet).</p><p class="en">Details about a domain or IP through RDAP (needs internet).</p></div>
-    <div class="card"><h3>veagleWifiHistory</h3><p class="el">Πότε συνδέθηκε, αποσυνδέθηκε ή απέτυχε να συνδεθεί το Wi-Fi.</p><p class="en">When Wi-Fi connected, disconnected or failed to connect.</p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><h3>veagleNetDoctor</h3><p class="el">«Δεν έχω ίντερνετ»: ελέγχει κάρτα, router, ίντερνετ και DNS και βγάζει συμπέρασμα με απλά λόγια.</p><p class="en">"I have no internet": checks adapter, router, internet and DNS and gives a plain verdict.</p></div>
+    <div class="vt-card"><h3>veagleTrace</h3><p class="el">Από ποιους σταθμούς περνά η κίνηση ως έναν server και πού καθυστερεί.</p><p class="en">Which hops your traffic takes to a server and where it slows down.</p></div>
+    <div class="vt-card"><h3>veagleHosts</h3><p class="el">Το αρχείο hosts και οι ρυθμίσεις proxy, για να δεις ύποπτες αλλαγές.</p><p class="en">The hosts file and proxy settings, to spot suspicious changes.</p></div>
+    <div class="vt-card"><h3>veaglePortCheck</h3><p class="el">Αν μια συσκευή του τοπικού σου δικτύου απαντά σε συγκεκριμένες θύρες.</p><p class="en">Whether a device on your local network answers on given ports.</p></div>
+    <div class="vt-card"><h3>veaglePorts</h3><p class="el">Ανοιχτές θύρες TCP/UDP και ποιο πρόγραμμα τις άνοιξε. Μπορείς να τερματίσεις τη διεργασία ή να κλείσεις τη σύνδεση.</p><p class="en">Open TCP/UDP ports and which program opened them. You can end the process or close the connection.</p></div>
+    <div class="vt-card"><h3>veaglePing</h3><p class="el">Ping σε πολλούς υπολογιστές ταυτόχρονα: ποιοι απαντούν και πόσο γρήγορα.</p><p class="en">Ping many hosts at once: who replies and how fast.</p></div>
+    <div class="vt-card"><h3>veagleResolver</h3><p class="el">Μαζική μετατροπή ονομάτων σε IP και αντίστροφα, με διεύθυνση MAC για τις τοπικές IP.</p><p class="en">Bulk name to IP and back, with MAC addresses for local IPs.</p></div>
+    <div class="vt-card"><h3>veagleDNS</h3><p class="el">Εγγραφές DNS ενός domain: A, AAAA, MX, NS, TXT, SOA, CNAME και άλλες.</p><p class="en">DNS records of a domain: A, AAAA, MX, NS, TXT, SOA, CNAME and more.</p></div>
+    <div class="vt-card"><h3>veagleRoute</h3><p class="el">Ο πίνακας δρομολόγησης: από πού βγαίνει η κίνηση του υπολογιστή.</p><p class="en">The routing table: which way your PC sends its traffic.</p></div>
+    <div class="vt-card"><h3>VeagleInfoNet</h3><p class="el">Οι κάρτες δικτύου: IP, πύλες, DNS και στατιστικά.</p><p class="en">Network adapters: IP, gateways, DNS and statistics.</p></div>
+    <div class="vt-card"><h3>veagleLatency</h3><p class="el">Η καθυστέρηση για κάθε ενεργή σύνδεση.</p><p class="en">Latency for every active connection.</p></div>
+    <div class="vt-card"><h3>veagleWifi</h3><p class="el">Τα δίκτυα Wi-Fi γύρω σου: σήμα, κανάλι, ασφάλεια.</p><p class="en">Wi-Fi networks around you: signal, channel, security.</p></div>
+    <div class="vt-card"><h3>veagleLAN</h3><p class="el">Σάρωση του τοπικού σου δικτύου: συσκευές με MAC και όνομα.</p><p class="en">Scan of your local network: devices with MAC and name.</p></div>
+    <div class="vt-card"><h3>veagleShares</h3><p class="el">Κοινόχρηστοι φάκελοι και εκτυπωτές, μαζί με τους κρυφούς.</p><p class="en">Shared folders and printers, hidden ones included.</p></div>
+    <div class="vt-card"><h3>veagleWhois</h3><p class="el">Στοιχεία για ένα domain ή μια IP μέσω της υπηρεσίας RDAP (θέλει internet).</p><p class="en">Details about a domain or IP through RDAP (needs internet).</p></div>
+    <div class="vt-card"><h3>veagleWifiHistory</h3><p class="el">Πότε συνδέθηκε, αποσυνδέθηκε ή απέτυχε να συνδεθεί το Wi-Fi.</p><p class="en">When Wi-Fi connected, disconnected or failed to connect.</p></div>
   </div>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="el">Σύστημα</span><span class="en">System</span> <small>21</small></h2>
-  <div class="grid">
-    <div class="card"><h3>veagleProcess</h3><p class="el">Οι διεργασίες με τη θέση του αρχείου, τη γραμμή εντολών και τη μνήμη. Με δυνατότητα τερματισμού.</p><p class="en">Processes with file path, command line and memory. You can end them.</p></div>
-    <div class="card"><h3>veagleServices</h3><p class="el">Οι υπηρεσίες των Windows: κατάσταση, τρόπος εκκίνησης, λογαριασμός.</p><p class="en">Windows services: state, start mode, account.</p></div>
-    <div class="card"><h3>veagleStartup</h3><p class="el">Τα προγράμματα που ξεκινούν μόνα τους με τα Windows.</p><p class="en">Programs that start automatically with Windows.</p></div>
-    <div class="card"><h3>veagleTasks</h3><p class="el">Οι προγραμματισμένες εργασίες των Windows.</p><p class="en">Windows scheduled tasks.</p></div>
-    <div class="card"><h3>veagleDrivers</h3><p class="el">Οι οδηγοί συστήματος (drivers) και η κατάστασή τους.</p><p class="en">System drivers and their state.</p></div>
-    <div class="card"><h3>veagleUSB</h3><p class="el">Οι συσκευές USB που είναι συνδεδεμένες τώρα.</p><p class="en">USB devices connected right now.</p></div>
-    <div class="card"><h3>veagleInstalled</h3><p class="el">Τα εγκατεστημένα προγράμματα.</p><p class="en">Installed programs.</p></div>
-    <div class="card"><h3>veagleEvents</h3><p class="el">Το αρχείο συμβάντων των Windows (System, Application, Security, Setup) με φίλτρα.</p><p class="en">The Windows Event Log (System, Application, Security, Setup) with filters.</p></div>
-    <div class="card"><h3>veagleSystem</h3><p class="el">Σύνοψη του υπολογιστή και της κατάστασης της σουίτας.</p><p class="en">Summary of the PC and of the toolkit itself.</p></div>
-    <div class="card"><h3>veagleBattery</h3><p class="el">Φόρτιση και φθορά της μπαταρίας του laptop.</p><p class="en">Laptop battery charge and wear.</p></div>
-    <div class="card"><h3>veagleMonitors</h3><p class="el">Μοντέλο, μέγεθος και έτος κατασκευής των οθονών.</p><p class="en">Monitor model, size and year of manufacture.</p></div>
-    <div class="card"><h3>veagleSecurity</h3><p class="el">Antivirus, τείχος προστασίας και εντοπισμοί του Microsoft Defender.</p><p class="en">Antivirus, firewall and Microsoft Defender detections.</p></div>
-    <div class="card"><h3>veagleAddons</h3><p class="el">Τα πρόσθετα των browsers σου, αν είναι ανοιχτά και οι άδειές τους. Χωρίς ιστορικό, cookies ή κωδικούς.</p><p class="en">Your browser extensions, whether they are on, and their permissions. No history, cookies or passwords.</p></div>
-    <div class="card"><h3>veagleServiceCheck</h3><p class="el">Υπηρεσίες με πλήρη δικαιώματα από φάκελο χρήστη και διαδρομές χωρίς εισαγωγικά. Μόνο προβολή.</p><p class="en">Services with full rights running from a user folder, and unquoted paths. View only.</p></div>
-    <div class="card"><h3>veagleListening</h3><p class="el">Ποιες θύρες περιμένουν συνδέσεις από άλλους υπολογιστές, με απλή εξήγηση.</p><p class="en">Which ports wait for connections from other computers, explained in plain words.</p></div>
-    <div class="card"><h3>veagleVPN</h3><p class="el">Ποια VPN έχεις και αν είναι συνδεδεμένα τώρα.</p><p class="en">Which VPNs you have and whether they are connected right now.</p></div>
-    <div class="card"><h3>veagleDeviceProblems</h3><p class="el">Οι συσκευές με κίτρινο θαυμαστικό, με εξήγηση του κωδικού.</p><p class="en">Devices with a yellow warning mark, with the code explained.</p></div>
-    <div class="card"><h3>veagleRAM</h3><p class="el">Πόση μνήμη έχεις, τι τύπου, πόσο γρήγορη και πόσες υποδοχές δηλώνονται.</p><p class="en">Installed memory, type, speed and declared slots.</p></div>
-    <div class="card"><h3>veaglePrinters</h3><p class="el">Εκτυπωτές, κατάσταση και εργασίες σε αναμονή.</p><p class="en">Printers, their state and waiting jobs.</p></div>
-    <div class="card"><h3>veagleAccounts</h3><p class="el">Οι λογαριασμοί του υπολογιστή και ποιοι είναι διαχειριστές. Χωρίς κωδικούς.</p><p class="en">Local accounts and who is an administrator. No passwords.</p></div>
-    <div class="card"><h3>veagleLicense</h3><p class="el">Αν τα Windows είναι ενεργοποιημένα. Δεν εμφανίζει κλειδιά.</p><p class="en">Whether Windows is activated. Never shows keys.</p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><h3>veagleProcess</h3><p class="el">Οι διεργασίες με τη θέση του αρχείου, τη γραμμή εντολών και τη μνήμη. Με δυνατότητα τερματισμού.</p><p class="en">Processes with file path, command line and memory. You can end them.</p></div>
+    <div class="vt-card"><h3>veagleServices</h3><p class="el">Οι υπηρεσίες των Windows: κατάσταση, τρόπος εκκίνησης, λογαριασμός.</p><p class="en">Windows services: state, start mode, account.</p></div>
+    <div class="vt-card"><h3>veagleStartup</h3><p class="el">Τα προγράμματα που ξεκινούν μόνα τους με τα Windows.</p><p class="en">Programs that start automatically with Windows.</p></div>
+    <div class="vt-card"><h3>veagleTasks</h3><p class="el">Οι προγραμματισμένες εργασίες των Windows.</p><p class="en">Windows scheduled tasks.</p></div>
+    <div class="vt-card"><h3>veagleDrivers</h3><p class="el">Οι οδηγοί συστήματος (drivers) και η κατάστασή τους.</p><p class="en">System drivers and their state.</p></div>
+    <div class="vt-card"><h3>veagleUSB</h3><p class="el">Οι συσκευές USB που είναι συνδεδεμένες τώρα.</p><p class="en">USB devices connected right now.</p></div>
+    <div class="vt-card"><h3>veagleInstalled</h3><p class="el">Τα εγκατεστημένα προγράμματα.</p><p class="en">Installed programs.</p></div>
+    <div class="vt-card"><h3>veagleEvents</h3><p class="el">Το αρχείο συμβάντων των Windows (System, Application, Security, Setup) με φίλτρα.</p><p class="en">The Windows Event Log (System, Application, Security, Setup) with filters.</p></div>
+    <div class="vt-card"><h3>veagleSystem</h3><p class="el">Σύνοψη του υπολογιστή και της κατάστασης της σουίτας.</p><p class="en">Summary of the PC and of the toolkit itself.</p></div>
+    <div class="vt-card"><h3>veagleBattery</h3><p class="el">Φόρτιση και φθορά της μπαταρίας του laptop.</p><p class="en">Laptop battery charge and wear.</p></div>
+    <div class="vt-card"><h3>veagleMonitors</h3><p class="el">Μοντέλο, μέγεθος και έτος κατασκευής των οθονών.</p><p class="en">Monitor model, size and year of manufacture.</p></div>
+    <div class="vt-card"><h3>veagleSecurity</h3><p class="el">Antivirus, τείχος προστασίας και εντοπισμοί του Microsoft Defender.</p><p class="en">Antivirus, firewall and Microsoft Defender detections.</p></div>
+    <div class="vt-card"><h3>veagleAddons</h3><p class="el">Τα πρόσθετα των browsers σου, αν είναι ανοιχτά και οι άδειές τους. Χωρίς ιστορικό, cookies ή κωδικούς.</p><p class="en">Your browser extensions, whether they are on, and their permissions. No history, cookies or passwords.</p></div>
+    <div class="vt-card"><h3>veagleServiceCheck</h3><p class="el">Υπηρεσίες με πλήρη δικαιώματα από φάκελο χρήστη και διαδρομές χωρίς εισαγωγικά. Μόνο προβολή.</p><p class="en">Services with full rights running from a user folder, and unquoted paths. View only.</p></div>
+    <div class="vt-card"><h3>veagleListening</h3><p class="el">Ποιες θύρες περιμένουν συνδέσεις από άλλους υπολογιστές, με απλή εξήγηση.</p><p class="en">Which ports wait for connections from other computers, explained in plain words.</p></div>
+    <div class="vt-card"><h3>veagleVPN</h3><p class="el">Ποια VPN έχεις και αν είναι συνδεδεμένα τώρα.</p><p class="en">Which VPNs you have and whether they are connected right now.</p></div>
+    <div class="vt-card"><h3>veagleDeviceProblems</h3><p class="el">Οι συσκευές με κίτρινο θαυμαστικό, με εξήγηση του κωδικού.</p><p class="en">Devices with a yellow warning mark, with the code explained.</p></div>
+    <div class="vt-card"><h3>veagleRAM</h3><p class="el">Πόση μνήμη έχεις, τι τύπου, πόσο γρήγορη και πόσες υποδοχές δηλώνονται.</p><p class="en">Installed memory, type, speed and declared slots.</p></div>
+    <div class="vt-card"><h3>veaglePrinters</h3><p class="el">Εκτυπωτές, κατάσταση και εργασίες σε αναμονή.</p><p class="en">Printers, their state and waiting jobs.</p></div>
+    <div class="vt-card"><h3>veagleAccounts</h3><p class="el">Οι λογαριασμοί του υπολογιστή και ποιοι είναι διαχειριστές. Χωρίς κωδικούς.</p><p class="en">Local accounts and who is an administrator. No passwords.</p></div>
+    <div class="vt-card"><h3>veagleLicense</h3><p class="el">Αν τα Windows είναι ενεργοποιημένα. Δεν εμφανίζει κλειδιά.</p><p class="en">Whether Windows is activated. Never shows keys.</p></div>
   </div>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="el">Ιστορικό &amp; βλάβες</span><span class="en">History &amp; faults</span> <small>6</small></h2>
-  <div class="grid">
-    <div class="card"><h3>veagleBlueScreen</h3><p class="el">Μπλε οθόνες και απότομα σβησίματα, με τον κωδικό σφάλματος.</p><p class="en">Blue screens and sudden shutdowns, with the error code.</p></div>
-    <div class="card"><h3>veagleCrashes</h3><p class="el">Προγράμματα που έκλεισαν απότομα ή κόλλησαν.</p><p class="en">Programs that crashed or stopped responding.</p></div>
-    <div class="card"><h3>veagleOnTimes</h3><p class="el">Πότε άνοιξε, έκλεισε ή κοιμήθηκε ο υπολογιστής.</p><p class="en">When the PC started, shut down or slept.</p></div>
-    <div class="card"><h3>veagleUpdates</h3><p class="el">Το ιστορικό του Windows Update, με όσες απέτυχαν.</p><p class="en">Windows Update history, failures included.</p></div>
-    <div class="card"><h3>veagleBoot</h3><p class="el">Πόσο άργησε η εκκίνηση και ποιος την καθυστέρησε. Θέλει Administrator.</p><p class="en">How long boot took and what slowed it. Needs Administrator.</p></div>
-    <div class="card"><h3>veagleRestore</h3><p class="el">Τα σημεία επαναφοράς του συστήματος. Μόνο προβολή, θέλει Administrator.</p><p class="en">System restore points. View only, needs Administrator.</p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><h3>veagleBlueScreen</h3><p class="el">Μπλε οθόνες και απότομα σβησίματα, με τον κωδικό σφάλματος.</p><p class="en">Blue screens and sudden shutdowns, with the error code.</p></div>
+    <div class="vt-card"><h3>veagleCrashes</h3><p class="el">Προγράμματα που έκλεισαν απότομα ή κόλλησαν.</p><p class="en">Programs that crashed or stopped responding.</p></div>
+    <div class="vt-card"><h3>veagleOnTimes</h3><p class="el">Πότε άνοιξε, έκλεισε ή κοιμήθηκε ο υπολογιστής.</p><p class="en">When the PC started, shut down or slept.</p></div>
+    <div class="vt-card"><h3>veagleUpdates</h3><p class="el">Το ιστορικό του Windows Update, με όσες απέτυχαν.</p><p class="en">Windows Update history, failures included.</p></div>
+    <div class="vt-card"><h3>veagleBoot</h3><p class="el">Πόσο άργησε η εκκίνηση και ποιος την καθυστέρησε. Θέλει Administrator.</p><p class="en">How long boot took and what slowed it. Needs Administrator.</p></div>
+    <div class="vt-card"><h3>veagleRestore</h3><p class="el">Τα σημεία επαναφοράς του συστήματος. Μόνο προβολή, θέλει Administrator.</p><p class="en">System restore points. View only, needs Administrator.</p></div>
   </div>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="el">Δίσκοι</span><span class="en">Disks</span> <small>7</small></h2>
-  <div class="grid">
-    <div class="card"><h3>veagleDrives</h3><p class="el">Οι τόμοι: χώρος, υγεία και ποσοστό χρήσης.</p><p class="en">Volumes: space, health and percentage used.</p></div>
-    <div class="card"><h3>veagleDiskHealth</h3><p class="el">Υγεία των δίσκων και, όπου δίνονται, θερμοκρασία και φθορά (με Administrator).</p><p class="en">Disk health and, where Windows provides them, temperature and wear (as Administrator).</p></div>
-    <div class="card"><h3>veagleFolders</h3><p class="el">Ποιοι φάκελοι πιάνουν τον χώρο.</p><p class="en">Which folders take up the space.</p></div>
-    <div class="card"><h3>veagleHash</h3><p class="el">SHA256, SHA1 και MD5 ενός αρχείου, για να ελέγξεις ότι κατέβηκε σωστά.</p><p class="en">SHA256, SHA1 and MD5 of a file, to check it downloaded correctly.</p></div>
-    <div class="card"><h3>veagleBigFiles</h3><p class="el">Τα 100 μεγαλύτερα αρχεία ενός φακέλου.</p><p class="en">The 100 biggest files in a folder.</p></div>
-    <div class="card"><h3>veagleDuplicates</h3><p class="el">Αρχεία με ίδιο ακριβώς περιεχόμενο. Μόνο εμφάνιση, χωρίς διαγραφή.</p><p class="en">Files with identical content. Shown only, never deleted.</p></div>
-    <div class="card"><h3>veagleRecent</h3><p class="el">Ποια αρχεία είναι νέα ή άλλαξαν πρόσφατα.</p><p class="en">Which files are new or changed recently.</p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><h3>veagleDrives</h3><p class="el">Οι τόμοι: χώρος, υγεία και ποσοστό χρήσης.</p><p class="en">Volumes: space, health and percentage used.</p></div>
+    <div class="vt-card"><h3>veagleDiskHealth</h3><p class="el">Υγεία των δίσκων και, όπου δίνονται, θερμοκρασία και φθορά (με Administrator).</p><p class="en">Disk health and, where Windows provides them, temperature and wear (as Administrator).</p></div>
+    <div class="vt-card"><h3>veagleFolders</h3><p class="el">Ποιοι φάκελοι πιάνουν τον χώρο.</p><p class="en">Which folders take up the space.</p></div>
+    <div class="vt-card"><h3>veagleHash</h3><p class="el">SHA256, SHA1 και MD5 ενός αρχείου, για να ελέγξεις ότι κατέβηκε σωστά.</p><p class="en">SHA256, SHA1 and MD5 of a file, to check it downloaded correctly.</p></div>
+    <div class="vt-card"><h3>veagleBigFiles</h3><p class="el">Τα 100 μεγαλύτερα αρχεία ενός φακέλου.</p><p class="en">The 100 biggest files in a folder.</p></div>
+    <div class="vt-card"><h3>veagleDuplicates</h3><p class="el">Αρχεία με ίδιο ακριβώς περιεχόμενο. Μόνο εμφάνιση, χωρίς διαγραφή.</p><p class="en">Files with identical content. Shown only, never deleted.</p></div>
+    <div class="vt-card"><h3>veagleRecent</h3><p class="el">Ποια αρχεία είναι νέα ή άλλαξαν πρόσφατα.</p><p class="en">Which files are new or changed recently.</p></div>
   </div>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="el">Καταγραφή πακέτων</span><span class="en">Packet capture</span> <small>1</small></h2>
-  <div class="grid">
-    <div class="card"><h3>VeagleSniff</h3><p class="el">Καταγραφή πακέτων IPv4: συνομιλίες, στατιστικά κίνησης, DNS, HTTP. Θέλει Administrator. Το περιεχόμενο HTTP φαίνεται μόνο σε μη κρυπτογραφημένη κίνηση.</p><p class="en">IPv4 packet capture: conversations, traffic statistics, DNS, HTTP. Needs Administrator. HTTP details show only for unencrypted traffic.</p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><h3>VeagleSniff</h3><p class="el">Καταγραφή πακέτων IPv4: συνομιλίες, στατιστικά κίνησης, DNS, HTTP. Θέλει Administrator. Το περιεχόμενο HTTP φαίνεται μόνο σε μη κρυπτογραφημένη κίνηση.</p><p class="en">IPv4 packet capture: conversations, traffic statistics, DNS, HTTP. Needs Administrator. HTTP details show only for unencrypted traffic.</p></div>
   </div>
 </section>
 
-<section>
-  <div class="card priv">
+<section class="vt-sec">
+  <div class="vt-card priv">
     <h2><span class="el">Όλα μένουν στον υπολογιστή σου</span><span class="en">Everything stays on your computer</span></h2>
     <p class="el">Η σελίδα του προγράμματος ανοίγει στη διεύθυνση <span class="mono">127.0.0.1</span>, που δεν είναι προσβάσιμη από άλλες συσκευές του δικτύου, και προστατεύεται με τυχαίο κωδικό που αλλάζει σε κάθε εκκίνηση (μη τον μοιράζεσαι). Δεν υπάρχει cloud, λογαριασμός ή παρακολούθηση. Το <b>veagleWhois</b> στέλνει το domain ή την IP που γράφεις στο rdap.org. Το <b>veagleNetDoctor</b> ελέγχει τη σύνδεση με ping στα 1.1.1.1 και 8.8.8.8 και μια σελίδα δοκιμής της Microsoft. Τα άλλα εργαλεία δικτύου (ping, DNS, διαδρομή, σαρώσεις) στέλνουν φυσικά πακέτα στους προορισμούς που ελέγχουν.</p>
     <p class="el">Κωδικοί και κλειδιά που αναγνωρίζονται κρύβονται ως <span class="mono">***</span>, στην οθόνη και στις εξαγωγές. Η αναγνώριση γίνεται με κανόνες, άρα έλεγξε το αρχείο πριν το στείλεις.</p>
@@ -187,7 +175,7 @@ h2 small{font:500 13px var(--mono);color:var(--red)}.thanks p+p{margin-top:12px}
   </div>
 </section>
 
-<section id="how">
+<section class="vt-sec" id="how">
   <h2><span class="el">Πώς τρέχει</span><span class="en">How to run it</span></h2>
   <ol class="steps">
     <li class="el">Πάτα <b>Κατέβασμα ZIP</b>. Δεξί κλικ στο αρχείο → <b>Εξαγωγή όλων</b> και άνοιξε τον φάκελο <span class="mono">Veagle</span>.</li><li class="en">Click <b>Download ZIP</b>. Right-click the file → <b>Extract All</b> and open the <span class="mono">Veagle</span> folder.</li>
@@ -196,7 +184,7 @@ h2 small{font:500 13px var(--mono);color:var(--red)}.thanks p+p{margin-top:12px}
   </ol>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="el">Συχνές ερωτήσεις</span><span class="en">FAQ</span></h2>
   <details>
     <summary><span class="el">Χρειάζεται εγκατάσταση;</span><span class="en">Do I need to install it?</span></summary>
@@ -234,9 +222,9 @@ h2 small{font:500 13px var(--mono);color:var(--red)}.thanks p+p{margin-top:12px}
   </details>
 </section>
 
-<section id="thanks">
+<section class="vt-sec" id="thanks">
   <h2><span class="el">Έμπνευση και ευχαριστίες</span><span class="en">Inspiration and thanks</span></h2>
-  <div class="card thanks">
+  <div class="vt-card thanks">
     <p class="el">Από το 2001, ο <b>Nir Sofer</b> προσφέρει μέσα από τη <a href="https://www.nirsoft.net" target="_blank" rel="noopener">NirSoft</a> μια εξαιρετική συλλογή από μικρά, γρήγορα και δωρεάν εργαλεία για Windows. Είναι η δουλειά ενός ανθρώπου, που με συνέπεια όλα αυτά τα χρόνια έχει βοηθήσει τεχνικούς και απλούς χρήστες να βλέπουν καθαρά τι συμβαίνει στον υπολογιστή τους.</p>
     <p class="el">Αυτή η φιλοσοφία, ένα απλό εργαλείο για κάθε συγκεκριμένη δουλειά, ήταν η έμπνευση για το Veagle Toolkit. Του αξίζει ένα μεγάλο <b>ευχαριστώ</b>. Γνώρισε τα εργαλεία του στην <a href="https://www.nirsoft.net" target="_blank" rel="noopener">επίσημη σελίδα της NirSoft</a> και διάβασε <a href="https://www.nirsoft.net/about_nirsoft_freeware.html" target="_blank" rel="noopener">την ιστορία της</a> (στα αγγλικά).</p>
     <p class="el small">Το Veagle Toolkit είναι ανεξάρτητο έργο, με δικό του κώδικα. Δεν συνδέεται με τη NirSoft, δεν έχει την έγκρισή της και δεν περιέχει δικά της προγράμματα. Τα ονόματα τρίτων ανήκουν στους κατόχους τους.</p>
@@ -246,7 +234,11 @@ h2 small{font:500 13px var(--mono);color:var(--red)}.thanks p+p{margin-top:12px}
   </div>
 </section>
 </div>
-<footer>Veagle Toolkit · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="el">Βοήθεια</span><span class="en">Help</span>: info@ferelis.gr</a> · <span class="el">Έκδοση</span><span class="en">Version</span> 2012 1350</footer>
+</main>
+<footer class="vt-foot"><div class="vt-wrap">
+  <span><a class="en" href="https://ferelis.gr/ferelisapps.html">All Veagle apps</a><a class="el" href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="en">Help</span><span class="el">Βοήθεια</span>: info@ferelis.gr</a></span>
+  <span class="vt-ver">Veagle Toolkit · <span class="en">Version</span><span class="el">Έκδοση</span> 2012 1350</span>
+</div></footer>
 <script>
 (function(){var k='veagletoolkit.page.lang',l=null;try{l=localStorage.getItem(k)}catch(e){}
 if(l!=='el'&&l!=='en')l=String(navigator.language||'en').toLowerCase().indexOf('el')===0?'el':'en';

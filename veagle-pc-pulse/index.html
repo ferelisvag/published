@@ -1,50 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="vt vt-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veagle PC Pulse · See what your PC is doing, locally</title>
 <meta name="description" content="Veagle PC Pulse: free Windows program that shows live what your computer is doing and who it talks to, in plain language. Everything stays on your PC. Δωρεάν, τοπικά, χωρίς λογαριασμό.">
-<meta name="theme-color" content="#050708">
+<meta name="theme-color" content="#02050a">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
-:root{--bg:#050708;--panel:#0a0d10;--line:#191d22;--line2:#262c34;--text:#e7ecf3;--dim:#8a95a6;--red:#ff1e38;--ok:#2ee6a6;--disp:'Space Grotesk',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body)}
-a{color:var(--red)}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;gap:14px;padding:14px 0}
-header.top .brand{display:flex;align-items:center;gap:10px;font:700 14px var(--disp);letter-spacing:.18em}
-header.top .brand img{width:22px;height:23px}
-header.top .brand b{color:var(--red)}
-.sp{flex:1}
-.langbtn{font:600 12px var(--mono);background:none;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;cursor:pointer}
-.langbtn:hover{border-color:var(--red)}
-.hero{padding:44px 0 30px;text-align:center}
-.hero h1{font:700 clamp(34px,7vw,64px)/1.05 var(--disp);letter-spacing:.04em;margin:0 0 14px}
-.hero h1 b{color:var(--red)}
-.hero p.lead{max-width:640px;margin:0 auto 26px;color:var(--dim);font-size:18px}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px var(--disp);padding:14px 26px;border-radius:10px;margin:4px}
-.btn.ghost{background:none;border:1px solid var(--line2);color:var(--text)}
-.btn:hover{filter:brightness(1.12)}
-.meta{color:var(--dim);font:12px var(--mono);margin-top:12px}
-.shot{border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -40px var(--red)}
-.shot img{display:block;width:100%;height:auto}
-section{padding:34px 0;border-top:1px solid var(--line)}
-h2{font:700 24px var(--disp);letter-spacing:.04em;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{font:600 16px var(--disp);margin:0 0 6px}.card p{margin:0;color:var(--dim);font-size:14.5px}
-.priv{border-color:#14573f;background:rgba(46,230,166,.06)}
-ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
-code,.mono{font-family:var(--mono);font-size:.9em;background:#10151a;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font:12px var(--mono);text-align:center}
-footer a{color:var(--dim)}
-html[lang=en] .el,html[lang=el] .en{display:none!important}
+:root{--app:#3d8bff;--app-ink:#04101f;--app-text:#6aa6ff}
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -68,34 +35,49 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle PC Pulse · See what your PC is doing, locally", "url": "https://ferelisvag.github.io/published/veagle-pc-pulse/", "description": "Veagle PC Pulse: free Windows program that shows live what your computer is doing and who it talks to, in plain language. Everything stays on your PC. Δωρεάν, τοπικά, χωρίς λογαριασμό.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": ["en", "el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-pc-pulse/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><img src="source/static/eagle-white.png" alt=""><span>VEAGLE <b>PC PULSE</b></span></div>
-  <div class="sp"></div>
-  <a href="../veagle-os/" class="en">Open Veagle OS</a><a href="../veagle-os/" class="el">Άνοιγμα Veagle OS</a>
-  <button class="langbtn" id="lang" type="button" aria-label="Switch language">EL</button>
-</header>
-
-<div class="hero">
-  <h1>VEAGLE <b>PC PULSE</b></h1>
-  <p class="lead en">See live what your computer is doing and who it talks to, in plain language. A free Windows program that works only on your own PC.</p>
-  <p class="lead el">Δες ζωντανά τι κάνει ο υπολογιστής σου και με ποιους μιλά, με απλά λόγια. Δωρεάν πρόγραμμα για Windows που δουλεύει μόνο στον δικό σου υπολογιστή.</p>
-  <a class="btn" href="download/VeaglePCPulse.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
-  <a class="btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a>
-  <div class="meta"><span class="en">Windows 10 / 11 · free · open source (MIT) · no install · no account</span><span class="el">Windows 10 / 11 · δωρεάν · ανοιχτός κώδικας (MIT) · χωρίς εγκατάσταση · χωρίς λογαριασμό</span></div>
+<a class="vt-skip" href="#main"><span class="en">Skip to main content</span><span class="el">Μετάβαση στο περιεχόμενο</span></a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand en" href="https://ferelis.gr/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a><a class="vt-brand el" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links">
+    <a class="vt-pill" href="../veagle-os/">Veagle OS</a>
+    <button class="vt-pill" id="lang" type="button" aria-label="Switch language">EL</button>
+  </div>
+</div></nav>
+<main id="main" tabindex="-1">
+<div class="vt-wrap">
+<div class="vt-hero">
+  <div class="vt-hero-grid">
+    <div>
+  <div class="vt-eyebrow"><img src="icon-192.png" alt=""><span class="en">For your Windows PC</span><span class="el">Για τον υπολογιστή με Windows</span></div>
+  <h1 class="vt-h1">Veagle PC Pulse</h1>
+  <p class="vt-lede en">See live what your computer is doing and who it talks to, in plain language. A free Windows program that works only on your own PC.</p>
+  <p class="vt-lede el">Δες ζωντανά τι κάνει ο υπολογιστής σου και με ποιους μιλά, με απλά λόγια. Δωρεάν πρόγραμμα για Windows που δουλεύει μόνο στον δικό σου υπολογιστή.</p>
+  <div class="vt-btns">
+    <a class="vt-btn" href="download/VeaglePCPulse.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
+    <a class="vt-btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a>
+  </div>
+  <div class="vt-meta"><span class="en">Windows 10 / 11 · free · open source (MIT) · no install · no account</span><span class="el">Windows 10 / 11 · δωρεάν · ανοιχτός κώδικας (MIT) · χωρίς εγκατάσταση · χωρίς λογαριασμό</span></div>
+  <p class="was en">This app used to be called <b>Veagle Eye</b>. It is the same app.</p>
+  <p class="was el">Η εφαρμογή λεγόταν <b>Veagle Eye</b>. Είναι η ίδια εφαρμογή.</p>
+    </div>
+    <div class="vt-logo" aria-hidden="true"><img class="s" src="../shared/sphere.svg" alt=""><img class="e" src="../shared/eagle-white.png" alt=""></div>
+  </div>
+<svg class="vt-bus" viewBox="0 0 1124 100" aria-hidden="true" focusable="false">
+  <path class="r2" d="M0 88H260L286 62H520L546 88H760L786 62H1000L1026 88H1124"/><path d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/><path d="M182 38V12M672 38V10M452 70V96"/>
+  <path class="p" pathLength="1000" d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/>
+  <circle cx="182" cy="12" r="4.5"/><circle cx="672" cy="10" r="4.5"/><circle cx="452" cy="96" r="4.5"/><circle cx="300" cy="38" r="5.5"/><circle cx="786" cy="62" r="5.5"/>
+</svg>
 </div>
-
-<p class="en">This app used to be called <b>Veagle Eye</b>. It is the same app.</p>
-<p class="el">Η εφαρμογή λεγόταν <b>Veagle Eye</b>. Είναι η ίδια εφαρμογή.</p>
 
 <div class="shot"><img src="shots/dashboard.webp" alt="Veagle PC Pulse dashboard: processor, memory, disk, network" width="1280" height="760"></div>
 
-<section>
+<section class="vt-sec">
   <h2><span class="en">What it shows</span><span class="el">Τι δείχνει</span></h2>
-  <div class="grid">
-    <div class="card"><h3><span class="en">Your PC, simply</span><span class="el">Ο υπολογιστής σου, απλά</span></h3><p><span class="en">Processor, memory, disks and network with a short plain-language note under each (“the processor is working normally”).</span><span class="el">Επεξεργαστής, μνήμη, δίσκοι και δίκτυο, με μια σύντομη εξήγηση κάτω από το καθένα («ο επεξεργαστής δουλεύει κανονικά»).</span></p></div>
-    <div class="card"><h3><span class="en">Who talks to the internet</span><span class="el">Ποιος μιλά με το διαδίκτυο</span></h3><p><span class="en">Every program that is connected, with the address and the country it is talking to.</span><span class="el">Κάθε πρόγραμμα που είναι συνδεδεμένο, με τη διεύθυνση και τη χώρα με την οποία μιλά.</span></p></div>
-    <div class="card"><h3><span class="en">Six views</span><span class="el">Έξι όψεις</span></h3><p><span class="en">Dashboard, World map, Cyber, Orbit, Wall and Mind Map. Keys 1 to 6 switch between them. Made to look good on a second monitor.</span><span class="el">Dashboard, χάρτης World, Cyber, Orbit, Wall και Mind Map. Τα πλήκτρα 1 έως 6 αλλάζουν όψη. Φτιαγμένο να φαίνεται ωραίο σε δεύτερη οθόνη.</span></p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><h3><span class="en">Your PC, simply</span><span class="el">Ο υπολογιστής σου, απλά</span></h3><p><span class="en">Processor, memory, disks and network with a short plain-language note under each (“the processor is working normally”).</span><span class="el">Επεξεργαστής, μνήμη, δίσκοι και δίκτυο, με μια σύντομη εξήγηση κάτω από το καθένα («ο επεξεργαστής δουλεύει κανονικά»).</span></p></div>
+    <div class="vt-card"><h3><span class="en">Who talks to the internet</span><span class="el">Ποιος μιλά με το διαδίκτυο</span></h3><p><span class="en">Every program that is connected, with the address and the country it is talking to.</span><span class="el">Κάθε πρόγραμμα που είναι συνδεδεμένο, με τη διεύθυνση και τη χώρα με την οποία μιλά.</span></p></div>
+    <div class="vt-card"><h3><span class="en">Six views</span><span class="el">Έξι όψεις</span></h3><p><span class="en">Dashboard, World map, Cyber, Orbit, Wall and Mind Map. Keys 1 to 6 switch between them. Made to look good on a second monitor.</span><span class="el">Dashboard, χάρτης World, Cyber, Orbit, Wall και Mind Map. Τα πλήκτρα 1 έως 6 αλλάζουν όψη. Φτιαγμένο να φαίνεται ωραίο σε δεύτερη οθόνη.</span></p></div>
   </div>
   <div class="shots">
     <div class="shot"><img src="shots/world.webp" alt="World map view" loading="lazy" width="1280" height="760"></div>
@@ -103,15 +85,15 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   </div>
 </section>
 
-<section>
-  <div class="card priv">
+<section class="vt-sec">
+  <div class="vt-card priv">
     <h2><span class="en">Nothing leaves your computer</span><span class="el">Τίποτα δεν φεύγει από τον υπολογιστή σου</span></h2>
     <p class="en">Veagle PC Pulse runs a small page on your own PC (address <span class="mono">127.0.0.1</span>, reachable only from this computer, protected by a random code that changes on every start). It does not send data anywhere, has no tracking and no account. The country of each address comes from a file bundled inside the program, so no lookups are made on the internet. It only reads information; it never changes anything on your PC.</p>
     <p class="el">Το Veagle PC Pulse ανοίγει μια μικρή σελίδα στον δικό σου υπολογιστή (διεύθυνση <span class="mono">127.0.0.1</span>, προσβάσιμη μόνο από αυτόν τον υπολογιστή και προστατευμένη με τυχαίο κωδικό που αλλάζει σε κάθε εκκίνηση). Δεν στέλνει δεδομένα πουθενά, δεν έχει παρακολούθηση ούτε λογαριασμό. Η χώρα κάθε διεύθυνσης προκύπτει από αρχείο μέσα στο πρόγραμμα, άρα δεν γίνεται κανένα ερώτημα στο διαδίκτυο. Μόνο διαβάζει πληροφορίες· δεν αλλάζει τίποτα στον υπολογιστή σου.</p>
   </div>
 </section>
 
-<section id="how">
+<section class="vt-sec" id="how">
   <h2><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιείς</span></h2>
   <ol class="steps en">
     <li>Click <b>Download for Windows</b> and save <span class="mono">VeaglePCPulse.exe</span> (for example in your Downloads folder).</li>
@@ -140,13 +122,17 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   </details>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="en">Source code and credits</span><span class="el">Κώδικας και πηγές</span></h2>
   <p class="en">Open source under the MIT license. Run it from source (needs Python): <a href="https://github.com/ferelisvag/published/tree/main/veagle-pc-pulse/source">browse the code</a>, see <span class="mono">source/README.md</span>. IP geolocation by <a href="https://db-ip.com">DB-IP.com</a> Lite (CC BY 4.0), bundled offline. Map data: Natural Earth (public domain). Fonts: Space Grotesk and IBM Plex (SIL OFL). Idea and design: Vagelis Ferelis.</p>
   <p class="el">Ανοιχτός κώδικας με άδεια MIT. Τρέχει και από τον κώδικα (θέλει Python): <a href="https://github.com/ferelisvag/published/tree/main/veagle-pc-pulse/source">δες τον κώδικα</a>, βλ. <span class="mono">source/README.md</span>. Γεωτοποθέτηση IP από το <a href="https://db-ip.com">DB-IP.com</a> Lite (CC BY 4.0), μέσα στο πρόγραμμα, χωρίς internet. Χάρτης: Natural Earth (δημόσιο πεδίο). Γραμματοσειρές: Space Grotesk και IBM Plex (SIL OFL). Ιδέα και σχεδιασμός: Vagelis Ferelis.</p>
 </section>
 </div>
-<footer>Veagle PC Pulse · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="el">Βοήθεια</span><span class="en">Help</span>: info@ferelis.gr</a> · <span class="en">Version</span><span class="el">Έκδοση</span> 2712 1842</footer>
+</main>
+<footer class="vt-foot"><div class="vt-wrap">
+  <span><a class="en" href="https://ferelis.gr/ferelisapps.html">All Veagle apps</a><a class="el" href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="en">Help</span><span class="el">Βοήθεια</span>: info@ferelis.gr</a></span>
+  <span class="vt-ver">Veagle PC Pulse · <span class="en">Version</span><span class="el">Έκδοση</span> 2712 1842</span>
+</div></footer>
 <script>
 (function(){var k='veagleeye.page.lang',l=null;try{l=localStorage.getItem(k)}catch(e){}
 if(l!=='el'&&l!=='en')l=String(navigator.language||'en').toLowerCase().indexOf('el')===0?'el':'en';

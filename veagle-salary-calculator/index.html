@@ -1,72 +1,57 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" class="vt vt-auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veagle Salary Calculator · Υπολόγισε τον μισθό σου</title>
 <meta name="description" content="Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα, με Σάββατα, 12ωρα, Κυριακές, υπερεργασία και υπερωρίες. Κλίμακα φόρου 2026.">
-<meta name="theme-color" content="#0f5c45">
+<meta name="theme-color" content="#02050a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Μισθός">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
 /* Αριστερά η φόρμα, δεξιά η "απόδειξη πληρωμής" που μένει στη θέση της. Σε κινητό: φόρμα, μετά απόδειξη, και μπάρα με τα καθαρά κάτω. */
+/* Φωτεινό και εκτύπωση: λευκή απόδειξη. Σκούρο: το φόντο του ferelisapps. */
 :root {
-  --bg: #eef1ec;
-  --panel: #ffffff;
-  --paper: #fffef9;
-  --ink: #18221d;
-  --muted: #5b6a62;
-  --line: #d9dfd9;
-  --accent: #0f5c45;       /* πράσινο λογιστικού βιβλίου */
-  --accent-ink: #ffffff;
-  --soft: #e3ece6;
-  --minus: #a8372b;
-  --plus: #1d6e4f;
-  --warn: #8f5600;
-  --warn-bg: #fbf0dc;
-  --font: "Commissioner", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
+  --app: #0f5c45; --app-ink: #ffffff; --app-text: #0f5c45;
+  --panel: #ffffff; --paper: #ffffff; --field: #f3f5f8; --ink: #0c1320; --muted: #566174; --line: #cfd6df;
+  --accent: #0f5c45; --accent-ink: #ffffff; --soft: #e6efeb; --minus: #a8372b; --plus: #1d6e4f; --warn: #8f5600; --warn-bg: #fbf0dc;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1411; --panel: #151d19; --paper: #1a231f; --ink: #e5ece8; --muted: #9aaba2; --line: #2b3832;
-    --accent: #58c39a; --accent-ink: #08130e; --soft: #1f2c26; --minus: #ff8a7a; --plus: #6fd3a8;
-    --warn: #f0b75a; --warn-bg: #2c2414; color-scheme: dark;
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --app: #58c39a; --app-ink: #08130e; --app-text: #58c39a;
+    --panel: #080e17; --paper: #0b131e; --field: #04080f; --ink: #e7ecf3; --muted: #8d98aa; --line: #1f2a38;
+    --accent: #58c39a; --accent-ink: #08130e; --soft: #0f1c22; --minus: #ff8a7a; --plus: #6fd3a8; --warn: #f0b75a; --warn-bg: #2c2414;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #0e1411; --panel: #151d19; --paper: #1a231f; --ink: #e5ece8; --muted: #9aaba2; --line: #2b3832;
-  --accent: #58c39a; --accent-ink: #08130e; --soft: #1f2c26; --minus: #ff8a7a; --plus: #6fd3a8;
-  --warn: #f0b75a; --warn-bg: #2c2414; color-scheme: dark;
-}
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px 120px; }
-header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-header.top img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
-h1 { font-size: 22px; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+.vt body { font: 15px/1.5 var(--vt-font); }
+.wrap { padding-top: 34px; padding-bottom: 56px; }
+header.top { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+header.top img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
+h1 { font: 700 clamp(25px, 4vw, 38px)/1.1 var(--vt-head); margin: 0; letter-spacing: -0.025em; }
 .sub { color: var(--muted); font-size: 13.5px; margin: 1px 0 0; }
+header.top .sub { font-size: 15.5px; margin-top: 8px; max-width: 660px; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 
 /* φόρμα */
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); }
 .card + .card { margin-top: 14px; }
-h2 { font-size: 15px; margin: 0 0 4px; font-weight: 700; }
+h2 { font: 700 18px/1.3 var(--vt-head); margin: 0 0 4px; }
 .lead { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
 @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
 .f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .f label { font-size: 13.5px; font-weight: 600; }
 .f small { color: var(--muted); font-size: 12px; line-height: 1.35; }
-.inp { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); overflow: hidden; }
+.inp { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 12px; background: var(--field); overflow: hidden; }
 .inp:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 .inp input { font: inherit; font-variant-numeric: tabular-nums; color: var(--ink); background: transparent; border: 0; padding: 9px 11px; width: 100%; min-width: 0; outline: none; }
 .inp .unit { display: grid; place-items: center; padding: 0 10px; color: var(--muted); font-size: 13px; }
@@ -74,18 +59,18 @@ h2 { font-size: 15px; margin: 0 0 4px; font-weight: 700; }
 .inp button:first-child { border-left: 0; border-right: 1px solid var(--line); }
 .inp button:hover { background: var(--soft); }
 .inp input.num { text-align: center; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
 .seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); padding: 8px 14px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 details.adv summary { cursor: pointer; font-weight: 700; font-size: 15px; }
 details.adv[open] summary { margin-bottom: 12px; }
 .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.btn { font: inherit; font-weight: 600; font-size: 14px; border-radius: 9px; padding: 9px 13px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.btn { font: inherit; font-weight: 600; font-size: 14px; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
 .btn:hover { border-color: var(--accent); }
 button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* απόδειξη πληρωμής */
-.slip-col { position: sticky; top: 16px; }
+.slip-col { position: sticky; top: 80px; scroll-margin-top: 74px; }
 @media (max-width: 860px) { .slip-col { position: static; } }
 .slip {
   background: var(--paper); border: 1px solid var(--line); border-radius: 4px 4px 0 0; padding: 18px 18px 22px;
@@ -98,7 +83,7 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
               linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 10px repeat-x;
 }
 .slip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 6px; }
-.slip-head b { font-size: 15px; }
+.slip-head b { font: 700 17px var(--vt-head); }
 .slip-head span { color: var(--muted); font-size: 12.5px; }
 .lines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .lines td { padding: 5px 0; vertical-align: top; }
@@ -109,7 +94,7 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
 .lines tr.plus td:last-child { color: var(--plus); }
 .net { margin-top: 10px; border-top: 2px solid var(--ink); padding-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .net span { font-weight: 700; font-size: 15px; }
-.net b { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.net b { font-family: var(--vt-head); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--accent); }
 .facts { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .fact { background: var(--soft); border-radius: 9px; padding: 8px 10px; }
 .fact b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
@@ -171,9 +156,8 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
 .foot ul { margin: 0; padding-left: 18px; }
 .foot li { margin-bottom: 6px; }
 .foot a { color: var(--accent); }
-.ver { color: var(--muted); font-size: 11.5px; margin-top: 18px; text-align: center; }
-.ver a { color: inherit; }
-@media print { .bar { display: none !important; } .ver { color: #444; } }
+@media (max-width: 860px) { .vt-foot { padding-bottom: 104px; } }
+@media print { .bar { display: none !important; } .vt body { background: #fff; color: #000; } }
 @media (prefers-reduced-motion: no-preference) { .net b { transition: color .2s; } }
 </style>
 <!-- SEO -->
@@ -198,9 +182,15 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Salary Calculator", "url": "https://ferelisvag.github.io/published/veagle-salary-calculator/", "description": "Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα, με Σάββατα, 12ωρα, Κυριακές, υπερεργασία και υπερωρίες. Κλίμακα φόρου 2026.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-salary-calculator/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<div class="wrap">
+<a class="vt-skip" href="#calc">Μετάβαση στον υπολογισμό</a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+</div></nav>
+<div class="wrap vt-wrap">
   <header class="top">
-    <img src="logo.svg" alt="" width="44" height="44">
+    <img src="icon-192.png" alt="" width="64" height="64">
     <div>
       <h1>Veagle Salary Calculator</h1>
       <p class="sub">Υπολόγισε τον μισθό σου: από μικτά σε καθαρά για μισθωτούς, με τα Σάββατα, τα 12ωρα και τις υπερωρίες του μήνα.</p>
@@ -208,7 +198,7 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
   </header>
 
   <div class="grid">
-    <main>
+    <main id="calc" tabindex="-1">
       <section class="card">
         <h2>Μισθός</h2>
         <p class="lead">Βάλε τον μηνιαίο μισθό της σύμβασής σου, σε μικτά ή σε καθαρά.</p>
@@ -350,8 +340,11 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
       <p>Ό,τι γράφεις μένει στη συσκευή σου. Δεν στέλνεται πουθενά.</p>
     </section>
   </footer>
-  <p class="ver">Veagle Salary Calculator · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2712 1805</p>
 </div>
+<div class="vt-foot"><div class="vt-wrap">
+  <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a></span>
+  <span class="vt-ver">Veagle Salary Calculator · Έκδοση 2712 1805</span>
+</div></div>
 
 <button type="button" class="bar" id="bar" aria-label="Δες την ανάλυση"><span>Καθαρά στο χέρι</span><b id="barNet">–</b></button>
 

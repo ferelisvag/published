@@ -1,40 +1,40 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" class="vt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veagle Size Matters · Στείλε μεγάλα αρχεία</title>
 <meta name="description" content="Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.">
-<meta name="theme-color" content="#050708">
+<meta name="theme-color" content="#02050a">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
-:root{--bg:#050708;--panel:#0a0d10;--line2:#262c34;--text:#e7ecf3;--soft:#b6c0ce;--dim:#8a95a6;--red:#ff1e38;
+:root{--app:#ff1e38;--app-ink:#050708;--app-text:#ff5a6d;--bg:#02050a;--panel:#080e17;--line2:#263041;--text:#e7ecf3;--soft:#c3cad5;--dim:#8d98aa;--red:#ff1e38;
 --disp:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',Consolas,ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:18px/1.5 var(--body);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.vt body{font:18px/1.5 var(--body);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3px}
-h1:focus{outline:none}
-.top{padding:18px 6vw;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:15px;color:var(--dim)}
-.top nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:flex-end}
-.top nav button{background:none;border:1px solid var(--dim);border-radius:7px;padding:6px 12px;min-height:38px;color:var(--text)}
-.top nav button:hover{border-color:var(--text)}
-.top b{font:700 21px var(--disp);color:var(--text)}
+.vt h1:focus{outline:none}
+.top .vt-wrap{max-width:none;padding:0 6vw}
+.top .vt-brand{letter-spacing:.02em;font-size:18px}
+#nav button,#nav a{display:inline-flex;align-items:center;min-height:38px;font:500 14px var(--vt-head);color:var(--text);background:none;text-decoration:none;padding:0 16px;border:1px solid var(--vt-line2);border-radius:999px}
+#nav button:hover,#nav a:hover{border-color:var(--red);background:var(--vt-red-soft)}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:30px 6vw 50px}
 main.over{box-shadow:inset 0 0 0 4px var(--red)}
-h1{font:600 clamp(38px,7vw,104px)/.98 var(--body);letter-spacing:-.035em;margin:0;max-width:17ch;text-wrap:balance}
+h1{font:700 clamp(38px,7vw,104px)/.98 var(--disp);letter-spacing:-.035em;margin:0;max-width:17ch;text-wrap:balance}
 .s0 h1{font-size:clamp(46px,10.5vw,158px);line-height:.92;max-width:11ch}
 p{margin:0;max-width:54ch;font-size:20px;color:var(--soft)}
 p.small{font-size:16px;color:var(--dim)}
 .guide{max-width:620px;font-size:17px;color:var(--soft)}
-.guide h2{font:600 24px/1.25 var(--body);color:var(--text);margin:0 0 8px}
+.guide h2{font:700 24px/1.25 var(--disp);color:var(--text);margin:0 0 8px}
 .guide>*+h2{margin-top:28px}
 .guide p{font-size:17px}
 .guide ol{list-style:none;counter-reset:n;margin:0;padding:0}
@@ -58,7 +58,7 @@ p.small{font-size:16px;color:var(--dim)}
 .tape.off b{right:auto;left:6vw}
 .stats{font:500 17px var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
 .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.go{background:var(--red);color:#050708;border:0;border-radius:8px;padding:14px 24px;font-weight:700;font-size:18px;display:inline-block;cursor:pointer;text-decoration:none}
+.go{background:var(--red);color:#050708;border:0;border-radius:999px;padding:14px 28px;font:700 18px var(--disp);display:inline-block;cursor:pointer;text-decoration:none}
 .go:hover{background:#ff4a5f}
 .go:disabled{opacity:.4;cursor:not-allowed}
 .quiet{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:12px 6px;cursor:pointer;font-size:17px}
@@ -66,23 +66,24 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 legend{padding:0;margin-bottom:8px;font-weight:600}
 .way div{display:flex;flex-wrap:wrap;gap:8px}
-.way button{background:none;border:2px solid var(--dim);border-radius:8px;padding:9px 15px;min-height:46px}
+.way button{background:none;border:2px solid var(--dim);border-radius:999px;padding:9px 20px;min-height:46px}
 .way button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .way small{display:block;margin-top:8px;font-size:16px;color:var(--soft)}
 .share{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
 .share svg{width:190px;height:190px;background:#fff;border-radius:6px;flex:none}
 .share>div{display:grid;gap:12px;min-width:min(100%,280px);flex:1;max-width:620px}
-.link{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;width:100%;font:15px var(--mono)}
+.link{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;width:100%;font:15px var(--mono)}
 .oath{display:grid;gap:2px}
 .oath label{display:flex;gap:12px;padding:8px 0;cursor:pointer;align-items:flex-start}
 .oath input{width:24px;height:24px;accent-color:var(--red);flex:none;margin:2px 0 0}
 .files{max-width:620px;font-size:16px;color:var(--soft)}
 .files summary{cursor:pointer;padding:6px 0}
 .files ul{margin:6px 0 0;padding-left:20px;max-height:220px;overflow:auto;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line2);padding:18px 6vw 26px;font-size:15px;color:var(--dim)}
+footer{border-top:1px solid var(--vt-line);background:linear-gradient(transparent,var(--vt-red-soft));padding:18px 6vw 26px;font-size:15px;color:var(--dim)}
 footer details{max-width:70ch}footer summary{cursor:pointer;color:var(--soft);padding:6px 0}
 footer li{margin:6px 0}
-@media(max-width:560px){.top nav{gap:8px}.top nav button{padding:6px 9px}.top nav a{order:3}.top{gap:10px}main{padding:20px 20px 40px;gap:24px}.top,footer{padding-inline:20px}.tape{margin-left:-20px;height:72px}.tape.off b{left:20px}main .go{width:100%;text-align:center}}
+@media(max-width:560px){main{padding:20px 20px 40px;gap:24px}footer{padding-inline:20px}.tape{margin-left:-20px;height:72px}.tape.off b{left:20px}main .go{width:100%;text-align:center}}
+@media(max-width:760px){.top .vt-wrap{padding:10px 20px;height:auto;flex-wrap:wrap}.vt-nav.top{position:static}#nav{flex-wrap:wrap;gap:6px}#nav button,#nav a{padding:0 10px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <!-- SEO -->
@@ -107,7 +108,8 @@ footer li{margin:6px 0}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Size Matters", "url": "https://ferelisvag.github.io/published/veagle-size-matters/", "description": "Στείλε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser. Δωρεάν, χωρίς λογαριασμό, χωρίς αποθήκευση σε server.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-size-matters/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<header class="top"><b>Veagle Size Matters</b><nav id="nav"></nav></header>
+<div class="vt-sky" aria-hidden="true"></div>
+<header class="top vt-nav"><div class="vt-wrap"><span class="vt-brand"><img src="../shared/eagle-white.png" alt=""><b>Veagle Size Matters</b></span><nav id="nav" class="vt-links"></nav></div></header>
 <main id="app"></main>
 <footer id="foot">Έκδοση 2712 1805</footer>
 <script>

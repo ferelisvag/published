@@ -1,76 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="vt vt-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veagle Argos · All your home cameras on one screen</title>
 <meta name="description" content="Veagle Argos (Panoptis): free portable Windows viewer for ONVIF / RTSP home cameras. 1×1, 1×2 and 2×2 layouts, sound, zoom, PTZ and recording. No install, no cloud, runs from a USB stick. Δωρεάν, φορητό, χωρίς cloud.">
-<meta name="theme-color" content="#050708">
+<meta name="theme-color" content="#02050a">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
-:root{--bg:#050708;--panel:#0a0d10;--line:#191d22;--line2:#262c34;--text:#e7ecf3;--dim:#8a95a6;--red:#ff1e38;--ok:#2ee6a6;--disp:'Space Grotesk',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body)}
-a{color:var(--red)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;gap:14px;padding:14px 0}
-header.top .brand{display:flex;align-items:center;gap:10px;font:700 14px var(--disp);letter-spacing:.18em}
-header.top .brand img{width:22px;height:23px}
-header.top .brand b{color:var(--red)}
-header.top .brand small{font:500 9px var(--mono);letter-spacing:.2em;color:var(--dim);margin-left:2px}
-.sp{flex:1}
-.langbtn{font:600 12px var(--mono);background:none;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;cursor:pointer}
-.langbtn:hover{border-color:var(--red)}
-.hero{padding:40px 0 28px;text-align:center}
-.hero .eagle{width:74px;height:auto;margin-bottom:6px;filter:drop-shadow(0 8px 30px rgba(255,30,56,.35))}
-.hero h1{font:700 clamp(36px,7.5vw,68px)/1.02 var(--disp);letter-spacing:.04em;margin:0}
-.hero h1 b{color:var(--red)}
-.hero .tag{font:500 12px var(--mono);letter-spacing:.42em;color:var(--dim);margin:8px 0 18px}
-.hero p.lead{max-width:660px;margin:0 auto 26px;color:var(--dim);font-size:18px}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px var(--disp);padding:14px 26px;border-radius:10px;margin:4px}
-.btn.ghost{background:none;border:1px solid var(--line2);color:var(--text)}
-.btn:hover{filter:brightness(1.12)}
-.meta{color:var(--dim);font:12px var(--mono);margin-top:12px}
-.beta{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ffc65c;border:1px solid #4a3a14;border-radius:999px;padding:3px 10px;margin-bottom:16px}
-.beta.live{color:#3dff9a;border-color:#14573f}.beta.live i{background:#3dff9a;box-shadow:0 0 8px #3dff9a}
-.beta i{width:7px;height:7px;border-radius:50%;background:#ffc65c;box-shadow:0 0 8px #ffc65c}
-.shot{border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -40px var(--red);background:#000}
-.shot img{display:block;width:100%;height:auto}
-.cap{color:var(--dim);font-size:13.5px;margin:8px 2px 0}
-section{padding:34px 0;border-top:1px solid var(--line)}
-h2{font:700 24px var(--disp);letter-spacing:.04em;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{font:600 16px var(--disp);margin:0 0 6px}.card p{margin:0;color:var(--dim);font-size:14.5px}
-.card .ic{font-size:20px;line-height:1;margin-bottom:8px;display:block}
-.priv{border-color:#14573f;background:rgba(46,230,166,.06)}
-.priv p{color:var(--text)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px;align-items:start}
-ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
-code,.mono{font-family:var(--mono);font-size:.9em;background:#10151a;border:1px solid var(--line);border-radius:5px;padding:1px 6px;word-break:break-all}
-details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
-details p,details li{color:var(--dim)}
-table.keys{border-collapse:collapse;width:100%;font-size:14.5px}
-table.keys td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top;color:var(--dim)}
-table.keys td:first-child{white-space:nowrap;color:var(--text);font-family:var(--mono);font-size:13px;width:1%}
-.myth{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
-.myth .eye{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a0a10 0,#0a0d10 70%);border:1px solid var(--line2);font:700 30px var(--disp);color:var(--red)}
-.terms p{color:var(--dim);font-size:14.5px;margin:0 0 10px}
-.sha{font:12px var(--mono);color:var(--dim);word-break:break-all}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font:12px var(--mono);text-align:center}
-footer a{color:var(--dim)}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
-.pick .card{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
-.pick .beta{margin-bottom:12px}.pick h2{font:700 25px var(--disp);margin:0}.pick h2 b{color:var(--red)}
-.pick .for{color:var(--text);font-size:16px;margin:4px 0 8px}
-.pick ul{margin:0 0 18px;padding-left:20px;color:var(--dim)}.pick li{margin:5px 0}
-.pick .go{margin-top:auto}.pick .btn{margin:0 6px 8px 0;padding:13px 20px}.pick .meta{margin-top:6px}
-.about{margin:20px 0 14px}
+:root{--app:#ff4d5e;--app-ink:#2a0508;--app-text:#ff6b79}
+.myth{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.myth .eye{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,var(--vt-red-soft),transparent 72%);border:1px solid var(--vt-line2);font:700 30px var(--vt-head);color:var(--app-text)}
+.terms p{font-size:15px}
+@media (max-width:560px){.myth{grid-template-columns:1fr}.myth .eye{margin:0 auto}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.pick .vt-card{display:flex;flex-direction:column;align-items:flex-start}
+.pick h2{font:700 26px var(--vt-head);margin:0}.pick h2 b{color:var(--app-text)}
+.pick .for{font-size:16px;color:var(--vt-text);margin:4px 0 0}.pick ul{margin-bottom:20px!important}
+.pick .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.about{font:700 clamp(24px,3vw,32px)/1.2 var(--vt-head);letter-spacing:-.02em;margin:0 0 20px}
 @media (max-width:760px){.pick{grid-template-columns:1fr}}
-@media (max-width:560px){.myth{grid-template-columns:1fr}.myth .eye{margin:0 auto}header.top .brand small{display:none}}
-html[lang=en] .el,html[lang=el] .en{display:none!important}
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -94,60 +46,74 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Argos · All your home cameras on one screen", "url": "https://ferelisvag.github.io/published/veagle-argos/", "description": "Veagle Argos (Panoptis): free portable Windows viewer for ONVIF / RTSP home cameras. 1×1, 1×2 and 2×2 layouts, sound, zoom, PTZ and recording. No install, no cloud, runs from a USB stick. Δωρεάν, φορητό, χωρίς cloud.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": ["en", "el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-argos/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><img src="eagle-white.png" alt=""><span>VEAGLE <b>ARGOS</b></span><small>PANOPTIS</small></div>
-  <div class="sp"></div>
-  <a href="https://ferelis.gr/ferelisapps.html" class="en">All apps</a><a href="https://ferelis.gr/el/ferelisapps.html" class="el">Όλες οι εφαρμογές</a>
-  <button class="langbtn" id="lang" type="button" aria-label="Switch language">EL</button>
-</header>
-
-<div class="hero">
-  <img class="eagle" src="eagle-white.png" alt="">
-  <h1>VEAGLE <b>ARGOS</b></h1>
-  <div class="tag">PANOPTIS</div>
-  <p class="lead en">Your home cameras on your computer screen. Two free, portable Windows programs for ONVIF / RTSP cameras: no install, no account, no cloud. Choose the one that suits you.</p>
-  <p class="lead el">Οι κάμερες του σπιτιού στην οθόνη του υπολογιστή. Δύο δωρεάν φορητά προγράμματα για Windows για κάμερες ONVIF / RTSP: χωρίς εγκατάσταση, χωρίς λογαριασμό, χωρίς cloud. Διάλεξε αυτό που σου ταιριάζει.</p>
+<a class="vt-skip" href="#main"><span class="en">Skip to main content</span><span class="el">Μετάβαση στο περιεχόμενο</span></a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand en" href="https://ferelis.gr/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a><a class="vt-brand el" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links">
+    <a class="vt-pill en" href="https://ferelis.gr/ferelisapps.html">All apps</a><a class="vt-pill el" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a>
+    <button class="vt-pill" id="lang" type="button" aria-label="Switch language">EL</button>
+  </div>
+</div></nav>
+<main id="main" tabindex="-1">
+<div class="vt-wrap">
+<div class="vt-hero">
+  <div class="vt-hero-grid">
+    <div>
+  <div class="vt-eyebrow"><img src="icon-192.png" alt=""><span class="en">Panoptis · home cameras</span><span class="el">Panoptis · κάμερες σπιτιού</span></div>
+  <h1 class="vt-h1">Veagle Argos</h1>
+  <p class="vt-lede en">Your home cameras on your computer screen. Two free, portable Windows programs for ONVIF / RTSP cameras: no install, no account, no cloud. Choose the one that suits you.</p>
+  <p class="vt-lede el">Οι κάμερες του σπιτιού στην οθόνη του υπολογιστή. Δύο δωρεάν φορητά προγράμματα για Windows για κάμερες ONVIF / RTSP: χωρίς εγκατάσταση, χωρίς λογαριασμό, χωρίς cloud. Διάλεξε αυτό που σου ταιριάζει.</p>
+    </div>
+    <div class="vt-logo" aria-hidden="true"><img class="s" src="../shared/sphere.svg" alt=""><img class="e" src="../shared/eagle-white.png" alt=""></div>
+  </div>
   <div class="pick">
-    <div class="card">
+    <div class="vt-card">
       <span class="beta live"><i></i> Live</span>
       <h2>Veagle Argos</h2>
       <p class="for"><span class="en">Simple and tested</span><span class="el">Απλό και δοκιμασμένο</span></p>
       <ul class="en"><li>Up to 4 cameras at once</li><li>Sound, zoom, turn the camera</li><li>Recording and photos by hand</li></ul>
       <ul class="el"><li>Έως 4 κάμερες μαζί</li><li>Ήχος, ζουμ, περιστροφή κάμερας</li><li>Εγγραφή και φωτογραφίες με το χέρι</li></ul>
-      <div class="go"><a class="btn" href="download/VeagleArgos.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
-      <a class="btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a></div>
-      <div class="meta"><span class="en">Windows 10 / 11 · version 3.0 · one file, 58 MB · open source (MIT)</span><span class="el">Windows 10 / 11 · έκδοση 3.0 · ένα αρχείο, 58 MB · ανοιχτός κώδικας (MIT)</span></div>
+      <div class="go"><a class="vt-btn" href="download/VeagleArgos.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
+      <a class="vt-btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a></div>
+      <div class="vt-meta"><span class="en">Windows 10 / 11 · version 3.0 · one file, 58 MB · open source (MIT)</span><span class="el">Windows 10 / 11 · έκδοση 3.0 · ένα αρχείο, 58 MB · ανοιχτός κώδικας (MIT)</span></div>
     </div>
-    <div class="card">
+    <div class="vt-card">
       <span class="beta"><i></i> Beta</span>
       <h2>Veagle Argos <b>Pro</b></h2>
       <p class="for"><span class="en">For those who want more</span><span class="el">Για όποιον θέλει περισσότερα</span></p>
       <ul class="en"><li>16 cameras at once, or your own layout</li><li>Records by itself when something moves</li><li>Notifications, playback, camera settings</li></ul>
       <ul class="el"><li>16 κάμερες μαζί, ή δική σου διάταξη</li><li>Γράφει μόνο του όταν κινείται κάτι</li><li>Ειδοποιήσεις, αναπαραγωγή, ρυθμίσεις κάμερας</li></ul>
-      <div class="go"><a class="btn" href="pro/"><span class="en">See Argos Pro</span><span class="el">Δες το Argos Pro</span></a>
-      <a class="btn ghost" href="pro/#manual"><span class="en">Its manual</span><span class="el">Το εγχειρίδιό του</span></a></div>
-      <div class="meta"><span class="en">Windows 10 / 11 · version 1.0 Beta · one file, 68 MB · new, may have bugs</span><span class="el">Windows 10 / 11 · έκδοση 1.0 Beta · ένα αρχείο, 68 MB · καινούργιο, μπορεί να έχει λάθη</span></div>
+      <div class="go"><a class="vt-btn" href="pro/"><span class="en">See Argos Pro</span><span class="el">Δες το Argos Pro</span></a>
+      <a class="vt-btn ghost" href="pro/#manual"><span class="en">Its manual</span><span class="el">Το εγχειρίδιό του</span></a></div>
+      <div class="vt-meta"><span class="en">Windows 10 / 11 · version 1.0 Beta · one file, 68 MB · new, may have bugs</span><span class="el">Windows 10 / 11 · έκδοση 1.0 Beta · ένα αρχείο, 68 MB · καινούργιο, μπορεί να έχει λάθη</span></div>
     </div>
   </div>
+<svg class="vt-bus" viewBox="0 0 1124 100" aria-hidden="true" focusable="false">
+  <path class="r2" d="M0 88H260L286 62H520L546 88H760L786 62H1000L1026 88H1124"/><path d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/><path d="M182 38V12M672 38V10M452 70V96"/>
+  <path class="p" pathLength="1000" d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/>
+  <circle cx="182" cy="12" r="4.5"/><circle cx="672" cy="10" r="4.5"/><circle cx="452" cy="96" r="4.5"/><circle cx="300" cy="38" r="5.5"/><circle cx="786" cy="62" r="5.5"/>
+</svg>
 </div>
 
 <h2 class="about"><span class="en">Veagle Argos, the simple one</span><span class="el">Veagle Argos, το απλό</span></h2>
+<div class="vt-first">
 <div class="shot"><img src="shots/grid.webp" alt="Veagle Argos showing four home cameras in a 2×2 grid" width="1280" height="796"></div>
 <p class="cap en">2×2 layout: sound from the selected camera (🔊) and a recording in progress (⏺ REC). The pictures are demo scenes.</p>
 <p class="cap el">Διάταξη 2×2: ήχος από την επιλεγμένη κάμερα (🔊) και εγγραφή σε εξέλιξη (⏺ REC). Οι εικόνες είναι δοκιμαστικές σκηνές.</p>
+</div>
 
-<section>
+<section class="vt-sec">
   <h2><span class="en">What it does</span><span class="el">Τι κάνει</span></h2>
-  <div class="grid">
-    <div class="card"><span class="ic">▦</span><h3><span class="en">1×1, 1×2 and 2×2</span><span class="el">1×1, 1×2 και 2×2</span></h3><p><span class="en">One camera, two side by side, or four at once. Pages for more cameras, double-click to enlarge one, and automatic cycling for a second monitor.</span><span class="el">Μία κάμερα, δύο δίπλα-δίπλα ή τέσσερις μαζί. Σελίδες για περισσότερες κάμερες, διπλό κλικ για να μεγαλώσει μία, και αυτόματη εναλλαγή για δεύτερη οθόνη.</span></p></div>
-    <div class="card"><span class="ic">🔍</span><h3><span class="en">Finds your cameras</span><span class="el">Βρίσκει μόνο του τις κάμερες</span></h3><p><span class="en">Searches your home network for ONVIF cameras. Type the camera's user name and password and it fetches the HD and SD streams by itself. Plain RTSP addresses work too.</span><span class="el">Ψάχνει στο δίκτυο του σπιτιού για κάμερες ONVIF. Γράφεις το όνομα χρήστη και τον κωδικό της κάμερας και βρίσκει μόνο του τις ροές HD και SD. Δουλεύει και με σκέτη διεύθυνση RTSP.</span></p></div>
-    <div class="card"><span class="ic">🔊</span><h3><span class="en">Sound with one click</span><span class="el">Ήχος με ένα κλικ</span></h3><p><span class="en">Click a camera to hear it, click again to stop. One volume slider and a mute button for the whole program.</span><span class="el">Κλικ σε μια κάμερα για να την ακούς, ξανά κλικ για να σταματήσει. Ένα slider έντασης και κουμπί σίγασης για όλο το πρόγραμμα.</span></p></div>
-    <div class="card"><span class="ic">✥</span><h3><span class="en">Zoom and move</span><span class="el">Ζουμ και μετακίνηση</span></h3><p><span class="en">Mouse wheel zooms up to 8× where you point. Hold the mouse button to move around the picture, right-click to reset.</span><span class="el">Η ροδέλα κάνει ζουμ έως 8× εκεί που δείχνεις. Κρατάς πατημένο το ποντίκι για να μετακινήσεις την εικόνα, δεξί κλικ για επαναφορά.</span></p></div>
-    <div class="card"><span class="ic">HD</span><h3><span class="en">HD or SD per camera</span><span class="el">HD ή SD ανά κάμερα</span></h3><p><span class="en">A small AUTO / HD / SD button on every camera: high quality where you need it, a light stream where you don't.</span><span class="el">Μικρό κουμπί AUTO / HD / SD σε κάθε κάμερα: υψηλή ανάλυση όπου τη χρειάζεσαι, ελαφριά ροή όπου όχι.</span></p></div>
-    <div class="card"><span class="ic">✛</span><h3><span class="en">Turn the camera (PTZ)</span><span class="el">Περιστροφή κάμερας (PTZ)</span></h3><p><span class="en">Arrows appear on cameras that can pan and tilt, such as the TP-Link Tapo C210 and C520WS.</span><span class="el">Βελάκια εμφανίζονται στις κάμερες που γυρίζουν, όπως οι TP-Link Tapo C210 και C520WS.</span></p></div>
-    <div class="card"><span class="ic">⏺</span><h3><span class="en">Recording and snapshots</span><span class="el">Εγγραφή και στιγμιότυπα</span></h3><p><span class="en">Record any camera in HD to an .mp4 that plays everywhere, with sound. Snapshots in full resolution. Both are saved next to the program.</span><span class="el">Εγγραφή οποιασδήποτε κάμερας σε HD, σε .mp4 που παίζει παντού, με ήχο. Στιγμιότυπα σε πλήρη ανάλυση. Αποθηκεύονται δίπλα στο πρόγραμμα.</span></p></div>
-    <div class="card"><span class="ic">⇩</span><h3><span class="en">Truly portable</span><span class="el">Πραγματικά φορητό</span></h3><p><span class="en">One .exe and nothing else to download. Settings, snapshots and recordings stay in the same folder, so the whole thing travels on a USB stick.</span><span class="el">Ένα .exe και τίποτα άλλο για κατέβασμα. Ρυθμίσεις, στιγμιότυπα και εγγραφές μένουν στον ίδιο φάκελο, οπότε όλο ταξιδεύει σε ένα στικάκι.</span></p></div>
+  <div class="vt-cards">
+    <div class="vt-card"><span class="ic">▦</span><h3><span class="en">1×1, 1×2 and 2×2</span><span class="el">1×1, 1×2 και 2×2</span></h3><p><span class="en">One camera, two side by side, or four at once. Pages for more cameras, double-click to enlarge one, and automatic cycling for a second monitor.</span><span class="el">Μία κάμερα, δύο δίπλα-δίπλα ή τέσσερις μαζί. Σελίδες για περισσότερες κάμερες, διπλό κλικ για να μεγαλώσει μία, και αυτόματη εναλλαγή για δεύτερη οθόνη.</span></p></div>
+    <div class="vt-card"><span class="ic">🔍</span><h3><span class="en">Finds your cameras</span><span class="el">Βρίσκει μόνο του τις κάμερες</span></h3><p><span class="en">Searches your home network for ONVIF cameras. Type the camera's user name and password and it fetches the HD and SD streams by itself. Plain RTSP addresses work too.</span><span class="el">Ψάχνει στο δίκτυο του σπιτιού για κάμερες ONVIF. Γράφεις το όνομα χρήστη και τον κωδικό της κάμερας και βρίσκει μόνο του τις ροές HD και SD. Δουλεύει και με σκέτη διεύθυνση RTSP.</span></p></div>
+    <div class="vt-card"><span class="ic">🔊</span><h3><span class="en">Sound with one click</span><span class="el">Ήχος με ένα κλικ</span></h3><p><span class="en">Click a camera to hear it, click again to stop. One volume slider and a mute button for the whole program.</span><span class="el">Κλικ σε μια κάμερα για να την ακούς, ξανά κλικ για να σταματήσει. Ένα slider έντασης και κουμπί σίγασης για όλο το πρόγραμμα.</span></p></div>
+    <div class="vt-card"><span class="ic">✥</span><h3><span class="en">Zoom and move</span><span class="el">Ζουμ και μετακίνηση</span></h3><p><span class="en">Mouse wheel zooms up to 8× where you point. Hold the mouse button to move around the picture, right-click to reset.</span><span class="el">Η ροδέλα κάνει ζουμ έως 8× εκεί που δείχνεις. Κρατάς πατημένο το ποντίκι για να μετακινήσεις την εικόνα, δεξί κλικ για επαναφορά.</span></p></div>
+    <div class="vt-card"><span class="ic">HD</span><h3><span class="en">HD or SD per camera</span><span class="el">HD ή SD ανά κάμερα</span></h3><p><span class="en">A small AUTO / HD / SD button on every camera: high quality where you need it, a light stream where you don't.</span><span class="el">Μικρό κουμπί AUTO / HD / SD σε κάθε κάμερα: υψηλή ανάλυση όπου τη χρειάζεσαι, ελαφριά ροή όπου όχι.</span></p></div>
+    <div class="vt-card"><span class="ic">✛</span><h3><span class="en">Turn the camera (PTZ)</span><span class="el">Περιστροφή κάμερας (PTZ)</span></h3><p><span class="en">Arrows appear on cameras that can pan and tilt, such as the TP-Link Tapo C210 and C520WS.</span><span class="el">Βελάκια εμφανίζονται στις κάμερες που γυρίζουν, όπως οι TP-Link Tapo C210 και C520WS.</span></p></div>
+    <div class="vt-card"><span class="ic">⏺</span><h3><span class="en">Recording and snapshots</span><span class="el">Εγγραφή και στιγμιότυπα</span></h3><p><span class="en">Record any camera in HD to an .mp4 that plays everywhere, with sound. Snapshots in full resolution. Both are saved next to the program.</span><span class="el">Εγγραφή οποιασδήποτε κάμερας σε HD, σε .mp4 που παίζει παντού, με ήχο. Στιγμιότυπα σε πλήρη ανάλυση. Αποθηκεύονται δίπλα στο πρόγραμμα.</span></p></div>
+    <div class="vt-card"><span class="ic">⇩</span><h3><span class="en">Truly portable</span><span class="el">Πραγματικά φορητό</span></h3><p><span class="en">One .exe and nothing else to download. Settings, snapshots and recordings stay in the same folder, so the whole thing travels on a USB stick.</span><span class="el">Ένα .exe και τίποτα άλλο για κατέβασμα. Ρυθμίσεις, στιγμιότυπα και εγγραφές μένουν στον ίδιο φάκελο, οπότε όλο ταξιδεύει σε ένα στικάκι.</span></p></div>
   </div>
   <div class="shots">
     <div><div class="shot"><img src="shots/zoom_ptz.webp" alt="One camera at 2× zoom with PTZ arrows" loading="lazy" width="1280" height="796"></div>
@@ -157,23 +123,23 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   </div>
 </section>
 
-<section id="pro">
+<section class="vt-sec" id="pro">
   <h2>Veagle Argos Pro <span class="beta" style="margin:0 0 0 8px;vertical-align:middle"><i></i> Beta</span></h2>
   <p class="en">A second, separate program for those who want more: up to 4×4 cameras (or your own layout), automatic recording when something moves, notifications, playback inside the program and changes to the camera's own settings. It is new and still in Beta. This plain Argos stays exactly as it is.</p>
   <p class="el">Ένα δεύτερο, ξεχωριστό πρόγραμμα για όποιον θέλει περισσότερα: έως 4×4 κάμερες (ή δική σου διάταξη), αυτόματη εγγραφή όταν κινείται κάτι, ειδοποιήσεις, αναπαραγωγή μέσα στο πρόγραμμα και αλλαγή ρυθμίσεων της ίδιας της κάμερας. Είναι καινούργιο και ακόμη Beta. Το απλό Argos μένει ακριβώς όπως είναι.</p>
   <a href="pro/"><div class="shot"><img src="pro/shots/grid4x4.webp" alt="Veagle Argos Pro showing sixteen cameras in 4×4" loading="lazy" width="1280" height="791"></div></a>
-  <p style="margin-top:14px"><a class="btn" href="pro/"><span class="en">See Argos Pro and its manual</span><span class="el">Δες το Argos Pro και το εγχειρίδιό του</span></a></p>
+  <p style="margin-top:14px"><a class="vt-btn" href="pro/"><span class="en">See Argos Pro and its manual</span><span class="el">Δες το Argos Pro και το εγχειρίδιό του</span></a></p>
 </section>
 
-<section>
-  <div class="card priv">
+<section class="vt-sec">
+  <div class="vt-card priv">
     <h2><span class="en">Nothing leaves your home</span><span class="el">Τίποτα δεν φεύγει από το σπίτι σου</span></h2>
     <p class="en">Veagle Argos talks only to the cameras on your own network. It has no cloud, no account, no tracking and sends no data anywhere. Camera settings and passwords are stored only in the file <span class="mono">argos_config.json</span> next to the program, in plain text: keep the USB stick somewhere safe, and give a friend only the .exe, not that file.</p>
     <p class="el">Το Veagle Argos μιλά μόνο με τις κάμερες του δικού σου δικτύου. Δεν έχει cloud, λογαριασμό ή παρακολούθηση και δεν στέλνει δεδομένα πουθενά. Οι ρυθμίσεις και οι κωδικοί των καμερών αποθηκεύονται μόνο στο αρχείο <span class="mono">argos_config.json</span> δίπλα στο πρόγραμμα, σε απλό κείμενο: φύλαξε το στικάκι, και σε φίλο δώσε μόνο το .exe, όχι αυτό το αρχείο.</p>
   </div>
 </section>
 
-<section id="how">
+<section class="vt-sec" id="how">
   <h2><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιείς</span></h2>
   <ol class="steps en">
     <li>Click <b>Download for Windows</b> and put <span class="mono">VeagleArgos.exe</span> in a folder of its own, for example <span class="mono">E:\VeagleArgos\</span> on a USB stick.</li>
@@ -222,7 +188,7 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   <p class="sha">SHA-256 (VeagleArgos.exe 3.0): 518c47c76bc74f961a2d84cb60e49e93c98904161ca3f41a61f861bee49ad2ce</p>
 </section>
 
-<section>
+<section class="vt-sec">
   <div class="myth">
     <div class="eye" aria-hidden="true">100</div>
     <div>
@@ -237,7 +203,7 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   </div>
 </section>
 
-<section class="terms">
+<section class="vt-sec terms">
   <h2><span class="en">Terms of use</span><span class="el">Όροι χρήσης</span></h2>
   <p class="en">Veagle Argos is provided “as is”, free of charge and without any warranty of operation, availability or fitness for a particular purpose. The author is not liable for any damage, loss of data or footage, or for events that were not recorded.</p>
   <p class="el">Το Veagle Argos παρέχεται «ως έχει», δωρεάν και χωρίς καμία εγγύηση λειτουργίας, διαθεσιμότητας ή καταλληλότητας για συγκεκριμένο σκοπό. Ο δημιουργός δεν ευθύνεται για οποιαδήποτε ζημία, απώλεια δεδομένων ή εικόνας, ή για γεγονότα που δεν καταγράφηκαν.</p>
@@ -249,13 +215,17 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   <p class="el">Τα ONVIF, TP-Link και Tapo είναι εμπορικά σήματα των κατόχων τους.</p>
 </section>
 
-<section>
+<section class="vt-sec">
   <h2><span class="en">Source code and credits</span><span class="el">Κώδικας και πηγές</span></h2>
   <p class="en">Open source under the MIT license: <a href="https://github.com/ferelisvag/published/tree/main/veagle-argos/source">browse the code</a> (Python), see <span class="mono">source/README.md</span> to build the .exe yourself. Built with Python and Tkinter, <a href="https://pyav.basswood-io.com/">PyAV</a> with <a href="https://ffmpeg.org/legal.html">FFmpeg</a> (LGPL/GPL) for video, sound and recording, Pillow, NumPy and <a href="https://python-sounddevice.readthedocs.io/">sounddevice</a> / PortAudio for the speakers. Idea and design: Vagelis Ferelis.</p>
   <p class="el">Ανοιχτός κώδικας με άδεια MIT: <a href="https://github.com/ferelisvag/published/tree/main/veagle-argos/source">δες τον κώδικα</a> (Python), και στο <span class="mono">source/README.md</span> πώς φτιάχνεις μόνος σου το .exe. Φτιαγμένο με Python και Tkinter, <a href="https://pyav.basswood-io.com/">PyAV</a> με <a href="https://ffmpeg.org/legal.html">FFmpeg</a> (LGPL/GPL) για εικόνα, ήχο και εγγραφή, Pillow, NumPy και <a href="https://python-sounddevice.readthedocs.io/">sounddevice</a> / PortAudio για τα ηχεία. Ιδέα και σχεδιασμός: Vagelis Ferelis.</p>
 </section>
 </div>
-<footer>Veagle Argos · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="el">Βοήθεια</span><span class="en">Help</span>: info@ferelis.gr</a> · <span class="en">Version</span><span class="el">Έκδοση</span> 27.12 · 16:36</footer>
+</main>
+<footer class="vt-foot"><div class="vt-wrap">
+  <span><a class="en" href="https://ferelis.gr/ferelisapps.html">All Veagle apps</a><a class="el" href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="en">Help</span><span class="el">Βοήθεια</span>: info@ferelis.gr</a></span>
+  <span class="vt-ver">Veagle Argos · <span class="en">Version</span><span class="el">Έκδοση</span> 2712 1636</span>
+</div></footer>
 <script>
 (function(){var k='veagleargos.page.lang',l=null;try{l=localStorage.getItem(k)}catch(e){}
 if(l!=='el'&&l!=='en')l=String(navigator.language||'en').toLowerCase().indexOf('el')===0?'el':'en';

@@ -7,28 +7,29 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://ferelisvag.github.io/published/'
 # slug: (applicationCategory, operatingSystem, og:locale, εναλλακτική γλώσσα, inLanguage)
 APPS={
- 'veaglecore':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
- 'brokeometer':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
- 'misthos':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
- 'perfect-egg':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
- 'route-planner':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
- 'seismoi':('ReferenceApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-ping':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
+ 'veagle-core':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
+ 'veagle-brokeometer':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-salary-calculator':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-perfect-egg':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-stops':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-quakes':('ReferenceApplication','Any (web browser)','el_GR','en_US',['el']),
  'veagle-notes':('ProductivityApplication','Chrome, Edge (desktop)','el_GR','en_US',['el']),
  'veagle-pc-check':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
- 'veaglefinancecalc':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veagle-eye':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
+ 'veagle-investment-calculator':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-pc-pulse':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
  'veagle-toolkit':('UtilitiesApplication','Windows 10, Windows 11','el_GR','en_US',['el','en']),
- 'veagle-bookmarks':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-bookmark-manager':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-argos':('MultimediaApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
  'veagle-argos/pro':('MultimediaApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
- 'einaimegalo':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
- 'veagleos':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
- 'veagleontheroad':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veaglesurvivalbook':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
- 'googletimelinebyveagle':None,   # έχει δικά του tags από το build.py
+ 'veagle-size-matters':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-os':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-on-the-road':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-survival-book':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-timeline':None,   # έχει δικά του tags από το build.py
 }
 # Δευτερεύουσες σελίδες που μπορεί να μοιραστεί κάποιος: παίρνουν την εικόνα της εφαρμογής τους.
-EXTRA=['veagleos/%s.html'%n for n in ('city','cyber','galaxy','mindmap','ocean','orbit','reactor','wall')]+[
+EXTRA=['veagle-os/%s.html'%n for n in ('city','cyber','galaxy','mindmap','ocean','orbit','reactor','wall')]+[
  'veagle-notes/readme_instructions.html','veagle-notes/veaglenotes.html','veagle-pc-check/demo.html']
 def image_url(slug):
     for n in ('og-image.png','icon-512.png','icon-192.png'):

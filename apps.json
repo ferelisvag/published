@@ -1,0 +1,319 @@
+{
+ "_info": "Ο κατάλογος των εφαρμογών. Τον διαβάζει το ferelis.gr/ferelisapps.html. Ό,τι δεν γράφεται εδώ, δεν φαίνεται εκεί. status: live ή beta. id = ο φάκελος της εφαρμογής.",
+ "categories": [
+  {
+   "id": "windows",
+   "en": "For your Windows PC",
+   "el": "Για τον υπολογιστή με Windows"
+  },
+  {
+   "id": "daily",
+   "en": "Everyday tools",
+   "el": "Για κάθε μέρα"
+  },
+  {
+   "id": "travel",
+   "en": "Routes and travel",
+   "el": "Διαδρομές και ταξίδια"
+  },
+  {
+   "id": "money",
+   "en": "Money",
+   "el": "Χρήματα"
+  },
+  {
+   "id": "guides",
+   "en": "Guides and curiosities",
+   "el": "Οδηγοί και περιέργεια"
+  }
+ ],
+ "apps": [
+  {
+   "id": "veagle-core",
+   "name": "Veagle Core",
+   "status": "live",
+   "color": "#ff1e38",
+   "ink": "#ffffff",
+   "desc": {"en": "Every other app here does one job. Veagle Core is one program for photos, PDF, files, internet and computer checks. Type what is bothering you and it takes you to the right tool, step by step.", "el": "Κάθε άλλη εφαρμογή εδώ κάνει μία δουλειά. Το Veagle Core είναι ένα πρόγραμμα για φωτογραφίες, PDF, αρχεία, internet και έλεγχο του υπολογιστή. Γράφετε τι σας δυσκολεύει και σας πάει στο σωστό εργαλείο, βήμα-βήμα."},
+   "tags": {
+    "en": [],
+    "el": []
+   },
+   "featured": true,
+   "lead": {"en": "78 everyday tools in one Windows program.", "el": "78 καθημερινά εργαλεία σε ένα πρόγραμμα για Windows."},
+   "points": {
+    "en": [
+     ["Built in", "PC Pulse (formerly Eye), Toolkit and PC Check"],
+     ["Preview first", "no file changes until you press the button"],
+     ["On your computer", "your files are not uploaded"],
+     ["No install", "one file, in English and Greek"]
+    ],
+    "el": [
+     ["Έχει μέσα του", "PC Pulse (πρώην Eye), Toolkit και PC Check"],
+     ["Πρώτα προεπισκόπηση", "κανένα αρχείο δεν αλλάζει πριν πατήσετε το κουμπί"],
+     ["Στον υπολογιστή σας", "τα αρχεία σας δεν ανεβαίνουν πουθενά"],
+     ["Χωρίς εγκατάσταση", "ένα αρχείο, στα ελληνικά και στα αγγλικά"]
+    ]
+   },
+   "shot": {"en": "shots/home-en.webp", "el": "shots/home-el.webp"}
+  },
+  {
+   "id": "veagle-pc-check",
+   "name": "Veagle PC Check",
+   "cat": "windows",
+   "status": "live",
+   "color": "#df2829",
+   "ink": "#ffffff",
+   "desc": {"en": "Free read-only health check for Windows 10 and 11: hardware, drives, security and Event Viewer in one report, with optional AI help. Downloads as a ZIP.", "el": "Δωρεάν έλεγχος υγείας για Windows 10 και 11 (μόνο ανάγνωση): υλικό, δίσκοι, ασφάλεια και Event Viewer σε μία αναφορά, με προαιρετική βοήθεια από AI. Κατεβαίνει ως ZIP."},
+   "tags": {
+    "en": ["Windows", "Diagnostics", "AI"],
+    "el": ["Windows", "Διάγνωση", "AI"]
+   }
+  },
+  {
+   "id": "veagle-pc-pulse",
+   "name": "Veagle PC Pulse",
+   "cat": "windows",
+   "status": "live",
+   "color": "#3d8bff",
+   "ink": "#04101f",
+   "desc": {"en": "See live what your Windows PC is doing and who it talks to, in plain language. Runs only on your computer and sends nothing anywhere.", "el": "Δείτε ζωντανά τι κάνει ο υπολογιστής σας με Windows και με ποιους μιλά, με απλά λόγια. Τρέχει μόνο στον υπολογιστή σας και δεν στέλνει τίποτα πουθενά."},
+   "tags": {
+    "en": ["Monitoring", "Windows", "Open source"],
+    "el": ["Παρακολούθηση", "Windows", "Open source"]
+   },
+   "formerly": {"en": "Veagle Eye", "el": "Veagle Eye"}
+  },
+  {
+   "id": "veagle-toolkit",
+   "name": "Veagle Toolkit",
+   "cat": "windows",
+   "status": "beta",
+   "color": "#ff4d5e",
+   "ink": "#2a0508",
+   "desc": {"en": "51 small network and system tools for Windows, in the browser of your own PC. Free and local. Needs PowerShell 7; the program interface is in Greek.", "el": "51 μικρά εργαλεία δικτύου και συστήματος για Windows, στον browser του δικού σας υπολογιστή. Δωρεάν και τοπικά. Χρειάζεται PowerShell 7."},
+   "tags": {
+    "en": ["Network", "Windows", "PowerShell 7"],
+    "el": ["Δίκτυο", "Windows", "PowerShell 7"]
+   }
+  },
+  {
+   "id": "veagle-ping",
+   "name": "Veagle Ping",
+   "cat": "windows",
+   "status": "beta",
+   "color": "#2ee6a6",
+   "ink": "#04261b",
+   "desc": {"en": "Up to six pings on one screen, with live charts and statistics. One file for Windows, nothing to install.", "el": "Έως έξι ping σε μία οθόνη, με ζωντανά γραφήματα και στατιστικά. Ένα αρχείο για Windows, χωρίς εγκατάσταση."},
+   "tags": {
+    "en": ["Network", "Windows"],
+    "el": ["Δίκτυο", "Windows"]
+   }
+  },
+  {
+   "id": "veagle-argos",
+   "name": "Veagle Argos",
+   "cat": "windows",
+   "status": "live",
+   "color": "#ff4d5e",
+   "ink": "#2a0508",
+   "desc": {"en": "All your home cameras on one screen: 1×1, 1×2 or 2×2, with sound, zoom, PTZ and recording. A free portable Windows program for ONVIF / RTSP cameras that even runs from a USB stick. Nothing goes to the cloud. Also comes in a Pro version (Beta) that records by itself when something moves.", "el": "Όλες οι κάμερες του σπιτιού σας σε μία οθόνη: 1×1, 1×2 ή 2×2, με ήχο, ζουμ, PTZ και εγγραφή. Δωρεάν φορητό πρόγραμμα για Windows για κάμερες ONVIF / RTSP, που τρέχει ακόμη και από στικάκι. Τίποτα δεν πηγαίνει στο cloud. Υπάρχει και έκδοση Pro (Beta), που γράφει μόνη της όταν κάτι κινηθεί."},
+   "tags": {
+    "en": ["Cameras", "Windows", "Open source"],
+    "el": ["Κάμερες", "Windows", "Open source"]
+   }
+  },
+  {
+   "id": "veagle-notes",
+   "name": "Veagle Notes",
+   "cat": "daily",
+   "status": "live",
+   "color": "#e3b95a",
+   "ink": "#1a1400",
+   "desc": {"en": "Notes like OneNote: paste images and Print Screen, keep your data as real files on your computer, back up to a ZIP, import from OneNote.", "el": "Σημειώσεις σαν το OneNote: επικόλληση εικόνων και Print Screen, δεδομένα ως κανονικά αρχεία στον υπολογιστή σας, αντίγραφο σε ZIP και εισαγωγή από το OneNote."},
+   "tags": {
+    "en": ["Notes", "Chrome · Edge"],
+    "el": ["Σημειώσεις", "Chrome · Edge"]
+   }
+  },
+  {
+   "id": "veagle-bookmark-manager",
+   "name": "Veagle Bookmark Manager",
+   "cat": "daily",
+   "status": "beta",
+   "color": "#19c3a6",
+   "ink": "#03221c",
+   "desc": {"en": "Clean up your bookmarks: find duplicates, tidy folders and check for dead links. Free, in your browser, with step-by-step guides. The app is in Greek.", "el": "Τακτοποιήστε τους σελιδοδείκτες σας: διπλότυπα, φάκελοι και νεκρά links. Δωρεάν, στον browser σας, με αναλυτικές οδηγίες για αρχάριους."},
+   "tags": {
+    "en": ["Bookmarks", "Windows"],
+    "el": ["Σελιδοδείκτες", "Windows"]
+   },
+   "formerly": {"en": "Veagle Bookmarks", "el": "Veagle Bookmarks"}
+  },
+  {
+   "id": "veagle-size-matters",
+   "name": "Veagle Size Matters",
+   "cat": "daily",
+   "status": "live",
+   "color": "#ff1e38",
+   "ink": "#ffffff",
+   "desc": {"en": "Send files and folders of many GB straight from browser to browser, with a link or QR code. No account, nothing stored on a server. Cheeky by default, with a serious mode. In Greek and English.", "el": "Στείλτε αρχεία και φακέλους πολλών GB κατευθείαν από browser σε browser, με link ή QR. Χωρίς λογαριασμό και χωρίς αποθήκευση σε server. Με πονηρό χιούμορ, αλλά και σοβαρή λειτουργία. Ελληνικά και αγγλικά."},
+   "tags": {
+    "en": ["File transfer"],
+    "el": ["Αποστολή αρχείων"]
+   },
+   "formerly": {"en": "EinaiMegalo", "el": "EinaiMegalo"}
+  },
+  {
+   "id": "veagle-os",
+   "name": "Veagle OS",
+   "cat": "daily",
+   "status": "live",
+   "color": "#a78bfa",
+   "ink": "#14082e",
+   "desc": {"en": "A free imaginary operating system in your browser: desktop, dock, windows and search, with your own links, apps and dashboards. Nothing leaves your computer.", "el": "Ένα δωρεάν φανταστικό λειτουργικό σύστημα στον browser: επιφάνεια εργασίας, dock, παράθυρα και αναζήτηση, με τα δικά σας links, εφαρμογές και dashboards. Τίποτα δεν φεύγει από τον υπολογιστή σας."},
+   "tags": {
+    "en": ["Startpage", "EN / EL", "PWA"],
+    "el": ["Αρχική σελίδα", "EN / EL", "PWA"]
+   }
+  },
+  {
+   "id": "veagle-on-the-road",
+   "name": "Veagle on the road",
+   "cat": "travel",
+   "status": "beta",
+   "color": "#d62828",
+   "ink": "#ffffff",
+   "desc": {"en": "Motorcycle routes: plan them, build multi-day trips and share public routes with everyone.", "el": "Διαδρομές με μηχανή: σχεδίαση, πολυήμερα ταξίδια και δημόσιες διαδρομές για όλους."},
+   "tags": {
+    "en": ["Moto routes", "PWA"],
+    "el": ["Μηχανή", "PWA"]
+   }
+  },
+  {
+   "id": "veagle-stops",
+   "name": "Veagle Stops",
+   "cat": "travel",
+   "status": "beta",
+   "color": "#1d4fa3",
+   "ink": "#ffffff",
+   "desc": {"en": "The best route for up to 30 stops, starting and ending at the same point. Free, no sign-up.", "el": "Βέλτιστη διαδρομή για έως 30 στάσεις, με αφετηρία και επιστροφή στο ίδιο σημείο. Δωρεάν, χωρίς εγγραφή."},
+   "tags": {
+    "en": ["Route planning", "PWA"],
+    "el": ["Διαδρομές", "PWA"]
+   },
+   "formerly": {"en": "My Own Road", "el": "Ο δικός μου δρόμος"}
+  },
+  {
+   "id": "veagle-timeline",
+   "name": "Veagle Timeline",
+   "cat": "travel",
+   "status": "live",
+   "color": "#4fb3d9",
+   "ink": "#06222c",
+   "desc": {"en": "See on a map where you have been, from your Google Maps Timeline. Load your own Timeline.json and everything is processed in your browser: nothing is uploaded.", "el": "Δείτε σε χάρτη πού έχετε πάει, από το Χρονολόγιο των Χαρτών Google. Φορτώνετε το δικό σας Timeline.json και όλα γίνονται στον browser σας: τίποτα δεν ανεβαίνει πουθενά."},
+   "tags": {
+    "en": ["Travel", "Maps", "PWA"],
+    "el": ["Ταξίδια", "Χάρτες", "PWA"]
+   },
+   "formerly": {"en": "Google Timeline by Veagle", "el": "Google Timeline by Veagle"}
+  },
+  {
+   "id": "veagle-salary-calculator",
+   "name": "Veagle Salary Calculator",
+   "cat": "money",
+   "status": "live",
+   "color": "#0f5c45",
+   "ink": "#ffffff",
+   "desc": {"en": "From gross to net pay for employees in Greece, including Saturdays, 12-hour shifts and the month's overtime.", "el": "Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα, με τα Σάββατα, τα 12ωρα και τις υπερωρίες του μήνα."},
+   "tags": {
+    "en": ["Payroll", "PWA"],
+    "el": ["Μισθοδοσία", "PWA"]
+   },
+   "formerly": {"en": "Calculate Your Salary", "el": "Υπολόγισε τον μισθό σου"}
+  },
+  {
+   "id": "veagle-brokeometer",
+   "name": "Veagle BrokeOMeter",
+   "cat": "money",
+   "status": "live",
+   "color": "#f5b700",
+   "ink": "#1a1400",
+   "desc": {"en": "Do you make it to the end of the month? A monthly budget with export to Excel and PDF.", "el": "Βγαίνετε τον μήνα ή όχι; Μηνιαίος προϋπολογισμός με εξαγωγή σε Excel και PDF."},
+   "tags": {
+    "en": ["Budget", "PWA"],
+    "el": ["Προϋπολογισμός", "PWA"]
+   }
+  },
+  {
+   "id": "veagle-investment-calculator",
+   "name": "Veagle Investment Calculator",
+   "cat": "money",
+   "status": "live",
+   "color": "#34d399",
+   "ink": "#062a1e",
+   "desc": {"en": "See how your money grows with monthly deposits and compound interest.", "el": "Δείτε πόσο μεγαλώνουν τα χρήματά σας με μηνιαίες καταθέσεις και ανατοκισμό."},
+   "tags": {
+    "en": ["Investing", "PWA"],
+    "el": ["Επενδύσεις", "PWA"]
+   },
+   "formerly": {"en": "Investment Calculator", "el": "Υπολογιστής Επένδυσης"}
+  },
+  {
+   "id": "veagle-tech-handbook",
+   "name": "Veagle Tech Handbook",
+   "cat": "guides",
+   "status": "live",
+   "color": "#19c3a6",
+   "ink": "#03221c",
+   "desc": {"en": "A searchable handbook: keyboard shortcuts for Windows and Mac, over 90 cmd commands, and an illustrated guide to cables, ports, memory, processors and monitors. In plain language.", "el": "Αναζητήσιμο εγχειρίδιο: συντομεύσεις πληκτρολογίου για Windows και Mac, πάνω από 90 εντολές cmd και εικονογραφημένος οδηγός για καλώδια, θύρες, μνήμες, επεξεργαστές και οθόνες. Απλά, στα ελληνικά."},
+   "tags": {
+    "en": ["Handbook", "Windows", "Mac"],
+    "el": ["Εγχειρίδιο", "Windows", "Mac"]
+   },
+   "url": "https://ferelis.gr/tips/",
+   "icon": "https://ferelis.gr/tips/logo.svg"
+  },
+  {
+   "id": "veagle-survival-book",
+   "name": "Veagle Survival Book",
+   "cat": "guides",
+   "status": "live",
+   "color": "#c81d4a",
+   "ink": "#ffffff",
+   "desc": {"en": "A 10-day survival manual for one person or a family: water and food calculators, a tick-off checklist, what to do in an earthquake, fire, flood or blackout, official civil protection guidance and printable sheets.", "el": "Εγχειρίδιο επιβίωσης 10 ημερών για ένα άτομο ή οικογένεια: υπολογιστές νερού και τροφής, λίστα ελέγχου, τι κάνεις σε σεισμό, φωτιά, πλημμύρα ή blackout, επίσημες οδηγίες Πολιτικής Προστασίας και εκτυπώσιμα φύλλα."},
+   "tags": {
+    "en": ["Safety", "Checklists", "PWA"],
+    "el": ["Ασφάλεια", "Λίστες ελέγχου", "PWA"]
+   }
+  },
+  {
+   "id": "veagle-quakes",
+   "name": "Veagle Quakes",
+   "cat": "guides",
+   "status": "live",
+   "color": "#ff6b35",
+   "ink": "#1a0b04",
+   "desc": {"en": "Earthquakes of magnitude 5 and above in Greece since 1964: map, timeline and statistics.", "el": "Οι σεισμοί 5 Ρίχτερ και πάνω στην Ελλάδα από το 1964: χάρτης, χρονολόγιο και στατιστικά."},
+   "tags": {
+    "en": ["Data", "Maps", "PWA"],
+    "el": ["Δεδομένα", "Χάρτες", "PWA"]
+   },
+   "formerly": {"en": "Earthquakes in Greece", "el": "Σεισμοί στην Ελλάδα"}
+  },
+  {
+   "id": "veagle-perfect-egg",
+   "name": "Veagle Perfect Egg",
+   "cat": "guides",
+   "status": "live",
+   "color": "#ffb703",
+   "ink": "#1a1400",
+   "desc": {"en": "A meme-style but fully working egg timer: pick the yolk, size and altitude, get the exact boiling time, then an ice-bath timer and a guide to boiled, fried, scrambled and poached eggs.", "el": "Meme στην εμφάνιση αλλά πλήρως λειτουργικό χρονόμετρο αυγού: διαλέγεις κρόκο, μέγεθος και υψόμετρο, παίρνεις τον ακριβή χρόνο βρασμού, μετά παγόλουτρο και οδηγό για βραστό, μάτι, scrambled και ποσέ."},
+   "tags": {
+    "en": ["Kitchen", "Fun"],
+    "el": ["Κουζίνα", "Πλάκα"]
+   },
+   "formerly": {"en": "The Perfect Egg", "el": "Το Τέλειο Αυγό"}
+  }
+ ]
+}

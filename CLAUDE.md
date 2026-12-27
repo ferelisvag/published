@@ -10,4 +10,9 @@
 - Καμία παρακολούθηση ή εξωτερικά αιτήματα χωρίς λόγο· οι σελίδες λένε «χωρίς παρακολούθηση».
 
 ## Δομή
-Κάθε φάκελος είναι μία εφαρμογή (π.χ. `veaglecore`, `veagleontheroad`, `route-planner`, `brokeometer`, `veagle-pc-check`, `veagle-eye`, `veagle-argos`, `veagle-toolkit`, `veagle-notes`, `seismoi`, `misthos`). Οι εφαρμογές με λήψη έχουν `download/` (το αρχείο) και `source/` (ο κώδικας). Τα `README.md` ανά εφαρμογή περιγράφουν τη χρήση και το χτίσιμο.
+- Κάθε φάκελος `veagle-…` είναι μία εφαρμογή. Όνομα για τον χρήστη: «Veagle + λέξη». Φάκελος: `veagle-λέξη`, με μικρά και παύλες.
+- Οι εφαρμογές με λήψη έχουν `download/` (το αρχείο) και `source/` (ο κώδικας). Τα `README.md` ανά εφαρμογή περιγράφουν τη χρήση και το χτίσιμο.
+- **`apps.json`**: ο κατάλογος. Τον διαβάζει ζωντανά το ferelis.gr/ferelisapps.html. Νέα εφαρμογή, νέο όνομα, κείμενο ή Live/Beta αλλάζει εδώ και φαίνεται αμέσως εκεί. Ό,τι δεν είναι έτοιμο δεν γράφεται. Ρώτα τον χρήστη αν είναι `live` ή `beta`. Μετά ενημέρωσε και το `veagle-os/js/catalog.js`.
+- **Φάκελοι με παλιά ονόματα** (`veaglecore`, `veagle-eye`, `misthos`, `route-planner`, `seismoi`, `perfect-egg`, `einaimegalo`, `veagle-bookmarks`, `googletimelinebyveagle`, `veaglefinancecalc`, `brokeometer`, `veagleos`, `veagleontheroad`, `veaglesurvivalbook`, `pou-exo-pai`): μόνο ανακατεύθυνση, μαζί με ό,τι ακολουθεί το `?` και το `#`. Δεν σβήνονται.
+- **Δεν αλλάζουν με τη μετονομασία** τα κλειδιά αποθήκευσης (`misthos.v1`, `brokeometer.v2`, `veagleos.*`, `einaimegalo*` κ.λπ.), γιατί θα χάνονταν τα δεδομένα των χρηστών.
+- **Εκκρεμεί στην επόμενη έκδοση των προγραμμάτων:** το `VeagleCore.exe` και το `VeagleEye.exe` γράφουν ακόμα μέσα τους τα παλιά ονόματα (Veagle Eye → Veagle PC Pulse). Ο κώδικας στα `source/` μένει ίδιος με το αρχείο που κατεβαίνει, μέχρι να χτιστεί νέο. Το ίδιο ισχύει για το Veagle Ping και το εσωτερικό του PC Check.

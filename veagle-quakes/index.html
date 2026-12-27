@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" class="vt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Veagle Quakes · Σεισμοί στην Ελλάδα 1964–2026, χάρτης &amp; χρονολόγιο</title>
 <meta name="description" content="Οι σεισμοί 5 Ρίχτερ και πάνω στην Ελλάδα από το 1964 ως σήμερα: διαδραστικός χάρτης, χρονολόγιο που παίζει σαν ταινία και στατιστικά. Δεδομένα από το gein.noa.gr.">
-<meta name="theme-color" content="#0B0F17">
+<meta name="theme-color" content="#02050a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Σεισμοί">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
 /* Layout: hero with live seismograph, full-width map with timeline player, stats strip, charts grid, top-10 list, disclaimer, footer. */
 :root{
-  --bg:#0B0F17; --panel:#121826; --panel-2:#182033; --line:#243049; --line-2:#33405e;
-  --ink:#EEF2F8; --ink-2:#C9D2E3; --muted:#8A97B1; --faint:#5D6A85;
+  --app:#ff6b35; --app-ink:#1a0b04; --app-text:#ff8a5c;
+  --bg:#02050a; --panel:#080e17; --panel-2:#0f1826; --line:#1f2a38; --line-2:#33425a;
+  --ink:#e7ecf3; --ink-2:#c3cad5; --muted:#8d98aa; --faint:#8d98aa;
   --lava:#FF6B35; --lava-2:#FF9F1C; --glow:rgba(255,107,53,.35);
   --d1:#FFD166; --d2:#FF9F1C; --d3:#FF4D4D; --d4:#C13CFF;
-  --radius:16px;
+  --radius:18px;
 }
 *{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height:1.5;
-  font-variant-numeric:tabular-nums;
-}
+html{ scroll-behavior:smooth; scroll-padding-top:80px; }
+.vt body{ line-height:1.5; font-variant-numeric:tabular-nums; }
 a{ color:var(--lava-2); }
 .wrap{ max-width:1240px; margin:0 auto; padding:0 16px; }
+.vt-nav .vt-wrap, .vt-foot .vt-wrap{ max-width:1240px; padding:0 16px; }
 button{ font:inherit; color:inherit; cursor:pointer; }
 
 /* Hero */
@@ -37,7 +37,7 @@ button{ font:inherit; color:inherit; cursor:pointer; }
 #seismo{ position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
 .hero::after{ content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 20% 0%, rgba(255,107,53,.18), transparent 60%), linear-gradient(to bottom, transparent 55%, var(--bg)); pointer-events:none; }
 .hero-in{ position:relative; z-index:1; padding:56px 16px 40px; }
-.eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--lava-2); font-weight:700; }
+.eyebrow{ display:inline-flex; align-items:center; gap:8px; font:500 13px var(--vt-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--lava-2); }
 .eyebrow .live{ width:8px; height:8px; border-radius:50%; background:var(--lava); box-shadow:0 0 0 0 var(--glow); animation:beat 1.8s infinite; }
 @keyframes beat{ 0%{ box-shadow:0 0 0 0 rgba(255,107,53,.7);} 70%{ box-shadow:0 0 0 12px rgba(255,107,53,0);} 100%{ box-shadow:0 0 0 0 rgba(255,107,53,0);} }
 h1{ font-size:clamp(34px, 6vw, 64px); line-height:1.02; margin:14px 0 12px; letter-spacing:-.02em; font-weight:800; }
@@ -164,7 +164,7 @@ input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%;
 .disc p{ margin:0 0 8px; color:var(--ink-2); font-size:14px; }
 .disc p:last-child{ margin-bottom:0; }
 .disc small{ color:var(--muted); }
-footer{ margin:28px 0 0; padding:20px 0 28px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+footer{ margin:28px 0 0; padding:20px 0 34px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
 footer a{ color:inherit; }
 .app-foot{ font-size:11.5px; margin:0; }
 .actions{ display:flex; gap:8px; flex-wrap:wrap; }
@@ -172,6 +172,14 @@ footer a{ color:inherit; }
 /* Tooltip */
 #tip{ position:fixed; z-index:2000; pointer-events:none; background:var(--panel-2); border:1px solid var(--line-2); color:var(--ink); padding:6px 9px; border-radius:8px; font-size:12.5px; box-shadow:0 8px 24px rgba(0,0,0,.45); opacity:0; transition:opacity .1s; max-width:260px; }
 #tip.on{ opacity:1; }
+
+/* ύφος Veagle */
+h1, .hs b, .st .v, .sh h2, .card h3, .year-big, .disc h3{ font-family:var(--vt-head); }
+h1{ font-weight:700; letter-spacing:-.025em; }
+.card, .st, .hs{ border-top:3px solid var(--lava); }
+.sh h2{ font-size:28px; letter-spacing:-.02em; } .card h3{ font-size:18px; }
+.credit{ margin-top:28px; }
+.pbtn{ min-height:38px; padding:0 16px; }
 
 @media (max-width: 960px){
   .strip{ grid-template-columns:repeat(2, minmax(0,1fr)); }
@@ -194,7 +202,7 @@ footer a{ color:inherit; }
   *{ animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
 @media print{
-  body{ background:#fff; color:#000; }
+  .vt body{ background:#fff; color:#000; }
   .hero::after, #seismo, .controls, .player, .legend-toggle, .actions, #tip{ display:none!important; }
   .hs, .st, .card, .disc{ background:#fff!important; border-color:#bbb!important; color:#000; }
   .chart text, .st .k, .card .sub, .hs span{ fill:#333; color:#333; }
@@ -224,6 +232,12 @@ footer a{ color:inherit; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Quakes", "url": "https://ferelisvag.github.io/published/veagle-quakes/", "description": "Οι σεισμοί 5 Ρίχτερ και πάνω στην Ελλάδα από το 1964 ως σήμερα: διαδραστικός χάρτης, χρονολόγιο που παίζει σαν ταινία και στατιστικά. Δεδομένα από το gein.noa.gr.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-quakes/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
+<a class="vt-skip" href="#main">Μετάβαση στην εφαρμογή</a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+</div></nav>
 
 <header class="hero">
   <canvas id="seismo" aria-hidden="true"></canvas>
@@ -240,7 +254,7 @@ footer a{ color:inherit; }
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" tabindex="-1" class="wrap">
 
   <section id="mapSec" style="margin-top:28px">
     <div class="controls" role="group" aria-label="Φίλτρα">
@@ -328,7 +342,6 @@ footer a{ color:inherit; }
 
   <footer>
     <div>
-      <p class="app-foot">Veagle Quakes · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2712 1805</p>
       <p class="app-foot">Δεδομένα: Γεωδυναμικό Ινστιτούτο, Εθνικό Αστεροσκοπείο Αθηνών · <a href="https://www.gein.noa.gr" target="_blank" rel="noopener">gein.noa.gr</a></p>
     </div>
     <div class="actions">
@@ -337,6 +350,10 @@ footer a{ color:inherit; }
     </div>
   </footer>
 </main>
+<div class="vt-foot"><div class="vt-wrap">
+  <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a></span>
+  <span class="vt-ver">Veagle Quakes · Έκδοση 2712 2015</span>
+</div></div>
 
 <div id="tip"></div>
 

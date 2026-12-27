@@ -81,7 +81,7 @@ func gateway() string {
 
 func setupConsole() {
 	setOutputCP.Call(65001)
-	t, _ := syscall.UTF16PtrFromString("VEAGLE Ping Monitor")
+	t, _ := syscall.UTF16PtrFromString("Veagle Ping")
 	setTitle.Call(uintptr(unsafe.Pointer(t)))
 }
 

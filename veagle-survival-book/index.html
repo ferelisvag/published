@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
 <style>
 /* Veagle Survival Book. Μαύρο, λευκό, κόκκινο όπως τα υπόλοιπα Veagle. Σκοτεινή οθόνη, ανοιχτό φύλλο στην εκτύπωση. */
-:root{--bg:#050708;--panel:#0a0d10;--panel2:#0e1217;--line:#191d22;--line2:#262c34;--text:#e7ecf3;--dim:#8a95a6;--red:#ff1e38;--ok:#2ee6a6;--warn:#ffb020;--blue:#4aa3ff;--disp:'Space Grotesk','IBM Plex Sans',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
+:root{--bg:#02050a;--panel:#080e17;--panel2:#0f1826;--line:#1b2532;--line2:#2c3a4e;--text:#e7ecf3;--dim:#8d98aa;--red:#ff1e38;--redfill:#d3122a;--ok:#2ee6a6;--warn:#ffb020;--blue:#4aa3ff;--disp:'Space Grotesk','IBM Plex Sans',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body)}
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mgrp a:hover,.mgrp a:focus-visible{background:var(--panel2)}
 @media(max-width:760px){.nav{display:none}}
 @media print{#menu,.mbtn{display:none!important}}
-.sos{background:var(--red);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:700 13px var(--disp);letter-spacing:.06em;white-space:nowrap}
+.sos{background:var(--redfill);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:700 13px var(--disp);letter-spacing:.06em;white-space:nowrap}
 .sos:hover{filter:brightness(1.12)}
 #sosPanel{display:none;background:#1a0509;border-bottom:2px solid var(--red)}
 #sosPanel.open{display:block}
@@ -68,13 +68,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1{font-size:clamp(34px,6.4vw,62px);line-height:1.04;letter-spacing:.02em;margin:0 0 14px}
 .hero h1 b{color:var(--red)}
 .hero p.lead{color:var(--dim);font-size:18px;margin:0 0 20px;max-width:560px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font:600 15px var(--disp);padding:12px 20px;border-radius:10px;border:0;margin:3px 6px 3px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--redfill);color:#fff;text-decoration:none;font:600 15px var(--disp);padding:12px 20px;border-radius:999px;border:0;margin:3px 6px 3px 0}
 .btn.ghost{background:none;border:1px solid var(--line2);color:var(--text)}
 .btn:hover{filter:brightness(1.12)}
 .btn.ghost:hover{border-color:var(--red)}
 .viewsw{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;background:var(--panel)}
 .viewsw button{background:none;border:0;border-radius:999px;padding:6px 14px;font:600 13px var(--disp);color:var(--dim)}
-.viewsw button[aria-pressed=true]{background:var(--red);color:#fff}
+.viewsw button[aria-pressed=true]{background:var(--redfill);color:#fff}
 .ring-hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
 .ring-hero svg{width:100%;max-width:230px;height:auto}
 .ring-hero p{margin:8px 0 0;color:var(--dim);font-size:14px}
@@ -85,7 +85,7 @@ h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 10px;letter-spacin
 h3{font-size:18px;margin:22px 0 8px}
 .intro{color:var(--dim);max-width:720px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;border-top:3px solid var(--red);padding:16px 18px}
 .blogo{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:none}
 .card h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:16px}
 .card p,.card li{color:var(--dim);font-size:15px}
@@ -106,7 +106,7 @@ body[data-view="1"] .c4,body[data-view="4"] .c1{display:none}
 
 /* κανόνας των τριών */
 .rule3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.r3{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.r3{background:var(--panel);border:1px solid var(--line);border-radius:18px;border-top:3px solid var(--red);padding:16px;text-align:center}
 .r3 svg.ic{width:34px;height:34px;color:var(--red)}
 .r3 b{display:block;font:700 40px/1 var(--disp);margin:8px 0 2px}
 .r3 span{display:block;font-weight:600}
@@ -161,7 +161,7 @@ body[data-view="1"] .c4,body[data-view="4"] .c1{display:none}
 .printrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 
 /* απειλές */
-details.thr{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+details.thr{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden}
 details.thr>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font:700 20px var(--disp)}
 details.thr>summary::-webkit-details-marker{display:none}
 details.thr>summary .ic{width:30px;height:30px;color:var(--red)}
@@ -180,7 +180,7 @@ details.thr .body{padding:4px 18px 20px}
 .st{background:#0a0d10;border:1px solid var(--line);border-radius:12px;padding:6px 6px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
 .st svg{width:100%;height:auto;display:block}
 .st p{margin:6px 4px 0;font-size:14px;line-height:1.35;display:flex;gap:8px;align-items:flex-start}
-.st p b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 13px var(--disp);display:grid;place-items:center}
+.st p b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--redfill);color:#fff;font:700 13px var(--disp);display:grid;place-items:center}
 .fig svg{width:100%;height:auto;display:block}
 .fig figcaption{color:var(--dim);font-size:13px;margin-top:8px}
 
@@ -206,7 +206,7 @@ footer.foot a{color:var(--dim)}
 #tabbar .wrap::-webkit-scrollbar{display:none}
 .tchip{flex:none;background:var(--panel);border:1px solid var(--line2);color:var(--dim);border-radius:999px;padding:7px 14px;font:600 13px var(--disp);cursor:pointer;white-space:nowrap}
 .tchip.home{color:var(--text)}
-.tchip[aria-current=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tchip[aria-current=true]{background:var(--redfill);border-color:var(--red);color:#fff}
 body[data-tab="home"] #home{display:grid}
 body:not([data-tab="home"]) #tabbar{display:block}
 body:not([data-tab="home"]) .hero,body:not([data-tab="home"]):not(.searching) #disclaimer{display:none}
@@ -1072,7 +1072,7 @@ body.searching #home{display:none}
  <div class="wrap">
   <div>
    <p class="discl"><b>Αποποίηση ευθύνης:</b> ανεπίσημη σελίδα, χωρίς σύνδεση με τους δημόσιους φορείς που αναφέρονται. Οι οδηγίες είναι ενδεικτικές και γενικού χαρακτήρα. Δεν αντικαθιστούν τις οδηγίες των αρχών (Πολιτική Προστασία, 112), ούτε ιατρική ή νομική συμβουλή. Σε πραγματική κρίση ακολούθησε πρώτα τις επίσημες οδηγίες. Οι ποσότητες είναι εκτιμήσεις για υγιείς ενήλικες. Η σελίδα δεν κάνει καμία σύνδεση στο internet και δεν στέλνει τίποτα πουθενά.</p>
-   <p class="app-foot">Veagle Survival Book · <a href="https://ferelis.gr">ferelis.gr</a> · Έκδοση 2712 1805</p>
+   <p class="app-foot">Veagle Survival Book · <a href="https://ferelis.gr">ferelis.gr</a> · Έκδοση 2712 2015</p>
   </div>
   <img src="eagle-white.png" alt="" width="34" height="36" style="opacity:.7">
  </div>
@@ -1084,7 +1084,7 @@ body.searching #home{display:none}
  <div class="sheet check1" id="sh1"></div>
  <div class="sheet check4" id="sh4"></div>
  <div class="sheet contacts" id="shc"></div>
- <div class="pfoot"><span>Veagle Survival Book · ferelis.gr · Ανεπίσημος, ενδεικτικός οδηγός: δεν αντικαθιστά τις οδηγίες των αρχών (112).</span><span>Έκδοση 2712 1805</span></div>
+ <div class="pfoot"><span>Veagle Survival Book · ferelis.gr · Ανεπίσημος, ενδεικτικός οδηγός: δεν αντικαθιστά τις οδηγίες των αρχών (112).</span><span>Έκδοση 2712 2015</span></div>
 </div>
 
 <script>
@@ -1092,7 +1092,7 @@ body.searching #home{display:none}
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var VER='Έκδοση 2712 1805';
+var VER='Έκδοση 2712 2015';
 
 /* ---------- δεδομένα λίστας ---------- */
 var CK=[

@@ -1,60 +1,41 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" class="vt vt-auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veagle on the road</title>
 <meta name="description" content="Διαδρομές με μηχανή: σχεδίαση, πολυήμερα ταξίδια και δημόσιες διαδρομές για όλους.">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#02050a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Veagle">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700;800&family=Fira+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* Layout: χάρτης σε όλη την οθόνη, πάνελ αριστερά σε desktop, από κάτω σε κινητό. Παλέτα από το λογότυπο: μαύρο, λευκό, κόκκινο. */
+/* Φωτεινό και εκτύπωση: λευκό. Σκούρο: το φόντο του ferelisapps. --accent γέμισμα, --accent-text το κόκκινο για γράμματα. */
 :root {
-  --bg: #f5f4f1;
-  --panel: #ffffff;
-  --ink: #141414;
-  --muted: #5f5f5f;
-  --line: #e2e0dc;
-  --soft: #f0eeea;
-  --accent: #d62828;
-  --accent-ink: #ffffff;
-  --brand: #141414;
-  --brand-ink: #ffffff;
-  --route: #d62828;
-  --ok: #2b7a4b;
-  --err: #b42318;
-  --night: #3b5bdb;
-  --display: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
-  --font: "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e0e0e; --panel: #171717; --ink: #f2f2f2; --muted: #a3a3a3; --line: #2c2c2c; --soft: #222222;
-    --accent: #e53935; --accent-ink: #ffffff; --brand: #f2f2f2; --brand-ink: #141414; --route: #ff5a4f; --ok: #5cc88c; --err: #ff7a6b; --night: #8fa8ff;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e0e0e; --panel: #171717; --ink: #f2f2f2; --muted: #a3a3a3; --line: #2c2c2c; --soft: #222222;
-  --accent: #e53935; --accent-ink: #ffffff; --brand: #f2f2f2; --brand-ink: #141414; --route: #ff5a4f; --ok: #5cc88c; --err: #ff7a6b; --night: #8fa8ff;
-  color-scheme: dark;
+  --app: #d3122a; --app-ink: #ffffff; --app-text: #b5122a;
+  --bg: #f3f5f8; --panel: #ffffff; --ink: #0c1320; --muted: #566174; --line: #cfd6df; --soft: #eceff4;
+  --accent: #d3122a; --accent-ink: #ffffff; --accent-text: #b5122a; --brand: #0c1320; --brand-ink: #ffffff; --route: #d3122a;
+  --ok: #1f6b40; --err: #b42318; --night: #3b5bdb; --night-ink: #ffffff; --display: var(--vt-head); --font: var(--vt-font);
 }
 .logo-on-dark { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-on-light { display: none; } :root:not([data-theme="light"]) .logo-on-dark { display: block; } }
-:root[data-theme="dark"] .logo-on-light { display: none; }
-:root[data-theme="dark"] .logo-on-dark { display: block; }
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --app: #d3122a; --app-text: #ff6b7a;
+    --bg: #04080f; --panel: #080e17; --ink: #e7ecf3; --muted: #8d98aa; --line: #1f2a38; --soft: #111a27;
+    --accent-text: #ff6b7a; --brand: #e7ecf3; --brand-ink: #04080f; --route: #ff4d5e; --ok: #5cc88c; --err: #ff8a7a; --night: #8fa8ff; --night-ink: #04101f;
+  }
+  .logo-on-light { display: none; } .logo-on-dark { display: block; }
+}
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--font); }
+.vt body { font: 15px/1.45 var(--font); }
 .app { display: grid; grid-template-columns: 400px 1fr; height: 100%; }
 .panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;
   padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
@@ -116,11 +97,11 @@ button.ghost.danger:hover { color: var(--err); }
 .tabs button:disabled { opacity: .45; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .seg button { border: 0; border-radius: 0; font-weight: 500; font-size: 14px; padding: 8px 6px; }
-.seg button[aria-checked="true"] { background: var(--soft); color: var(--accent); font-weight: 700; }
+.seg button[aria-checked="true"] { background: var(--soft); color: var(--accent-text); font-weight: 700; }
 .field-label { font-size: 13px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 13.5px; cursor: pointer; }
-.chip:has(input:checked) { border-color: var(--accent); background: var(--soft); color: var(--accent); font-weight: 600; }
+.chip:has(input:checked) { border-color: var(--accent); background: var(--soft); color: var(--accent-text); font-weight: 600; }
 .chip input { margin: 0; accent-color: var(--accent); }
 .hint { font-size: 13px; color: var(--muted); margin: 0; }
 .status { font-size: 13.5px; padding: 9px 11px; border-radius: 8px; background: var(--soft); }
@@ -133,7 +114,7 @@ ol.pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction:
 ol.pts li { display: flex; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
 ol.pts li:last-child { border-bottom: 0; }
 .pin { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--display); background: var(--brand); color: var(--brand-ink); font-variant-numeric: tabular-nums; }
-.pin.night { background: var(--night); color: #fff; }
+.pin.night { background: var(--night); color: var(--night-ink); }
 .grow { flex: 1; min-width: 0; }
 .name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: text; }
 .meta { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
@@ -150,12 +131,12 @@ ol.pts li:last-child { border-bottom: 0; }
 .days div span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .days b { color: var(--ink); font-weight: 600; }
 .nav-links { display: flex; flex-direction: column; gap: 6px; }
-.nav-links a { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; color: var(--accent); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-weight: 600; }
+.nav-links a { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; color: var(--accent-text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-weight: 600; }
 .nav-links a span { color: var(--muted); font-weight: 400; font-size: 13px; }
 .badge { display: inline-block; font: 700 11px/1.5 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 0 7px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
 .badge.tested { color: var(--ok); }
 .badge.draft { color: var(--muted); border-style: dashed; }
-.badge.public { color: var(--accent); }
+.badge.public { color: var(--accent-text); }
 .badge.private { color: var(--muted); }
 .cards { display: flex; flex-direction: column; gap: 8px; }
 .card { text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-weight: 400; width: 100%; }
@@ -171,7 +152,7 @@ ol.pts li:last-child { border-bottom: 0; }
 .mode-banner { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 1000;
   background: var(--brand); color: var(--brand-ink); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .leaflet-container { font-family: var(--font); }
-.mk { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 "Fira Sans Condensed", Arial, sans-serif;
+.mk { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--display);
   box-shadow: 0 1px 4px rgba(0,0,0,.35); border: 2px solid #fff; background: #141414; color: #fff; }
 .mk.night { background: #3b5bdb; }
 .mk.t { font: 15px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif; background: #ffffff; border-color: #141414; }
@@ -216,6 +197,20 @@ table.admin input[type=text] { padding: 5px 8px; font-size: 13.5px; }
 .howto { font-size: 13.5px; color: var(--ink); padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { body::after { content: "Veagle on the road · ferelis.gr"; position: fixed; left: 0; right: 0; bottom: 0; text-align: center; font: 10px/1.4 system-ui, sans-serif; color: #555; background: #fff; padding: 2px 0; } }
+/* ύφος Veagle */
+.brand h1 { font: 700 25px/1 var(--display); letter-spacing: .14em; }
+.brand .tagline { font: 500 12px/1.3 var(--vt-mono); letter-spacing: .16em; }
+h2 { font: 500 12px/1.4 var(--vt-mono); letter-spacing: .1em; color: var(--app-text); }
+button { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+.emblem { padding: 0; border-radius: 6px; } .icon-btn { padding-left: 9px; padding-right: 9px; }
+.tabs, .seg { border-radius: 999px; }
+.tabs button, .seg button, .results button { border-radius: 0; padding-left: 6px; padding-right: 6px; }
+.results button { padding-left: 13px; }
+.stat, .auth-box, .viewer-head, .results, .status { border-radius: 14px; }
+.card { border-radius: 18px; padding: 16px; border-top: 3px solid var(--accent); }
+input[type=text], input[type=password], textarea, select { border-radius: 12px; }
+section > input[type=text], section > textarea { flex: none; }
+.apps-link { color: var(--ink); font-size: 13px; text-underline-offset: 3px; }
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -453,7 +448,7 @@ table.admin input[type=text] { padding: 5px 8px; font-size: 13.5px; }
         <div id="pubStatus" class="status" hidden></div>
       </section>
     </div>
-    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle on the road · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 15.10 · 21:08</p>
+    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle on the road · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · <a class="apps-link" href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές</a> · Έκδοση 2712 2015</p>
   </aside>
   <div class="map-wrap">
     <div id="map"></div>

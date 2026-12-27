@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VEAGLE Ping Monitor</title><link rel="icon" href="icon.png">
+<title>Veagle Ping</title><link rel="icon" href="icon.png">
 <style>
 :root{--bg:#07090d;--card:#111821;--line:#233040;--text:#e6edf3;--dim:#93a1b3;--green:#2ee6a8;--amber:#ffc65c;--red:#ff4d5e}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -38,7 +38,7 @@ dialog{background:var(--card);color:var(--text);border:1px solid var(--line);bor
 footer{color:var(--dim);font-size:12px;text-align:center;padding:6px}footer a{color:var(--dim)}
 </style></head><body>
 <header>
-  <div class="brand"><img src="eagle.png" alt="Veagle"><div><b>VEAGLE</b><span>PING MONITOR</span></div></div>
+  <div class="brand"><img src="eagle.png" alt="Veagle"><div><b>VEAGLE</b><span>PING</span></div></div>
   <button id="allGo" class="go">▶ Έναρξη όλων</button><button id="allStop" class="stop">■ Παύση όλων</button>
   <button id="helpBtn">❓ Βοήθεια</button><button id="quit">⏻ Τερματισμός</button>
 </header>
@@ -51,7 +51,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:6px}footer a{co
 </div>
 <div id="msg" role="status"></div>
 <main id="grid"></main>
-<footer>VEAGLE Ping Monitor · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2711 2335 · Όλα μένουν στον υπολογιστή σου</footer>
+<footer>Veagle Ping · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2712 2015 · Όλα μένουν στον υπολογιστή σου</footer>
 <dialog id="help">
 <h3>Πώς δουλεύει (απλά)</h3>
 <p><b>Ping</b> = στέλνεις ένα μικρό «είσαι εκεί;» σε μια συσκευή ή ιστοσελίδα και μετράς σε πόση ώρα απαντά.</p>
@@ -153,7 +153,7 @@ function draw(c,t){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
   d.forEach((x,i)=>{if(!x.ok){pen=false;return}pen?g.lineTo(X(i),Y(x.ms)):g.moveTo(X(i),Y(x.ms));pen=true});g.stroke();
   g.fillStyle="#2ee6a8";d.forEach((x,i)=>{if(x.ok)g.fillRect(X(i)-1.25,Y(x.ms)-1.25,2.5,2.5)})}
 function csv(t){if(!t.log.length){say("Δεν υπάρχουν ακόμη δεδομένα για εξαγωγή.");return}
-  const rows=["Ημερομηνία;Ώρα;Διεύθυνση;Απάντησε;Χρόνος ms;Κατάσταση"].concat(t.log.map(x=>[new Date(x.at).toLocaleDateString("el-GR"),time(x.at),t.logHost,x.ok?"ΝΑΙ":"ΟΧΙ",x.ok?x.ms:"",x.ok?"OK":(ERR[x.status]||ERR.Error)].join(";"))).concat("Δημιουργήθηκε με VEAGLE Ping Monitor · ferelis.gr");
+  const rows=["Ημερομηνία;Ώρα;Διεύθυνση;Απάντησε;Χρόνος ms;Κατάσταση"].concat(t.log.map(x=>[new Date(x.at).toLocaleDateString("el-GR"),time(x.at),t.logHost,x.ok?"ΝΑΙ":"ΟΧΙ",x.ok?x.ms:"",x.ok?"OK":(ERR[x.status]||ERR.Error)].join(";"))).concat("Δημιουργήθηκε με Veagle Ping · ferelis.gr");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
   a.download="ping_"+t.logHost.replace(/[^\p{L}\p{N}.-]/gu,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $("#allGo").onclick=()=>{const f=T.filter(t=>t.host.trim());if(!f.length){say("Γράψε πρώτα τουλάχιστον μια διεύθυνση.");return}f.forEach(t=>start(t));build();tick()};
@@ -168,7 +168,7 @@ addEventListener("beforeunload",e=>{if(!dead&&T.some(t=>t.sent)){e.preventDefaul
 (function init(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s){s.hosts.forEach((h,i)=>{if(T[i])T[i].host=h});view=s.view;first=s.first;$("#every").value=s.every;$("#timeout").value=s.timeout}}catch(e){}
   const list=el('<datalist id="sug"></datalist>');document.body.appendChild(list);
   const opts=g=>{list.innerHTML="";(g?[[g,"Το router μου"]]:[]).concat([["8.8.8.8","Google DNS"],["1.1.1.1","Cloudflare DNS"],["google.com","Google"]]).forEach(([v,n])=>{const o=document.createElement("option");o.value=v;o.label=n;list.appendChild(o)})};
-  opts("");build();api("info").then(j=>opts(j.gateway)).catch(()=>say("Δεν υπάρχει επικοινωνία με την εφαρμογή. Άνοιξέ την από το «START - Ping Monitor»."));
+  opts("");build();api("info").then(j=>opts(j.gateway)).catch(()=>say("Δεν υπάρχει επικοινωνία με την εφαρμογή. Άνοιξέ την από το VeaglePing.exe."));
   // Χρονόμετρο σε Worker, ώστε να μη «κοιμάται» όταν η καρτέλα είναι στο παρασκήνιο
   try{new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),250)"]))).onmessage=tick}catch(e){setInterval(tick,250)}})();
 </script></body></html>

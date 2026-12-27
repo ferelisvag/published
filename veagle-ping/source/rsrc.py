@@ -25,9 +25,9 @@ def block(key, value=b"", children=(), text=False):
 def version_info():
     a, b = int(VERSION[0]), int(VERSION[1])
     fixed = struct.pack("<13I", 0xFEEF04BD, 0x10000, a << 16 | b, 0, a << 16 | b, 0, 0x3F, 0, 0x40004, 1, 0, 0, 0)
-    fields = {"CompanyName": "VEAGLE - ferelis.gr", "FileDescription": "VEAGLE Ping Monitor", "FileVersion": TEXT,
-              "InternalName": "VeaglePingMonitor", "LegalCopyright": "VEAGLE - ferelis.gr",
-              "OriginalFilename": "VeaglePingMonitor.exe", "ProductName": "VEAGLE Ping Monitor", "ProductVersion": TEXT}
+    fields = {"CompanyName": "VEAGLE - ferelis.gr", "FileDescription": "Veagle Ping", "FileVersion": TEXT,
+              "InternalName": "VeaglePing", "LegalCopyright": "VEAGLE - ferelis.gr",
+              "OriginalFilename": "VeaglePing.exe", "ProductName": "Veagle Ping", "ProductVersion": TEXT}
     strings = [block(k, (v + "\0").encode("utf-16le"), text=True) for k, v in fields.items()]
     return block("VS_VERSION_INFO", fixed, [
         block("StringFileInfo", children=[block("040904B0", children=strings, text=True)], text=True),

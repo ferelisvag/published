@@ -1,7 +1,7 @@
 /* Veagle Survival Book: αντίγραφο για λειτουργία χωρίς internet.
    Εγγράφεται ΜΟΝΟ όταν ο χρήστης πατήσει το κουμπί στη σελίδα (τίποτα αυτόματο).
    Δεν στέλνει τίποτα πουθενά: αποθηκεύει μόνο αρχεία αυτής της σελίδας στη συσκευή. */
-var CACHE = 'vsb-v1';
+var CACHE = 'vsb-v2';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'eagle-white.png', 'eagle-black.png', 'logo-pyrosvestiki.png', 'logo-astynomia.png',
   'logo-limeniko.png', 'logo-ekab.png', 'logo-hamogelo.png', '../veagle-os/fonts/fonts.css'];

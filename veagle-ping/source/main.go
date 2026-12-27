@@ -1,4 +1,4 @@
-// VEAGLE Ping Monitor: ένα αρχείο .exe. Ακούει ΜΟΝΟ στον ίδιο υπολογιστή (127.0.0.1).
+// Veagle Ping: ένα αρχείο .exe. Ακούει ΜΟΝΟ στον ίδιο υπολογιστή (127.0.0.1).
 package main
 
 import (
@@ -163,7 +163,7 @@ func main() {
 	var once sync.Once
 	srv.Handler = newHandler(hex.EncodeToString(raw), addr, func() { once.Do(func() { close(done) }) })
 	url := "http://" + addr + "/"
-	fmt.Print("\n  VEAGLE Ping Monitor λειτουργεί.\n")
+	fmt.Print("\n  Veagle Ping λειτουργεί.\n")
 	fmt.Println("  Διεύθυνση: " + url)
 	fmt.Println("  ΜΗΝ κλείσεις αυτό το παράθυρο όσο χρησιμοποιείς την εφαρμογή.")
 	fmt.Println("  Για τερματισμό: κλείσε το παράθυρο ή πάτα «Τερματισμός» στην εφαρμογή.")

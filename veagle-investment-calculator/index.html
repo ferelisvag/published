@@ -1,70 +1,62 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" class="vt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Veagle Investment Calculator · Υπολογιστής Επένδυσης &amp; Σύνθετου Τόκου</title>
 <meta name="description" content="Υπολόγισε πόσο μεγαλώνουν τα χρήματά σου με αρχικό ποσό, μηνιαίες καταθέσεις και ανατοκισμό, με γράφημα ανά έτος.">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#02050a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Επένδυση">
+<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
 /* Layout: settings card beside a results card with the growth chart; stacks on phones. Same look as the first Tailwind version. */
 :root{
-  --bg:#0F172A; --card:#1E293B; --sunken:#334155; --line:#334155; --line-2:#475569;
-  --ink:#F1F5F9; --ink-2:#E2E8F0; --muted:#94A3B8; --muted-2:#CBD5E1; --faint:#64748B;
-  --accent:#34D399; --accent-2:#6EE7B7; --button:#10B981; --button-hover:#059669; --button-ink:#020617;
+  --app:#34d399; --app-ink:#062a1e; --app-text:#34d399;
+  --bg:#02050a; --card:#080e17; --sunken:#04080f; --line:#1f2a38; --line-2:#33425a;
+  --ink:#e7ecf3; --ink-2:#c3cad5; --muted:#8d98aa; --muted-2:#c3cad5; --faint:#8d98aa;
+  --accent:#34d399; --accent-2:#e7ecf3; --button:#34d399; --button-hover:#5be3b0; --button-ink:#062a1e;
   --sky:#38BDF8;
 }
 *{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; }
-body{
-  margin:0; min-height:100vh; padding:16px; display:flex; flex-direction:column; justify-content:space-between;
-  background:var(--bg); color:var(--ink);
-  font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height:1.5;
-}
-.wrap{ max-width:56rem; width:100%; margin:0 auto; }
-header{ text-align:center; margin-bottom:2rem; }
-h1{ margin:0; font-size:1.875rem; line-height:2.25rem; font-weight:800; color:var(--accent); }
-header p{ margin:.5rem 0 0; color:var(--muted); }
+.wrap{ padding-top:40px; padding-bottom:40px; }
+header{ display:flex; align-items:center; gap:18px; margin-bottom:28px; }
+header img{ width:64px; height:64px; border-radius:15px; flex:none; }
+h1{ font:700 clamp(25px, 4vw, 38px)/1.1 var(--vt-head); margin:0; letter-spacing:-.025em; }
+header p{ margin:8px 0 0; color:var(--muted); }
 .grid{ display:grid; grid-template-columns:1fr; gap:1.5rem; }
-.card{ background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.5rem; box-shadow:0 20px 25px -5px rgba(0,0,0,.25), 0 8px 10px -6px rgba(0,0,0,.2); }
-.card h2{ margin:0; font-size:1.25rem; line-height:1.75rem; font-weight:600; color:var(--accent-2); border-bottom:1px solid var(--line); padding-bottom:.5rem; }
+.card{ background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:18px; padding:1.5rem; min-width:0; }
+.card h2{ margin:0; font:700 1.25rem/1.75rem var(--vt-head); color:var(--accent-2); border-bottom:1px solid var(--line); padding-bottom:.5rem; }
 .form > * + *{ margin-top:1rem; }
 label{ display:block; font-size:.875rem; color:var(--muted-2); margin-bottom:.25rem; }
 input{
-  width:100%; padding:.625rem; border-radius:.5rem; border:1px solid var(--line-2); background:var(--sunken); color:#fff;
+  width:100%; padding:.625rem .75rem; border-radius:12px; border:1px solid var(--line-2); background:var(--sunken); color:#fff;
   font:inherit; font-size:1rem;
 }
 input:focus{ outline:none; border-color:var(--accent); }
 button{
-  width:100%; padding:.75rem; border:none; border-radius:.5rem; cursor:pointer;
-  background:var(--button); color:var(--button-ink); font:inherit; font-weight:700;
-  box-shadow:0 10px 15px -3px rgba(16,185,129,.2), 0 4px 6px -4px rgba(16,185,129,.2); transition:background .2s;
+  width:100%; padding:.75rem; border:none; border-radius:999px; cursor:pointer;
+  background:var(--button); color:var(--button-ink); font:700 1rem var(--vt-head); transition:background .2s;
 }
 button:hover{ background:var(--button-hover); }
 button:focus-visible{ outline:2px solid var(--accent-2); outline-offset:2px; }
 .results{ display:flex; flex-direction:column; justify-content:space-between; gap:1.5rem; }
 .results h2{ margin-bottom:1rem; }
 .tiles{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; text-align:center; }
-.tile{ background:rgba(51,65,85,.5); border:1px solid var(--line); border-radius:.75rem; padding:.75rem; }
+.tile{ background:#0f1826; border:1px solid var(--line); border-radius:.75rem; padding:.75rem; }
 .tile span{ display:block; }
 .tile .k{ font-size:.75rem; color:var(--muted); }
 .tile .v{ font-size:1.125rem; line-height:1.75rem; font-weight:700; }
 .v.total{ color:var(--accent); } .v.deposits{ color:var(--ink-2); } .v.interest{ color:var(--sky); }
 .chart{ position:relative; height:16rem; width:100%; }
-footer{
-  max-width:56rem; width:100%; margin:3rem auto 0; padding-top:1.5rem; border-top:1px solid #1E293B;
-  text-align:center; font-size:.75rem; line-height:1.6; color:var(--faint);
-}
-footer p{ margin:0; }
-footer .app-foot{ margin-top:.75rem; }
-footer .app-foot a{ color:inherit; }
+footer.note{ margin-top:2.5rem; font-size:13.5px; line-height:1.6; color:var(--muted); }
+footer.note p{ margin:0; }
 @media (min-width:768px){
-  body{ padding:2rem; }
   .grid{ grid-template-columns:repeat(3, 1fr); }
   .form{ grid-column:span 1; }
   .results{ grid-column:span 2; }
@@ -95,14 +87,20 @@ footer .app-foot a{ color:inherit; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Investment Calculator", "url": "https://ferelisvag.github.io/published/veagle-investment-calculator/", "description": "Υπολόγισε πόσο μεγαλώνουν τα χρήματά σου με αρχικό ποσό, μηνιαίες καταθέσεις και ανατοκισμό, με γράφημα ανά έτος.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-investment-calculator/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-
-    <div class="wrap">
+<a class="vt-skip" href="#calc">Μετάβαση στην εφαρμογή</a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+</div></nav>
+    <div class="wrap vt-wrap">
         <header>
-            <h1>📈 Veagle Investment Calculator</h1>
-            <p>Υπολόγισε την ανάπτυξη των χρημάτων σου με μηνιαίες καταθέσεις και ανατοκισμό.</p>
+            <img src="icon-192.png" alt="" width="64" height="64">
+            <div><h1>Veagle Investment Calculator</h1>
+            <p>Υπολόγισε την ανάπτυξη των χρημάτων σου με μηνιαίες καταθέσεις και ανατοκισμό.</p></div>
         </header>
 
-        <div class="grid">
+        <main id="calc" tabindex="-1" class="grid">
             <!-- Φόρμα Εισαγωγής Δεδομένων -->
             <div class="card form">
                 <h2>Παράμετροι</h2>
@@ -155,14 +153,16 @@ footer .app-foot a{ color:inherit; }
                     <canvas id="investmentChart" aria-label="Γράφημα εξέλιξης της επένδυσης ανά έτος" role="img"></canvas>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
-    <!-- Disclaimer / Αποποίηση Ευθύνης -->
-    <footer>
+    <footer class="note vt-wrap">
         <p>⚠️ <strong>Αποποίηση Ευθύνης (Disclaimer):</strong> Η παρούσα εφαρμογή παρέχεται αποκλειστικά για ενημερωτικούς, εκπαιδευτικούς και υπολογιστικούς σκοπούς. Τα αποτελέσματα βασίζονται σε θεωρητικές σταθερές αποδόσεις και δεν αποτελούν επενδυτική, χρηματοοικονομική ή νομική συμβουλή. Οι πραγματικές επενδύσεις ενέχουν ρίσκο και οι αποδόσεις ενδέχεται να διαφέρουν.</p>
-        <p class="app-foot">Veagle Investment Calculator · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a> · Έκδοση 2712 1805</p>
     </footer>
+<div class="vt-foot"><div class="vt-wrap">
+  <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a></span>
+  <span class="vt-ver">Veagle Investment Calculator · Έκδοση 2712 2015</span>
+</div></div>
 
     <!-- JavaScript Λογική -->
     <script>
@@ -240,11 +240,11 @@ footer .app-foot a{ color:inherit; }
                     maintainAspectRatio: false,
                     locale: 'el-GR',
                     plugins: {
-                        legend: { labels: { color: '#cbd5e1' } }
+                        legend: { labels: { color: '#c3cad5' } }
                     },
                     scales: {
-                        x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
-                        y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+                        x: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2a38' } },
+                        y: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2a38' } }
                     }
                 }
             });

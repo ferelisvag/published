@@ -1,4 +1,4 @@
-# VEAGLE Ping Monitor, κώδικας
+# Veagle Ping, κώδικας
 
 - `main.go`: τοπικός server (μόνο 127.0.0.1, με κωδικό) και λογική του ping.
 - `os_windows.go`: ping με τη λειτουργία `IcmpSendEcho` των Windows (χωρίς διαχειριστή), router, browser.

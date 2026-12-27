@@ -1,55 +1,49 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" class="vt vt-auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veagle BrokeOMeter · Βγαίνεις τον μήνα ή όχι;</title>
 <meta name="description" content="Βγαίνεις τον μήνα ή όχι; Μηνιαίος προϋπολογισμός με μετρητή, κατανομή εξόδων, στόχο αποταμίευσης και εξαγωγή σε Excel και PDF.">
-<meta name="theme-color" content="#12302A">
+<meta name="theme-color" content="#02050a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Veagle BrokeOMeter">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <style>
 /* Layout: instrument panel (gauge + verdict) pinned beside a ledger of editable categories; stacks with the panel on top on phones. */
 :root {
-  --bg: #EEF2EE; --surface: #FFFFFF; --sunken: #F5F8F5; --line: #D5DDD7;
-  --ink: #10251F; --muted: #5B6B64;
+  --app: #f5b700; --app-ink: #1a1400; --app-text: #7a5600;
+  --bg: #f3f5f8; --surface: #ffffff; --sunken: #f3f5f8; --line: #cfd6df;
+  --ink: #0c1320; --muted: #566174;
   --panel: #12302A; --panel-2: #1B4038; --panel-ink: #EAF3EE; --panel-muted: #9FB8AD;
   --accent: #F5B700; --accent-ink: #1A1400; --focus: #2F6FED;
   --good: #1E9E62; --ok: #6DBB5A; --warn: #F08A24; --bad: #D7443E;
   --c-income: #1E9E62; --c-home: #3B7DD8; --c-car: #8B5CF6; --c-moto: #6E9E2E; --c-daily: #14A3A3; --c-edu: #E07B1A; --c-debt: #C2417A; --c-other: #7A8B83;
-  --f-display: 'Commissioner', 'Segoe UI', system-ui, sans-serif;
-  --f-body: 'Commissioner', 'Segoe UI', system-ui, sans-serif;
-  --f-num: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --r: 14px;
+  --f-display: var(--vt-head);
+  --f-body: var(--vt-font);
+  --f-num: var(--vt-mono);
+  --r: 18px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0C1513; --surface: #13201C; --sunken: #0F1A17; --line: #26362F;
-  --ink: #E4EEE8; --muted: #94A69E;
-  --panel: #163A32; --panel-2: #1E4A40; --panel-ink: #EAF3EE; --panel-muted: #A3C4B6;
+@media screen and (prefers-color-scheme: dark) { :root {
+  --app-text: #ffc83a;
+  --bg: #02050a; --surface: #080e17; --sunken: #04080f; --line: #1f2a38;
+  --ink: #e7ecf3; --muted: #8d98aa;
+  --panel: #0c1f1f; --panel-2: #17373a; --panel-ink: #EAF3EE; --panel-muted: #A3C4B6;
   --accent: #FFC83A; --accent-ink: #1A1400; --focus: #6B9BFF;
   --good: #34C27A; --ok: #86CF6F; --warn: #F59A42; --bad: #EE6159;
   --c-income: #34C27A; --c-home: #5B95E6; --c-car: #A07CF8; --c-moto: #8CBF4A; --c-daily: #2CC0C0; --c-edu: #F59A42; --c-debt: #DA5C93; --c-other: #93A39C;
   color-scheme: dark;
 } }
-:root[data-theme="dark"] {
-  --bg: #0C1513; --surface: #13201C; --sunken: #0F1A17; --line: #26362F;
-  --ink: #E4EEE8; --muted: #94A69E;
-  --panel: #163A32; --panel-2: #1E4A40; --panel-ink: #EAF3EE; --panel-muted: #A3C4B6;
-  --accent: #FFC83A; --accent-ink: #1A1400; --focus: #6B9BFF;
-  --good: #34C27A; --ok: #86CF6F; --warn: #F59A42; --bad: #EE6159;
-  --c-income: #34C27A; --c-home: #5B95E6; --c-car: #A07CF8; --c-moto: #8CBF4A; --c-daily: #2CC0C0; --c-edu: #F59A42; --c-debt: #DA5C93; --c-other: #93A39C;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
-.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 20px; padding-block: 20px 48px; }
+.vt body { font: 15px/1.45 var(--f-body); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 28px; padding-block: 30px 48px; }
+.vt-nav .vt-wrap, .vt-foot .vt-wrap { max-width: 1200px; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
@@ -60,8 +54,7 @@ button, input, select { font: inherit; color: inherit; }
 .brand svg { width: 48px; height: 48px; flex: none; }
 .brand h1 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 28px; letter-spacing: -0.03em; line-height: 1; }
 .brand h1 b { color: var(--accent); font-weight: 800; -webkit-text-stroke: 0; }
-:root:not([data-theme="dark"]) .brand h1 b { color: #D49A00; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand h1 b { color: var(--accent); } }
+.brand h1 b { color: var(--app-text); }
 .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -78,7 +71,7 @@ button, input, select { font: inherit; color: inherit; }
 .linkbtn { background: none; border: 0; padding: 4px 2px; cursor: pointer; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; }
-.panel-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 14px; }
+.panel-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 80px); display: grid; gap: 14px; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .panel-col { position: static; order: -1; }
@@ -220,6 +213,17 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
+/* ύφος Veagle */
+.brand svg { width: 60px; height: 60px; }
+.brand h1 { font: 700 clamp(25px, 4vw, 38px)/1.1 var(--vt-head); letter-spacing: -0.025em; }
+.brand p { font-size: 15.5px; }
+.btn { border-radius: 999px; padding: 10px 18px; } .add { border-radius: 999px; }
+.card { padding: 20px; } .card h2, .cat-head h3 { font: 700 18px/1.3 var(--vt-head); }
+.cat { border-top: 3px solid var(--c); }
+.meter { border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+.fund-opt { border-radius: 14px; } .field input { border-radius: 12px; }
+.foot a { color: var(--ink); }
+
 /* Off-screen printable report (always light, rendered to PDF) */
 .report { position: fixed; left: -12000px; top: 0; width: 794px; background: #FFFFFF; color: #10251F; font-family: var(--f-body); padding: 36px 40px; font-size: 12.5px; line-height: 1.4; }
 .report .r-head { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #12302A; padding-bottom: 14px; }
@@ -267,6 +271,12 @@ button, input, select { font: inherit; color: inherit; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle BrokeOMeter", "url": "https://ferelisvag.github.io/published/veagle-brokeometer/", "description": "Βγαίνεις τον μήνα ή όχι; Μηνιαίος προϋπολογισμός με μετρητή, κατανομή εξόδων, στόχο αποταμίευσης και εξαγωγή σε Excel και PDF.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-brokeometer/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
+<a class="vt-skip" href="#app">Μετάβαση στην εφαρμογή</a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+</div></nav>
 <div class="wrap">
   <header class="top">
     <div class="brand">
@@ -291,7 +301,7 @@ button, input, select { font: inherit; color: inherit; }
     </span>
   </div>
 
-  <main class="layout">
+  <main id="app" tabindex="-1" class="layout">
     <div class="ledger" id="ledger"></div>
 
     <aside class="panel-col" aria-label="Αποτέλεσμα">
@@ -362,9 +372,12 @@ button, input, select { font: inherit; color: inherit; }
 
   <footer class="foot">
     <p>Τα στοιχεία σου μένουν μόνο σε αυτή τη συσκευή. Δεν στέλνονται πουθενά, ούτε στην πεθερά σου.</p>
-    <p class="app-foot">Veagle BrokeOMeter · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a> · Έκδοση 2712 1805</p>
   </footer>
 </div>
+<div class="vt-foot"><div class="vt-wrap">
+  <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a></span>
+  <span class="vt-ver">Veagle BrokeOMeter · Έκδοση 2712 2015</span>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>

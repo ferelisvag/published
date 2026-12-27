@@ -9,7 +9,8 @@ const toHead = (p, txt, pane) => p.evaluate(([txt, pane]) => {
   if (h) window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 24); }, [txt, pane]).then(() => p.waitForTimeout(900));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  const shot = async n => { await p.screenshot({ path: TMP + '/' + n + '.png' }); };
+  // πάνω πάνω και πάλι στη θέση του, χωρίς ομαλή κύλιση: αλλιώς βγαίνει μαύρη λωρίδα
+  const shot = async n => { await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); const y = await p.evaluate(() => scrollY); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(400); await p.evaluate(y => window.scrollTo(0, y), y); await p.waitForTimeout(1500); await p.screenshot({ path: TMP + '/' + n + '.png' }); };
   await p.goto('file://' + T + '/sample-report.html'); await p.waitForTimeout(4500);
   // the note at the top is closed, like a user who read it once
   await p.evaluate(() => { const x = Array.from(document.querySelectorAll('button')).find(b => /Understood/.test(b.textContent)); if (x) x.click(); }); await p.waitForTimeout(600);

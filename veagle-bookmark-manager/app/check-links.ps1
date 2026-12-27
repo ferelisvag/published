@@ -1,4 +1,4 @@
-﻿# Veagle Bookmark Manager - έλεγχος links. Έκδοση 2712 1805
+﻿# Veagle Bookmark Manager - έλεγχος links. Έκδοση 2712 2015
 # Διαβάζει το αρχείο σελιδοδεικτών, ζητά κάθε διεύθυνση και γράφει το link-results.json.
 # Δεν αλλάζει και δεν σβήνει τίποτα.
 param([string]$Path, [string]$OutFile)

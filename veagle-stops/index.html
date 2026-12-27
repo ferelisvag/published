@@ -1,54 +1,40 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" class="vt vt-auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veagle Stops · Βέλτιστη διαδρομή για έως 30 στάσεις</title>
 <meta name="description" content="Βέλτιστη διαδρομή για έως 30 στάσεις, με αφετηρία και επιστροφή στο ίδιο σημείο. Δωρεάν, χωρίς εγγραφή.">
-<meta name="theme-color" content="#1d4fa3">
+<meta name="theme-color" content="#02050a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ο δρόμος μου">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">
+<link rel="stylesheet" href="../shared/veagle.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* Layout: χάρτης γεμίζει την οθόνη, πάνελ στο πλάι σε desktop, από κάτω σε κινητό */
+/* Φωτεινό και εκτύπωση: λευκό. Σκούρο: το φόντο του ferelisapps. */
 :root {
-  --bg: #f3f5f8;
-  --panel: #ffffff;
-  --ink: #17202e;
-  --muted: #5d6878;
-  --line: #dde2ea;
-  --accent: #1d4fa3;        /* μπλε πινακίδας */
-  --accent-ink: #ffffff;
-  --route: #1d4fa3;
-  --base: #c7471b;
-  --ok: #217a4b;
-  --warn: #a35b00;
-  --err: #b42318;
-  --soft: #e8eef8;
-  --font: "Commissioner", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
+  --app: #1d4fa3; --app-ink: #ffffff; --app-text: #1d4fa3;
+  --bg: #f3f5f8; --panel: #ffffff; --ink: #0c1320; --muted: #566174; --line: #cfd6df; --soft: #e8eef8;
+  --accent: #1d4fa3; --accent-ink: #ffffff; --route: #1d4fa3; --base: #c7471b; --base-ink: #ffffff;
+  --ok: #1d6e43; --warn: #8f5000; --err: #b42318; --font: var(--vt-font);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f141c; --panel: #161d28; --ink: #e6ebf2; --muted: #9aa6b6; --line: #2a3443;
-    --accent: #6c9bff; --accent-ink: #0b1220; --route: #6c9bff; --base: #ff8a5c;
-    --ok: #4cc38a; --warn: #f0a742; --err: #ff6b5e; --soft: #1e2a3d; color-scheme: dark;
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --app: #6c9bff; --app-ink: #04101f; --app-text: #6c9bff;
+    --bg: #04080f; --panel: #080e17; --ink: #e7ecf3; --muted: #8d98aa; --line: #1f2a38; --soft: #0f1c30;
+    --accent: #6c9bff; --accent-ink: #04101f; --route: #6c9bff; --base: #ff8a5c; --base-ink: #1f0a02;
+    --ok: #4cc38a; --warn: #f0a742; --err: #ff7a6b;
   }
-}
-:root[data-theme="dark"] {
-  --bg: #0f141c; --panel: #161d28; --ink: #e6ebf2; --muted: #9aa6b6; --line: #2a3443;
-  --accent: #6c9bff; --accent-ink: #0b1220; --route: #6c9bff; --base: #ff8a5c;
-  --ok: #4cc38a; --warn: #f0a742; --err: #ff6b5e; --soft: #1e2a3d; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--font); }
+.vt body { font: 15px/1.45 var(--font); }
 .app { display: grid; grid-template-columns: 380px 1fr; height: 100%; }
 #map { height: 100%; width: 100%; background: var(--soft); }
 .panel {
@@ -90,7 +76,7 @@ button.ghost:hover { color: var(--err); }
 label.chk { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--ink); }
 .base-card { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
 .pin { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.pin.b { background: var(--base); color: #fff; }
+.pin.b { background: var(--base); color: var(--base-ink); }
 .pin.s { background: var(--accent); color: var(--accent-ink); }
 .pin.u { background: var(--panel); color: var(--accent); border: 2px solid var(--accent); }
 .grow { flex: 1; min-width: 0; }
@@ -120,7 +106,7 @@ ol.stops li:last-child { border-bottom: 0; }
 details summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 details[open] summary { margin-bottom: 8px; }
 .mode-banner { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 1000;
-  background: var(--base); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  background: var(--base); color: var(--base-ink); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .map-wrap { position: relative; min-height: 0; }
 .leaflet-container { font-family: var(--font); }
 .mk { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--font);
@@ -174,6 +160,18 @@ button.small[aria-pressed="true"] { background: var(--soft); border-color: var(-
 @media (max-width: 420px) { .cost-list li { grid-template-columns: 1fr 70px; } .cost-list li select { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { body::after { content: "Veagle Stops · ferelis.gr"; position: fixed; left: 0; right: 0; bottom: 0; text-align: center; font: 10px/1.4 system-ui, sans-serif; color: #555; background: #fff; padding: 2px 0; } }
+/* ύφος Veagle */
+.top-brand { font-size: 13px; align-self: flex-start; }
+.top-brand img { width: 26px; height: 28px; }
+.brand img { width: 48px; height: 48px; border-radius: 12px; }
+h1 { font: 700 26px/1.1 var(--vt-head); letter-spacing: -0.025em; }
+h2 { font: 500 12px/1.4 var(--vt-mono); letter-spacing: .1em; color: var(--app-text); }
+section { border-top: 1px solid var(--line); padding-top: 14px; }
+button, .file-btn { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+.seg { border-radius: 999px; } .seg button, .results button { border-radius: 0; }
+.mode, .stat, .box, .base-card, .results, .status { border-radius: 14px; }
+input[type=text], input[type=password], input[type=number], input[type=time], select { border-radius: 12px; }
+.fld input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; }
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -199,9 +197,10 @@ button.small[aria-pressed="true"] { background: var(--soft); border-color: var(-
 <body>
 <div class="app">
   <aside class="panel">
+    <a class="vt-brand top-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
     <div>
       <div class="brand">
-        <img src="logo.svg" alt="" width="40" height="40">
+        <img src="icon-192.png" alt="" width="48" height="48">
         <h1>Veagle Stops</h1>
       </div>
       <p class="sub">Η βέλτιστη διαδρομή για τις στάσεις σου. Πάτα στον χάρτη ή ψάξε διεύθυνση για να βάλεις στάσεις (έως 30).</p>
@@ -354,7 +353,7 @@ button.small[aria-pressed="true"] { background: var(--soft); border-color: var(-
       </div>
     </section>
 
-    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle Stops · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 2712 1805</p>
+    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle Stops · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 2712 2015</p>
   </aside>
   <div class="map-wrap">
     <div id="map"></div>

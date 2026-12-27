@@ -61,6 +61,14 @@ table.keys td:first-child{white-space:nowrap;color:var(--text);font-family:var(-
 .sha{font:12px var(--mono);color:var(--dim);word-break:break-all}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font:12px var(--mono);text-align:center}
 footer a{color:var(--dim)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.pick .card{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
+.pick .beta{margin-bottom:12px}.pick h2{font:700 25px var(--disp);margin:0}.pick h2 b{color:var(--red)}
+.pick .for{color:var(--text);font-size:16px;margin:4px 0 8px}
+.pick ul{margin:0 0 18px;padding-left:20px;color:var(--dim)}.pick li{margin:5px 0}
+.pick .go{margin-top:auto}.pick .btn{margin:0 6px 8px 0;padding:13px 20px}.pick .meta{margin-top:6px}
+.about{margin:20px 0 14px}
+@media (max-width:760px){.pick{grid-template-columns:1fr}}
 @media (max-width:560px){.myth{grid-template-columns:1fr}.myth .eye{margin:0 auto}header.top .brand small{display:none}}
 html[lang=en] .el,html[lang=el] .en{display:none!important}
 </style>
@@ -98,15 +106,33 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   <img class="eagle" src="eagle-white.png" alt="">
   <h1>VEAGLE <b>ARGOS</b></h1>
   <div class="tag">PANOPTIS</div>
-  <div class="beta live"><i></i> Live</div>
-  <p class="lead en">All your home cameras on one screen. A free, portable Windows program for ONVIF / RTSP cameras: no install, no account, no cloud. It even runs from a USB stick.</p>
-  <p class="lead el">Όλες οι κάμερες του σπιτιού σε μία οθόνη. Δωρεάν φορητό πρόγραμμα για Windows για κάμερες ONVIF / RTSP: χωρίς εγκατάσταση, χωρίς λογαριασμό, χωρίς cloud. Τρέχει ακόμη και από στικάκι.</p>
-  <a class="btn" href="download/VeagleArgos.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
-  <a class="btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a>
-  <a class="btn ghost" href="pro/">Argos Pro (Beta)</a>
-  <div class="meta"><span class="en">Windows 10 / 11 · free · version 3.0 · one file, 58 MB · no install · open source (MIT)</span><span class="el">Windows 10 / 11 · δωρεάν · έκδοση 3.0 · ένα αρχείο, 58 MB · χωρίς εγκατάσταση · ανοιχτός κώδικας (MIT)</span></div>
+  <p class="lead en">Your home cameras on your computer screen. Two free, portable Windows programs for ONVIF / RTSP cameras: no install, no account, no cloud. Choose the one that suits you.</p>
+  <p class="lead el">Οι κάμερες του σπιτιού στην οθόνη του υπολογιστή. Δύο δωρεάν φορητά προγράμματα για Windows για κάμερες ONVIF / RTSP: χωρίς εγκατάσταση, χωρίς λογαριασμό, χωρίς cloud. Διάλεξε αυτό που σου ταιριάζει.</p>
+  <div class="pick">
+    <div class="card">
+      <span class="beta live"><i></i> Live</span>
+      <h2>Veagle Argos</h2>
+      <p class="for"><span class="en">Simple and tested</span><span class="el">Απλό και δοκιμασμένο</span></p>
+      <ul class="en"><li>Up to 4 cameras at once</li><li>Sound, zoom, turn the camera</li><li>Recording and photos by hand</li></ul>
+      <ul class="el"><li>Έως 4 κάμερες μαζί</li><li>Ήχος, ζουμ, περιστροφή κάμερας</li><li>Εγγραφή και φωτογραφίες με το χέρι</li></ul>
+      <div class="go"><a class="btn" href="download/VeagleArgos.exe" download><span class="en">Download for Windows</span><span class="el">Λήψη για Windows</span></a>
+      <a class="btn ghost" href="#how"><span class="en">How to use it</span><span class="el">Πώς το χρησιμοποιώ</span></a></div>
+      <div class="meta"><span class="en">Windows 10 / 11 · version 3.0 · one file, 58 MB · open source (MIT)</span><span class="el">Windows 10 / 11 · έκδοση 3.0 · ένα αρχείο, 58 MB · ανοιχτός κώδικας (MIT)</span></div>
+    </div>
+    <div class="card">
+      <span class="beta"><i></i> Beta</span>
+      <h2>Veagle Argos <b>Pro</b></h2>
+      <p class="for"><span class="en">For those who want more</span><span class="el">Για όποιον θέλει περισσότερα</span></p>
+      <ul class="en"><li>16 cameras at once, or your own layout</li><li>Records by itself when something moves</li><li>Notifications, playback, camera settings</li></ul>
+      <ul class="el"><li>16 κάμερες μαζί, ή δική σου διάταξη</li><li>Γράφει μόνο του όταν κινείται κάτι</li><li>Ειδοποιήσεις, αναπαραγωγή, ρυθμίσεις κάμερας</li></ul>
+      <div class="go"><a class="btn" href="pro/"><span class="en">See Argos Pro</span><span class="el">Δες το Argos Pro</span></a>
+      <a class="btn ghost" href="pro/#manual"><span class="en">Its manual</span><span class="el">Το εγχειρίδιό του</span></a></div>
+      <div class="meta"><span class="en">Windows 10 / 11 · version 1.0 Beta · one file, 68 MB · new, may have bugs</span><span class="el">Windows 10 / 11 · έκδοση 1.0 Beta · ένα αρχείο, 68 MB · καινούργιο, μπορεί να έχει λάθη</span></div>
+    </div>
+  </div>
 </div>
 
+<h2 class="about"><span class="en">Veagle Argos, the simple one</span><span class="el">Veagle Argos, το απλό</span></h2>
 <div class="shot"><img src="shots/grid.webp" alt="Veagle Argos showing four home cameras in a 2×2 grid" width="1280" height="796"></div>
 <p class="cap en">2×2 layout: sound from the selected camera (🔊) and a recording in progress (⏺ REC). The pictures are demo scenes.</p>
 <p class="cap el">Διάταξη 2×2: ήχος από την επιλεγμένη κάμερα (🔊) και εγγραφή σε εξέλιξη (⏺ REC). Οι εικόνες είναι δοκιμαστικές σκηνές.</p>
@@ -229,7 +255,7 @@ html[lang=en] .el,html[lang=el] .en{display:none!important}
   <p class="el">Ανοιχτός κώδικας με άδεια MIT: <a href="https://github.com/ferelisvag/published/tree/main/veagle-argos/source">δες τον κώδικα</a> (Python), και στο <span class="mono">source/README.md</span> πώς φτιάχνεις μόνος σου το .exe. Φτιαγμένο με Python και Tkinter, <a href="https://pyav.basswood-io.com/">PyAV</a> με <a href="https://ffmpeg.org/legal.html">FFmpeg</a> (LGPL/GPL) για εικόνα, ήχο και εγγραφή, Pillow, NumPy και <a href="https://python-sounddevice.readthedocs.io/">sounddevice</a> / PortAudio για τα ηχεία. Ιδέα και σχεδιασμός: Vagelis Ferelis.</p>
 </section>
 </div>
-<footer>Veagle Argos · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="el">Βοήθεια</span><span class="en">Help</span>: info@ferelis.gr</a> · <span class="en">Version</span><span class="el">Έκδοση</span> 17.11 · 01:45</footer>
+<footer>Veagle Argos · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr"><span class="el">Βοήθεια</span><span class="en">Help</span>: info@ferelis.gr</a> · <span class="en">Version</span><span class="el">Έκδοση</span> 27.12 · 16:36</footer>
 <script>
 (function(){var k='veagleargos.page.lang',l=null;try{l=localStorage.getItem(k)}catch(e){}
 if(l!=='el'&&l!=='en')l=String(navigator.language||'en').toLowerCase().indexOf('el')===0?'el':'en';

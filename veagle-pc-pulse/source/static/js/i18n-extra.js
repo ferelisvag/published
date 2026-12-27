@@ -88,9 +88,9 @@
     "tl.export": "Εξαγωγές", "tl.export.h": "Ό,τι εξάγεις γράφει το όνομα της εφαρμογής και το ferelis.gr. Τίποτα δεν στέλνεται πουθενά: τα αρχεία κατεβαίνουν στον δικό σου υπολογιστή.", "tl.csv": "Λήψη λίστας συνδέσεων (CSV)", "tl.png": "Λήψη εικόνας κατάστασης (PNG)", "tl.print": "Εκτύπωση αναφοράς A4",
     "tl.pc": "Έλεγχος υγείας του υπολογιστή", "tl.pc.h": "Το <b>VEAGLE PC Check</b> είναι το αδελφάκι αυτής της εφαρμογής: κάνει ένα πλήρες check-up των Windows (ενημερώσεις, δίσκοι, ασφάλεια, μπλε οθόνες) και φτιάχνει αναφορά. Ανοίγει μόνο όταν το πατήσεις.", "tl.pc.b": "Άνοιξε το VEAGLE PC Check",
     "tl.brand": "Για το πρόγραμμα", "tl.reset": "Επαναφορά εμφάνισης", "tl.open": "Οι σύνδεσμοι ανοίγουν σε νέα καρτέλα μόνο όταν τους πατήσεις.",
-    "ex.foot": "Δημιουργήθηκε με Veagle Eye · ferelis.gr", "ex.title": "Αναφορά κατάστασης υπολογιστή", "ex.when": "Ώρα", "ex.nocon": "Δεν υπάρχουν συνδέσεις.",
+    "ex.foot": "Δημιουργήθηκε με Veagle PC Pulse · ferelis.gr", "ex.title": "Αναφορά κατάστασης υπολογιστή", "ex.when": "Ώρα", "ex.nocon": "Δεν υπάρχουν συνδέσεις.",
     /* οδηγός */
-    "gd.t": "Οδηγός για αρχάριους", "gd.first": "Άνοιξε ξανά τον οδηγό των 3 οθονών", "gd.s1t": "1. Τι βλέπεις εδώ", "gd.s1": "Το Veagle Eye είναι ένα «ταμπλό αυτοκινήτου» για τον υπολογιστή σου. Δείχνει ζωντανά πόσο δουλεύει ο επεξεργαστής, η μνήμη, ο δίσκος και το διαδίκτυο, με απλά λόγια.",
+    "gd.t": "Οδηγός για αρχάριους", "gd.first": "Άνοιξε ξανά τον οδηγό των 3 οθονών", "gd.s1t": "1. Τι βλέπεις εδώ", "gd.s1": "Το Veagle PC Pulse είναι ένα «ταμπλό αυτοκινήτου» για τον υπολογιστή σου. Δείχνει ζωντανά πόσο δουλεύει ο επεξεργαστής, η μνήμη, ο δίσκος και το διαδίκτυο, με απλά λόγια.",
     "gd.s2t": "2. Ιδιωτικότητα", "gd.s2": "Όλα γίνονται μόνο μέσα στον υπολογιστή σου. Το πρόγραμμα δεν στέλνει τίποτα στο διαδίκτυο και δεν αλλάζει τίποτα στα Windows. Ό,τι «προαιρετικό» υπάρχει (σάρωση, ping, ονόματα) δουλεύει ΜΟΝΟ όταν το πατήσεις εσύ.",
     "gd.s3t": "3. Πού να πατήσεις", "gd.s3": "Τα εικονίδια κάτω σε πάνε στις οθόνες: Dashboard, Προγράμματα, Δίκτυο, Ασφάλεια, Ζωντανά, Το δίκτυό μου, Υλικό, Εργαλεία. Όπου βλέπεις «?» πάτα και θα σου εξηγήσει.",
     "gd.next": "Επόμενο", "gd.done": "Ξεκινάω", "gd.skip": "Παράλειψη",
@@ -118,7 +118,7 @@
     "hp.conn": "Η λίστα με τα προγράμματα που μιλούν τώρα με άλλους υπολογιστές. Δες την οθόνη «Δίκτυο» και «Ασφάλεια» για περισσότερες λεπτομέρειες.",
     "hp.cores": "Ο επεξεργαστής έχει πολλούς «πυρήνες», σαν πολλούς εργάτες. Κάθε μπάρα είναι ένας. Αν μόνο ένας δουλεύει στο 100%, το πρόγραμμα δεν εκμεταλλεύεται τους άλλους.",
     /* μάρκα */
-    "brand.by": "Ιδέα και σχεδιασμός: Vagelis Ferelis", "brand.lic": "Ελεύθερο πρόγραμμα (άδεια MIT).", "brand.site": "Ο ιστότοπός μου: ferelis.gr", "brand.src": "Κώδικας και σελίδα του προγράμματος", "brand.foot": "Veagle Eye · ferelis.gr · Έκδοση {v}",
+    "brand.by": "Ιδέα και σχεδιασμός: Vagelis Ferelis", "brand.lic": "Ελεύθερο πρόγραμμα (άδεια MIT).", "brand.site": "Ο ιστότοπός μου: ferelis.gr", "brand.src": "Κώδικας και σελίδα του προγράμματος", "brand.foot": "Veagle PC Pulse · ferelis.gr · Έκδοση {v}",
     "th.classic": "Classic", "th.hud": "HUD (Jarvis)", "th.matrix": "Matrix", "th.amber": "Amber", "th.synth": "Synthwave", "th.daylight": "Daylight (ανοιχτό)", "th.ice": "Ice (πάγος)", "th.forest": "Forest (δάσος)"
   };
   const EN = {
@@ -203,8 +203,8 @@
     "tl.export": "Exports", "tl.export.h": "Everything you export carries the app name and ferelis.gr. Nothing is sent anywhere: files download to your own computer.", "tl.csv": "Download connection list (CSV)", "tl.png": "Download status picture (PNG)", "tl.print": "Print A4 report",
     "tl.pc": "Computer health check", "tl.pc.h": "<b>VEAGLE PC Check</b> is this app's sibling: it does a full Windows check-up (updates, disks, security, blue screens) and makes a report. It opens only when you press it.", "tl.pc.b": "Open VEAGLE PC Check",
     "tl.brand": "About the program", "tl.reset": "Reset appearance", "tl.open": "Links open in a new tab only when you click them.",
-    "ex.foot": "Created with Veagle Eye · ferelis.gr", "ex.title": "Computer status report", "ex.when": "Time", "ex.nocon": "No connections.",
-    "gd.t": "Beginner's guide", "gd.first": "Open the 3-screen guide again", "gd.s1t": "1. What you see here", "gd.s1": "Veagle Eye is a «car dashboard» for your computer. It shows live how hard the processor, memory, disk and internet are working, in plain words.",
+    "ex.foot": "Created with Veagle PC Pulse · ferelis.gr", "ex.title": "Computer status report", "ex.when": "Time", "ex.nocon": "No connections.",
+    "gd.t": "Beginner's guide", "gd.first": "Open the 3-screen guide again", "gd.s1t": "1. What you see here", "gd.s1": "Veagle PC Pulse is a «car dashboard» for your computer. It shows live how hard the processor, memory, disk and internet are working, in plain words.",
     "gd.s2t": "2. Privacy", "gd.s2": "Everything happens only inside your computer. The program sends nothing to the internet and changes nothing in Windows. Anything «optional» (scan, ping, names) works ONLY when you press it.",
     "gd.s3t": "3. Where to click", "gd.s3": "The icons at the bottom take you to the screens: Dashboard, Programs, Network, Security, Live, My network, Hardware, Tools. Wherever you see a «?», press it and it will explain.",
     "gd.next": "Next", "gd.done": "Let's go", "gd.skip": "Skip",
@@ -230,7 +230,7 @@
     "hp.chnet": "Network traffic: what you download and what you upload. Big download = update or video. Big upload for no reason deserves a check.",
     "hp.conn": "The list of programs talking right now to other computers. See the «Network» and «Security» screens for more detail.",
     "hp.cores": "The processor has many «cores», like many workers. Each bar is one. If only one works at 100%, the program is not using the others.",
-    "brand.by": "Idea and design: Vagelis Ferelis", "brand.lic": "Free software (MIT license).", "brand.site": "My website: ferelis.gr", "brand.src": "Code and project page", "brand.foot": "Veagle Eye · ferelis.gr · Version {v}",
+    "brand.by": "Idea and design: Vagelis Ferelis", "brand.lic": "Free software (MIT license).", "brand.site": "My website: ferelis.gr", "brand.src": "Code and project page", "brand.foot": "Veagle PC Pulse · ferelis.gr · Version {v}",
     "th.classic": "Classic", "th.hud": "HUD (Jarvis)", "th.matrix": "Matrix", "th.amber": "Amber", "th.synth": "Synthwave", "th.daylight": "Daylight (light)", "th.ice": "Ice", "th.forest": "Forest"
   };
   Object.assign(I18N.el, EL); Object.assign(I18N.en, EN);

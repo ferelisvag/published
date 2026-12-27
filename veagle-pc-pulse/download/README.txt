@@ -1,2 +1,3 @@
-Εδώ μπαίνει το VeagleEye.exe (ένα αρχείο, αντικαθίσταται σε κάθε έκδοση).
-Το φτιάχνει το GitHub Actions στο ιδιωτικό repo ferelisvag/random (workflow "Veagle Eye - build Windows exe", artifact VeagleEye-windows).
+Εδώ μπαίνει το VeaglePCPulse.exe (ένα αρχείο, αντικαθίσταται σε κάθε έκδοση).
+Χτίζεται σε Windows με διπλό κλικ στο source\build.bat, που το αφήνει στο source\dist.
+Παλιό όνομα: VeagleEye.exe.

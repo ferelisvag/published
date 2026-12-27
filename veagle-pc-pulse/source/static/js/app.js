@@ -1,5 +1,5 @@
 "use strict";
-/* Veagle Eye: δέχεται τα ζωντανά δεδομένα από τον τοπικό πράκτορα και τα δείχνει.
+/* Veagle PC Pulse: δέχεται τα ζωντανά δεδομένα από τον τοπικό πράκτορα και τα δείχνει.
    Δεν στέλνει τίποτα πουθενά: ο μόνος δικτυακός κώδικας είναι το EventSource προς τον ίδιο υπολογιστή. */
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -362,7 +362,7 @@
 
   /* ---------- εκκίνηση ---------- */
   function boot() {
-    const lines = ["VEAGLE EYE", "agent  <span>127.0.0.1</span>", "stream <span>sse</span>", "privacy <span>0 bytes out</span>"], pre = $("bootlog"); let i = 0;
+    const lines = ["VEAGLE PC PULSE", "agent  <span>127.0.0.1</span>", "stream <span>sse</span>", "privacy <span>0 bytes out</span>"], pre = $("bootlog"); let i = 0;
     (function step() { if (i < lines.length) { pre.innerHTML += lines[i++] + "\n"; setTimeout(step, 180); } else setTimeout(() => $("boot").classList.add("off"), 350); })();
   }
   setLang(LANG); applyLang(LANG);

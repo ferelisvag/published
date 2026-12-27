@@ -1,6 +1,6 @@
 "use strict";
 /* Μια μικρή εξήγηση για κάθε κουμπί: εμφανίζεται όταν αφήνεις το ποντίκι πάνω του ή φτάνεις εκεί με το Tab.
-   Κοινό για το Nexus, το Veagle Eye και το Veagle Toolkit. Κάθε εφαρμογή δίνει τη δική της tipFor(στοιχείο). */
+   Κοινό για το Nexus, το Veagle PC Pulse και το Veagle Toolkit. Κάθε εφαρμογή δίνει τη δική της tipFor(στοιχείο). */
 function startTips(tipFor) {
   const box = document.createElement("div");
   let el = null, timer = null;

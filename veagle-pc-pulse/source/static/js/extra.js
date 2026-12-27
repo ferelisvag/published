@@ -1,9 +1,9 @@
 "use strict";
-/* Veagle Eye: οι νέες οθόνες (Ασφάλεια, Ζωντανά, Το δίκτυό μου, Υλικό, Εργαλεία, Οδηγός).
+/* Veagle PC Pulse: οι νέες οθόνες (Ασφάλεια, Ζωντανά, Το δίκτυό μου, Υλικό, Εργαλεία, Οδηγός).
    Διαβάζει ΜΟΝΟ από τον τοπικό πράκτορα (127.0.0.1). Ό,τι είναι προαιρετικό τρέχει μόνο όταν το πατήσεις εσύ. */
 (function () {
-  const VERSION = "2012 1350";
-  const REPO = "https://github.com/ferelisvag/published/tree/main/veagle-eye";
+  const VERSION = "2712 1842";
+  const REPO = "https://github.com/ferelisvag/published/tree/main/veagle-pc-pulse";
   const SITE = "https://ferelis.gr";
   const PCCHECK = "https://ferelisvag.github.io/published/veagle-pc-check/";
   const VIEWS = ["home", "sec", "live", "lan", "hw", "tools", "guide"];
@@ -93,7 +93,7 @@
     markTheme();
   }
   function brandHTML() {
-    return "<div class=\"brand\"><img src=\"eagle-white.png\" alt=\"Veagle\"><div><b>VEAGLE EYE</b><p>" + esc(x("brand.by")) + "</p><p class=\"muted\">" + esc(x("brand.lic")) + "</p>" +
+    return "<div class=\"brand\"><img src=\"eagle-white.png\" alt=\"Veagle\"><div><b>VEAGLE PC PULSE</b><p>" + esc(x("brand.by")) + "</p><p class=\"muted\">" + esc(x("brand.lic")) + "</p>" +
       "<p><a href=\"" + SITE + "\" target=\"_blank\" rel=\"noopener\">" + esc(x("brand.site")) + "</a> · <a href=\"" + REPO + "\" target=\"_blank\" rel=\"noopener\">" + esc(x("brand.src")) + "</a></p><p class=\"muted sm\">" + esc(x("tl.open")) + "</p></div></div>";
   }
   function markTheme() { const cur = document.documentElement.getAttribute("data-theme") || "classic"; document.querySelectorAll(".sw").forEach((b) => b.classList.toggle("on", b.dataset.theme === cur)); }
@@ -372,7 +372,7 @@
     if (!window.documentPictureInPicture) { msg.textContent = x("tl.pip.no"); return; }
     documentPictureInPicture.requestWindow({ width: 260, height: 170 }).then((w) => {
       S.pip = w; w.document.body.style.cssText = "margin:0;padding:10px;background:#050708;color:#e7ecf3;font:14px system-ui,Segoe UI,sans-serif";
-      w.document.body.innerHTML = "<div style=\"font-weight:700;letter-spacing:.12em;margin-bottom:6px\">VEAGLE <span style=\"color:#ff1e38\">EYE</span></div><div id=\"pp\"></div>";
+      w.document.body.innerHTML = "<div style=\"font-weight:700;letter-spacing:.12em;margin-bottom:6px\">VEAGLE <span style=\"color:#ff1e38\">PC PULSE</span></div><div id=\"pp\"></div>";
       w.addEventListener("pagehide", () => { S.pip = null; }); if (V().d) pipUpdate(V().d);
     }).catch(() => { msg.textContent = x("tl.pip.no"); });
   }
@@ -389,7 +389,7 @@
     const rows = [["program", "pid", "protocol", "local_port", "remote_address", "remote_port", "state", "scope", "country", "what", "path"].map(q).join(",")];
     d.conns.forEach((c) => rows.push([c.name, c.pid, c.proto, c.lport, c.raddr, c.rport, c.status, c.scope, c.cc, c.what, c.exe].map(q).join(",")));
     rows.push(q(x("ex.foot") + " · " + new Date().toLocaleString()));
-    download("veagle-eye-connections-" + stamp() + ".csv", new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    download("veagle-pc-pulse-connections-" + stamp() + ".csv", new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
   }
   function exportPNG() {
     const d = V().d; if (!d) return; const cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630; const c = cv.getContext("2d");
@@ -398,11 +398,11 @@
     img.onload = () => {
       c.fillStyle = col("--bg", "#050708"); c.fillRect(0, 0, 1200, 630); c.strokeStyle = col("--accent", "#f33"); c.lineWidth = 6; c.strokeRect(3, 3, 1194, 624);
       if (light) c.filter = "invert(1)"; const hh = 90, ww = img.width * hh / img.height; c.drawImage(img, 50, 40, ww, hh); c.filter = "none";
-      c.fillStyle = col("--text", "#eee"); c.font = "700 44px sans-serif"; c.fillText("VEAGLE EYE", 50 + ww + 24, 100); c.font = "24px sans-serif"; c.fillStyle = col("--dim", "#888"); c.fillText(d.info.hostname + " · " + new Date().toLocaleString(), 50 + ww + 24, 136);
+      c.fillStyle = col("--text", "#eee"); c.font = "700 44px sans-serif"; c.fillText("VEAGLE PC PULSE", 50 + ww + 24, 100); c.font = "24px sans-serif"; c.fillStyle = col("--dim", "#888"); c.fillText(d.info.hostname + " · " + new Date().toLocaleString(), 50 + ww + 24, 136);
       const items = [[x("m.cpu"), d.cpu.total.toFixed(0) + "%"], [x("m.mem"), d.mem.percent.toFixed(0) + "%"], [x("m.dl"), V().fmtRate(d.net.down)], [x("m.ul"), V().fmtRate(d.net.up)], [x("m.cn"), String(d.conns.length)], [x("m.pt"), String((d.listen || []).length)]];
       items.forEach((it, i) => { const px = 50 + (i % 3) * 380, py = 230 + Math.floor(i / 3) * 170; c.fillStyle = col("--dim", "#888"); c.font = "26px sans-serif"; c.fillText(it[0], px, py); c.fillStyle = col("--accent", "#f33"); c.font = "700 64px sans-serif"; c.fillText(it[1], px, py + 70); });
       c.fillStyle = col("--dim", "#888"); c.font = "24px sans-serif"; c.fillText(x("ex.foot"), 50, 590);
-      cv.toBlob((b) => download("veagle-eye-" + stamp() + ".png", b), "image/png");
+      cv.toBlob((b) => download("veagle-pc-pulse-" + stamp() + ".png", b), "image/png");
     };
     img.src = "eagle-white.png";
   }
@@ -411,7 +411,7 @@
     const el = document.createElement("div"); el.id = "printrep";
     const exposed = (d.listen || []).filter((k) => k.exposed), top = (d.top3 || []);
     const conns = d.conns.filter((c) => c.scope === "internet").slice(0, 25);
-    el.innerHTML = "<div class=\"pr-h\"><img src=\"eagle-white.png\" alt=\"\"><div><h1>VEAGLE EYE</h1><p>" + esc(x("ex.title")) + " · " + esc(d.info.hostname) + " · " + esc(new Date().toLocaleString()) + "</p></div></div>" +
+    el.innerHTML = "<div class=\"pr-h\"><img src=\"eagle-white.png\" alt=\"\"><div><h1>VEAGLE PC PULSE</h1><p>" + esc(x("ex.title")) + " · " + esc(d.info.hostname) + " · " + esc(new Date().toLocaleString()) + "</p></div></div>" +
       "<h2>" + esc(x("system")) + "</h2><table><tr><td>" + esc(x("m.cpu")) + "</td><td>" + d.cpu.total.toFixed(0) + "%</td><td>" + esc(x("m.mem")) + "</td><td>" + d.mem.percent.toFixed(0) + "%</td></tr><tr><td>" + esc(x("m.dl")) + "</td><td>" + V().fmtRate(d.net.down) + "</td><td>" + esc(x("m.ul")) + "</td><td>" + V().fmtRate(d.net.up) + "</td></tr><tr><td>" + esc(x("m.pr")) + "</td><td>" + d.proc_count + "</td><td>" + esc(x("sys.up")) + "</td><td>" + esc(V().fmtDur(d.uptime)) + "</td></tr></table>" +
       "<h2>" + esc(x("sec.ports")) + "</h2><p>" + esc(exposed.length ? x("sec.expcount", { n: exposed.length }) : x("sec.noexp")) + "</p>" + (exposed.length ? "<table>" + exposed.slice(0, 30).map((k) => "<tr><td>" + k.port + "</td><td>" + esc(k.name) + "</td><td>" + esc(portText(k.port, k.what)) + "</td></tr>").join("") + "</table>" : "") +
       "<h2>" + esc(x("live.top3")) + "</h2><table>" + top.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + x("live.conns", { n: p.count }) + "</td></tr>").join("") + "</table>" +
@@ -497,7 +497,7 @@
     pullExtra(); pullHist();
   }
   function footer() {
-    const f = $("appfoot"); if (f) f.innerHTML = "Veagle Eye · <a href=\"" + SITE + "\" target=\"_blank\" rel=\"noopener\">ferelis.gr</a> · " + esc(x("brand.foot", { v: VERSION }).replace(/^.*?(Έκδοση|Version)/, "$1"));
+    const f = $("appfoot"); if (f) f.innerHTML = "Veagle PC Pulse · <a href=\"" + SITE + "\" target=\"_blank\" rel=\"noopener\">ferelis.gr</a> · " + esc(x("brand.foot", { v: VERSION }).replace(/^.*?(Έκδοση|Version)/, "$1"));
     const b = $("aboutbrand"); if (b) b.innerHTML = brandHTML();
   }
   function lang() { if (!$("x-sec")) return; buildViews(); footer(); if (V() && V().d && VIEWS.includes(V().view)) renderView(V().view); document.querySelectorAll(".qm.abs").forEach((b) => b.setAttribute("aria-label", x("help"))); }

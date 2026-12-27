@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title Veagle Eye
+title Veagle PC Pulse
 cd /d "%~dp0"
 echo.
-echo  Εκκίνηση του Veagle Eye... / Starting Veagle Eye...
+echo  Εκκίνηση του Veagle PC Pulse... / Starting Veagle PC Pulse...
 echo  (Για έξοδο κλείσε αυτό το παράθυρο / To quit, close this window)
 echo.
 where py >nul 2>nul

@@ -12,7 +12,7 @@ zip_path = root / 'dist' / zip_name
 sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
 size_kb = round(zip_path.stat().st_size / 1024)
 now = datetime.datetime.now(ZoneInfo('Europe/Athens'))
-stamp = f'{now.day}.{now.month} · {now:%H:%M}'
+stamp = f'{now:%d%m %H%M}'  # ηηεε ωωλλ
 rel_date = f'{now.day} {now:%b %Y}'
 shots_dir = root / 'shots' if (root / 'shots').exists() else root.parent / 'shots'
 shots = {n: Image.open(shots_dir / f'{n}.webp').size for n in ('hero', 'dash', 'assist', 'findings', 'insights', 'privacy', 'timeline', 'ai', 'compare', 'win11', 'tools')}
@@ -81,7 +81,7 @@ T = {
  'q9': ('Can I use it on a work PC?', 'Μπορώ να το χρησιμοποιήσω σε υπολογιστή δουλειάς;'),
  'a9': ('Ask your IT department first. Many companies block scripts, or want to know what runs on their machines.', 'Ρώτα πρώτα το IT της εταιρείας. Πολλές εταιρείες μπλοκάρουν scripts ή θέλουν να ξέρουν τι τρέχει στα μηχανήματά τους.'),
 
- 'lede': ('VEAGLE PC Check scans your Windows PC (it only reads, it never changes anything) and builds a report in plain words: what is wrong, why, and what to do first. It can also hand the findings to an AI or to a technician. No account, nothing is uploaded.', 'Το VEAGLE PC Check σαρώνει τον υπολογιστή σου με Windows (μόνο διαβάζει, τίποτα δεν αλλάζει) και φτιάχνει μια αναφορά με απλά λόγια: τι φταίει, γιατί και τι να κάνεις πρώτα. Μπορεί επίσης να δώσει τα ευρήματα σε ένα AI ή σε έναν τεχνικό. Χωρίς λογαριασμό, δεν ανεβαίνει τίποτα.'),
+ 'lede': ('Veagle PC Check scans your Windows PC (it only reads, it never changes anything) and builds a report in plain words: what is wrong, why, and what to do first. It can also hand the findings to an AI or to a technician. No account, nothing is uploaded.', 'Το Veagle PC Check σαρώνει τον υπολογιστή σου με Windows (μόνο διαβάζει, τίποτα δεν αλλάζει) και φτιάχνει μια αναφορά με απλά λόγια: τι φταίει, γιατί και τι να κάνεις πρώτα. Μπορεί επίσης να δώσει τα ευρήματα σε ένα AI ή σε έναν τεχνικό. Χωρίς λογαριασμό, δεν ανεβαίνει τίποτα.'),
  'f2': ('About 5 minutes (quick scan: about 1 minute)', 'Περίπου 5 λεπτά (quick scan: περίπου 1 λεπτό)'),
  's2_p': ('Open the new folder and double-click <b>VEAGLE-PC-Check.bat</b>. Windows asks if it may make changes: click <b>Yes</b> (the check only reads, it changes nothing). A black window shows the 26 steps with a progress bar, wait about 5 minutes. In a hurry? Use the <b>Quick</b> launcher (about 1 minute).', 'Άνοιξε τον νέο φάκελο και κάνε διπλό κλικ στο <b>VEAGLE-PC-Check.bat</b>. Τα Windows ρωτούν αν επιτρέπουν αλλαγές: πάτα <b>Yes</b> (το πρόγραμμα μόνο διαβάζει, δεν αλλάζει τίποτα). Ένα μαύρο παράθυρο δείχνει τα 26 βήματα με μπάρα προόδου, περίμενε περίπου 5 λεπτά. Βιάζεσαι; Χρησιμοποίησε το <b>Quick</b> (περίπου 1 λεπτό).'),
  's3_p': ('Your browser opens the report. Start with the <b>Summary</b>: your score, and the three things to do first. Every problem explains itself in plain words, with the time it takes, how risky it is, and exact steps.', 'Ο browser ανοίγει την αναφορά. Ξεκίνα από τη <b>Σύνοψη</b> (Summary): τον βαθμό σου και τα τρία πρώτα βήματα. Κάθε πρόβλημα εξηγείται με απλά λόγια, με τον χρόνο που θέλει, το ρίσκο και ακριβή βήματα.'),
@@ -182,7 +182,7 @@ T = {
  'version_word': ('Version', 'Έκδοση'),
 }
 ALT = {
- 'hero': ('VEAGLE PC Check summary: health score 61 out of 100, a flower chart of nine areas and the first thing to fix', 'Σύνοψη του VEAGLE PC Check: βαθμός υγείας 61 στα 100, διάγραμμα εννέα τομέων και το πρώτο που πρέπει να διορθωθεί'),
+ 'hero': ('Veagle PC Check summary: health score 61 out of 100, a flower chart of nine areas and the first thing to fix', 'Σύνοψη του Veagle PC Check: βαθμός υγείας 61 στα 100, διάγραμμα εννέα τομέων και το πρώτο που πρέπει να διορθωθεί'),
  'dash': ('Dashboard: a map of the PC with nine areas, each with its score', 'Dashboard: χάρτης του υπολογιστή με εννέα τομείς και τον βαθμό του καθενός'),
  'assist': ('The troubleshooting assistant: plain summary and likely causes with evidence and confidence', 'Ο βοηθός αντιμετώπισης: απλή σύνοψη και πιθανές αιτίες με αποδείξεις και βεβαιότητα'),
  'findings': ('The Findings page: problems ranked by priority, grouped by area', 'Η σελίδα Findings: προβλήματα με σειρά προτεραιότητας, ανά τομέα'),

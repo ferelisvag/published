@@ -20,7 +20,7 @@ SEO='\n'.join([
  '<meta name="description" content="%s">'%esc_attr(SEO_DESC),
  '<meta name="robots" content="index,follow,max-image-preview:large">',
  '<link rel="canonical" href="%s">'%SEO_URL,
- '<meta name="theme-color" content="#050708">',
+ '<meta name="theme-color" content="#02050a">',
  '<meta name="color-scheme" content="dark">',
  '<meta name="application-name" content="Veagle Timeline">',
  '<meta name="apple-mobile-web-app-title" content="Veagle Timeline">',
@@ -38,9 +38,9 @@ SEO='\n'.join([
  '<link rel="apple-touch-icon" href="apple-touch-icon.png">','<link rel="manifest" href="manifest.webmanifest">',
  '<script type="application/ld+json">%s</script>'%LD])
 head=head.replace('<title>Veagle Timeline</title>',SEO)
-head=head.replace('<html lang="el">','<html lang="el">')
-head=head.replace("--font-anthropic-sans:'IBM Plex Sans',system-ui,sans-serif;--font-anthropic-serif:'Space Grotesk',system-ui,sans-serif;","--font-anthropic-sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--font-anthropic-serif:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;")
-assert 'fonts.g' not in head and 'system-ui,-apple-system' in head
+head=head.replace('<html lang="el">','<html lang="el" class="vt">')
+head=head.replace('<style>','<link rel="stylesheet" href="../veagle-os/fonts/fonts.css">\n<link rel="stylesheet" href="../shared/veagle.css">\n<style>',1)
+assert 'fonts.g' not in head and 'shared/veagle.css' in head
 a=src.index('<style>\n.tl{');b=src.index('<script src="d3.min.js">')
 page=src[a:b];rest=src[b:]
 shim,app=re.findall(r'<script>(.*?)</script>',rest,re.S)
@@ -58,34 +58,38 @@ outline=json.load(open(H+'/outline.json'))
 cities=base64.b64encode(open(H+'/cities.json.gz','rb').read()).decode()
 EN_JSON=json.dumps(json.load(open(H+'/en.json')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 proc=open(H+'/proc.js').read().replace('</script>','<\\/script>')
-FOOT='<p class="app-foot">Veagle Timeline · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">info@ferelis.gr</a> · '+VER+'</p>'
+FOOT='''<footer class="vt-foot"><div class="vt-wrap">
+<span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">info@ferelis.gr</a></span>
+<span class="vt-ver app-foot">Veagle Timeline · '''+VER+'''</span>
+</div></footer>'''
 css='''<style>
+:root{--app:#4fb3d9;--app-ink:#06222c;--app-text:#6cc4e6;--color-bg:#02050a;--color-panel:#080e17;--color-fg-muted:#8d98aa;--cds-text-secondary:#8d98aa;--color-border-line:#1f2a38;--cds-border:#2b3848;--cds-surface-popover:#0b131e;--cds-radius:12px}
+.vt body{padding:0;min-height:100vh;display:flex;flex-direction:column}.vt main{flex:1}
 #imp[hidden],#tools[hidden],#appwrap[hidden],#back[hidden],#imp [hidden]{display:none!important}
-#appwrap{padding-top:30px}
-#imp{max-width:760px;margin:0 auto;padding:6px 0 30px;font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.6}
-#imp h1{font:600 clamp(28px,6vw,40px)/1.15 var(--font-anthropic-serif);margin:6px 0 10px}
-#imp h2{font:600 22px/1.25 var(--font-anthropic-serif);margin:34px 0 10px}
-#imp p,#imp li{color:var(--color-fg-muted);font-size:16px}
+#appwrap{padding-top:30px;padding-bottom:56px}
+#imp{padding-bottom:56px;font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.6}
+.read{max-width:800px;margin:0 auto}
+#imp h2{font:700 clamp(22px,2.6vw,27px)/1.25 var(--font-anthropic-serif);margin:48px 0 12px}
+#imp .read p,#imp .read li{color:var(--vt-body);font-size:16px}
 #imp li{margin:6px 0}
 #imp b,#imp strong{color:var(--color-fg);font-weight:600}
-#imp .lead{font-size:18px;color:var(--color-fg-muted)}
-#imp .card{border:1px solid var(--color-border-line);border-radius:14px;padding:16px 18px;margin:14px 0;background:rgba(255,255,255,.02)}
+#imp .card{border:1px solid var(--color-border-line);border-radius:18px;padding:20px 24px;margin:44px 0 0;background:var(--vt-panel)}
 #imp .card p:first-child{margin-top:0}#imp .card p:last-child{margin-bottom:0}
 #imp .note{border-left:3px solid #f5b700;padding:8px 14px;margin:14px 0;background:rgba(245,183,0,.07);border-radius:0 10px 10px 0}
-#imp .note p{margin:0;color:var(--color-fg)}
+#imp .note p{margin:0;color:var(--color-fg)!important}
 #imp .step{display:flex;gap:14px;margin:16px 0;align-items:flex-start}
-#imp .step .n{flex:none;width:34px;height:34px;border-radius:50%;background:#5b8def;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+#imp .step .n{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(79,179,217,.14);border:1px solid rgba(79,179,217,.5);color:var(--app-text);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
 #imp .step .t{flex:1;min-width:0}#imp .step .t>*:first-child{margin-top:4px}
 #imp ol{padding-left:22px;margin:8px 0}
-#imp details{border:1px solid var(--color-border-line);border-radius:12px;padding:0;margin:10px 0;background:rgba(255,255,255,.02)}
+#imp details{border:1px solid var(--color-border-line);border-radius:18px;padding:0;margin:12px 0;background:var(--vt-panel)}
 #imp details>summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:16px;color:var(--color-fg);list-style:none;display:flex;gap:10px;align-items:center}
 #imp details>summary::-webkit-details-marker{display:none}
-#imp details>summary::before{content:"▸";color:#5b8def;transition:.15s}
+#imp details>summary::before{content:"▸";color:var(--app-text);transition:.15s}
 #imp details[open]>summary::before{transform:rotate(90deg)}
 #imp details>div{padding:0 18px 14px}
 #imp code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px;color:var(--color-fg)}
-#imp .drop{border:2px dashed var(--color-border-line);border-radius:16px;padding:38px 18px;text-align:center;cursor:pointer;transition:.15s;margin:14px 0;background:rgba(91,141,239,.04)}
-#imp .drop:hover,#imp .drop:focus,#imp .drop.over{border-color:#5b8def;background:rgba(91,141,239,.1);outline:none}
+#imp .drop{border:2px dashed var(--color-border-line);border-radius:16px;padding:38px 18px;text-align:center;cursor:pointer;transition:.15s;margin:14px 0;background:rgba(79,179,217,.04)}
+#imp .drop:hover,#imp .drop:focus,#imp .drop.over{border-color:var(--app);background:rgba(79,179,217,.1);outline:none}
 #imp .drop b{display:block;font-size:19px;margin-bottom:6px}
 #imp .drop span{color:var(--color-fg-muted);font-size:14px}
 #imp .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--color-border-line);border-radius:12px;padding:12px 14px;margin:12px 0;cursor:pointer}
@@ -93,98 +97,74 @@ css='''<style>
 #imp .opt>div>b{display:block;margin-bottom:2px}
 #imp .opt span{color:var(--color-fg-muted);font-size:14px;line-height:1.5}
 #imp .bar{height:8px;border-radius:4px;background:var(--color-border-line);overflow:hidden;margin:16px 0 8px;display:none}
-#imp .bar i{display:block;height:100%;width:0;background:#5b8def;transition:width .25s}
+#imp .bar i{display:block;height:100%;width:0;background:var(--app);transition:width .25s}
 #imp .err{color:#ff8a98;font-size:15px;margin:10px 0 0;white-space:pre-wrap;line-height:1.5}
-#imp button.btn{font:600 15px var(--font-anthropic-sans);color:#fff;background:#3b6fd8;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
-#tools{position:fixed;top:10px;right:12px;z-index:20;display:flex;gap:8px}
-#tools button{font:500 12px var(--font-anthropic-sans);color:var(--color-fg-muted);background:rgba(20,24,30,.9);border:1px solid var(--color-border-line);border-radius:999px;padding:6px 12px;cursor:pointer}
-#tools button:hover{color:var(--color-fg)}
-.app-foot{max-width:760px;margin:28px auto 0;text-align:center;font-size:12px;color:var(--color-fg-muted)}
-.app-foot a{color:inherit}
-#appwrap .app-foot{max-width:1200px}
-@media(max-width:600px){#appwrap{padding-top:0}#tools{position:static;margin:0 0 10px;justify-content:flex-end}}
+#tools{display:flex;gap:6px}#tools:not([hidden])~#btnLang{display:none}
+.vt-links button.vt-pill{white-space:nowrap}
+@media(max-width:760px){.vt-nav .vt-wrap{height:auto;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}#tools .vt-pill{padding:0 10px;font-size:12.5px}#appwrap .tl .tabs{gap:2px;padding:4px}#appwrap .tl .tab{padding:9px 10px!important;font-size:13px!important}}
 
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60rem 40rem at 12% -8%,rgba(91,141,239,.18),transparent 60%),radial-gradient(50rem 36rem at 100% 8%,rgba(232,44,45,.10),transparent 60%),radial-gradient(40rem 30rem at 50% 110%,rgba(52,211,153,.07),transparent 60%)}
-#imp .hero{position:relative;overflow:hidden;border:1px solid var(--color-border-line);border-radius:22px;padding:34px 26px 26px;margin:0 0 18px;background:linear-gradient(145deg,rgba(91,141,239,.14),rgba(13,17,22,.6) 55%,rgba(232,44,45,.09))}
-#imp .hero svg.map{position:absolute;right:-20px;top:-10px;width:62%;max-width:430px;opacity:.38;pointer-events:none}
-#imp .hero svg .rt{fill:none;stroke:#5b8def;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 7;animation:dash 22s linear infinite}
-#imp .hero svg .rt2{stroke:#e82c2d;animation-duration:30s}
-#imp .hero svg .pt{fill:#fff;stroke:#5b8def;stroke-width:2}
-#imp .hero svg .gr{stroke:rgba(255,255,255,.07);stroke-width:1}
-@keyframes dash{to{stroke-dashoffset:-260}}
-#imp .hero>*:not(svg){position:relative}
-#imp .hero>.langbtn{position:absolute!important;top:14px;right:14px;z-index:3;font:600 12px var(--font-anthropic-sans);color:var(--color-fg);background:rgba(255,255,255,.07);border:1px solid var(--color-border-line);border-radius:999px;padding:6px 12px;cursor:pointer}
-#imp .langbtn:hover{background:rgba(255,255,255,.14)}
-#imp .kicker{display:inline-block;font:600 12px var(--font-anthropic-sans);letter-spacing:.08em;text-transform:uppercase;color:#9db8f5;background:rgba(91,141,239,.14);border:1px solid rgba(91,141,239,.3);padding:4px 11px;border-radius:999px}
-#imp .hero h1{font-size:clamp(34px,8vw,56px);margin:14px 0 10px;letter-spacing:-.01em}
-#imp .hero h1 em{font-style:normal;background:linear-gradient(90deg,#7aa5ff,#ff6b6e);-webkit-background-clip:text;background-clip:text;color:transparent}
-#imp .hero .lead{max-width:34rem}
-#imp .cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
-#imp a.btn,#imp button.btn{display:inline-block;text-decoration:none;font:600 15px var(--font-anthropic-sans);color:#fff;background:#3b6fd8;border:1px solid transparent;border-radius:12px;padding:12px 20px;cursor:pointer;transition:.15s}
-#imp a.btn:hover,#imp button.btn:hover{background:#4a7de8;transform:translateY(-1px)}
-#imp .btn.ghost{background:rgba(255,255,255,.05);border-color:var(--color-border-line);color:var(--color-fg)}
-#imp .btn.ghost:hover{background:rgba(255,255,255,.1)}
-#imp .badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
-#imp .badges li{margin:0;font-size:13px;color:var(--color-fg-muted);background:rgba(255,255,255,.04);border:1px solid var(--color-border-line);border-radius:999px;padding:4px 11px}
-#imp .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-#imp .feat div{border:1px solid var(--color-border-line);border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.025)}
-#imp .feat b{display:block;font-size:15px;margin:2px 0 2px}
-#imp .feat span{font-size:13px;color:var(--color-fg-muted);line-height:1.45}
-#imp .feat i{font-style:normal;font-size:22px}
-#imp h2{display:flex;align-items:center;gap:11px;scroll-margin-top:14px}
-#imp h2 .sn{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#5b8def,#3b6fd8);color:#fff;font:700 15px var(--font-anthropic-sans);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(59,111,216,.4)}
-#imp .drop{padding:46px 18px;border-radius:20px;background:linear-gradient(145deg,rgba(91,141,239,.08),rgba(91,141,239,.02))}
+#imp .badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0}
+#imp .badges li{margin:0;font-size:13.5px;color:var(--vt-body);border:1px solid var(--vt-line2);border-radius:999px;padding:5px 13px}
+#imp .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+#imp .feat i{display:block;font-style:normal;font-size:26px;line-height:1;margin-bottom:12px}
+#imp .feat h2{display:block;font:700 18px/1.3 var(--vt-head);margin:0 0 6px}
+#imp h2{display:flex;align-items:center;gap:11px;scroll-margin-top:84px}
+#imp h2 .sn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--app);color:var(--app-ink);font:700 16px var(--vt-head);display:flex;align-items:center;justify-content:center}
+#imp .drop{padding:46px 18px;border-radius:20px;background:linear-gradient(145deg,rgba(79,179,217,.08),rgba(79,179,217,.02))}
 #imp .drop i{display:block;font-style:normal;font-size:38px;margin-bottom:6px}
 #imp .demoline{text-align:center;font-size:14px;color:var(--color-fg-muted);margin:6px 0 0}
-#imp .demoline button{all:unset;cursor:pointer;color:#9db8f5;text-decoration:underline}
-#imp details{transition:.15s}#imp details[open]{border-color:rgba(91,141,239,.4);background:rgba(91,141,239,.04)}
+#imp .demoline button{all:unset;cursor:pointer;color:var(--app-text);text-decoration:underline}
+#imp details{transition:.15s}#imp details[open]{border-color:rgba(79,179,217,.4);background:rgba(79,179,217,.04)}
 #demoBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto 12px;padding:10px 14px;border-radius:12px;background:rgba(245,183,0,.1);border:1px solid rgba(245,183,0,.35);color:var(--color-fg);font-size:14px}
 #demoBar[hidden]{display:none!important}
 #demoBar button{font:600 13px var(--font-anthropic-sans);color:#14181e;background:#f5b700;border:0;border-radius:9px;padding:7px 13px;cursor:pointer}
-#appwrap .tl h1{font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,5vw,40px);background:linear-gradient(90deg,#e7ecf3,#9db8f5 60%,#ff8a8c);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+#appwrap .tl h1{font-weight:700;letter-spacing:-.025em;font-size:clamp(30px,5vw,44px);line-height:1.1;margin-bottom:8px}#appwrap .tl h1 span{-webkit-text-fill-color:currentColor!important}
 #appwrap .tl .lead{font-size:15px}
-#appwrap .tl .tabs{border:0;gap:6px;background:rgba(255,255,255,.04);padding:5px;border-radius:14px;display:inline-flex;margin-bottom:16px}
-#appwrap .tl .tab{border:0;border-radius:10px;padding:8px 16px}
-#appwrap .tl .tab[aria-selected=true]{background:#e7ecf3;color:#0b0e12;font-weight:600}
-#appwrap .tl .tile{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:16px 18px;transition:.15s}
+#appwrap .tl .tabs{gap:6px;background:rgba(255,255,255,.04);padding:5px;border:1px solid var(--color-border-line);border-radius:24px;display:inline-flex;margin-bottom:16px}
+#appwrap .tl .tab{border:0;border-radius:999px;padding:9px 18px;font:500 14px var(--vt-head)}
+#appwrap .tl .tab[aria-selected=true]{background:var(--app);color:var(--app-ink);font-weight:700}
+#appwrap .tl .tile{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:16px 18px;transition:.15s}
 #appwrap .tl .tile:hover{transform:translateY(-2px);border-color:#34404d}
 #appwrap .tl .tile::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--ac,#5b8def)}
 #appwrap .tl .tile:nth-child(1){--ac:#5b8def}#appwrap .tl .tile:nth-child(2){--ac:#34d399}#appwrap .tl .tile:nth-child(3){--ac:#f5b700}
-#appwrap .tl .tile:nth-child(4){--ac:#e82c2d}#appwrap .tl .tile:nth-child(5){--ac:#c084fc}#appwrap .tl .tile:nth-child(6){--ac:#22d3ee}
+#appwrap .tl .tile:nth-child(4){--ac:#ff5a5b}#appwrap .tl .tile:nth-child(5){--ac:#c084fc}#appwrap .tl .tile:nth-child(6){--ac:#22d3ee}
 #appwrap .tl .tile .v{font-weight:700;font-size:clamp(26px,4vw,34px);color:var(--ac)}
-#appwrap .tl .card{border-radius:16px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+#appwrap .tl .card{border-radius:18px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
 #appwrap .tl .card h2{font-size:16px;font-weight:600}
-#appwrap .tl tbody tr:hover td{background:rgba(91,141,239,.08)}
+#appwrap .tl tbody tr:hover td{background:rgba(79,179,217,.08)}
 #facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:10px;margin:0 0 14px}
-#facts div{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--color-border-line);background:rgba(91,141,239,.06);font-size:14px;line-height:1.45;color:var(--color-fg-muted)}
+#facts div{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--color-border-line);background:rgba(79,179,217,.06);font-size:14px;line-height:1.45;color:var(--color-fg-muted)}
 #facts div b{color:var(--color-fg)}#facts div i{font-style:normal;font-size:22px;line-height:1}
 .csvbtn,.pngbtn{font:500 12px var(--font-anthropic-sans);color:var(--color-fg);background:rgba(255,255,255,.05);border:1px solid var(--color-border-line);border-radius:999px;padding:5px 12px;cursor:pointer;margin-left:6px}
 .csvbtn:hover,.pngbtn:hover{background:rgba(255,255,255,.12)}
 .exportrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
-@media(max-width:600px){#imp .hero{padding:26px 18px 20px}#imp .hero svg.map{opacity:.28;width:90%}}
-@media(prefers-reduced-motion:reduce){#imp .hero svg .rt{animation:none}#appwrap .tl .tile,#imp a.btn,#imp button.btn{transition:none}}
-@media print{#tools,#demoBar,.csvbtn,.pngbtn{display:none!important}body::before{display:none}}
+@media(prefers-reduced-motion:reduce){#appwrap .tl .tile{transition:none}}
+@media print{#tools,#demoBar,.csvbtn,.pngbtn{display:none!important}:root{--color-fg:#111;--color-fg-muted:#444;--color-panel:#fff;--color-border-line:#bbb}}
 </style>'''
-INTRO='''<div id="imp" hidden>
-<section class="hero">
-<button class="langbtn" id="btnLang" type="button"></button>
-<svg class="map" viewBox="0 0 400 300" aria-hidden="true"><g class="gr"><path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300"/></g>
-<path class="rt" d="M40 230C90 190 110 120 170 130S250 210 300 150 350 60 372 52"/><path class="rt rt2" d="M60 90C120 70 150 40 210 70S270 120 250 190 190 262 150 250"/>
-<circle class="pt" cx="40" cy="230" r="7"/><circle class="pt" cx="170" cy="130" r="6"/><circle class="pt" cx="300" cy="150" r="6"/><circle class="pt" cx="372" cy="52" r="8"/><circle class="pt" cx="210" cy="70" r="5"/><circle class="pt" cx="150" cy="250" r="6"/></svg>
-<span class="kicker">Δωρεάν · Χωρίς λογαριασμό</span>
-<h1>Veagle <em>Timeline</em></h1>
-<p class="lead">Το κινητό σου θυμάται πού πηγαίνεις (αν έχεις ανοιχτό το «Χρονολόγιο» στους Χάρτες Google). Φόρτωσε το αρχείο και δες τη ζωή σου σε χάρτη: μέρη, διαδρομές, χιλιόμετρα, χώρες και ταξίδια.</p>
-<div class="cta" id="demoCta"><a class="btn" href="#step1">Ξεκίνα · 5 λεπτά →</a><button class="btn ghost" id="btnDemo" type="button" title="Ανοίγει την εφαρμογή με φανταστικά δεδομένα, για να δεις πώς δείχνει. Δεν αποθηκεύεται τίποτα.">▶ Δες πρώτα ένα δείγμα</button></div>
+INTRO='''<div id="imp" hidden><div class="vt-wrap">
+<div class="vt-hero">
+<div class="vt-hero-grid"><div>
+<div class="vt-eyebrow"><img src="icon-192.png" alt=""><span>Δωρεάν · Χωρίς λογαριασμό</span></div>
+<h1 class="vt-h1">Veagle Timeline</h1>
+<p class="vt-lede">Το κινητό σου θυμάται πού πηγαίνεις (αν έχεις ανοιχτό το «Χρονολόγιο» στους Χάρτες Google). Φόρτωσε το αρχείο και δες τη ζωή σου σε χάρτη: μέρη, διαδρομές, χιλιόμετρα, χώρες και ταξίδια.</p>
+<div class="vt-btns" id="demoCta"><a class="vt-btn" href="#step1">Ξεκίνα · 5 λεπτά →</a><button class="vt-btn ghost" id="btnDemo" type="button" title="Ανοίγει την εφαρμογή με φανταστικά δεδομένα, για να δεις πώς δείχνει. Δεν αποθηκεύεται τίποτα.">▶ Δες πρώτα ένα δείγμα</button></div>
 <ul class="badges"><li>🔒 Δεν ανεβαίνει πουθενά</li><li>🚫 Χωρίς παρακολούθηση</li><li>📱 Android και iPhone</li><li>🆓 Δωρεάν</li></ul>
-</section>
-<p id="backWrap" hidden><button class="btn" id="btnBack" type="button">← Πίσω στα αποτελέσματά μου</button></p>
+</div><div class="vt-logo" aria-hidden="true"><img class="s" src="../shared/sphere.svg" alt=""><img class="e" src="../shared/eagle-white.png" alt=""></div></div>
+<svg class="vt-bus" viewBox="0 0 1124 100" aria-hidden="true" focusable="false">
+  <path class="r2" d="M0 88H260L286 62H520L546 88H760L786 62H1000L1026 88H1124"/><path d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/><path d="M182 38V12M672 38V10M452 70V96"/>
+  <path class="p" pathLength="1000" d="M0 70H150L182 38H420L452 70H640L672 38H900L932 70H1124"/>
+  <circle cx="182" cy="12" r="4.5"/><circle cx="672" cy="10" r="4.5"/><circle cx="452" cy="96" r="4.5"/><circle cx="300" cy="38" r="5.5"/><circle cx="786" cy="62" r="5.5"/>
+</svg>
+</div>
+<p id="backWrap" hidden><button class="vt-btn" id="btnBack" type="button">← Πίσω στα αποτελέσματά μου</button></p>
 <div class="feat">
-<div><i>🗺️</i><b>Χάρτης</b><span>Όλα τα μέρη και οι διαδρομές σου, με φίλτρα ανά έτος και μέσο.</span></div>
-<div><i>📊</i><b>Γραφήματα</b><span>Μέρη και χιλιόμετρα ανά χρόνο, ποιες περιοχές επισκέπτεσαι πιο συχνά.</span></div>
-<div><i>🌍</i><b>Χώρες</b><span>Πόσες χώρες και πόλεις έχεις δει και πόσες ημέρες έμεινες.</span></div>
-<div><i>🧳</i><b>Ταξίδια</b><span>Οι εξορμήσεις σου μακριά από το σπίτι, με ημερομηνίες. Λήψη σε CSV.</span></div>
+<div class="vt-card"><i aria-hidden="true">🗺️</i><h2>Χάρτης</h2><p>Όλα τα μέρη και οι διαδρομές σου, με φίλτρα ανά έτος και μέσο.</p></div>
+<div class="vt-card"><i aria-hidden="true">📊</i><h2>Γραφήματα</h2><p>Μέρη και χιλιόμετρα ανά χρόνο, ποιες περιοχές επισκέπτεσαι πιο συχνά.</p></div>
+<div class="vt-card"><i aria-hidden="true">🌍</i><h2>Χώρες</h2><p>Πόσες χώρες και πόλεις έχεις δει και πόσες ημέρες έμεινες.</p></div>
+<div class="vt-card"><i aria-hidden="true">🧳</i><h2>Ταξίδια</h2><p>Οι εξορμήσεις σου μακριά από το σπίτι, με ημερομηνίες. Λήψη σε CSV.</p></div>
 </div>
 
+<div class="read">
 <div class="card">
 <p><b>Πριν ξεκινήσεις, τρία πράγματα να ξέρεις:</b></p>
 <ul>
@@ -261,7 +241,7 @@ INTRO='''<div id="imp" hidden>
 </ul>
 
 <h2>Συχνές ερωτήσεις</h2>
-<details><summary>Είναι ασφαλές; Πού πηγαίνει το αρχείο μου;</summary><div><p>Το αρχείο δεν πηγαίνει πουθενά. Ανοίγει και διαβάζεται μέσα στη δική σου συσκευή, με κώδικα που τρέχει στον δικό σου browser. Η σελίδα δεν έχει παρακολούθηση, δεν φορτώνει γραμματοσειρές ή σκριπτ από το internet και δεν στέλνει τίποτα. Μπορείς να τη δοκιμάσεις και χωρίς σύνδεση: αφού ανοίξει, κόψε το internet και φόρτωσε το αρχείο.</p></div></details>
+<details><summary>Είναι ασφαλές; Πού πηγαίνει το αρχείο μου;</summary><div><p>Το αρχείο δεν πηγαίνει πουθενά. Ανοίγει και διαβάζεται μέσα στη δική σου συσκευή, με κώδικα που τρέχει στον δικό σου browser. Η σελίδα δεν έχει παρακολούθηση, δεν φορτώνει τίποτα από άλλες ιστοσελίδες και δεν στέλνει τίποτα. Μπορείς να τη δοκιμάσεις και χωρίς σύνδεση: αφού ανοίξει, κόψε το internet και φόρτωσε το αρχείο.</p></div></details>
 <details><summary>Τι θα γίνει αν πατήσω «Να θυμάται τα αποτελέσματα»;</summary><div><p>Τα αποτελέσματα (όχι το αρχικό σου αρχείο) αποθηκεύονται στον browser αυτού του υπολογιστή. Την επόμενη φορά ανοίγεις τη σελίδα και τα βλέπεις αμέσως. Τα σβήνεις όποτε θες με το κουμπί <b>«Διαγραφή δεδομένων»</b> πάνω δεξιά, ή αν καθαρίσεις τα δεδομένα του browser.</p></div></details>
 <details><summary>Μου βγάζει σφάλμα. Τι σημαίνει;</summary><div><ul>
 <li><b>«Αυτό είναι αρχείο ZIP»:</b> άνοιξε (αποσυμπίεσε) το ZIP και διάλεξε το αρχείο <code>.json</code> που είναι μέσα.</li>
@@ -277,16 +257,22 @@ INTRO='''<div id="imp" hidden>
 </ul></div></details>
 <details><summary>Τι browser να χρησιμοποιήσω;</summary><div><p>Chrome, Edge, Firefox ή Safari, σε νέα έκδοση (Safari 16.4 και πάνω). Αν δεν δουλεύει, δοκίμασε Chrome ή Edge σε υπολογιστή.</p></div></details>
 <details><summary>Από πού βγαίνουν τα ονόματα των πόλεων;</summary><div><p>Ονόματα τοποθεσιών: βάση <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Η βάση και το περίγραμμα του χάρτη είναι ενσωματωμένα στη σελίδα, γι' αυτό δουλεύει και χωρίς internet.</p></div></details>
-'''+FOOT+'''
-</div>'''
+</div></div></div>'''
 body='''<body>
-<div id="tools" hidden><button id="btnLang2" type="button"></button><button id="btnNew" type="button" title="Γυρίζει στις οδηγίες για να φορτώσεις άλλο αρχείο. Δεν σβήνει τίποτα.">Άλλο αρχείο</button><button id="btnDel" type="button" title="Σβήνει ό,τι έχει αποθηκευτεί σε αυτόν τον browser. Θα σε ρωτήσει πρώτα.">Διαγραφή δεδομένων</button></div>
+<a class="vt-skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<div class="vt-sky" aria-hidden="true"></div>
+<nav class="vt-nav"><div class="vt-wrap">
+  <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
+  <div class="vt-links"><div id="tools" hidden><button class="vt-pill" id="btnLang2" type="button"></button><button class="vt-pill" id="btnNew" type="button" title="Γυρίζει στις οδηγίες για να φορτώσεις άλλο αρχείο. Δεν σβήνει τίποτα.">Άλλο αρχείο</button><button class="vt-pill" id="btnDel" type="button" title="Σβήνει ό,τι έχει αποθηκευτεί σε αυτόν τον browser. Θα σε ρωτήσει πρώτα.">Διαγραφή δεδομένων</button></div><button class="vt-pill" id="btnLang" type="button"></button></div>
+</div></nav>
+<main id="main" tabindex="-1">
 '''+INTRO+'''
-<div id="appwrap" hidden>
+<div id="appwrap" hidden><div class="vt-wrap">
 <div id="demoBar" hidden><span>🎭 <b>Δείγμα με φανταστικά δεδομένα.</b> Δεν είναι κανενός. Έτσι θα δείχνει η δική σου σελίδα.</span><button type="button" id="btnReal">Φόρτωσε το δικό μου αρχείο</button></div>
 '''+page+'''
+</div></div>
+</main>
 '''+FOOT+'''
-</div>
 <script>'''+d3+'''</script>
 <script type="text/plain" id="app-shim">'''+shim+'''</script>
 <script type="text/plain" id="app-main">'''+app+'''</script>

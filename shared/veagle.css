@@ -145,3 +145,18 @@ html.vt-page[lang=en] .el,html.vt-page[lang=el] .en{display:none!important}
 .vt-page table.keys td{border-top:1px solid var(--vt-line);padding:9px 10px;vertical-align:top;color:var(--vt-body)}
 .vt-page table.keys td:first-child{white-space:nowrap;color:var(--vt-text);font-family:var(--vt-mono);font-size:13.5px;width:1%}
 @media (prefers-reduced-motion:reduce){html.vt-page{scroll-behavior:auto}}
+.vt-page .vt-tagline{font:500 clamp(19px,2.4vw,24px)/1.35 var(--vt-head);color:var(--vt-text);margin:0 0 14px;max-width:620px}
+.vt-page .vt-tbl{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+.vt-page .vt-tbl th,.vt-page .vt-tbl td{border:1px solid var(--vt-line2);padding:10px 14px;text-align:left;vertical-align:top;color:var(--vt-body)}
+.vt-page .vt-tbl th{background:rgba(140,180,220,.08);color:var(--vt-text);font-weight:600}
+.vt-page .two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+@media (max-width:860px){.vt-page .two{grid-template-columns:1fr}}
+/* σύνδεσμοι ενοτήτων στην κορυφή: μόνο σε πλατιά οθόνη */
+.vt-quiet{font:500 14px var(--vt-head);color:var(--vt-body);text-decoration:none;padding:8px 6px}
+.vt-quiet:hover{color:var(--vt-text);text-decoration:underline;text-underline-offset:5px}
+.vt-pill.on{background:var(--app);border-color:var(--app);color:var(--app-ink)}
+.vt-pill.on:hover{background:var(--app);border-color:var(--vt-text)}
+@media (max-width:1000px){.vt-quiet{display:none}}
+/* εκτύπωση: λευκό φόντο, σκούρα γράμματα */
+@media print{html.vt{color-scheme:light;--vt-bg:#fff;--vt-panel:#fff;--vt-text:#111;--vt-body:#222;--vt-muted:#444;--vt-line:#ccc;--vt-line2:#aaa;--app-text:#222}
+.vt body{background:#fff}.vt-logo,.vt-btns{display:none!important}}

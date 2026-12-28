@@ -149,7 +149,7 @@ func main() {
 		}
 	}
 	if ln == nil {
-		fmt.Println("Δεν βρέθηκε ελεύθερη θύρα (8765-8774). Πάτα Enter για κλείσιμο.")
+		fmt.Println("Δεν βρέθηκε ελεύθερη θύρα (8765-8774). Πάτα Enter για κλείσιμο.\nNo free port was found (8765-8774). Press Enter to close.")
 		bufio.NewReader(os.Stdin).ReadString('\n')
 		os.Exit(1)
 	}
@@ -163,10 +163,12 @@ func main() {
 	var once sync.Once
 	srv.Handler = newHandler(hex.EncodeToString(raw), addr, func() { once.Do(func() { close(done) }) })
 	url := "http://" + addr + "/"
-	fmt.Print("\n  Veagle Ping λειτουργεί.\n")
-	fmt.Println("  Διεύθυνση: " + url)
+	fmt.Print("\n  Veagle Ping λειτουργεί. / Veagle Ping is running.\n")
+	fmt.Println("  Διεύθυνση / Address: " + url)
 	fmt.Println("  ΜΗΝ κλείσεις αυτό το παράθυρο όσο χρησιμοποιείς την εφαρμογή.")
 	fmt.Println("  Για τερματισμό: κλείσε το παράθυρο ή πάτα «Τερματισμός» στην εφαρμογή.")
+	fmt.Println("\n  DO NOT close this window while you use the app.")
+	fmt.Println("  To stop: close the window or press “Quit” in the app.")
 	go srv.Serve(ln)
 	if len(os.Args) < 2 || os.Args[1] != "--no-browser" {
 		openBrowser(url)

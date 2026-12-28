@@ -40,7 +40,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:6px}footer a{co
 <header>
   <div class="brand"><img src="eagle.png" alt="Veagle"><div><b>VEAGLE</b><span>PING</span></div></div>
   <button id="allGo" class="go">▶ Έναρξη όλων</button><button id="allStop" class="stop">■ Παύση όλων</button>
-  <button id="helpBtn">❓ Βοήθεια</button><button id="quit">⏻ Τερματισμός</button>
+  <button id="langSwitch" type="button">EN</button><button id="helpBtn">❓ Βοήθεια</button><button id="quit">⏻ Τερματισμός</button>
 </header>
 <div class="bar">
   <div class="group" id="views"><small>Προβολή:</small></div>
@@ -51,7 +51,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:6px}footer a{co
 </div>
 <div id="msg" role="status"></div>
 <main id="grid"></main>
-<footer>Veagle Ping · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2712 2015 · Όλα μένουν στον υπολογιστή σου</footer>
+<footer>Veagle Ping · <a href="https://ferelis.gr" target="_blank" rel="noopener">ferelis.gr</a> · Έκδοση 2912 0400 · Όλα μένουν στον υπολογιστή σου</footer>
 <dialog id="help">
 <h3>Πώς δουλεύει (απλά)</h3>
 <p><b>Ping</b> = στέλνεις ένα μικρό «είσαι εκεί;» σε μια συσκευή ή ιστοσελίδα και μετράς σε πόση ώρα απαντά.</p>
@@ -64,29 +64,140 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:6px}footer a{co
 <form method="dialog"><button>Κλείσιμο</button></form>
 </dialog>
 <script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"▶ Έναρξη όλων":"▶ Start all",
+"■ Παύση όλων":"■ Pause all",
+"❓ Βοήθεια":"❓ Help",
+"⏻ Τερματισμός":"⏻ Quit",
+"Προβολή:":"View:",
+"Δείξε:":"Show:",
+"Ping κάθε":"Ping every",
+"1 δευτ.":"1 sec",
+"2 δευτ.":"2 sec",
+"5 δευτ.":"5 sec",
+"10 δευτ.":"10 sec",
+"60 δευτ.":"60 sec",
+"Αναμονή έως":"Wait up to",
+"4 δευτ.":"4 sec",
+"💾 Αποθήκευση ρυθμίσεων":"💾 Save settings",
+"Διαγραφή αποθηκευμένων":"Delete saved settings",
+"Veagle Ping · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\">ferelis.gr<\/a> · Έκδοση 2912 0400 · Όλα μένουν στον υπολογιστή σου":"Veagle Ping · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\">ferelis.gr<\/a> · Version 2912 0400 · Everything stays on your computer",
+"Πώς δουλεύει (απλά)":"How it works (in simple words)",
+"<b>Ping<\/b> = στέλνεις ένα μικρό «είσαι εκεί;» σε μια συσκευή ή ιστοσελίδα και μετράς σε πόση ώρα απαντά.":"<b>Ping<\/b> = you send a small “are you there?” to a device or a website and measure how long it takes to answer.",
+"Γράψε σε ένα πλαίσιο μια διεύθυνση (π.χ. <b>google.com<\/b> ή <b>192.168.1.1<\/b>) ή διάλεξε μια πρόταση.":"Write an address in a box (e.g. <b>google.com<\/b> or <b>192.168.1.1<\/b>) or choose a suggestion.",
+"Πάτα <b>Έναρξη<\/b>. Τίποτα δεν ξεκινά μόνο του.":"Press <b>Start<\/b>. Nothing starts by itself.",
+"Διάλεξε <b>Προβολή<\/b> 1, 2, 4 ή 6. Στην προβολή 1 βλέπεις αναλυτικά στατιστικά.":"Choose <b>View<\/b> 1, 2, 4 or 6. In view 1 you see detailed statistics.",
+"Όσα ping έχεις ξεκινήσει συνεχίζουν ακόμη κι αν δεν φαίνονται στην οθόνη. Η κουκκίδα στο «Δείξε» δείχνει την κατάστασή τους.":"The pings you have started go on even if you cannot see them on the screen. The dot next to “Show” tells you their status.",
+"Τι σημαίνουν οι αριθμοί":"What the numbers mean",
+"<b>ms<\/b>: χιλιοστά του δευτερολέπτου (όσο μικρότερο, τόσο καλύτερα).<br><b>Μέσος / Ελάχιστο / Μέγιστο<\/b>: οι χρόνοι απάντησης από την έναρξη.<br><b>Διακύμανση (jitter)<\/b>: πόσο αλλάζει ο χρόνος από ping σε ping.<br><b>Απώλεια<\/b>: ποσοστό ping χωρίς απάντηση.<br><b>Διακοπές<\/b>: πόσες φορές σταμάτησε να απαντά (συνεχόμενες αποτυχίες = μία διακοπή).<br><b>Διάμεσος<\/b>: ο «μεσαίος» χρόνος. <b>95%<\/b>: το 95% των απαντήσεων ήταν τόσο γρήγορες ή γρηγορότερες.":"<b>ms<\/b>: thousandths of a second (the smaller, the better).<br><b>Average / Minimum / Maximum<\/b>: the answer times since the start.<br><b>Jitter<\/b>: how much the time changes from ping to ping.<br><b>Loss<\/b>: percentage of pings without an answer.<br><b>Outages<\/b>: how many times it stopped answering (failures in a row = one outage).<br><b>Median<\/b>: the “middle” time. <b>95%<\/b>: 95% of the answers were this fast or faster.",
+"Κάποιες συσκευές ή ιστοσελίδες δεν απαντούν ποτέ σε ping, ακόμη κι αν λειτουργούν κανονικά.":"Some devices or websites never answer a ping, even if they work normally.",
+"<b>Αποθήκευση ρυθμίσεων<\/b>: κρατά διευθύνσεις, προβολή και χρόνους για την επόμενη φορά. Γίνεται μόνο αν το πατήσεις. Τα στατιστικά τα κρατάς με το κουμπί <b>Εξαγωγή CSV<\/b> (ανοίγει με Excel).":"<b>Save settings<\/b>: keeps addresses, view and times for the next time. It happens only if you press it. You keep the statistics with the <b>Export CSV<\/b> button (it opens in Excel).",
+"Κλείσιμο":"Close",
+"Δεν απαντά":"No answer",
+"Δεν βρέθηκε αυτή η διεύθυνση":"This address was not found",
+"Αποτυχία (έλεγξε τη διεύθυνση)":"Failed (check the address)",
+" δ":" s",
+" λ ":" min ",
+"Περιμένω απάντηση…":"Waiting for an answer…",
+"Σε αναμονή. Πάτα «Έναρξη».":"Waiting. Press “Start”.",
+" (σε παύση)":" (paused)",
+"Κακή":"Bad",
+"Μέτρια":"Fair",
+"Καλή":"Good",
+"Άριστη":"Excellent",
+"Σύνδεση: ":"Connection: ",
+"Χάθηκε":"Lost",
+"Χάθηκε η επικοινωνία με την εφαρμογή. Έλεγξε ότι το μαύρο παράθυρο είναι ανοιχτό. Αν το ξαναάνοιξες, ανανέωσε τη σελίδα (F5).":"The page lost contact with the app. Check that the black window is open. If you opened it again, refresh the page (F5).",
+"Γράψε πρώτα μια διεύθυνση στο πλαίσιο ":"First write an address in box ",
+"Η διεύθυνση «":"The address “",
+"» δεν είναι σωστή. Παράδειγμα: google.com ή 192.168.1.1":"” is not correct. Example: google.com or 192.168.1.1",
+"<\/span><input list=\"sug\" placeholder=\"π.χ. google.com ή 192.168.1.1\" aria-label=\"Διεύθυνση ":"<\/span><input list=\"sug\" placeholder=\"e.g. google.com or 192.168.1.1\" aria-label=\"Address ",
+"\"><button data-a=\"tog\"><\/button><\/div>\n  <div class=\"now\"><strong><\/strong><span><span class=\"dot\"><\/span><span class=\"verdict\"><\/span><br><em><\/em><\/span><\/div>\n  <div class=\"graph\"><canvas><\/canvas><\/div><div class=\"stats\"><\/div>\n  <div class=\"extra\"><div class=\"box\"><h4>Πόσο γρήγορες ήταν οι απαντήσεις<\/h4><div class=\"hist\"><\/div><\/div><div class=\"box\"><h4>Τελευταίες αποτυχίες<\/h4><div class=\"ev\"><\/div><\/div><\/div>\n  <div class=\"foot\"><button data-a=\"csv\">⬇ Εξαγωγή CSV<\/button><button data-a=\"reset\">↺ Μηδενισμός<\/button><\/div><\/section>":"\"><button data-a=\"tog\"><\/button><\/div>\n  <div class=\"now\"><strong><\/strong><span><span class=\"dot\"><\/span><span class=\"verdict\"><\/span><br><em><\/em><\/span><\/div>\n  <div class=\"graph\"><canvas><\/canvas><\/div><div class=\"stats\"><\/div>\n  <div class=\"extra\"><div class=\"box\"><h4>How fast the answers were<\/h4><div class=\"hist\"><\/div><\/div><div class=\"box\"><h4>Latest failures<\/h4><div class=\"ev\"><\/div><\/div><\/div>\n  <div class=\"foot\"><button data-a=\"csv\">⬇ Export CSV<\/button><button data-a=\"reset\">↺ Reset<\/button><\/div><\/section>",
+"↺ Μηδενισμός":"↺ Reset",
+"Σίγουρα; Πάτα ξανά":"Sure? Press again",
+"■ Παύση":"■ Pause",
+"▶ Έναρξη":"▶ Start",
+"Μέσος":"Average",
+"Ελάχιστο":"Minimum",
+"Μέγιστο":"Maximum",
+"Διακύμανση":"Jitter",
+"Απώλεια":"Loss",
+"Στάλθηκαν":"Sent",
+"Χάθηκαν":"Lost",
+"Διακοπές":"Outages",
+"Διάμεσος":"Median",
+"Διαθεσιμότητα":"Availability",
+"Μεγαλύτερη διακοπή":"Longest outage",
+"Καμία αποτυχία ως τώρα.":"No failures so far.",
+"Δεν υπάρχουν ακόμη δεδομένα για εξαγωγή.":"There is no data to export yet.",
+"Ημερομηνία;Ώρα;Διεύθυνση;Απάντησε;Χρόνος ms;Κατάσταση":"Date;Time;Address;Answered;Time ms;Status",
+"ΝΑΙ":"YES",
+"ΟΧΙ":"NO",
+"Δημιουργήθηκε με Veagle Ping · ferelis.gr":"Made with Veagle Ping · ferelis.gr",
+"Γράψε πρώτα τουλάχιστον μια διεύθυνση.":"First write at least one address.",
+"Η εφαρμογή τερματίστηκε. Μπορείς να κλείσεις αυτή τη σελίδα.":"The app has closed. You can close this page.",
+"Η εφαρμογή έχει ήδη κλείσει.":"The app is already closed.",
+"Οι ρυθμίσεις αποθηκεύτηκαν σε αυτόν τον browser.":"The settings were saved in this browser.",
+"Ο browser δεν επέτρεψε την αποθήκευση.":"The browser did not allow saving.",
+"Οι αποθηκευμένες ρυθμίσεις διαγράφηκαν.":"The saved settings were deleted.",
+"Ο browser δεν επέτρεψε τη διαγραφή.":"The browser did not allow deleting them.",
+"Το router μου":"My router",
+"Δεν υπάρχει επικοινωνία με την εφαρμογή. Άνοιξέ την από το VeaglePing.exe.":"There is no connection to the app. Open it with VeaglePing.exe."};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle Ping";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{sessionStorage.setItem('ping.lang',JSON.stringify(T.map(function(t){return t.host})))}catch(e){}try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
+<script>
 "use strict";
 const TOKEN="__TOKEN__",KEY="veaglePing",$=s=>document.querySelector(s);
-const ERR={TimedOut:"Δεν απαντά",NotFound:"Δεν βρέθηκε αυτή η διεύθυνση",Error:"Αποτυχία (έλεγξε τη διεύθυνση)"};
+const ERR={TimedOut:T$("Δεν απαντά"),NotFound:T$("Δεν βρέθηκε αυτή η διεύθυνση"),Error:T$("Αποτυχία (έλεγξε τη διεύθυνση)")};
 let view=4,first=0,busy=false,last=0,dead=false;
 const T=Array.from({length:6},(_,i)=>({i,host:"",run:false,gen:0}));
 function reset(t){Object.assign(t,{log:[],sent:0,rec:0,sum:0,min:null,max:null,jsum:0,jn:0,prev:null,out:0,streak:0,longest:0,cur:null,ip:""});t.gen++}
 T.forEach(reset);
 const el=h=>{const d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild};
 const ms=v=>v==null?"—":(v<1?"<1":Math.round(v))+" ms";
-const dur=s=>s<60?Math.round(s)+" δ":Math.floor(s/60)+" λ "+Math.round(s%60)+" δ";
-const time=d=>new Date(d).toLocaleTimeString("el-GR",{hour12:false});
+const dur=s=>s<60?Math.round(s)+T$(" δ"):Math.floor(s/60)+T$(" λ ")+Math.round(s%60)+T$(" δ");
+const time=d=>new Date(d).toLocaleTimeString(LOC$(),{hour12:false});
 function say(text){const m=$("#msg");m.textContent=text;m.style.display=text?"block":"none"}
 async function api(path,body){
   const r=await fetch("api/"+path,{method:body?"POST":"GET",headers:{"X-Veagle-Token":TOKEN},body:body?JSON.stringify(body):undefined});
   if(!r.ok)throw new Error(r.status);return r.json()}
 const loss=t=>t.sent?100*(t.sent-t.rec)/t.sent:0;
 function state(t){if(!t.cur)return"";if(!t.cur.ok)return"bad";return(t.cur.ms>150||loss(t)>2)?"warn":"ok"}
-function verdict(t){if(!t.sent)return t.run?"Περιμένω απάντηση…":"Σε αναμονή. Πάτα «Έναρξη».";
-  const p=t.run?"":" (σε παύση)";
+function verdict(t){if(!t.sent)return t.run?T$("Περιμένω απάντηση…"):T$("Σε αναμονή. Πάτα «Έναρξη».");
+  const p=t.run?"":T$(" (σε παύση)");
   if(!t.cur.ok)return(ERR[t.cur.status]||ERR.Error)+p;
   const a=t.sum/t.rec,l=loss(t),j=t.jn?t.jsum/t.jn:0;
-  const q=(l>5||a>200||j>50)?"Κακή":(l>1||a>100||j>30)?"Μέτρια":(a>40||j>10||l>0)?"Καλή":"Άριστη";
-  return"Σύνδεση: "+q+p}
+  const q=(l>5||a>200||j>50)?T$("Κακή"):(l>1||a>100||j>30)?T$("Μέτρια"):(a>40||j>10||l>0)?T$("Καλή"):T$("Άριστη");
+  return T$("Σύνδεση: ")+q+p}
 function add(t,r,every){const x={at:Date.now(),ok:r.ok,ms:r.ms,status:r.status};t.cur=x;t.sent++;t.log.push(x);if(t.log.length>20000)t.log.shift();
   if(r.ok){t.rec++;t.ip=r.ip;t.sum+=r.ms;t.min=t.min==null?r.ms:Math.min(t.min,r.ms);t.max=t.max==null?r.ms:Math.max(t.max,r.ms);
     if(t.prev!=null){t.jsum+=Math.abs(r.ms-t.prev);t.jn++}t.prev=r.ms;t.streak=0}
@@ -97,27 +208,23 @@ async function tick(){
   last=Date.now();busy=true;const gens=act.map(t=>t.gen);
   try{const j=await api("ping",{hosts:act.map(t=>t.host),timeout:+$("#timeout").value});
     j.results.forEach((r,k)=>{const t=act[k];if(t.run&&t.gen===gens[k])add(t,r,every)});
-    if($("#msg").textContent.startsWith("Χάθηκε"))say("")}
-  catch(e){if(!dead)say("Χάθηκε η επικοινωνία με την εφαρμογή. Έλεγξε ότι το μαύρο παράθυρο είναι ανοιχτό. Αν το ξαναάνοιξες, ανανέωσε τη σελίδα (F5).")}
+    if($("#msg").textContent.startsWith(T$("Χάθηκε")))say("")}
+  catch(e){if(!dead)say(T$("Χάθηκε η επικοινωνία με την εφαρμογή. Έλεγξε ότι το μαύρο παράθυρο είναι ανοιχτό. Αν το ξαναάνοιξες, ανανέωσε τη σελίδα (F5)."))}
   busy=false;render()}
 function start(t){const h=t.host.trim().replace(/^[a-z]+:\/\//i,"").replace(/\/.*$/,"");
-  if(!h){say("Γράψε πρώτα μια διεύθυνση στο πλαίσιο "+(t.i+1)+".");return false}
-  if(!/^[\p{L}\p{N}.\-_]{1,253}$/u.test(h)||h[0]==="-"){say("Η διεύθυνση «"+h+"» δεν είναι σωστή. Παράδειγμα: google.com ή 192.168.1.1");return false}
+  if(!h){say(T$("Γράψε πρώτα μια διεύθυνση στο πλαίσιο ")+(t.i+1)+".");return false}
+  if(!/^[\p{L}\p{N}.\-_]{1,253}$/u.test(h)||h[0]==="-"){say(T$("Η διεύθυνση «")+h+T$("» δεν είναι σωστή. Παράδειγμα: google.com ή 192.168.1.1"));return false}
   if(t.logHost&&t.logHost!==h)reset(t);t.host=t.logHost=h;t.run=true;last=0;say("");return true}
 function build(){const g=$("#grid");g.className="v"+view;g.innerHTML="";
   T.slice(first,first+view).forEach(t=>{const p=el(`<section class="panel" data-i="${t.i}">
-  <div class="top"><span class="num">${t.i+1}</span><input list="sug" placeholder="π.χ. google.com ή 192.168.1.1" aria-label="Διεύθυνση ${t.i+1}"><button data-a="tog"></button></div>
-  <div class="now"><strong></strong><span><span class="dot"></span><span class="verdict"></span><br><em></em></span></div>
-  <div class="graph"><canvas></canvas></div><div class="stats"></div>
-  <div class="extra"><div class="box"><h4>Πόσο γρήγορες ήταν οι απαντήσεις</h4><div class="hist"></div></div><div class="box"><h4>Τελευταίες αποτυχίες</h4><div class="ev"></div></div></div>
-  <div class="foot"><button data-a="csv">⬇ Εξαγωγή CSV</button><button data-a="reset">↺ Μηδενισμός</button></div></section>`);
+  <div class="top"><span class="num">${t.i+1}${T$("<\/span><input list=\"sug\" placeholder=\"π.χ. google.com ή 192.168.1.1\" aria-label=\"Διεύθυνση ")}${t.i+1}${T$("\"><button data-a=\"tog\"><\/button><\/div>\n  <div class=\"now\"><strong><\/strong><span><span class=\"dot\"><\/span><span class=\"verdict\"><\/span><br><em><\/em><\/span><\/div>\n  <div class=\"graph\"><canvas><\/canvas><\/div><div class=\"stats\"><\/div>\n  <div class=\"extra\"><div class=\"box\"><h4>Πόσο γρήγορες ήταν οι απαντήσεις<\/h4><div class=\"hist\"><\/div><\/div><div class=\"box\"><h4>Τελευταίες αποτυχίες<\/h4><div class=\"ev\"><\/div><\/div><\/div>\n  <div class=\"foot\"><button data-a=\"csv\">⬇ Εξαγωγή CSV<\/button><button data-a=\"reset\">↺ Μηδενισμός<\/button><\/div><\/section>")}`);
     const inp=p.querySelector("input");inp.value=t.host;
     inp.oninput=()=>{t.host=inp.value;if(t.run){t.run=false;render()}};
     inp.onkeydown=e=>{if(e.key==="Enter"&&start(t)){inp.value=t.host;render();tick()}};
     p.onclick=e=>{const b=e.target,a=b.dataset.a;if(!a)return;
       if(a==="tog"){if(t.run)t.run=false;else if(start(t))inp.value=t.host}
       if(a==="csv")csv(t);
-      if(a==="reset"){if(b.dataset.sure){reset(t);delete b.dataset.sure;b.textContent="↺ Μηδενισμός"}else{b.dataset.sure=1;b.textContent="Σίγουρα; Πάτα ξανά";setTimeout(()=>{delete b.dataset.sure;b.textContent="↺ Μηδενισμός"},4000)}}
+      if(a==="reset"){if(b.dataset.sure){reset(t);delete b.dataset.sure;b.textContent=T$("↺ Μηδενισμός")}else{b.dataset.sure=1;b.textContent=T$("Σίγουρα; Πάτα ξανά");setTimeout(()=>{delete b.dataset.sure;b.textContent=T$("↺ Μηδενισμός")},4000)}}
       render();tick()};
     g.appendChild(p)});
   nav();render()}
@@ -129,16 +236,16 @@ function render(){
   document.querySelectorAll("#chips button").forEach(b=>b.firstChild.className="dot "+state(T[b.dataset.c]));
   document.querySelectorAll(".panel").forEach(p=>{const t=T[p.dataset.i],q=s=>p.querySelector(s);
     p.classList.toggle("down",!!(t.cur&&!t.cur.ok));
-    const b=q('[data-a="tog"]');b.textContent=t.run?"■ Παύση":"▶ Έναρξη";b.className=t.run?"stop":"go";
+    const b=q('[data-a="tog"]');b.textContent=t.run?T$("■ Παύση"):T$("▶ Έναρξη");b.className=t.run?"stop":"go";
     q(".now strong").textContent=!t.cur?"—":t.cur.ok?ms(t.cur.ms):"✖";q(".now strong").style.color=t.cur&&!t.cur.ok?"var(--red)":"";
     q(".now .dot").className="dot "+state(t);q(".verdict").textContent=verdict(t);q("em").textContent=t.ip?"IP: "+t.ip:" ";
-    const S=[["Μέσος",ms(t.rec?t.sum/t.rec:null)],["Ελάχιστο",ms(t.min)],["Μέγιστο",ms(t.max)],["Διακύμανση",ms(t.jn?t.jsum/t.jn:null)],["Απώλεια",t.sent?loss(t).toFixed(1)+"%":"—"],["Στάλθηκαν",t.sent],["Χάθηκαν",t.sent-t.rec],["Διακοπές",t.out]];
+    const S=[[T$("Μέσος"),ms(t.rec?t.sum/t.rec:null)],[T$("Ελάχιστο"),ms(t.min)],[T$("Μέγιστο"),ms(t.max)],[T$("Διακύμανση"),ms(t.jn?t.jsum/t.jn:null)],[T$("Απώλεια"),t.sent?loss(t).toFixed(1)+"%":"—"],[T$("Στάλθηκαν"),t.sent],[T$("Χάθηκαν"),t.sent-t.rec],[T$("Διακοπές"),t.out]];
     if(view===1){const a=t.log.filter(x=>x.ok).map(x=>x.ms).sort((x,y)=>x-y),pc=f=>a.length?a[Math.max(0,Math.ceil(f*a.length)-1)]:null;
-      S.push(["Διάμεσος",ms(pc(.5))],["95%",ms(pc(.95))],["Διαθεσιμότητα",t.sent?(100-loss(t)).toFixed(1)+"%":"—"],["Μεγαλύτερη διακοπή",t.longest?dur(t.longest):"—"]);
+      S.push([T$("Διάμεσος"),ms(pc(.5))],["95%",ms(pc(.95))],[T$("Διαθεσιμότητα"),t.sent?(100-loss(t)).toFixed(1)+"%":"—"],[T$("Μεγαλύτερη διακοπή"),t.longest?dur(t.longest):"—"]);
       const B=[["< 20 ms",0,20],["20–49 ms",20,50],["50–99 ms",50,100],["100–199 ms",100,200],["200+ ms",200,1e9]];
       q(".hist").innerHTML=B.map(([n,l,h])=>{const c=a.filter(v=>v>=l&&v<h).length;return`<div class="hrow"><span>${n}</span><i style="width:${a.length?55*c/a.length:0}%"></i><span>${c}</span></div>`}).join("");
       const f=t.log.filter(x=>!x.ok).slice(-30).reverse();q(".ev").textContent="";
-      if(!f.length)q(".ev").textContent="Καμία αποτυχία ως τώρα.";else f.forEach(x=>q(".ev").appendChild(el(`<div class="hrow">${time(x.at)} · ${ERR[x.status]||ERR.Error}</div>`)))}
+      if(!f.length)q(".ev").textContent=T$("Καμία αποτυχία ως τώρα.");else f.forEach(x=>q(".ev").appendChild(el(`<div class="hrow">${time(x.at)} · ${ERR[x.status]||ERR.Error}</div>`)))}
     q(".stats").innerHTML=S.map(([n,v])=>`<div class="s"><small>${n}</small><b>${v}</b></div>`).join("");
     draw(q("canvas"),t)})}
 function draw(c,t){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
@@ -152,23 +259,24 @@ function draw(c,t){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
   g.strokeStyle="#2ee6a8";g.lineWidth=1.7;g.beginPath();let pen=false;
   d.forEach((x,i)=>{if(!x.ok){pen=false;return}pen?g.lineTo(X(i),Y(x.ms)):g.moveTo(X(i),Y(x.ms));pen=true});g.stroke();
   g.fillStyle="#2ee6a8";d.forEach((x,i)=>{if(x.ok)g.fillRect(X(i)-1.25,Y(x.ms)-1.25,2.5,2.5)})}
-function csv(t){if(!t.log.length){say("Δεν υπάρχουν ακόμη δεδομένα για εξαγωγή.");return}
-  const rows=["Ημερομηνία;Ώρα;Διεύθυνση;Απάντησε;Χρόνος ms;Κατάσταση"].concat(t.log.map(x=>[new Date(x.at).toLocaleDateString("el-GR"),time(x.at),t.logHost,x.ok?"ΝΑΙ":"ΟΧΙ",x.ok?x.ms:"",x.ok?"OK":(ERR[x.status]||ERR.Error)].join(";"))).concat("Δημιουργήθηκε με Veagle Ping · ferelis.gr");
+function csv(t){if(!t.log.length){say(T$("Δεν υπάρχουν ακόμη δεδομένα για εξαγωγή."));return}
+  const rows=[T$("Ημερομηνία;Ώρα;Διεύθυνση;Απάντησε;Χρόνος ms;Κατάσταση")].concat(t.log.map(x=>[new Date(x.at).toLocaleDateString(LOC$()),time(x.at),t.logHost,x.ok?T$("ΝΑΙ"):T$("ΟΧΙ"),x.ok?x.ms:"",x.ok?"OK":(ERR[x.status]||ERR.Error)].join(";"))).concat(T$("Δημιουργήθηκε με Veagle Ping · ferelis.gr"));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
   a.download="ping_"+t.logHost.replace(/[^\p{L}\p{N}.-]/gu,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$("#allGo").onclick=()=>{const f=T.filter(t=>t.host.trim());if(!f.length){say("Γράψε πρώτα τουλάχιστον μια διεύθυνση.");return}f.forEach(t=>start(t));build();tick()};
+$("#allGo").onclick=()=>{const f=T.filter(t=>t.host.trim());if(!f.length){say(T$("Γράψε πρώτα τουλάχιστον μια διεύθυνση."));return}f.forEach(t=>start(t));build();tick()};
 $("#allStop").onclick=()=>{T.forEach(t=>t.run=false);render()};
 $("#helpBtn").onclick=()=>$("#help").showModal();
-$("#quit").onclick=async e=>{const b=e.currentTarget;if(dead)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Σίγουρα; Πάτα ξανά";setTimeout(()=>{if(!dead){delete b.dataset.sure;b.textContent="⏻ Τερματισμός"}},4000);return}
-  dead=true;T.forEach(t=>t.run=false);render();try{await api("quit",{});say("Η εφαρμογή τερματίστηκε. Μπορείς να κλείσεις αυτή τη σελίδα.")}catch(x){say("Η εφαρμογή έχει ήδη κλείσει.")}};
-$("#save").onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify({hosts:T.map(t=>t.host),view,first,every:$("#every").value,timeout:$("#timeout").value}));say("Οι ρυθμίσεις αποθηκεύτηκαν σε αυτόν τον browser.")}catch(e){say("Ο browser δεν επέτρεψε την αποθήκευση.")}};
-$("#forget").onclick=()=>{try{localStorage.removeItem(KEY);say("Οι αποθηκευμένες ρυθμίσεις διαγράφηκαν.")}catch(e){say("Ο browser δεν επέτρεψε τη διαγραφή.")}};
+$("#quit").onclick=async e=>{const b=e.currentTarget;if(dead)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T$("Σίγουρα; Πάτα ξανά");setTimeout(()=>{if(!dead){delete b.dataset.sure;b.textContent=T$("⏻ Τερματισμός")}},4000);return}
+  dead=true;T.forEach(t=>t.run=false);render();try{await api("quit",{});say(T$("Η εφαρμογή τερματίστηκε. Μπορείς να κλείσεις αυτή τη σελίδα."))}catch(x){say(T$("Η εφαρμογή έχει ήδη κλείσει."))}};
+$("#save").onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify({hosts:T.map(t=>t.host),view,first,every:$("#every").value,timeout:$("#timeout").value}));say(T$("Οι ρυθμίσεις αποθηκεύτηκαν σε αυτόν τον browser."))}catch(e){say(T$("Ο browser δεν επέτρεψε την αποθήκευση."))}};
+$("#forget").onclick=()=>{try{localStorage.removeItem(KEY);say(T$("Οι αποθηκευμένες ρυθμίσεις διαγράφηκαν."))}catch(e){say(T$("Ο browser δεν επέτρεψε τη διαγραφή."))}};
 addEventListener("resize",render);
 addEventListener("beforeunload",e=>{if(!dead&&T.some(t=>t.sent)){e.preventDefault();e.returnValue=""}});
 (function init(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s){s.hosts.forEach((h,i)=>{if(T[i])T[i].host=h});view=s.view;first=s.first;$("#every").value=s.every;$("#timeout").value=s.timeout}}catch(e){}
+  try{const h=JSON.parse(sessionStorage.getItem("ping.lang"));sessionStorage.removeItem("ping.lang");if(h)h.forEach((x,i)=>{T[i].host=x})}catch(e){} // αλλαγή γλώσσας: μένουν οι διευθύνσεις
   const list=el('<datalist id="sug"></datalist>');document.body.appendChild(list);
-  const opts=g=>{list.innerHTML="";(g?[[g,"Το router μου"]]:[]).concat([["8.8.8.8","Google DNS"],["1.1.1.1","Cloudflare DNS"],["google.com","Google"]]).forEach(([v,n])=>{const o=document.createElement("option");o.value=v;o.label=n;list.appendChild(o)})};
-  opts("");build();api("info").then(j=>opts(j.gateway)).catch(()=>say("Δεν υπάρχει επικοινωνία με την εφαρμογή. Άνοιξέ την από το VeaglePing.exe."));
+  const opts=g=>{list.innerHTML="";(g?[[g,T$("Το router μου")]]:[]).concat([["8.8.8.8","Google DNS"],["1.1.1.1","Cloudflare DNS"],["google.com","Google"]]).forEach(([v,n])=>{const o=document.createElement("option");o.value=v;o.label=n;list.appendChild(o)})};
+  opts("");build();api("info").then(j=>opts(j.gateway)).catch(()=>say(T$("Δεν υπάρχει επικοινωνία με την εφαρμογή. Άνοιξέ την από το VeaglePing.exe.")));
   // Χρονόμετρο σε Worker, ώστε να μη «κοιμάται» όταν η καρτέλα είναι στο παρασκήνιο
   try{new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),250)"]))).onmessage=tick}catch(e){setInterval(tick,250)}})();
 </script></body></html>

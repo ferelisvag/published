@@ -1,6 +1,7 @@
 """Βιβλιοθήκη: λίστα εγγραφών και στιγμιοτύπων, με αναπαραγωγή μέσα στο πρόγραμμα."""
 from __future__ import annotations
 
+from lang import T
 import os
 import subprocess
 import threading
@@ -160,7 +161,7 @@ class Player:
                             self._cond.wait(0.5)
                     c.seek(0)
         except Exception as e:  # noqa: BLE001
-            self.error = "Δεν ανοίγει το αρχείο (ίσως γράφεται ακόμη)"
+            self.error = T("Δεν ανοίγει το αρχείο (ίσως γράφεται ακόμη)")
             print("player:", type(e).__name__, e)
 
 
@@ -170,7 +171,7 @@ class LibraryWindow(tk.Toplevel):
     def __init__(self, app):
         super().__init__(app.root)
         self.app = app
-        self.title("Βιβλιοθήκη εγγραφών")
+        self.title(T("Βιβλιοθήκη εγγραφών"))
         self.configure(bg=PANEL)
         self.geometry("1320x740")
         self.minsize(900, 520)
@@ -191,8 +192,8 @@ class LibraryWindow(tk.Toplevel):
         box = ttk.Frame(left)
         box.pack(fill="both", expand=True, pady=(10, 8))
         self.tree = ttk.Treeview(box, columns=("t", "cam", "len", "kind", "size", "lock"), show="headings", selectmode="extended")
-        for c, txt, w, a in (("t", "Ημερομηνία", 146, "w"), ("cam", "Κάμερα", 110, "w"), ("len", "Διάρκεια", 72, "e"),
-                             ("kind", "Είδος", 116, "w"), ("size", "MB", 52, "e"), ("lock", "🔒", 30, "center")):
+        for c, txt, w, a in (("t", T("Ημερομηνία"), 146, "w"), ("cam", T("Κάμερα"), 110, "w"), ("len", T("Διάρκεια"), 72, "e"),
+                             ("kind", T("Είδος"), 116, "w"), ("size", "MB", 52, "e"), ("lock", "🔒", 30, "center")):
             self.tree.heading(c, text=txt)
             self.tree.column(c, width=w, anchor=a, stretch=c == "cam")
         sb = ttk.Scrollbar(box, orient="vertical", command=self.tree.yview)
@@ -205,7 +206,7 @@ class LibraryWindow(tk.Toplevel):
         self.total.pack(anchor="w")
         row = ttk.Frame(left)
         row.pack(fill="x", pady=(8, 0))
-        for text, cmd in (("↻", self.reload), ("🔒 Κλείδωμα", self.lock), ("📁 Στον φάκελο", self.reveal), ("✕ Διαγραφή", self.delete)):
+        for text, cmd in (("↻", self.reload), (T("🔒 Κλείδωμα"), self.lock), (T("📁 Στον φάκελο"), self.reveal), (T("✕ Διαγραφή"), self.delete)):
             flat_button(row, text, cmd, padx=9).pack(side="left", padx=(0, 5))
 
         right = ttk.Frame(self, padding=(8, 14, 14, 14))
@@ -221,11 +222,11 @@ class LibraryWindow(tk.Toplevel):
         self.cv = tk.Canvas(right, bg="black", highlightthickness=0)
         self.cv.pack(fill="both", expand=True)
         self.img = self.cv.create_image(0, 0)
-        self.msg = self.cv.create_text(0, 0, text="Διάλεξε εγγραφή από τη λίστα", fill=DIM, font=("Segoe UI", 12))
+        self.msg = self.cv.create_text(0, 0, text=T("Διάλεξε εγγραφή από τη λίστα"), fill=DIM, font=("Segoe UI", 12))
         self.cv.bind("<Configure>", self._resize)
         self.cv.bind("<Button-1>", lambda e: self.toggle())
-        for text, cmd, tip in (("⏪", lambda: self.skip(-10), "10 δευτερόλεπτα πίσω"), ("⏯", self.toggle, "Αναπαραγωγή / παύση (κενό)"),
-                               ("⏩", lambda: self.skip(10), "10 δευτερόλεπτα μπροστά"), ("▮▶", self.step, "Επόμενο καρέ")):
+        for text, cmd, tip in (("⏪", lambda: self.skip(-10), T("10 δευτερόλεπτα πίσω")), ("⏯", self.toggle, T("Αναπαραγωγή / παύση (κενό)")),
+                               ("⏩", lambda: self.skip(10), T("10 δευτερόλεπτα μπροστά")), ("▮▶", self.step, T("Επόμενο καρέ"))):
             b = flat_button(ctl, text, cmd, padx=10)
             b.pack(side="left", padx=(0, 4))
             tooltip(b, tip)
@@ -247,11 +248,11 @@ class LibraryWindow(tk.Toplevel):
 
     # ---------------------------------------------------------------- λίστα
     def reload(self):
-        self.total.configure(text="Διάβασμα φακέλων…")
+        self.total.configure(text=T("Διάβασμα φακέλων…"))
 
         def done(res, err):
             if err:
-                self.total.configure(text=f"Σφάλμα: {err}")
+                self.total.configure(text=T("Σφάλμα: {0}").format(err))
                 return
             self.items = res
             self.build_filters()
@@ -262,9 +263,9 @@ class LibraryWindow(tk.Toplevel):
         for w in self.filters.winfo_children():
             w.destroy()
         day = lambda d: time.strftime("%Y-%m-%d", time.localtime(d["t0"]))  # noqa: E731
-        opts = {"cam": ("Όλες οι κάμερες", {n: n for n in sorted({d["name"] for d in self.items})}),
-                "kind": ("Όλα τα είδη", {k: KIND_LABEL.get(k, k) for k in sorted({d["kind"] for d in self.items})}),
-                "day": ("Όλες οι ημέρες", {x: f"{x[8:]}/{x[5:7]}/{x[:4]}" for x in sorted({day(d) for d in self.items}, reverse=True)})}
+        opts = {"cam": (T("Όλες οι κάμερες"), {n: n for n in sorted({d["name"] for d in self.items})}),
+                "kind": (T("Όλα τα είδη"), {k: KIND_LABEL.get(k, k) for k in sorted({d["kind"] for d in self.items})}),
+                "day": (T("Όλες οι ημέρες"), {x: f"{x[8:]}/{x[5:7]}/{x[:4]}" for x in sorted({day(d) for d in self.items}, reverse=True)})}
         for k, (all_, o) in opts.items():
             if self.f[k] not in o:
                 self.f[k] = ""
@@ -293,7 +294,7 @@ class LibraryWindow(tk.Toplevel):
             self.tree.insert("", "end", iid=iid, values=(time.strftime("%d/%m/%y  %H:%M:%S", t), d["name"],
                              "" if photo else hms(d["t1"] - d["t0"]), KIND_LABEL.get(d["kind"], d["kind"]),
                              f"{d['size'] / 1048576:.1f}", "🔒" if d.get("locked") else ""))
-        self.total.configure(text=f"{len(self.shown)} αρχεία · {size / 1024 ** 3:.2f} GB" if self.shown else "Δεν υπάρχουν εγγραφές εδώ")
+        self.total.configure(text=T("{0} αρχεία · {1:.2f} GB").format(len(self.shown), size / 1024 ** 3) if self.shown else T("Δεν υπάρχουν εγγραφές εδώ"))
 
     def selection(self):
         return [self.shown[i] for i in self.tree.selection() if i in self.shown]
@@ -324,12 +325,12 @@ class LibraryWindow(tk.Toplevel):
         sel = self.selection()
         busy = {os.path.abspath(p) for p in self.app.busy_files()}
         if any(d["path"] in busy for d in sel):
-            messagebox.showinfo("Διαγραφή", "Κάποιο από αυτά γράφεται τώρα. Σταμάτησε πρώτα την εγγραφή.", parent=self)
+            messagebox.showinfo(T("Διαγραφή"), T("Κάποιο από αυτά γράφεται τώρα. Σταμάτησε πρώτα την εγγραφή."), parent=self)
             return
         locked = sum(bool(d.get("locked")) for d in sel)
         if not sel or not messagebox.askyesno(
-                "Διαγραφή", f"Να σβηστούν οριστικά {len(sel)} αρχεία;" + (f"\nΤα {locked} είναι κλειδωμένα." if locked else "") +
-                "\n\nΔεν πάνε στον κάδο ανακύκλωσης.", parent=self):
+                T("Διαγραφή"), T("Να σβηστούν οριστικά {0} αρχεία;").format(len(sel)) + (T("\nΤα {0} είναι κλειδωμένα.").format(locked) if locked else "") +
+                T("\n\nΔεν πάνε στον κάδο ανακύκλωσης."), parent=self):
             return
         if self.cur in sel:
             self.stop()
@@ -342,7 +343,7 @@ class LibraryWindow(tk.Toplevel):
                 time.sleep(0.05)
             errs += bool(err)
         if errs:
-            messagebox.showwarning("Διαγραφή", f"{errs} αρχεία δεν σβήστηκαν (ίσως είναι ανοιχτά αλλού).", parent=self)
+            messagebox.showwarning(T("Διαγραφή"), T("{0} αρχεία δεν σβήστηκαν (ίσως είναι ανοιχτά αλλού).").format(errs), parent=self)
         self.reload()
 
     # ---------------------------------------------------------------- αναπαραγωγή
@@ -365,7 +366,7 @@ class LibraryWindow(tk.Toplevel):
         try:
             im = Image.open(d["path"]).convert("RGB")
         except OSError:
-            self.cv.itemconfigure(self.msg, text="Δεν ανοίγει η φωτογραφία")
+            self.cv.itemconfigure(self.msg, text=T("Δεν ανοίγει η φωτογραφία"))
             return
         im.thumbnail(self.target(), Image.LANCZOS)
         self.photo = ImageTk.PhotoImage(im)
@@ -425,11 +426,11 @@ class LibraryWindow(tk.Toplevel):
             path = media_path(self.app.cfg, "snap", cam["name"], "_clip", ".jpg")
             p.frame.to_image().save(path, quality=self.app.cfg["snap_quality"])
         except OSError as e:
-            messagebox.showerror("Στιγμιότυπο", str(e), parent=self)
+            messagebox.showerror(T("Στιγμιότυπο"), str(e), parent=self)
             return
         t = (self.cur or {}).get("t0", time.time()) + p.pos
         self.app.library.add(path, "snap", cam, t, t)
-        self.time_lbl.configure(text=f"Αποθηκεύτηκε: {os.path.basename(path)}")
+        self.time_lbl.configure(text=T("Αποθηκεύτηκε: {0}").format(os.path.basename(path)))
 
     def _resize(self, e):
         self.cv.coords(self.img, e.width // 2, e.height // 2)
@@ -459,7 +460,7 @@ class LibraryWindow(tk.Toplevel):
             if not self._dragging:
                 self.slider.set(p.pos)
             when = time.strftime("%d/%m %H:%M:%S", time.localtime(self.cur["t0"] + p.pos)) if self.cur else ""
-            if not self.time_lbl.cget("text").startswith("Αποθηκεύτηκε") or p.playing:
+            if not self.time_lbl.cget("text").startswith(T("Αποθηκεύτηκε")) or p.playing:
                 self.time_lbl.configure(text=f"{when}   ·   {hms(p.pos)} / {hms(p.duration)}")
         self.after(25, self._tick)
 

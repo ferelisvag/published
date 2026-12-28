@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+from lang import T
 import base64
 import datetime as _dt
 import hashlib
@@ -218,20 +219,20 @@ class OnvifCamera:
         except urllib.error.HTTPError as e:
             data = e.read()
             if e.code in (401, 403):
-                raise OnvifError("Λάθος χρήστης ή κωδικός (HTTP %d)" % e.code)
+                raise OnvifError(T("Λάθος χρήστης ή κωδικός (HTTP %d)") % e.code)
             if not data:
-                raise OnvifError("HTTP %d από την κάμερα" % e.code)
+                raise OnvifError(T("HTTP %d από την κάμερα") % e.code)
         except (urllib.error.URLError, OSError) as e:
-            raise OnvifError(f"Δεν απαντά η κάμερα: {getattr(e, 'reason', e)}")
+            raise OnvifError(T("Δεν απαντά η κάμερα: {0}").format(getattr(e, 'reason', e)))
         try:
             root = ET.fromstring(data)
         except ET.ParseError:
-            raise OnvifError("Μη έγκυρη απάντηση ONVIF")
+            raise OnvifError(T("Μη έγκυρη απάντηση ONVIF"))
         fault = _find(root, "Fault")
         if fault is not None:
             reason = _text(fault, "Text") or _text(fault, "Value") or "SOAP Fault"
             if any(k in reason.lower() for k in ("auth", "sender not authorized", "notauthorized", "password")):
-                raise OnvifError("Λάθος χρήστης ή κωδικός (" + reason + ")")
+                raise OnvifError(T("Λάθος χρήστης ή κωδικός (") + reason + ")")
             raise OnvifError(reason)
         return root
 
@@ -278,7 +279,7 @@ class OnvifCamera:
                     "ptz": self._fix_host(_text(ptz, "XAddr")) if ptz is not None else "",
                 }
             except OnvifError as e:
-                if "κωδικός" in str(e):
+                if T("κωδικός") in str(e):
                     raise
                 self._caps_cache = {"media": "", "ptz": ""}
         return self._caps_cache
@@ -352,7 +353,7 @@ class OnvifCamera:
         root = self._call(self._media(), body)
         uri = _text(root, "Uri")
         if not uri:
-            raise OnvifError("Η κάμερα δεν έδωσε RTSP διεύθυνση")
+            raise OnvifError(T("Η κάμερα δεν έδωσε RTSP διεύθυνση"))
         # αντικατάσταση host αν η κάμερα δηλώνει λάθος/εσωτερική IP
         u = urllib.parse.urlparse(uri)
         if self.host and u.hostname and u.hostname != self.host:
@@ -365,7 +366,7 @@ class OnvifCamera:
         self.sync_time()
         profs = self.profiles()
         if not profs:
-            raise OnvifError("Δεν βρέθηκαν προφίλ βίντεο")
+            raise OnvifError(T("Δεν βρέθηκαν προφίλ βίντεο"))
         for p in profs:
             try:
                 p["uri"] = self.stream_uri(p["token"])
@@ -373,7 +374,7 @@ class OnvifCamera:
                 p["uri"] = ""
         good = [p for p in profs if p["uri"]]
         if not good:
-            raise OnvifError("Δεν βρέθηκε RTSP stream")
+            raise OnvifError(T("Δεν βρέθηκε RTSP stream"))
         by_size = sorted(good, key=lambda p: p["width"] * p["height"], reverse=True)
         main = by_size[0]["uri"]
         sub = by_size[-1]["uri"] if len(by_size) > 1 and by_size[-1]["uri"] != main else ""

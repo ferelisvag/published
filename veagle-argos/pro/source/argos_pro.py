@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+from lang import T
 import os
 import queue
 import sys
@@ -121,13 +122,13 @@ class Tile:
         self.cv.itemconfigure(self.name_item, text=name)
         self.cv.itemconfigure(self.name_shadow, text=name)
         if cam is None:
-            self.cv.itemconfigure(self.status_item, text="Κενή θέση", fill="#484f58")
+            self.cv.itemconfigure(self.status_item, text=T("Κενή θέση"), fill="#484f58")
             for it in (self.q_bg, self.q_txt, self.m_bg, self.m_txt):
                 self.cv.itemconfigure(it, state="hidden")
         elif not url:
-            self.cv.itemconfigure(self.status_item, text="Δεν έχει οριστεί RTSP διεύθυνση", fill=WARN)
+            self.cv.itemconfigure(self.status_item, text=T("Δεν έχει οριστεί RTSP διεύθυνση"), fill=WARN)
         else:
-            self.cv.itemconfigure(self.status_item, text="Σύνδεση…", fill=DIM)
+            self.cv.itemconfigure(self.status_item, text=T("Σύνδεση…"), fill=DIM)
         self._layout_items()
         self._push_view()
 
@@ -351,10 +352,10 @@ class Tile:
         if rec:
             icons.append(f"⏺ REC {rec.elapsed}")
         elif auto:
-            icons.append("⏺ ΚΙΝ" if auto["kind"] == "motion" else "⏺ 24/7")
+            icons.append(T("⏺ ΚΙΝ") if auto["kind"] == "motion" else "⏺ 24/7")
         cv.itemconfigure(self.icons, text="   ".join(icons), fill=BAD if rec or auto else FG)
         self._place_icons()
-        cv.itemconfigure(self.zoom_txt, text=f"🔍 {self.zoom:.1f}×  (δεξί κλικ: επαναφορά)" if self.zoom > 1.0001 else "")
+        cv.itemconfigure(self.zoom_txt, text=T("🔍 {0:.1f}×  (δεξί κλικ: επαναφορά)").format(self.zoom) if self.zoom > 1.0001 else "")
         clock = ""
         if cfg["show_clock"]:
             try:
@@ -372,15 +373,15 @@ class Tile:
             cv.itemconfigure(self.status_item, text="")
             cv.itemconfigure(self.dot, fill=OK, state=dot)
         else:
-            msg = st.status or "Αναμονή εικόνας…"
+            msg = st.status or T("Αναμονή εικόνας…")
             cv.itemconfigure(self.status_item, text=msg, fill=WARN if self.photo else DIM)
-            bad = any(k in msg for k in ("Δεν", "Χάθηκε", "Λάθος", "αρνήθηκε"))
+            bad = any(k in msg for k in (T("Δεν"), T("Χάθηκε"), T("Λάθος"), T("αρνήθηκε"), "Cannot", "not found"))
             cv.itemconfigure(self.dot, fill=BAD if bad else WARN, state=dot)
         last = app.mstate.get(self.cam_id, {}).get("last", 0.0) if on else 0.0
         stamp = time.strftime("%H:%M:%S", time.localtime(last)) if last else ""
         if last and now - last < 3 and cfg["motion_flash"]:
             cv.configure(highlightthickness=4, highlightbackground=BAD if int(now * 3) % 2 == 0 else "#7a1520")
-            cv.itemconfigure(self.alert_txt, fill=BAD, text="⚠ ΚΙΝΗΣΗ " + stamp)
+            cv.itemconfigure(self.alert_txt, fill=BAD, text=T("⚠ ΚΙΝΗΣΗ ") + stamp)
             self._alert_on = True
         else:
             if self._alert_on:
@@ -388,7 +389,7 @@ class Tile:
                 cv.configure(highlightthickness=2)
                 self.set_selected(app.selected_id == self.cam_id)
             show = last and cfg["motion_last"] and now - last < 600
-            cv.itemconfigure(self.alert_txt, fill=DIM, text="τελευταία κίνηση " + stamp if show else "")
+            cv.itemconfigure(self.alert_txt, fill=DIM, text=T("τελευταία κίνηση ") + stamp if show else "")
         cv.itemconfigure(self.info_txt, text=f"{st.resolution} · {st.fps:.0f} fps · {st.info}"
                          if self.hover and live and cfg["show_info"] else "")
         cv.tag_raise(self.status_item)
@@ -513,7 +514,7 @@ class App(Monitor):
         self.layout_btns = {}
         for key in LAYOUTS:
             if cfg["lay_" + key]:
-                tip = f"Δική μου: {cfg['custom_rows']}×{cfg['custom_cols']}" if key == "custom" else None
+                tip = T("Δική μου: {0}×{1}").format(cfg['custom_rows'], cfg['custom_cols']) if key == "custom" else None
                 self.layout_btns[key] = btn(LAYOUT_LABEL[key], lambda k=key: self.set_layout(k), tip, width=3)
         self.page_lbl = tk.Label(self.bar, text="", fg=DIM, bg=PANEL, font=("Segoe UI", 9), width=11)
         self.cycle_btn = None
@@ -523,36 +524,36 @@ class App(Monitor):
             self.page_lbl.pack(side="left")
             btn("▶", lambda: self.change_page(1), width=1)
             self.cycle_btn = btn("⟳", self.toggle_cycle,
-                                 lambda: f"Αυτόματη εναλλαγή κάθε {self.cfg['cycle_seconds']} δευτ.", padx=(4, 1), width=1)
+                                 lambda: T("Αυτόματη εναλλαγή κάθε {0} δευτ.").format(self.cfg['cycle_seconds']), padx=(4, 1), width=1)
             set_button_bg(self.cycle_btn, ACCENT if self.cycle_on else PANEL2)
         groups = self.groups()
         if groups:
-            opts = {"": "Όλες οι κάμερες", **{g: g for g in groups}}
+            opts = {"": T("Όλες οι κάμερες"), **{g: g for g in groups}}
             combo(self.bar, opts, cfg.get("group", ""), self.set_group, width=15).pack(side="left", padx=8)
 
         if cfg["bar_site"]:
             site = tk.Label(self.bar, text="ferelis.gr", fg=DIM, bg=PANEL, font=("Segoe UI", 9, "underline"), cursor="hand2")
             site.pack(side="right", padx=(4, 12))
             site.bind("<Button-1>", open_site)
-        btn("ⓘ", lambda: AboutDialog(self), "Σχετικά", "right", width=1)
-        btn("⛶", self.toggle_fullscreen, "Πλήρης οθόνη", "right", width=1)
+        btn("ⓘ", lambda: AboutDialog(self), T("Σχετικά"), "right", width=1)
+        btn("⛶", self.toggle_fullscreen, T("Πλήρης οθόνη"), "right", width=1)
         if cfg["bar_snap"]:
-            btn("📷", self.snapshot, "Στιγμιότυπο επιλεγμένης κάμερας", "right", width=1)
-        self.rec_btn = btn("⏺", self.toggle_record, "Εγγραφή επιλεγμένης κάμερας", "right", width=1) if cfg["bar_rec"] else None
+            btn("📷", self.snapshot, T("Στιγμιότυπο επιλεγμένης κάμερας"), "right", width=1)
+        self.rec_btn = btn("⏺", self.toggle_record, T("Εγγραφή επιλεγμένης κάμερας"), "right", width=1) if cfg["bar_rec"] else None
         self._rec_state = None
         if cfg["bar_library"]:
-            btn("🎞", self.open_library, "Βιβλιοθήκη εγγραφών", "right", width=1)
+            btn("🎞", self.open_library, T("Βιβλιοθήκη εγγραφών"), "right", width=1)
         self.mute_btn = None
         if cfg["bar_volume"]:
             vol = ttk.Scale(self.bar, from_=0, to=100, orient="horizontal", length=70, variable=self.vol,
                             command=self._on_volume, style="Vol.Horizontal.TScale")
             vol.pack(side="right", padx=(0, 8), pady=8)
-            tooltip(vol, lambda: f"Ένταση {int(self.vol.get())}%")
-            self.mute_btn = btn("🔊", self.toggle_mute, "Σίγαση / ήχος — παίζει η επιλεγμένη κάμερα", "right",
+            tooltip(vol, lambda: T("Ένταση {0}%").format(int(self.vol.get())))
+            self.mute_btn = btn("🔊", self.toggle_mute, T("Σίγαση / ήχος — παίζει η επιλεγμένη κάμερα"), "right",
                                 padx=(8, 2), width=1)
             self._update_mute_btn()
-        btn("⚙ Ρυθμίσεις", self.open_settings, side="right", px=10)
-        btn("📹 Κάμερες", self.open_manager, side="right", bg=ACCENT, px=10)
+        btn(T("⚙ Ρυθμίσεις"), self.open_settings, side="right", px=10)
+        btn(T("📹 Κάμερες"), self.open_manager, side="right", bg=ACCENT, px=10)
         self.bar.update_idletasks()
         self.root.minsize(min(self.bar.winfo_reqwidth(), self.root.winfo_screenwidth() - 40), 440)
 
@@ -636,11 +637,11 @@ class App(Monitor):
             box.place(relx=0.5, rely=0.45, anchor="center")
             if "eagle_lg" in self.images:
                 tk.Label(box, image=self.images["eagle_lg"], bg=BG).pack(pady=(0, 18))
-            tk.Label(box, text="Δεν υπάρχουν κάμερες ακόμα", fg=FG, bg=BG, font=("Segoe UI Semibold", 16)).pack()
-            tk.Label(box, text="Πρόσθεσε τις κάμερες του σπιτιού: αυτόματη αναζήτηση ONVIF ή RTSP διεύθυνση.",
+            tk.Label(box, text=T("Δεν υπάρχουν κάμερες ακόμα"), fg=FG, bg=BG, font=("Segoe UI Semibold", 16)).pack()
+            tk.Label(box, text=T("Πρόσθεσε τις κάμερες του σπιτιού: αυτόματη αναζήτηση ONVIF ή RTSP διεύθυνση."),
                      fg=DIM, bg=BG, font=("Segoe UI", 10)).pack(pady=(6, 14))
-            flat_button(box, "⚙  Προσθήκη καμερών", self.open_manager, bg=ACCENT).pack()
-            flat_button(box, "⇩  Φέρε τις κάμερες από το Veagle Argos", self.import_argos).pack(pady=(8, 0))
+            flat_button(box, T("⚙  Προσθήκη καμερών"), self.open_manager, bg=ACCENT).pack()
+            flat_button(box, T("⇩  Φέρε τις κάμερες από το Veagle Argos"), self.import_argos).pack(pady=(8, 0))
             link = tk.Label(box, text=BRAND, fg=DIM, bg=BG, font=("Segoe UI", 9), cursor="hand2")
             link.pack(pady=(28, 0))
             link.bind("<Button-1>", open_site)
@@ -675,7 +676,7 @@ class App(Monitor):
             t._push_view()
         self.refresh_selection()
 
-        what = "Κάμερα" if layout == "1x1" else "Σελίδα"
+        what = T("Κάμερα") if layout == "1x1" else T("Σελίδα")
         self.page_lbl.configure(text=f"{what} {self.cfg['page'] + 1}/{self.pages()}")
 
     def refresh_selection(self):
@@ -713,7 +714,7 @@ class App(Monitor):
         if self.selected_id:
             st = self.pool.get(tile.url)
             if st is not None and st.has_audio is False:
-                self.show_toast("Αυτή η κάμερα δεν στέλνει ήχο (έλεγξε ότι το μικρόφωνο είναι ενεργό)")
+                self.show_toast(T("Αυτή η κάμερα δεν στέλνει ήχο (έλεγξε ότι το μικρόφωνο είναι ενεργό)"))
 
     def apply_audio(self):
         """Ήχος μόνο από την επιλεγμένη κάμερα, από τη ροή που φαίνεται."""
@@ -726,7 +727,7 @@ class App(Monitor):
             st.audio_on = st is target
         if not self.audio.set_source(target):
             if not self.audio_unavailable:
-                self.show_toast(self.audio.error or "Ο ήχος δεν είναι διαθέσιμος")
+                self.show_toast(self.audio.error or T("Ο ήχος δεν είναι διαθέσιμος"))
             self.audio_unavailable = True
 
     def toggle_single(self, tile: Tile):
@@ -751,12 +752,12 @@ class App(Monitor):
         nq = QUALITIES[(QUALITIES.index(q) + 1) % len(QUALITIES)]
         if nq in ("hd", "sd") and not cam.get("sub"):
             nq = "auto"
-            self.show_toast("Αυτή η κάμερα έχει μόνο μία ροή (δεν έχει οριστεί SD)")
+            self.show_toast(T("Αυτή η κάμερα έχει μόνο μία ροή (δεν έχει οριστεί SD)"))
         cam["quality"] = nq
         save_config(self.cfg)
         self.build_wall()
-        self.show_toast({"auto": "AUTO: SD στο πλέγμα, HD στο 1×1", "hd": "Πάντα HD (υψηλή ανάλυση)",
-                         "sd": "Πάντα SD (ελαφριά ροή)"}[nq] + f" — {cam.get('name', '')}", 2500)
+        self.show_toast({"auto": T("AUTO: SD στο πλέγμα, HD στο 1×1"), "hd": T("Πάντα HD (υψηλή ανάλυση)"),
+                         "sd": T("Πάντα SD (ελαφριά ροή)")}[nq] + f" — {cam.get('name', '')}", 2500)
 
     def cycle_motion(self, cam: dict):
         m = cam.get("motion", "off")
@@ -764,8 +765,8 @@ class App(Monitor):
         cam["motion"] = nm
         save_config(self.cfg)
         self.sync_streams()
-        self.show_toast({"off": "Ανίχνευση κίνησης: κλειστή", "low": "Ανίχνευση κίνησης: χαμηλή ευαισθησία",
-                         "med": "Ανίχνευση κίνησης: μεσαία ευαισθησία", "high": "Ανίχνευση κίνησης: υψηλή ευαισθησία"}[nm]
+        self.show_toast({"off": T("Ανίχνευση κίνησης: κλειστή"), "low": T("Ανίχνευση κίνησης: χαμηλή ευαισθησία"),
+                         "med": T("Ανίχνευση κίνησης: μεσαία ευαισθησία"), "high": T("Ανίχνευση κίνησης: υψηλή ευαισθησία")}[nm]
                         + f" — {cam.get('name', '')}", 2500)
 
     def toggle_fullscreen(self):
@@ -773,7 +774,7 @@ class App(Monitor):
         self.root.attributes("-fullscreen", self.fullscreen)
         if self.fullscreen:
             self.bar.pack_forget()
-            self.show_toast("Πλήρης οθόνη — Esc για έξοδο")
+            self.show_toast(T("Πλήρης οθόνη — Esc για έξοδο"))
         else:
             self.bar.pack(side="top", fill="x", before=self.wall)
 
@@ -786,9 +787,9 @@ class App(Monitor):
         if self.cycle_on:
             self.next_cycle = time.time() + self.cfg.get("cycle_seconds", 10)
             if self.pages() == 1:
-                self.show_toast("Όλες οι κάμερες χωράνε σε μία σελίδα — διάλεξε 1×1 ή 1×2 για εναλλαγή")
+                self.show_toast(T("Όλες οι κάμερες χωράνε σε μία σελίδα — διάλεξε 1×1 ή 1×2 για εναλλαγή"))
             else:
-                self.show_toast(f"Αυτόματη εναλλαγή κάθε {self.cfg.get('cycle_seconds', 10)} δευτ.")
+                self.show_toast(T("Αυτόματη εναλλαγή κάθε {0} δευτ.").format(self.cfg.get('cycle_seconds', 10)))
 
     # ---------------------------------------------------------------- reorder
     def _tile_at(self, x_root, y_root) -> Tile | None:
@@ -818,7 +819,7 @@ class App(Monitor):
         c[i], c[j] = c[j], c[i]
         save_config(self.cfg)
         self.build_wall()
-        self.show_toast("Άλλαξε η σειρά των καμερών", 1800)
+        self.show_toast(T("Άλλαξε η σειρά των καμερών"), 1800)
 
     # ---------------------------------------------------------------- volume
     def _on_volume(self, _=None):
@@ -927,7 +928,7 @@ class App(Monitor):
         # εγγραφές
         for cid, rec in list(self.recordings.items()):
             if rec.error and rec.closed:
-                self.show_toast(f"Η εγγραφή σταμάτησε: {rec.error}")
+                self.show_toast(T("Η εγγραφή σταμάτησε: {0}").format(rec.error))
                 self.stop_record(cid)
         # το κουμπί κοκκινίζει όσο γράφει κάποια κάμερα (ο χρόνος φαίνεται πάνω στο πλαίσιο)
         recording = bool(self.recordings)
@@ -955,7 +956,7 @@ class App(Monitor):
         if cam is None and len(self.tiles) == 1:
             cam = self.tiles[0].cam
         if cam is None:
-            self.show_toast("Κάνε πρώτα κλικ σε μια κάμερα για να την επιλέξεις")
+            self.show_toast(T("Κάνε πρώτα κλικ σε μια κάμερα για να την επιλέξεις"))
         return cam
 
     def snapshot(self, cam=None):
@@ -963,7 +964,7 @@ class App(Monitor):
         if cam is None:
             return
         path, err = self.save_snapshot(cam, "snap")
-        self.show_toast(f"Αποθηκεύτηκε: {os.path.basename(path)}" if path else err)
+        self.show_toast(T("Αποθηκεύτηκε: {0}").format(os.path.basename(path)) if path else err)
 
     def save_snapshot(self, cam, kind):
         """(διαδρομή, None) ή (None, μήνυμα). Από την πιο μεγάλη ροή που έχει τώρα εικόνα."""
@@ -974,12 +975,12 @@ class App(Monitor):
                 best = st
                 break
         if best is None:
-            return None, "Δεν υπάρχει ακόμα εικόνα από αυτή την κάμερα"
+            return None, T("Δεν υπάρχει ακόμα εικόνα από αυτή την κάμερα")
         try:
             path = media_path(self.cfg, "snap", cam.get("name"), "_motion" if kind == "motion_snap" else "", ".jpg")
             best.snapshot_image().save(path, quality=self.cfg["snap_quality"])
         except OSError as e:
-            return None, f"Αποτυχία αποθήκευσης: {e}"
+            return None, T("Αποτυχία αποθήκευσης: {0}").format(e)
         self.library.add(path, kind, cam, time.time(), time.time())
         return path, None
 
@@ -999,7 +1000,7 @@ class App(Monitor):
         self.rec_urls[cid] = url
         self.sync_streams()
         self.pool.get(url).attach(rec)
-        self.show_toast(f"⏺ Εγγραφή: {cam.get('name')}")
+        self.show_toast(T("⏺ Εγγραφή: {0}").format(cam.get('name')))
 
     def stop_record(self, cid):
         rec = self.recordings.pop(cid, None)
@@ -1012,7 +1013,7 @@ class App(Monitor):
         threading.Thread(target=rec.close, daemon=True).start()
         self.sync_streams()
         if rec.files and not rec.error:
-            self.show_toast(f"Η εγγραφή σταμάτησε ({rec.elapsed}) — {os.path.basename(rec.files[-1])}")
+            self.show_toast(T("Η εγγραφή σταμάτησε ({0}) — {1}").format(rec.elapsed, os.path.basename(rec.files[-1])))
 
     def stop_all_records(self):
         for cid in list(self.recordings):
@@ -1039,8 +1040,8 @@ class App(Monitor):
         parent = parent or self.root
         guess = next((d for d in (os.path.join(os.path.dirname(DATA_DIR), "VeagleArgos"), DATA_DIR) if
                       os.path.isfile(os.path.join(d, "argos_config.json"))), DATA_DIR)
-        path = filedialog.askopenfilename(parent=parent, title="Διάλεξε το argos_config.json", initialdir=guess,
-                                          initialfile="argos_config.json", filetypes=[("Ρυθμίσεις Argos", "*.json")])
+        path = filedialog.askopenfilename(parent=parent, title=T("Διάλεξε το argos_config.json"), initialdir=guess,
+                                          initialfile="argos_config.json", filetypes=[(T("Ρυθμίσεις Argos"), "*.json")])
         if path:
             self.import_cameras(path, parent)
 
@@ -1048,7 +1049,7 @@ class App(Monitor):
         try:
             new = cameras_from_argos(path)
         except Exception:  # noqa: BLE001
-            messagebox.showerror(APP_NAME, "Δεν διαβάστηκε το αρχείο. Διάλεξε το argos_config.json του Veagle Argos.",
+            messagebox.showerror(APP_NAME, T("Δεν διαβάστηκε το αρχείο. Διάλεξε το argos_config.json του Veagle Argos."),
                                  parent=parent or self.root)
             return 0
         have = {(c.get("main"), c.get("sub")) for c in self.cams}
@@ -1059,7 +1060,7 @@ class App(Monitor):
                 c["id"] = uuid.uuid4().hex[:8]
         self.cams.extend(new)
         self.cameras_changed()
-        self.show_toast(f"Προστέθηκαν {len(new)} κάμερες από το Veagle Argos" if new else "Υπάρχουν ήδη όλες")
+        self.show_toast(T("Προστέθηκαν {0} κάμερες από το Veagle Argos").format(len(new)) if new else T("Υπάρχουν ήδη όλες"))
         return len(new)
 
     # ---------------------------------------------------------------- μενού δεξιού κλικ
@@ -1080,26 +1081,26 @@ class App(Monitor):
             cam[key] = v
             save_config(self.cfg)
             self.build_wall()
-        m.add_command(label="📷  Στιγμιότυπο", command=lambda: self.snapshot(cam))
-        m.add_command(label="⏹  Τέλος εγγραφής" if cam["id"] in self.recordings else "⏺  Εγγραφή",
+        m.add_command(label=T("📷  Στιγμιότυπο"), command=lambda: self.snapshot(cam))
+        m.add_command(label=T("⏹  Τέλος εγγραφής") if cam["id"] in self.recordings else T("⏺  Εγγραφή"),
                       command=lambda: self.toggle_record(cam))
-        m.add_command(label="🎞  Εγγραφές αυτής της κάμερας", command=lambda: self.open_library(cam))
+        m.add_command(label=T("🎞  Εγγραφές αυτής της κάμερας"), command=lambda: self.open_library(cam))
         m.add_separator()
         sub = tk.Menu(m, **kw)
-        radio(sub, {"off": "Κλειστή", "low": "Χαμηλή ευαισθησία", "med": "Μεσαία", "high": "Υψηλή"}, cam["motion"], lambda k: put("motion", k))
-        m.add_cascade(label="Κίνηση", menu=sub)
+        radio(sub, {"off": T("Κλειστή"), "low": T("Χαμηλή ευαισθησία"), "med": T("Μεσαία"), "high": T("Υψηλή")}, cam["motion"], lambda k: put("motion", k))
+        m.add_cascade(label=T("Κίνηση"), menu=sub)
         sub = tk.Menu(m, **kw)
         radio(sub, {"auto": "AUTO", "hd": "HD", "sd": "SD"}, cam["quality"], lambda k: put("quality", k))
-        m.add_cascade(label="Ποιότητα", menu=sub)
+        m.add_cascade(label=T("Ποιότητα"), menu=sub)
         if self.presets.get(cam["id"]):
             sub = tk.Menu(m, **kw)
             for tok, name in self.presets[cam["id"]]:
                 sub.add_command(label=name, command=lambda tok=tok: self._ptz_q.put(("goto", cam, tok, 0)))
-            m.add_cascade(label="Θέσεις", menu=sub)
+            m.add_cascade(label=T("Θέσεις"), menu=sub)
         m.add_separator()
-        m.add_command(label="▦  Περιοχές κίνησης…", command=lambda: ZoneDialog(self, cam))
-        m.add_command(label="🎛  Ρυθμίσεις της συσκευής…", command=lambda: DeviceDialog(self, cam))
-        m.add_command(label="✎  Επιλογές κάμερας…", command=lambda: self.edit_camera(cam))
+        m.add_command(label=T("▦  Περιοχές κίνησης…"), command=lambda: ZoneDialog(self, cam))
+        m.add_command(label=T("🎛  Ρυθμίσεις της συσκευής…"), command=lambda: DeviceDialog(self, cam))
+        m.add_command(label=T("✎  Επιλογές κάμερας…"), command=lambda: self.edit_camera(cam))
         try:
             m.tk_popup(x, y)
         finally:
@@ -1122,18 +1123,18 @@ class App(Monitor):
         self.cfg["motion_enabled"] = not self.cfg["motion_enabled"]
         save_config(self.cfg)
         self.sync_streams()
-        self.show_toast("Λειτουργίες κίνησης: ενεργές" if self.cfg["motion_enabled"] else "Λειτουργίες κίνησης: σε παύση")
+        self.show_toast(T("Λειτουργίες κίνησης: ενεργές") if self.cfg["motion_enabled"] else T("Λειτουργίες κίνησης: σε παύση"))
 
     # ---------------------------------------------------------------- ρυθμίσεις → εφαρμογή
     def apply_setting(self, key):
         normalize(self.cfg)
         err = save_config(self.cfg)
         if err:
-            self.show_toast(f"Δεν αποθηκεύτηκαν οι ρυθμίσεις: {err}")
+            self.show_toast(T("Δεν αποθηκεύτηκαν οι ρυθμίσεις: {0}").format(err))
         if key == "autostart":
             err = winsys.set_autostart(self.cfg["autostart"])
             if err:
-                self.show_toast(f"Δεν άλλαξε η αυτόματη εκκίνηση: {err}")
+                self.show_toast(T("Δεν άλλαξε η αυτόματη εκκίνηση: {0}").format(err))
         if key in ("on_top", None):
             self.root.attributes("-topmost", self.cfg["on_top"])
         if key in ("keep_awake", None):
@@ -1191,7 +1192,7 @@ class App(Monitor):
     def cameras_changed(self, reconnect=True):
         err = save_config(self.cfg)
         if err:
-            messagebox.showwarning(APP_NAME, f"Δεν αποθηκεύτηκαν οι ρυθμίσεις:\n{err}", parent=self.root)
+            messagebox.showwarning(APP_NAME, T("Δεν αποθηκεύτηκαν οι ρυθμίσεις:\n{0}").format(err), parent=self.root)
         if self.selected_id and not self.cam_by_id(self.selected_id):
             self.selected_id = None
         if reconnect:
@@ -1210,7 +1211,7 @@ class App(Monitor):
             self.hide_to_tray()
             if not self.cfg.get("tray_hint"):
                 self.cfg["tray_hint"] = True
-                self.tray.notify(APP_NAME, "Συνεχίζω δίπλα στο ρολόι. Για κλείσιμο: δεξί κλικ στο εικονίδιο, Έξοδος.")
+                self.tray.notify(APP_NAME, T("Συνεχίζω δίπλα στο ρολόι. Για κλείσιμο: δεξί κλικ στο εικονίδιο, Έξοδος."))
             return
         self.quit()
 

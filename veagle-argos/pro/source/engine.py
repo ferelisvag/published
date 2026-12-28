@@ -1,6 +1,7 @@
 """Ήχος, εγγραφή, ροές RTSP και ανίχνευση κίνησης (χωρίς γραφικά)."""
 from __future__ import annotations
 
+from lang import T
 import collections
 import os
 import threading
@@ -40,7 +41,7 @@ class AudioOut:
         if self.stream is not None:
             return True
         if sd is None:
-            self.error = "Δεν βρέθηκε σύστημα ήχου"
+            self.error = T("Δεν βρέθηκε σύστημα ήχου")
             return False
         try:
             self.stream = sd.OutputStream(samplerate=self.RATE, channels=1, dtype="int16",
@@ -49,7 +50,7 @@ class AudioOut:
             return True
         except Exception as e:  # noqa: BLE001
             self.stream = None
-            self.error = f"Δεν άνοιξε η κάρτα ήχου: {e}"
+            self.error = T("Δεν άνοιξε η κάρτα ήχου: {0}").format(e)
             return False
 
     def set_source(self, src) -> bool:
@@ -348,7 +349,7 @@ class Stream:
         self.last_frame_t = 0.0      # τελευταίο καρέ που αποκωδικοποιήθηκε
         self.last_packet_t = 0.0     # τελευταίο πακέτο εικόνας
         self.t_open = time.time()
-        self.status = "Σύνδεση…"
+        self.status = T("Σύνδεση…")
         self.resolution = ""
         self.target = (640, 360)
         self.view_rect = (0.0, 0.0, 1.0, 1.0)
@@ -421,24 +422,24 @@ class Stream:
         opts = {"rtsp_transport": self.transport, "fflags": "nobuffer", "flags": "low_delay",
                 "max_delay": "500000"} if live else {}
         while not self.stop_evt.is_set():
-            self.status = "Σύνδεση…"
+            self.status = T("Σύνδεση…")
             try:
                 c = av.open(self.url, options=opts, timeout=(8.0, 8.0))
             except Exception as e:  # noqa: BLE001
-                self.status = f"{friendly_error(e)} — νέα προσπάθεια σε λίγο"
+                self.status = T("{0} — νέα προσπάθεια σε λίγο").format(friendly_error(e))
                 self.stop_evt.wait(backoff)
                 backoff = min(backoff * 2, 15)
                 continue
             try:
                 if not c.streams.video:
-                    raise RuntimeError("Η ροή δεν έχει εικόνα")
+                    raise RuntimeError(T("Η ροή δεν έχει εικόνα"))
                 vs = c.streams.video[0]
                 vs.thread_type = "AUTO"
                 as_ = c.streams.audio[0] if c.streams.audio else None
                 self.has_audio = as_ is not None
                 self.info = vs.codec_context.name.upper().replace("HEVC", "H.265").replace("H264", "H.264")
                 if as_ is not None:
-                    self.info += " · ήχος"
+                    self.info += T(" · ήχος")
                 resampler = av.AudioResampler(format="s16", layout="mono", rate=AudioOut.RATE) if as_ else None
                 backoff = 1.0
                 t0 = w0 = None
@@ -494,7 +495,7 @@ class Stream:
                     pass
             if not self.stop_evt.is_set():
                 if live:
-                    self.status = "Χάθηκε το σήμα — επανασύνδεση…"
+                    self.status = T("Χάθηκε το σήμα — επανασύνδεση…")
                 self.stop_evt.wait(1.0 if live else 0.05)
 
     def _publish(self, f):

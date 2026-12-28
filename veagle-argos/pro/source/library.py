@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+from lang import T
 import json
 import os
 import re
@@ -15,8 +16,8 @@ from base import DATA_DIR, rec_dir, snap_dir, write_json
 
 INDEX = os.path.join(DATA_DIR, "argos_pro_library.json")
 AUTO = ("motion", "continuous", "motion_snap")
-KIND_LABEL = {"motion": "Κίνηση", "continuous": "Συνεχής", "manual": "Με το χέρι", "motion_snap": "Φωτό κίνησης",
-              "snap": "Στιγμιότυπο", "unknown": "Άλλο"}
+KIND_LABEL = {"motion": T("Κίνηση"), "continuous": T("Συνεχής"), "manual": T("Με το χέρι"), "motion_snap": T("Φωτό κίνησης"),
+              "snap": T("Στιγμιότυπο"), "unknown": T("Άλλο")}
 _STAMP = re.compile(r"^(.*)_(\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d)")
 
 

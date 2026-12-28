@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+from lang import T
 import json
 import re
 import ssl
@@ -32,7 +33,7 @@ class Item:
     label: str
     kind: str                       # switch / number / select / action / info
     value: object = None
-    group: str = "Εικόνα"
+    group: str = T("Εικόνα")
     options: dict = field(default_factory=dict)
     min: float = 0
     max: float = 100
@@ -44,21 +45,21 @@ def host_of(cam) -> str:
     return urllib.parse.urlparse(v if "://" in v else "http://" + v).hostname or ""
 
 
-REBOOT = Item("reboot", "Επανεκκίνηση κάμερας", "action", group="Συσκευή",
-              confirm="Η κάμερα θα χαθεί για 1–2 λεπτά. Να γίνει επανεκκίνηση;")
+REBOOT = Item("reboot", T("Επανεκκίνηση κάμερας"), "action", group=T("Συσκευή"),
+              confirm=T("Η κάμερα θα χαθεί για 1–2 λεπτά. Να γίνει επανεκκίνηση;"))
 
 
 # ====================================================================== ONVIF
 
 class OnvifDriver:
     name = "ONVIF"
-    LABELS = {"Brightness": "Φωτεινότητα", "ColorSaturation": "Κορεσμός χρώματος", "Contrast": "Αντίθεση",
-              "Sharpness": "Οξύτητα"}
-    IR = {"AUTO": "Αυτόματα", "ON": "Ημέρα (έγχρωμη)", "OFF": "Νύχτα (ασπρόμαυρη)"}
+    LABELS = {"Brightness": T("Φωτεινότητα"), "ColorSaturation": T("Κορεσμός χρώματος"), "Contrast": T("Αντίθεση"),
+              "Sharpness": T("Οξύτητα")}
+    IR = {"AUTO": T("Αυτόματα"), "ON": T("Ημέρα (έγχρωμη)"), "OFF": T("Νύχτα (ασπρόμαυρη)")}
 
     def __init__(self, cam):
         if not cam.get("address"):
-            raise DriverError("Η κάμερα δεν έχει διεύθυνση ONVIF")
+            raise DriverError(T("Η κάμερα δεν έχει διεύθυνση ONVIF"))
         self.o = onvif.OnvifPro(cam["address"], cam.get("user", ""), cam.get("password", ""))
         self.o.sync_time()
 
@@ -66,16 +67,16 @@ class OnvifDriver:
         out = []
         info = self.o.info()
         if any(info.values()):
-            out.append(Item("model", "Μοντέλο", "info", " ".join(v for v in info.values() if v), "Συσκευή"))
+            out.append(Item("model", T("Μοντέλο"), "info", " ".join(v for v in info.values() if v), T("Συσκευή")))
         try:
             img = self.o.imaging()
         except onvif.OnvifError as e:
-            if "κωδικός" in str(e):
+            if T("κωδικός") in str(e):
                 raise DriverError(str(e))
             img = {}
         for k, d in img.items():
             if "options" in d:
-                out.append(Item(k, "Ημέρα / νύχτα", "select", d["value"], options={o: self.IR.get(o, o) for o in d["options"]}))
+                out.append(Item(k, T("Ημέρα / νύχτα"), "select", d["value"], options={o: self.IR.get(o, o) for o in d["options"]}))
             else:
                 out.append(Item(k, self.LABELS[k], "number", d["value"], min=d["min"], max=d["max"]))
         out.append(REBOOT)
@@ -110,13 +111,13 @@ class TapoDriver:
         except Exception as e:  # noqa: BLE001
             m = str(e)
             if "Invalid auth" in m or "-40211" in m or "401" in m:
-                self.refused[key] = ("Αυτή η κάμερα δεν δέχεται τον χρήστη της για τις ρυθμίσεις Tapo (ζητά τον λογαριασμό "
+                self.refused[key] = (T("Αυτή η κάμερα δεν δέχεται τον χρήστη της για τις ρυθμίσεις Tapo (ζητά τον λογαριασμό "
                                      "TP-Link, που το Argos Pro δεν χρησιμοποιεί). Η εικόνα δουλεύει κανονικά και πιο κάτω "
-                                     "έχεις όσες ρυθμίσεις δίνει μέσω ONVIF.")
+                                     "έχεις όσες ρυθμίσεις δίνει μέσω ONVIF."))
                 raise DriverError(self.refused[key]) from None
             if "uspen" in m:
-                raise DriverError("Η κάμερα κλείδωσε προσωρινά τις συνδέσεις. Δοκίμασε ξανά σε μισή ώρα.") from None
-            raise DriverError("Δεν απάντησε η υπηρεσία ρυθμίσεων της κάμερας") from None
+                raise DriverError(T("Η κάμερα κλείδωσε προσωρινά τις συνδέσεις. Δοκίμασε ξανά σε μισή ώρα.")) from None
+            raise DriverError(T("Δεν απάντησε η υπηρεσία ρυθμίσεων της κάμερας")) from None
         self.alarm = {}
 
     def items(self):
@@ -132,10 +133,10 @@ class TapoDriver:
         def detect(key, label, get, default_sens="60"):
             def f():
                 d = get()
-                rows = [Item(key, label, "switch", _on(d["enabled"]), "Ανίχνευση από την κάμερα")]
+                rows = [Item(key, label, "switch", _on(d["enabled"]), T("Ανίχνευση από την κάμερα"))]
                 s = d.get("digital_sensitivity", d.get("sensitivity", ""))
                 if str(s).isdigit():
-                    rows.append(Item(key + "_s", f"{label}: ευαισθησία", "number", int(s), "Ανίχνευση από την κάμερα", min=1, max=100))
+                    rows.append(Item(key + "_s", T("{0}: ευαισθησία").format(label), "number", int(s), T("Ανίχνευση από την κάμερα"), min=1, max=100))
                 return rows
             return f
 
@@ -144,66 +145,66 @@ class TapoDriver:
             mode = d.get("alarm_mode") or []
             self.alarm = {"on": _on(d["enabled"]), "sound": "sound" in mode or "siren" in mode, "light": "light" in mode}
             now = "both" if self.alarm["sound"] and self.alarm["light"] else ("sound" if self.alarm["sound"] else "light")
-            return [Item("alarm", "Συναγερμός όταν ανιχνεύει", "switch", self.alarm["on"], "Συναγερμός"),
-                    Item("alarm_mode", "Τρόπος συναγερμού", "select", now, "Συναγερμός",
-                         {"both": "Ήχος και φως", "sound": "Μόνο ήχος", "light": "Μόνο φως"})]
+            return [Item("alarm", T("Συναγερμός όταν ανιχνεύει"), "switch", self.alarm["on"], T("Συναγερμός")),
+                    Item("alarm_mode", T("Τρόπος συναγερμού"), "select", now, T("Συναγερμός"),
+                         {"both": T("Ήχος και φως"), "sound": T("Μόνο ήχος"), "light": T("Μόνο φως")})]
 
         def audio():
             a = t.getAudioConfig()["audio_config"]
             r = []
             if "volume" in a.get("microphone", {}):
-                r += [Item("mic_mute", "Μικρόφωνο ανοιχτό", "switch", not _on(a["microphone"].get("mute", "off")), "Ήχος"),
-                      Item("mic", "Ένταση μικροφώνου", "number", int(a["microphone"]["volume"]), "Ήχος")]
+                r += [Item("mic_mute", T("Μικρόφωνο ανοιχτό"), "switch", not _on(a["microphone"].get("mute", "off")), T("Ήχος")),
+                      Item("mic", T("Ένταση μικροφώνου"), "number", int(a["microphone"]["volume"]), T("Ήχος"))]
             if "volume" in a.get("speaker", {}):
-                r.append(Item("speaker", "Ένταση ηχείου", "number", int(a["speaker"]["volume"]), "Ήχος"))
+                r.append(Item("speaker", T("Ένταση ηχείου"), "number", int(a["speaker"]["volume"]), T("Ήχος")))
             if "enabled" in a.get("record_audio", {}):
-                r.append(Item("rec_audio", "Ήχος στις εγγραφές της SD", "switch", _on(a["record_audio"]["enabled"]), "Ήχος"))
+                r.append(Item("rec_audio", T("Ήχος στις εγγραφές της SD"), "switch", _on(a["record_audio"]["enabled"]), T("Ήχος")))
             return r
 
         def lamp():
             modes = t.getNightVisionCapability()["image_capability"]["supplement_lamp"]["night_vision_mode_range"]
-            names = {"inf_night_vision": "Υπέρυθρο (ασπρόμαυρη)", "wtl_night_vision": "Λευκό φως (έγχρωμη)",
-                     "md_night_vision": "Έξυπνη (φως στην κίνηση)", "dbl_night_vision": "Διπλή",
-                     "shed_night_vision": "Με το φως του χώρου"}
+            names = {"inf_night_vision": T("Υπέρυθρο (ασπρόμαυρη)"), "wtl_night_vision": T("Λευκό φως (έγχρωμη)"),
+                     "md_night_vision": T("Έξυπνη (φως στην κίνηση)"), "dbl_night_vision": T("Διπλή"),
+                     "shed_night_vision": T("Με το φως του χώρου")}
             cur = t.getNightVisionModeConfig()["image"]["switch"]["night_vision_mode"]
-            return Item("lamp", "Φωτισμός τη νύχτα", "select", cur, options={m: names.get(m, m) for m in modes})
+            return Item("lamp", T("Φωτισμός τη νύχτα"), "select", cur, options={m: names.get(m, m) for m in modes})
 
         def sd():
             r = []
             for d in t.getSDCard():
                 for x in d.values():
                     if x.get("status") not in (None, "", "offline"):
-                        st = {"normal": "κανονική", "unformatted": "χωρίς διαμόρφωση"}.get(x["status"], x["status"])
-                        r.append(Item("sd", "Κάρτα SD", "info", f"{x.get('total_space', '')} · {st}", "Συσκευή"))
+                        st = {"normal": T("κανονική"), "unformatted": T("χωρίς διαμόρφωση")}.get(x["status"], x["status"])
+                        r.append(Item("sd", T("Κάρτα SD"), "info", f"{x.get('total_space', '')} · {st}", T("Συσκευή")))
             return r
 
-        add(lambda: Item("privacy", "Απόρρητο (κλείνει η εικόνα)", "switch", _on(t.getPrivacyMode()["enabled"]), "Συσκευή",
-                         confirm="Η κάμερα θα σταματήσει να βλέπει μέχρι να το ξανακλείσεις. Συνέχεια;"))
-        add(lambda: Item("led", "Λυχνία κάμερας (LED)", "switch", _on(t.getLED()["enabled"]), "Συσκευή"))
-        add(lambda: Item("push", "Ειδοποιήσεις στο κινητό (εφαρμογή Tapo)", "switch",
-                         _on(t.getNotificationsEnabled()["notification_enabled"]), "Συσκευή"))
-        add(lambda: Item("daynight", "Ημέρα / νύχτα", "select", t.getDayNightMode(),
-                         options={"auto": "Αυτόματα", "off": "Ημέρα (έγχρωμη)", "on": "Νύχτα"}))
+        add(lambda: Item("privacy", T("Απόρρητο (κλείνει η εικόνα)"), "switch", _on(t.getPrivacyMode()["enabled"]), T("Συσκευή"),
+                         confirm=T("Η κάμερα θα σταματήσει να βλέπει μέχρι να το ξανακλείσεις. Συνέχεια;")))
+        add(lambda: Item("led", T("Λυχνία κάμερας (LED)"), "switch", _on(t.getLED()["enabled"]), T("Συσκευή")))
+        add(lambda: Item("push", T("Ειδοποιήσεις στο κινητό (εφαρμογή Tapo)"), "switch",
+                         _on(t.getNotificationsEnabled()["notification_enabled"]), T("Συσκευή")))
+        add(lambda: Item("daynight", T("Ημέρα / νύχτα"), "select", t.getDayNightMode(),
+                         options={"auto": T("Αυτόματα"), "off": T("Ημέρα (έγχρωμη)"), "on": T("Νύχτα")}))
         add(lamp)
-        add(lambda: Item("flip", "Αναστροφή εικόνας", "switch", bool(t.getImageFlipVertical())))
-        add(lambda: Item("ldc", "Διόρθωση παραμόρφωσης φακού", "switch", bool(t.getLensDistortionCorrection())))
-        add(lambda: Item("freq", "Συχνότητα φωτισμού", "select", t.getLightFrequencyMode(),
-                         options={"auto": "Αυτόματα", "50": "50 Hz (Ελλάδα)", "60": "60 Hz"}))
-        add(detect("motion", "Κίνηση", t.getMotionDetection))
-        add(detect("person", "Άνθρωπος", t.getPersonDetection))
-        add(detect("vehicle", "Όχημα", t.getVehicleDetection))
-        add(detect("pet", "Κατοικίδιο", t.getPetDetection))
-        add(lambda: Item("track", "Αυτόματη παρακολούθηση στόχου", "switch", _on(t.getAutoTrackTarget()["enabled"]),
-                         "Ανίχνευση από την κάμερα"))
+        add(lambda: Item("flip", T("Αναστροφή εικόνας"), "switch", bool(t.getImageFlipVertical())))
+        add(lambda: Item("ldc", T("Διόρθωση παραμόρφωσης φακού"), "switch", bool(t.getLensDistortionCorrection())))
+        add(lambda: Item("freq", T("Συχνότητα φωτισμού"), "select", t.getLightFrequencyMode(),
+                         options={"auto": T("Αυτόματα"), "50": T("50 Hz (Ελλάδα)"), "60": "60 Hz"}))
+        add(detect("motion", T("Κίνηση"), t.getMotionDetection))
+        add(detect("person", T("Άνθρωπος"), t.getPersonDetection))
+        add(detect("vehicle", T("Όχημα"), t.getVehicleDetection))
+        add(detect("pet", T("Κατοικίδιο"), t.getPetDetection))
+        add(lambda: Item("track", T("Αυτόματη παρακολούθηση στόχου"), "switch", _on(t.getAutoTrackTarget()["enabled"]),
+                         T("Ανίχνευση από την κάμερα")))
         add(alarm)
         if self.alarm:
-            out.append(Item("siren_on", "Σειρήνα τώρα", "action", group="Συναγερμός",
-                            confirm="Θα ακουστεί δυνατά η σειρήνα της κάμερας. Συνέχεια;"))
-            out.append(Item("siren_off", "Σταμάτα τη σειρήνα", "action", group="Συναγερμός"))
+            out.append(Item("siren_on", T("Σειρήνα τώρα"), "action", group=T("Συναγερμός"),
+                            confirm=T("Θα ακουστεί δυνατά η σειρήνα της κάμερας. Συνέχεια;")))
+            out.append(Item("siren_off", T("Σταμάτα τη σειρήνα"), "action", group=T("Συναγερμός")))
         add(audio)
         add(sd)
         if not out:
-            raise DriverError("Η κάμερα συνδέθηκε, αλλά δεν έδωσε καμία ρύθμιση")
+            raise DriverError(T("Η κάμερα συνδέθηκε, αλλά δεν έδωσε καμία ρύθμιση"))
         out.append(REBOOT)
         return out
 
@@ -302,22 +303,22 @@ class HikvisionDriver:
     IMG = "/ISAPI/Image/channels/{ch}"
     MOT = "/ISAPI/System/Video/inputs/channels/{ch}/motionDetection"
     LABELS = {
-        "Color/brightnessLevel": "Φωτεινότητα", "Color/contrastLevel": "Αντίθεση", "Color/saturationLevel": "Κορεσμός χρώματος",
-        "Color/hueLevel": "Απόχρωση", "Sharpness/SharpnessLevel": "Οξύτητα", "WDR/mode": "WDR (έντονες αντιθέσεις φωτός)",
-        "WDR/enabled": "WDR (έντονες αντιθέσεις φωτός)",
-        "WDR/WDRLevel": "Ένταση WDR", "BLC/enabled": "Αντιστάθμιση φωτός από πίσω (BLC)", "HLC/enabled": "Μείωση έντονων φώτων (HLC)",
-        "IrcutFilter/IrcutFilterType": "Ημέρα / νύχτα", "IrcutFilter/nightToDayFilterLevel": "Ευαισθησία ημέρας/νύχτας",
-        "NoiseReduce/mode": "Μείωση θορύβου", "NoiseReduce/GeneralMode/generalLevel": "Ένταση μείωσης θορύβου",
-        "SupplementLight/supplementLightMode": "Φωτισμός τη νύχτα", "SupplementLight/irLightBrightness": "Ένταση υπέρυθρου",
-        "SupplementLight/whiteLightBrightness": "Ένταση λευκού φωτός", "Dehaze/DehazeMode": "Καθαρισμός ομίχλης",
-        "powerLineFrequency/powerLineFrequencyMode": "Συχνότητα φωτισμού", "corridor/enabled": "Κάθετη λήψη (διάδρομος)",
-        "WhiteBalance/WhiteBalanceStyle": "Ισορροπία λευκού", "Shutter/ShutterLevel": "Ταχύτητα κλείστρου",
-        "Gain/GainLevel": "Ενίσχυση (gain)", "EIS/enabled": "Σταθεροποίηση εικόνας",
+        "Color/brightnessLevel": T("Φωτεινότητα"), "Color/contrastLevel": T("Αντίθεση"), "Color/saturationLevel": T("Κορεσμός χρώματος"),
+        "Color/hueLevel": T("Απόχρωση"), "Sharpness/SharpnessLevel": T("Οξύτητα"), "WDR/mode": T("WDR (έντονες αντιθέσεις φωτός)"),
+        "WDR/enabled": T("WDR (έντονες αντιθέσεις φωτός)"),
+        "WDR/WDRLevel": T("Ένταση WDR"), "BLC/enabled": T("Αντιστάθμιση φωτός από πίσω (BLC)"), "HLC/enabled": T("Μείωση έντονων φώτων (HLC)"),
+        "IrcutFilter/IrcutFilterType": T("Ημέρα / νύχτα"), "IrcutFilter/nightToDayFilterLevel": T("Ευαισθησία ημέρας/νύχτας"),
+        "NoiseReduce/mode": T("Μείωση θορύβου"), "NoiseReduce/GeneralMode/generalLevel": T("Ένταση μείωσης θορύβου"),
+        "SupplementLight/supplementLightMode": T("Φωτισμός τη νύχτα"), "SupplementLight/irLightBrightness": T("Ένταση υπέρυθρου"),
+        "SupplementLight/whiteLightBrightness": T("Ένταση λευκού φωτός"), "Dehaze/DehazeMode": T("Καθαρισμός ομίχλης"),
+        "powerLineFrequency/powerLineFrequencyMode": T("Συχνότητα φωτισμού"), "corridor/enabled": T("Κάθετη λήψη (διάδρομος)"),
+        "WhiteBalance/WhiteBalanceStyle": T("Ισορροπία λευκού"), "Shutter/ShutterLevel": T("Ταχύτητα κλείστρου"),
+        "Gain/GainLevel": T("Ενίσχυση (gain)"), "EIS/enabled": T("Σταθεροποίηση εικόνας"),
     }
-    OPT = {"open": "Ανοιχτό", "close": "Κλειστό", "auto": "Αυτόματα", "day": "Ημέρα (έγχρωμη)", "night": "Νύχτα (ασπρόμαυρη)",
-           "schedule": "Με ωράριο", "irLight": "Υπέρυθρο", "colorVuWhiteLight": "Λευκό φως (έγχρωμη)",
-           "eventIntelligence": "Έξυπνο", "general": "Γενική", "advanced": "Προχωρημένη", "manual": "Χειροκίνητα",
-           "50hz": "50 Hz (Ελλάδα)", "60hz": "60 Hz"}
+    OPT = {"open": T("Ανοιχτό"), "close": T("Κλειστό"), "auto": T("Αυτόματα"), "day": T("Ημέρα (έγχρωμη)"), "night": T("Νύχτα (ασπρόμαυρη)"),
+           "schedule": T("Με ωράριο"), "irLight": T("Υπέρυθρο"), "colorVuWhiteLight": T("Λευκό φως (έγχρωμη)"),
+           "eventIntelligence": T("Έξυπνο"), "general": T("Γενική"), "advanced": T("Προχωρημένη"), "manual": T("Χειροκίνητα"),
+           "50hz": T("50 Hz (Ελλάδα)"), "60hz": "60 Hz"}
 
     def __init__(self, cam, base=None):
         self.ch = str(cam.get("hik_channel") or 1)
@@ -333,21 +334,21 @@ class HikvisionDriver:
         except urllib.error.HTTPError as e:
             txt = e.read().decode("utf-8", "replace")
             if e.code == 401:
-                raise DriverError("Λάθος χρήστης ή κωδικός") from None
+                raise DriverError(T("Λάθος χρήστης ή κωδικός")) from None
             sub = re.search(r"<subStatusCode>([^<]+)", txt)
             sub = sub.group(1) if sub else ""
-            msg = {"lowPrivilege": "Ο χρήστης δεν έχει δικαίωμα αλλαγής ρυθμίσεων στην κάμερα",
-                   "WDRNotDisable": "Κλείσε πρώτα το WDR", "MutexWithWDR": "Δεν γίνεται μαζί με το WDR",
-                   "BLCNotDisable": "Κλείσε πρώτα το BLC", "HLCNotDisable": "Κλείσε πρώτα το HLC",
-                   "notSupport": "Δεν το υποστηρίζει η κάμερα"}.get(sub, f"Η κάμερα το αρνήθηκε ({sub or e.code})")
+            msg = {"lowPrivilege": T("Ο χρήστης δεν έχει δικαίωμα αλλαγής ρυθμίσεων στην κάμερα"),
+                   "WDRNotDisable": T("Κλείσε πρώτα το WDR"), "MutexWithWDR": T("Δεν γίνεται μαζί με το WDR"),
+                   "BLCNotDisable": T("Κλείσε πρώτα το BLC"), "HLCNotDisable": T("Κλείσε πρώτα το HLC"),
+                   "notSupport": T("Δεν το υποστηρίζει η κάμερα")}.get(sub, T("Η κάμερα το αρνήθηκε ({0})").format(sub or e.code))
             raise DriverError(msg) from None
         except (urllib.error.URLError, OSError):
-            raise DriverError("Δεν απαντά η υπηρεσία ρυθμίσεων (ISAPI) της κάμερας") from None
+            raise DriverError(T("Δεν απαντά η υπηρεσία ρυθμίσεων (ISAPI) της κάμερας")) from None
 
     def items(self):
         out = []
         info = xml_values(self._req("/ISAPI/System/deviceInfo"))
-        out.append(Item("model", "Μοντέλο", "info", f"{info.get('model', '')} · {info.get('firmwareVersion', '')}", "Συσκευή"))
+        out.append(Item("model", T("Μοντέλο"), "info", f"{info.get('model', '')} · {info.get('firmwareVersion', '')}", T("Συσκευή")))
         try:
             now = xml_values(self._req(self.IMG))
             caps = ET.fromstring(self._req(self.IMG + "/capabilities"))
@@ -393,12 +394,12 @@ class HikvisionDriver:
                     pass
         try:
             m = xml_values(self._req(self.MOT))
-            g = "Ανίχνευση από την κάμερα"
+            g = T("Ανίχνευση από την κάμερα")
             if "enabled" in m:
-                out.append(Item("mot:enabled", "Κίνηση", "switch", m["enabled"].lower() == "true", g))
+                out.append(Item("mot:enabled", T("Κίνηση"), "switch", m["enabled"].lower() == "true", g))
             s = m.get("MotionDetectionLayout/sensitivityLevel", "")
             if s.isdigit():
-                out.append(Item("mot:MotionDetectionLayout/sensitivityLevel", "Ευαισθησία κίνησης", "number", int(s), g))
+                out.append(Item("mot:MotionDetectionLayout/sensitivityLevel", T("Ευαισθησία κίνησης"), "number", int(s), g))
         except (DriverError, ET.ParseError):
             pass
         out.append(REBOOT)
@@ -413,12 +414,12 @@ class HikvisionDriver:
         val = ("true" if v else "false") if isinstance(v, bool) else (str(int(round(v))) if isinstance(v, float) else str(v))
         body = xml_replace(self._req(url), path, val)
         if body is None:
-            raise DriverError("Η κάμερα δεν δίνει πια αυτή τη ρύθμιση. Πάτα «Ανανέωση».")
+            raise DriverError(T("Η κάμερα δεν δίνει πια αυτή τη ρύθμιση. Πάτα «Ανανέωση»."))
         ans = self._req(url, body)
         if ans.strip():
             r = xml_values(ans)
             if r.get("statusCode") not in (None, "1", "7") and r.get("statusString", "").upper() != "OK":
-                raise DriverError(f"Η κάμερα το αρνήθηκε ({r.get('subStatusCode') or r.get('statusString')})")
+                raise DriverError(T("Η κάμερα το αρνήθηκε ({0})").format(r.get('subStatusCode') or r.get('statusString')))
 
 
 # ====================================================================== Reolink (HTTP API)
@@ -442,12 +443,12 @@ class ReolinkDriver:
             with self.o.open(r, timeout=8) as f:
                 d = json.loads(f.read())[0]
         except (urllib.error.URLError, OSError):
-            raise DriverError("Δεν απαντά η υπηρεσία ρυθμίσεων της Reolink (έλεγξε ότι το HTTPS είναι ενεργό στην κάμερα)") from None
+            raise DriverError(T("Δεν απαντά η υπηρεσία ρυθμίσεων της Reolink (έλεγξε ότι το HTTPS είναι ενεργό στην κάμερα)")) from None
         except (ValueError, LookupError):
-            raise DriverError("Η κάμερα δεν μοιάζει με Reolink") from None
+            raise DriverError(T("Η κάμερα δεν μοιάζει με Reolink")) from None
         if d.get("code") != 0:
             detail = (d.get("error") or {}).get("detail", "")
-            raise DriverError("Λάθος χρήστης ή κωδικός" if cmd == "Login" else f"Η κάμερα το αρνήθηκε ({detail})")
+            raise DriverError(T("Λάθος χρήστης ή κωδικός") if cmd == "Login" else T("Η κάμερα το αρνήθηκε ({0})").format(detail))
         return d.get("value") or {}
 
     def close(self):
@@ -466,26 +467,26 @@ class ReolinkDriver:
 
     def items(self):
         out = []
-        for k, label in (("bright", "Φωτεινότητα"), ("contrast", "Αντίθεση"), ("saturation", "Κορεσμός χρώματος"),
-                         ("hue", "Απόχρωση"), ("sharpen", "Οξύτητα")):
+        for k, label in (("bright", T("Φωτεινότητα")), ("contrast", T("Αντίθεση")), ("saturation", T("Κορεσμός χρώματος")),
+                         ("hue", T("Απόχρωση")), ("sharpen", T("Οξύτητα"))):
             d = self.cur.get("Image") or self._get("Image") or {}
             if k in d:
                 out.append(Item("Image:" + k, label, "number", int(d[k]), min=0, max=255))
         d = self._get("Isp") or {}
         if "dayNight" in d:
-            out.append(Item("Isp:dayNight", "Ημέρα / νύχτα", "select", d["dayNight"],
-                            options={"Auto": "Αυτόματα", "Color": "Έγχρωμη", "Black&White": "Ασπρόμαυρη"}))
-        for k, label in (("rotation", "Περιστροφή 180°"), ("mirroring", "Καθρέφτης")):
+            out.append(Item("Isp:dayNight", T("Ημέρα / νύχτα"), "select", d["dayNight"],
+                            options={"Auto": T("Αυτόματα"), "Color": T("Έγχρωμη"), "Black&White": T("Ασπρόμαυρη")}))
+        for k, label in (("rotation", T("Περιστροφή 180°")), ("mirroring", T("Καθρέφτης"))):
             if k in d:
                 out.append(Item("Isp:" + k, label, "switch", bool(d[k])))
         d = self._get("IrLights") or {}
         if "state" in d:
-            out.append(Item("IrLights:state", "Υπέρυθρο φως", "select", d["state"], options={"Auto": "Αυτόματα", "Off": "Κλειστό"}))
+            out.append(Item("IrLights:state", T("Υπέρυθρο φως"), "select", d["state"], options={"Auto": T("Αυτόματα"), "Off": T("Κλειστό")}))
         d = self._get("WhiteLed") or {}
         if "state" in d:
-            out.append(Item("WhiteLed:state", "Προβολέας", "switch", bool(d["state"])))
+            out.append(Item("WhiteLed:state", T("Προβολέας"), "switch", bool(d["state"])))
         if "bright" in d:
-            out.append(Item("WhiteLed:bright", "Ένταση προβολέα", "number", int(d["bright"])))
+            out.append(Item("WhiteLed:bright", T("Ένταση προβολέα"), "number", int(d["bright"])))
         out.append(REBOOT)
         return out
 
@@ -500,7 +501,7 @@ class ReolinkDriver:
         self._cmd("Set" + name, {name: cur})
 
 
-BRANDS = {"auto": "Αυτόματα", "tapo": "Tapo", "hikvision": "Hikvision", "reolink": "Reolink", "onvif": "Μόνο ONVIF"}
+BRANDS = {"auto": T("Αυτόματα"), "tapo": "Tapo", "hikvision": "Hikvision", "reolink": "Reolink", "onvif": T("Μόνο ONVIF")}
 _CLS = {"tapo": TapoDriver, "hikvision": HikvisionDriver, "reolink": ReolinkDriver, "onvif": OnvifDriver}
 
 

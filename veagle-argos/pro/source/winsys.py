@@ -1,6 +1,7 @@
 """Windows: εικονίδιο δίπλα στο ρολόι, ειδοποιήσεις, ήχος, εκκίνηση μαζί με τα Windows. Μόνο ctypes."""
 from __future__ import annotations
 
+from lang import T
 import ctypes
 import os
 import sys
@@ -112,7 +113,7 @@ class Tray:
 
     def _menu(self):
         menu = user32.CreatePopupMenu()
-        cmds = {1: ("show", "Άνοιγμα"), 2: ("motion", "Παύση / συνέχεια κίνησης"), 3: ("quit", "Έξοδος")}
+        cmds = {1: ("show", T("Άνοιγμα")), 2: ("motion", T("Παύση / συνέχεια κίνησης")), 3: ("quit", T("Έξοδος"))}
         for i, (_c, label) in cmds.items():
             user32.AppendMenuW(menu, 0, i, label)
         pt = w.POINT()
@@ -160,7 +161,7 @@ def autostart_command() -> str:
 
 def set_autostart(on: bool) -> str | None:
     if not WIN:
-        return "Μόνο σε Windows"
+        return T("Μόνο σε Windows")
     import winreg
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:

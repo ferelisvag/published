@@ -4,6 +4,7 @@ Mixin της App. Τρέχει στο νήμα του UI, 4 φορές το δε
 """
 from __future__ import annotations
 
+from lang import T
 import os
 import shutil
 import threading
@@ -23,7 +24,7 @@ class EventWatcher:
         self.what = ""
         self.ok = False            # έχει απαντήσει σωστά έστω μία φορά πρόσφατα
         self.proven = False        # έχει στείλει έστω ένα σήμα κίνησης (μερικές απαντούν αλλά δεν στέλνουν ποτέ)
-        self.status = "Σύνδεση…"
+        self.status = T("Σύνδεση…")
         self.stop_evt = threading.Event()
         self.key = (cam.get("address"), cam.get("user"), cam.get("password"))
         threading.Thread(target=self._run, args=self.key, daemon=True).start()
@@ -45,14 +46,14 @@ class EventWatcher:
                 while not self.stop_evt.is_set():
                     try:
                         evs = o.pull(sub)
-                        self.ok, self.status, drops = True, "Συνδεδεμένο", 0
+                        self.ok, self.status, drops = True, T("Συνδεδεμένο"), 0
                     except onvif.OnvifError as e:
                         # κάποιες Tapo κλείνουν τη σύνδεση αντί να πουν «κανένα νέο»
                         if "closed connection" not in str(e) or drops > 60:
                             raise
                         drops += 1
                         if drops > 3:
-                            self.ok, self.status = False, "Η κάμερα δεν παραδίδει συμβάντα· ελέγχεται η εικόνα"
+                            self.ok, self.status = False, T("Η κάμερα δεν παραδίδει συμβάντα· ελέγχεται η εικόνα")
                         evs = []
                         self.stop_evt.wait(1.0)
                     now = time.time()
@@ -200,7 +201,7 @@ class Monitor:
             a = self.auto.get(cid)
             if a and (a["kind"] != want or a["url"] != self.rec_url(cam) or a["rec"].closed):
                 if a["rec"].error:
-                    self.show_toast(f"Σταμάτησε η εγγραφή: {cam['name']} — {a['rec'].error}")
+                    self.show_toast(T("Σταμάτησε η εγγραφή: {0} — {1}").format(cam['name'], a['rec'].error))
                     s["retry"] = now + 30
                 self.stop_auto(cid)
                 a = None
@@ -256,7 +257,7 @@ class Monitor:
             did = False
             if cam_opt(cfg, cam, "notify"):
                 self.notify_cam = cam["id"]
-                self.tray.notify(f"Κίνηση: {cam['name']}", time.strftime("%H:%M:%S") + " · πάτησε για άνοιγμα")
+                self.tray.notify(T("Κίνηση: {0}").format(cam['name']), time.strftime("%H:%M:%S") + T(" · πάτησε για άνοιγμα"))
                 did = True
             if cam_opt(cfg, cam, "sound"):
                 winsys.play_sound(cfg["sound_file"])
@@ -306,9 +307,9 @@ class Monitor:
         seen = max(x.last_packet_t or x.t_open for x in sts)
         off = now - seen > self.cfg["offline_secs"]
         if off and not s["offline"]:
-            self.show_toast(f"Χάθηκε η κάμερα {cam['name']}")
+            self.show_toast(T("Χάθηκε η κάμερα {0}").format(cam['name']))
             if not self.quiet_now():
-                self.tray.notify(f"Χάθηκε η κάμερα: {cam['name']}", "Δεν στέλνει εικόνα από " + time.strftime("%H:%M", time.localtime(seen)))
+                self.tray.notify(T("Χάθηκε η κάμερα: {0}").format(cam['name']), T("Δεν στέλνει εικόνα από ") + time.strftime("%H:%M", time.localtime(seen)))
         s["offline"] = off
 
     # ---------------------------------------------------------------- δίσκος
@@ -327,8 +328,8 @@ class Monitor:
             self._next_clean = 0
             auto = any(cam_opt(self.cfg, c, k) for c in self.cams for k in ("rec_motion", "rec_continuous"))
             if auto:
-                self.show_toast(f"Λίγος χώρος στον δίσκο ({free:.1f} GB): σταμάτησαν οι αυτόματες εγγραφές", 8000)
-                self.tray.notify(APP_NAME, f"Λίγος χώρος στον δίσκο ({free:.1f} GB). Σταμάτησαν οι αυτόματες εγγραφές.")
+                self.show_toast(T("Λίγος χώρος στον δίσκο ({0:.1f} GB): σταμάτησαν οι αυτόματες εγγραφές").format(free), 8000)
+                self.tray.notify(APP_NAME, T("Λίγος χώρος στον δίσκο ({0:.1f} GB). Σταμάτησαν οι αυτόματες εγγραφές.").format(free))
         self.low_space = low
 
     def busy_files(self):
@@ -343,7 +344,7 @@ class Monitor:
             try:
                 n = self.library.cleanup(busy)
                 if n:
-                    self._ui_q.put(("toast", None, f"Καθαρισμός: σβήστηκαν {n} παλιά αυτόματα αρχεία"))
+                    self._ui_q.put(("toast", None, T("Καθαρισμός: σβήστηκαν {0} παλιά αυτόματα αρχεία").format(n)))
             finally:
                 self._cleaning = False
         threading.Thread(target=job, daemon=True).start()

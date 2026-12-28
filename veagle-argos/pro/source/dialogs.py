@@ -1,6 +1,7 @@
 """Παράθυρα: Σχετικά, κάμερες, επιλογές κάμερας, ρυθμίσεις, περιοχές κίνησης, ρυθμίσεις συσκευής."""
 from __future__ import annotations
 
+from lang import T
 import json
 import os
 import queue
@@ -24,14 +25,14 @@ from ui import Dialog, Scroll, combo, flat_button, open_folder, open_site, open_
 ABOUT_BG = "#141414"
 
 MYTH_TEXT = (
-    "«Ο Άργος Πανόπτης αποτελεί μία από τις πιο εμβληματικές μορφές της αρχαίας ελληνικής μυθολογίας. "
+    T("«Ο Άργος Πανόπτης αποτελεί μία από τις πιο εμβληματικές μορφές της αρχαίας ελληνικής μυθολογίας. "
     "Γνωστός ως ο γίγαντας με τα εκατό μάτια, ο Άργος προσωποποιεί την απόλυτη εγρήγορση, την αδιάκοπη "
     "επιτήρηση και την πανταχού παρούσα γνώση. Το προσωνύμιό του, Πανόπτης (αυτός που βλέπει τα πάντα), "
-    "δεν είναι απλώς περιγραφικό· είναι ο πυρήνας της μυθικής του ταυτότητας.»"
+    "δεν είναι απλώς περιγραφικό· είναι ο πυρήνας της μυθικής του ταυτότητας.»")
 )
 
 DISCLAIMER_TEXT = (
-    "Το Veagle Argos Pro παρέχεται «ως έχει», δωρεάν και χωρίς καμία εγγύηση λειτουργίας, διαθεσιμότητας "
+    T("Το Veagle Argos Pro παρέχεται «ως έχει», δωρεάν και χωρίς καμία εγγύηση λειτουργίας, διαθεσιμότητας "
     "ή καταλληλότητας για συγκεκριμένο σκοπό. Ο δημιουργός δεν ευθύνεται για οποιαδήποτε ζημία, απώλεια "
     "δεδομένων ή εικόνας, ή για γεγονότα που δεν καταγράφηκαν.\n\n"
     "Είναι εργαλείο προβολής και καταγραφής για προσωπική, οικιακή χρήση. Δεν αντικαθιστά επαγγελματικό σύστημα "
@@ -45,13 +46,13 @@ DISCLAIMER_TEXT = (
     "τοπικά, στο αρχείο argos_pro_config.json δίπλα στο πρόγραμμα, σε απλό κείμενο: φύλαξε το στικάκι.\n\n"
     "Οι ρυθμίσεις συσκευών Tapo γίνονται με την ανεπίσημη βιβλιοθήκη pytapo (άδεια MIT). "
     "Τα ONVIF, TP-Link, Tapo, Hikvision και Reolink είναι εμπορικά σήματα των κατόχων τους. Το κείμενο για τον Άργο Πανόπτη "
-    "παρατίθεται με αναφορά στην πηγή του (mythoi.org)."
+    "παρατίθεται με αναφορά στην πηγή του (mythoi.org).")
 )
 
 
 class AboutDialog(Dialog):
     def __init__(self, app):
-        super().__init__(app.root, f"Σχετικά με το {APP_NAME}")
+        super().__init__(app.root, T("Σχετικά με το {0}").format(APP_NAME))
         self.app = app
         self.configure(bg=ABOUT_BG)
         self.body.destroy()
@@ -69,7 +70,7 @@ class AboutDialog(Dialog):
         self.page.pack(fill="both")
         self.page.pack_propagate(False)
         self.tab_btns = {}
-        for key, label in (("about", "Το πρόγραμμα"), ("myth", "Ο Άργος Πανόπτης"), ("terms", "Όροι χρήσης")):
+        for key, label in (("about", T("Το πρόγραμμα")), ("myth", T("Ο Άργος Πανόπτης")), ("terms", T("Όροι χρήσης"))):
             btn = flat_button(tabs, label, lambda k=key: self.show_tab(k))
             btn.pack(side="left", padx=3)
             self.tab_btns[key] = btn
@@ -79,7 +80,7 @@ class AboutDialog(Dialog):
         link.pack(pady=(12, 0))
         link.bind("<Button-1>", open_site)
         tk.Label(b, text="built with Claude", fg="#6e7681", bg=ABOUT_BG, font=("Segoe UI", 8)).pack(pady=(4, 14))
-        flat_button(b, "Κλείσιμο", self.destroy).pack()
+        flat_button(b, T("Κλείσιμο"), self.destroy).pack()
         self.show_tab("about")
         self.show(app.root)
 
@@ -97,29 +98,29 @@ class AboutDialog(Dialog):
             w.destroy()
         app = self.app
         if key == "about":
-            self._text("Φορητό πρόγραμμα προβολής και καταγραφής καμερών ONVIF / RTSP για το σπίτι. Χωρίς εγκατάσταση, "
-                       "χωρίς cloud: όλα μένουν στο τοπικό δίκτυο.", fg=FG)
+            self._text(T("Φορητό πρόγραμμα προβολής και καταγραφής καμερών ONVIF / RTSP για το σπίτι. Χωρίς εγκατάσταση, "
+                       "χωρίς cloud: όλα μένουν στο τοπικό δίκτυο."), fg=FG)
             self._text(
-                "κλικ   επιλογή κάμερας + ήχος (ξανά κλικ: αποεπιλογή)\n"
+                T("κλικ   επιλογή κάμερας + ήχος (ξανά κλικ: αποεπιλογή)\n"
                 "διπλό κλικ   μεγέθυνση σε 1×1 και πίσω\n"
                 "δεξί κλικ   μενού κάμερας: κίνηση, περιοχές, θέσεις, ρυθμίσεις συσκευής\n"
                 "ροδέλα   ζουμ · σύρσιμο   μετακίνηση εικόνας · δεξί κλικ με ζουμ   επαναφορά\n"
                 "σύρσιμο χωρίς ζουμ   αλλαγή σειράς καμερών\n"
                 "AUTO / HD / SD και ΚΙΝ   ποιότητα και ευαισθησία κίνησης ανά κάμερα\n"
                 "βελάκια στο πλαίσιο   περιστροφή κάμερας (PTZ)\n"
-                "Τα πλήκτρα φαίνονται και αλλάζουν στις Ρυθμίσεις → Πλήκτρα.",
+                "Τα πλήκτρα φαίνονται και αλλάζουν στις Ρυθμίσεις → Πλήκτρα."),
                 font=("Segoe UI", 9))
             row = tk.Frame(self.page, bg=ABOUT_BG)
             row.pack(anchor="w", pady=(4, 0))
-            flat_button(row, "📁  Στιγμιότυπα", lambda: open_folder(snap_dir(app.cfg))).pack(side="left", padx=(0, 6))
-            flat_button(row, "📁  Εγγραφές", lambda: open_folder(rec_dir(app.cfg))).pack(side="left")
+            flat_button(row, T("📁  Στιγμιότυπα"), lambda: open_folder(snap_dir(app.cfg))).pack(side="left", padx=(0, 6))
+            flat_button(row, T("📁  Εγγραφές"), lambda: open_folder(rec_dir(app.cfg))).pack(side="left")
         elif key == "myth":
             self._text(MYTH_TEXT, fg=FG, font=("Georgia", 11, "italic"))
-            src = tk.Label(self.page, text="Πηγή: mythoi.org — Άργος Πανόπτης", fg=ACCENT, bg=ABOUT_BG,
+            src = tk.Label(self.page, text=T("Πηγή: mythoi.org — Άργος Πανόπτης"), fg=ACCENT, bg=ABOUT_BG,
                            font=("Segoe UI", 9, "underline"), cursor="hand2", anchor="e")
             src.pack(fill="x")
             src.bind("<Button-1>", lambda e: open_url(MYTH_URL))
-            self._text("\nΓι' αυτό το όνομα: ένα πρόγραμμα που βλέπει από πολλά μάτια μαζί, χωρίς να κοιμάται.",
+            self._text(T("\nΓι' αυτό το όνομα: ένα πρόγραμμα που βλέπει από πολλά μάτια μαζί, χωρίς να κοιμάται."),
                        font=("Segoe UI", 9))
         else:
             txt = tk.Text(self.page, bg=ABOUT_BG, fg=DIM, font=("Segoe UI", 9), wrap="word", relief="flat",
@@ -134,16 +135,16 @@ class AboutDialog(Dialog):
 
 class ManagerDialog(Dialog):
     def __init__(self, app):
-        super().__init__(app.root, "Κάμερες")
+        super().__init__(app.root, T("Κάμερες"))
         self.app = app
         b = self.body
-        ttk.Label(b, text="Οι κάμερές μου", font=("Segoe UI Semibold", 13)).grid(row=0, column=0, sticky="w")
-        ttk.Label(b, text="Η σειρά εδώ είναι η σειρά στο πλέγμα (ή σύρε τα πλαίσια). Διπλό κλικ για επεξεργασία.",
+        ttk.Label(b, text=T("Οι κάμερές μου"), font=("Segoe UI Semibold", 13)).grid(row=0, column=0, sticky="w")
+        ttk.Label(b, text=T("Η σειρά εδώ είναι η σειρά στο πλέγμα (ή σύρε τα πλαίσια). Διπλό κλικ για επεξεργασία."),
                   style="Dim.TLabel").grid(row=1, column=0, columnspan=2, sticky="w", pady=(2, 10))
 
         self.tree = ttk.Treeview(b, columns=("name", "addr", "streams", "motion", "group", "ptz"), show="headings", height=12,
                                  selectmode="browse")
-        for col, txt, w in (("name", "Όνομα", 160), ("addr", "Διεύθυνση", 210), ("streams", "Ροές", 80), ("motion", "Κίνηση", 80), ("group", "Ομάδα", 130),
+        for col, txt, w in (("name", T("Όνομα"), 160), ("addr", T("Διεύθυνση"), 210), ("streams", T("Ροές"), 80), ("motion", T("Κίνηση"), 80), ("group", T("Ομάδα"), 130),
                             ("ptz", "PTZ", 50)):
             self.tree.heading(col, text=txt)
             self.tree.column(col, width=w)
@@ -153,21 +154,21 @@ class ManagerDialog(Dialog):
         side = ttk.Frame(b)
         side.grid(row=2, column=1, sticky="n", padx=(12, 0))
         for text, cmd, bg in (
-            ("🔍  Αναζήτηση στο δίκτυο", self.discover, ACCENT),
-            ("＋  Προσθήκη χειροκίνητα", self.add, PANEL2),
-            ("⇩  Από το Veagle Argos", self.import_argos, PANEL2),
-            ("✎  Επιλογές", self.edit, PANEL2),
-            ("🎛  Ρυθμίσεις συσκευής", self.device, PANEL2),
-            ("▦  Περιοχές κίνησης", self.zones, PANEL2),
-            ("▲  Πάνω", lambda: self.move(-1), PANEL2),
-            ("▼  Κάτω", lambda: self.move(1), PANEL2),
-            ("✕  Διαγραφή", self.delete, PANEL2),
+            (T("🔍  Αναζήτηση στο δίκτυο"), self.discover, ACCENT),
+            (T("＋  Προσθήκη χειροκίνητα"), self.add, PANEL2),
+            (T("⇩  Από το Veagle Argos"), self.import_argos, PANEL2),
+            (T("✎  Επιλογές"), self.edit, PANEL2),
+            (T("🎛  Ρυθμίσεις συσκευής"), self.device, PANEL2),
+            (T("▦  Περιοχές κίνησης"), self.zones, PANEL2),
+            (T("▲  Πάνω"), lambda: self.move(-1), PANEL2),
+            (T("▼  Κάτω"), lambda: self.move(1), PANEL2),
+            (T("✕  Διαγραφή"), self.delete, PANEL2),
         ):
             flat_button(side, text, cmd, bg=bg).pack(fill="x", pady=2)
 
-        ttk.Label(b, text=f"Ρυθμίσεις: {CONFIG_PATH}", style="Dim.TLabel", font=("Segoe UI", 8)).grid(
+        ttk.Label(b, text=T("Ρυθμίσεις: {0}").format(CONFIG_PATH), style="Dim.TLabel", font=("Segoe UI", 8)).grid(
             row=4, column=0, columnspan=2, sticky="w", pady=(10, 0))
-        flat_button(b, "Κλείσιμο", self.close).grid(row=5, column=1, sticky="e", pady=(12, 0))
+        flat_button(b, T("Κλείσιμο"), self.close).grid(row=5, column=1, sticky="e", pady=(12, 0))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.fill()
         self.show(app.root)
@@ -181,8 +182,8 @@ class ManagerDialog(Dialog):
             streams = ("HD" if c.get("main") else "—") + (" + SD" if c.get("sub") else "")
             ptz = "✓" if c.get("ptz") else ("…" if c.get("address") and "ptz" not in c else "")
             self.tree.insert("", "end", iid=str(i), values=(c.get("name", ""), c.get("address", "") or
-                             onvif.mask(c.get("main", "")), streams, MOTION_LABEL[c["motion"]].replace("ΚΙΝ ", ""), c.get("group", "") +
-                             (" (κρυφή)" if c.get("hidden") else ""), ptz))
+                             onvif.mask(c.get("main", "")), streams, MOTION_LABEL[c["motion"]].replace(T("ΚΙΝ "), ""), c.get("group", "") +
+                             (T(" (κρυφή)") if c.get("hidden") else ""), ptz))
         if select is not None and 0 <= select < len(self.app.cams):
             self.tree.selection_set(str(select))
             self.tree.see(str(select))
@@ -214,7 +215,7 @@ class ManagerDialog(Dialog):
             fix_camera(cam)
             self.app.cams.append(cam)
             self.save(len(self.app.cams) - 1)
-        CameraDialog(self, preset or {"name": f"Κάμερα {len(self.app.cams) + 1}"}, done)
+        CameraDialog(self, preset or {"name": T("Κάμερα {0}").format(len(self.app.cams) + 1)}, done)
 
     def edit(self):
         i = self.current()
@@ -237,7 +238,7 @@ class ManagerDialog(Dialog):
         if i is None:
             return
         name = self.app.cams[i].get("name", "")
-        if messagebox.askyesno("Διαγραφή", f"Να αφαιρεθεί η κάμερα «{name}»;", parent=self):
+        if messagebox.askyesno(T("Διαγραφή"), T("Να αφαιρεθεί η κάμερα «{0}»;").format(name), parent=self):
             del self.app.cams[i]
             self.save(min(i, len(self.app.cams) - 1), False)
 
@@ -247,36 +248,36 @@ class ManagerDialog(Dialog):
 
 class DiscoverDialog(Dialog):
     def __init__(self, mgr: ManagerDialog):
-        super().__init__(mgr, "Αναζήτηση ONVIF")
+        super().__init__(mgr, T("Αναζήτηση ONVIF"))
         self.mgr = mgr
         b = self.body
-        ttk.Label(b, text="Κάμερες στο δίκτυο", font=("Segoe UI Semibold", 13)).grid(row=0, column=0, sticky="w")
+        ttk.Label(b, text=T("Κάμερες στο δίκτυο"), font=("Segoe UI Semibold", 13)).grid(row=0, column=0, sticky="w")
         self.status = ttk.Label(b, text="", style="Dim.TLabel", wraplength=560)
         self.status.grid(row=1, column=0, columnspan=2, sticky="w", pady=(2, 10))
         self.tree = ttk.Treeview(b, columns=("ip", "name", "model", "have"), show="headings", height=8,
                                  selectmode="browse")
-        for col, txt, w in (("ip", "IP", 120), ("name", "Όνομα", 160), ("model", "Μοντέλο", 160), ("have", "", 90)):
+        for col, txt, w in (("ip", "IP", 120), ("name", T("Όνομα"), 160), ("model", T("Μοντέλο"), 160), ("have", "", 90)):
             self.tree.heading(col, text=txt)
             self.tree.column(col, width=w)
         self.tree.grid(row=2, column=0, columnspan=2, sticky="nsew")
         self.tree.bind("<Double-1>", lambda e: self.pick())
         row = ttk.Frame(b)
         row.grid(row=3, column=0, columnspan=2, sticky="e", pady=(12, 0))
-        flat_button(row, "↻  Ξανά", self.scan).pack(side="left", padx=4)
-        flat_button(row, "＋  Προσθήκη επιλεγμένης", self.pick, bg=ACCENT).pack(side="left", padx=4)
-        flat_button(row, "Κλείσιμο", self.destroy).pack(side="left", padx=4)
+        flat_button(row, T("↻  Ξανά"), self.scan).pack(side="left", padx=4)
+        flat_button(row, T("＋  Προσθήκη επιλεγμένης"), self.pick, bg=ACCENT).pack(side="left", padx=4)
+        flat_button(row, T("Κλείσιμο"), self.destroy).pack(side="left", padx=4)
         self.found: list[dict] = []
         self.show(mgr)
         self.scan()
 
     def scan(self):
-        self.status.configure(text="Αναζήτηση… (3 δευτερόλεπτα)")
+        self.status.configure(text=T("Αναζήτηση… (3 δευτερόλεπτα)"))
         self.tree.delete(*self.tree.get_children())
         run_bg(self, lambda: onvif.discover(3.0), self._done)
 
     def _done(self, res, err):
         if err:
-            self.status.configure(text=f"Σφάλμα: {err}")
+            self.status.configure(text=T("Σφάλμα: {0}").format(err))
             return
         self.found = res or []
         import urllib.parse
@@ -288,44 +289,44 @@ class DiscoverDialog(Dialog):
                     have.add(urllib.parse.urlparse(v if "://" in v else "http://" + v).hostname)
         for i, d in enumerate(self.found):
             self.tree.insert("", "end", iid=str(i),
-                             values=(d["host"], d["name"], d["model"], "✓ υπάρχει" if d["host"] in have else ""))
+                             values=(d["host"], d["name"], d["model"], T("✓ υπάρχει") if d["host"] in have else ""))
         if self.found:
-            self.status.configure(text=f"Βρέθηκαν {len(self.found)}. Διάλεξε μία και πάτα «Προσθήκη».")
+            self.status.configure(text=T("Βρέθηκαν {0}. Διάλεξε μία και πάτα «Προσθήκη».").format(len(self.found)))
         else:
-            self.status.configure(text="Δεν βρέθηκε καμία. Έλεγξε ότι είσαι στο ίδιο δίκτυο, ότι το ONVIF είναι "
+            self.status.configure(text=T("Δεν βρέθηκε καμία. Έλεγξε ότι είσαι στο ίδιο δίκτυο, ότι το ONVIF είναι "
                                        "ενεργό στην κάμερα και ότι το Windows Firewall επιτρέπει το πρόγραμμα. "
-                                       "Μπορείς και χειροκίνητα με την IP.")
+                                       "Μπορείς και χειροκίνητα με την IP."))
 
     def pick(self):
         sel = self.tree.selection()
         if not sel:
             return
         d = self.found[int(sel[0])]
-        preset = {"name": d["name"] or f"Κάμερα {len(self.mgr.app.cams) + 1}", "address": d["xaddr"]}
+        preset = {"name": d["name"] or T("Κάμερα {0}").format(len(self.mgr.app.cams) + 1), "address": d["xaddr"]}
         self.destroy()
         self.mgr.add(preset)
 
 
 class CameraDialog(Dialog):
     def __init__(self, parent, cam: dict, on_save):
-        super().__init__(parent, "Κάμερα")
+        super().__init__(parent, T("Κάμερα"))
         self.on_save = on_save
         self.cam = cam
         self.orig = {k: cam.get(k, "") for k in ("address", "user", "password")}
         nb = ttk.Notebook(self.body)
         nb.pack(fill="both", expand=True)
         b, extra = ttk.Frame(nb, padding=14), ttk.Frame(nb, padding=14)
-        nb.add(b, text="Σύνδεση")
-        nb.add(extra, text="Κίνηση, εγγραφή, ομάδα")
+        nb.add(b, text=T("Σύνδεση"))
+        nb.add(extra, text=T("Κίνηση, εγγραφή, ομάδα"))
         self.build_extra(extra)
         self.vars = {}
         rows = (
-            ("name", "Όνομα", ""),
-            ("address", "IP ή ONVIF διεύθυνση", "π.χ. 192.168.1.50 ή 192.168.1.50:2020 (Tapo)"),
-            ("user", "Χρήστης", ""),
-            ("password", "Κωδικός", ""),
-            ("main", "RTSP κύρια ροή (HD)", ""),
-            ("sub", "RTSP δευτερεύουσα (SD)", "προαιρετικό, για το πλέγμα"),
+            ("name", T("Όνομα"), ""),
+            ("address", T("IP ή ONVIF διεύθυνση"), T("π.χ. 192.168.1.50 ή 192.168.1.50:2020 (Tapo)")),
+            ("user", T("Χρήστης"), ""),
+            ("password", T("Κωδικός"), ""),
+            ("main", T("RTSP κύρια ροή (HD)"), ""),
+            ("sub", T("RTSP δευτερεύουσα (SD)"), T("προαιρετικό, για το πλέγμα")),
         )
         r = 0
         for key, label, hint in rows:
@@ -343,18 +344,18 @@ class CameraDialog(Dialog):
             if key == "password":
                 row = ttk.Frame(b)
                 row.grid(row=r, column=1, sticky="w", pady=(6, 10))
-                flat_button(row, "⟳  Ανάκτηση ροών μέσω ONVIF", self.fetch, bg=ACCENT).pack(side="left")
+                flat_button(row, T("⟳  Ανάκτηση ροών μέσω ONVIF"), self.fetch, bg=ACCENT).pack(side="left")
                 r += 1
 
-        self.status = ttk.Label(b, text="Συμπλήρωσε IP, χρήστη, κωδικό και πάτα «Ανάκτηση», ή γράψε απευθείας RTSP.",
+        self.status = ttk.Label(b, text=T("Συμπλήρωσε IP, χρήστη, κωδικό και πάτα «Ανάκτηση», ή γράψε απευθείας RTSP."),
                                 style="Dim.TLabel", wraplength=520, justify="left")
         self.status.grid(row=r, column=0, columnspan=2, sticky="w", pady=(10, 0))
         r += 1
         row = ttk.Frame(self.body)
         row.pack(anchor="e", pady=(14, 0))
-        flat_button(row, "▶  Δοκιμή", self.test).pack(side="left", padx=4)
-        flat_button(row, "Αποθήκευση", self.save, bg=ACCENT).pack(side="left", padx=4)
-        flat_button(row, "Άκυρο", self.destroy).pack(side="left", padx=4)
+        flat_button(row, T("▶  Δοκιμή"), self.test).pack(side="left", padx=4)
+        flat_button(row, T("Αποθήκευση"), self.save, bg=ACCENT).pack(side="left", padx=4)
+        flat_button(row, T("Άκυρο"), self.destroy).pack(side="left", padx=4)
         self.bind("<Return>", lambda e: self.save())
         self.show(parent)
 
@@ -377,20 +378,20 @@ class CameraDialog(Dialog):
             if hint:
                 ttk.Label(b, text=hint, style="Dim.TLabel", font=("Segoe UI", 8), wraplength=380, justify="left").grid(row=r, column=1, sticky="w")
                 r += 1
-        row("Ευαισθησία κίνησης", combo(b, {"off": "Κλειστή", "low": "Χαμηλή (ΚΙΝ 1)", "med": "Μεσαία (ΚΙΝ 2)", "high": "Υψηλή (ΚΙΝ 3)"},
+        row(T("Ευαισθησία κίνησης"), combo(b, {"off": T("Κλειστή"), "low": T("Χαμηλή (ΚΙΝ 1)"), "med": T("Μεσαία (ΚΙΝ 2)"), "high": T("Υψηλή (ΚΙΝ 3)")},
                                         self.x["motion"], pick("motion")))
-        row("Ποιος ανιχνεύει", combo(b, {"image": "Το πρόγραμμα, από την εικόνα", "camera": "Η ίδια η κάμερα (ONVIF)", "both": "Και τα δύο"},
+        row(T("Ποιος ανιχνεύει"), combo(b, {"image": T("Το πρόγραμμα, από την εικόνα"), "camera": T("Η ίδια η κάμερα (ONVIF)"), "both": T("Και τα δύο")},
                                      self.x["motion_source"], pick("motion_source")),
-            "Η κάμερα ξεχωρίζει συνήθως καλύτερα άνθρωπο ή όχημα, αλλά πρέπει να έχει ενεργή τη δική της ανίχνευση. "
-            "Μέχρι να στείλει το πρώτο της σήμα, ελέγχεται και η εικόνα.")
+            T("Η κάμερα ξεχωρίζει συνήθως καλύτερα άνθρωπο ή όχημα, αλλά πρέπει να έχει ενεργή τη δική της ανίχνευση. "
+            "Μέχρι να στείλει το πρώτο της σήμα, ελέγχεται και η εικόνα."))
         for k, label in CAM_OVERRIDES:
-            row(label, combo(b, {"": "Όπως οι γενικές ρυθμίσεις", "on": "Ναι", "off": "Όχι"}, self.x["opt_" + k], pick("opt_" + k)))
-        row("Ομάδα", ttk.Entry(b, textvariable=self.xv["group"], width=28), "π.χ. Αυλή. Με ομάδες εμφανίζεται επιλογή στη γραμμή εργαλείων.")
-        ttk.Checkbutton(b, text="Κρυφή από το πλέγμα (συνεχίζει να ελέγχεται και να γράφει)", variable=self.xhidden).grid(
+            row(label, combo(b, {"": T("Όπως οι γενικές ρυθμίσεις"), "on": T("Ναι"), "off": T("Όχι")}, self.x["opt_" + k], pick("opt_" + k)))
+        row(T("Ομάδα"), ttk.Entry(b, textvariable=self.xv["group"], width=28), T("π.χ. Αυλή. Με ομάδες εμφανίζεται επιλογή στη γραμμή εργαλείων."))
+        ttk.Checkbutton(b, text=T("Κρυφή από το πλέγμα (συνεχίζει να ελέγχεται και να γράφει)"), variable=self.xhidden).grid(
             row=r, column=0, columnspan=2, sticky="w", pady=4)
         r += 1
-        row("Μάρκα για ρυθμίσεις", combo(b, BRANDS, self.x["brand"], pick("brand")))
-        row("Κανάλι (Hikvision)", ttk.Entry(b, textvariable=self.xv["hik_channel"], width=6), "1 για απλή κάμερα. Σε καταγραφικό, ο αριθμός της κάμερας.")
+        row(T("Μάρκα για ρυθμίσεις"), combo(b, BRANDS, self.x["brand"], pick("brand")))
+        row(T("Κανάλι (Hikvision)"), ttk.Entry(b, textvariable=self.xv["hik_channel"], width=6), T("1 για απλή κάμερα. Σε καταγραφικό, ο αριθμός της κάμερας."))
 
     def data(self) -> dict:
         d = dict(self.cam)
@@ -407,9 +408,9 @@ class CameraDialog(Dialog):
     def fetch(self):
         d = self.data()
         if not d["address"]:
-            self.say("Γράψε πρώτα την IP της κάμερας.", WARN)
+            self.say(T("Γράψε πρώτα την IP της κάμερας."), WARN)
             return
-        self.say("Επικοινωνία με την κάμερα…")
+        self.say(T("Επικοινωνία με την κάμερα…"))
 
         def job():
             cam = onvif.OnvifPro(d["address"], d["user"], d["password"])
@@ -433,7 +434,7 @@ class CameraDialog(Dialog):
             desc = ", ".join(f"{p['name']} {p['width']}x{p['height']}" for p in profs[:4])
             model = " ".join(x for x in (info.get("manufacturer"), info.get("model")) if x)
             extra = " · PTZ ✓" if ptz else ""
-            self.say(f"✓ {model + ' · ' if model else ''}{len(profs)} προφίλ: {desc}{extra}", OK)
+            self.say(T("✓ {0}{1} προφίλ: {2}{3}").format(model + ' · ' if model else '', len(profs), desc, extra), OK)
 
         run_bg(self, job, done)
 
@@ -441,9 +442,9 @@ class CameraDialog(Dialog):
         d = self.data()
         url = onvif.with_credentials(d["main"] or d["sub"], d["user"], d["password"])
         if not url:
-            self.say("Δεν υπάρχει RTSP διεύθυνση για δοκιμή.", WARN)
+            self.say(T("Δεν υπάρχει RTSP διεύθυνση για δοκιμή."), WARN)
             return
-        self.say("Άνοιγμα ροής…")
+        self.say(T("Άνοιγμα ροής…"))
 
         def job():
             opts = {"rtsp_transport": "tcp"} if "://" in url else {}
@@ -453,12 +454,12 @@ class CameraDialog(Dialog):
                 raise RuntimeError(friendly_error(e))
             try:
                 if not c.streams.video:
-                    raise RuntimeError("Η ροή δεν έχει εικόνα")
+                    raise RuntimeError(T("Η ροή δεν έχει εικόνα"))
                 vs = c.streams.video[0]
                 audio = c.streams.audio[0].codec_context.name if c.streams.audio else ""
                 for f in c.decode(vs):
                     return f.width, f.height, vs.codec_context.name, audio
-                raise RuntimeError("Άνοιξε αλλά δεν ήρθε εικόνα")
+                raise RuntimeError(T("Άνοιξε αλλά δεν ήρθε εικόνα"))
             finally:
                 c.close()
 
@@ -467,22 +468,22 @@ class CameraDialog(Dialog):
                 self.say(f"✕ {err}", BAD)
             else:
                 w, h, vc, ac = res
-                self.say(f"✓ Λειτουργεί — {w}x{h} {vc.upper()} · " + (f"ήχος {ac}" if ac else "χωρίς ήχο"), OK)
+                self.say(T("✓ Λειτουργεί — {0}x{1} {2} · ").format(w, h, vc.upper()) + (T("ήχος {0}").format(ac) if ac else T("χωρίς ήχο")), OK)
 
         run_bg(self, job, done)
 
     def save(self):
         d = self.data()
         if not d["name"]:
-            d["name"] = "Κάμερα"
+            d["name"] = T("Κάμερα")
         if not d["main"] and not d["sub"]:
-            self.say("Χρειάζεται τουλάχιστον μία RTSP διεύθυνση (ή πάτα «Ανάκτηση ροών»).", WARN)
+            self.say(T("Χρειάζεται τουλάχιστον μία RTSP διεύθυνση (ή πάτα «Ανάκτηση ροών»)."), WARN)
             return
         if not d["main"]:
             d["main"], d["sub"] = d["sub"], ""
         for k in ("main", "sub"):
             if d[k] and not d[k].lower().startswith(("rtsp://", "rtsps://", "http://", "https://")):
-                self.say("Η διεύθυνση ροής πρέπει να ξεκινά με rtsp://", WARN)
+                self.say(T("Η διεύθυνση ροής πρέπει να ξεκινά με rtsp://"), WARN)
                 return
         if any(d.get(k, "") != self.orig.get(k, "") for k in ("address", "user", "password")):
             d.pop("sub_checked", None)
@@ -494,7 +495,7 @@ class CameraDialog(Dialog):
 
 # ====================================================================== ρυθμίσεις
 
-KEY_NAMES = {0x25: "←", 0x26: "↑", 0x27: "→", 0x28: "↓", 0x20: "Κενό", 0x0D: "Enter", 0x09: "Tab", 0x2E: "Delete",
+KEY_NAMES = {0x25: "←", 0x26: "↑", 0x27: "→", 0x28: "↓", 0x20: T("Κενό"), 0x0D: "Enter", 0x09: "Tab", 0x2E: "Delete",
              0x2D: "Insert", 0x24: "Home", 0x23: "End", 0x21: "Page Up", 0x22: "Page Down", 0x08: "Backspace"}
 
 
@@ -511,7 +512,7 @@ class SettingsDialog(Dialog):
     last = 0
 
     def __init__(self, app):
-        super().__init__(app.root, "Ρυθμίσεις")
+        super().__init__(app.root, T("Ρυθμίσεις"))
         self.app = app
         self._capture = None
         left = ttk.Frame(self.body)
@@ -522,8 +523,8 @@ class SettingsDialog(Dialog):
             t.configure(anchor="w")
             t.pack(fill="x", pady=2)
             self.tabs.append(t)
-        flat_button(left, "📹 Κάμερες…", self.cameras).pack(fill="x", pady=(16, 2))
-        flat_button(left, "Κλείσιμο", self.close).pack(fill="x", side="bottom")
+        flat_button(left, T("📹 Κάμερες…"), self.cameras).pack(fill="x", pady=(16, 2))
+        flat_button(left, T("Κλείσιμο"), self.close).pack(fill="x", side="bottom")
         self.page = Scroll(self.body, 640, 540)
         self.page.pack(side="left", fill="both", expand=True)
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -568,9 +569,8 @@ class SettingsDialog(Dialog):
             doomed = lib.plan_cleanup(busy=self.app.busy_files())
         finally:
             cfg["clean"] = False
-        now = f"Με τα τωρινά όρια θα σβηστούν {len(doomed)} αρχεία." if doomed else "Με τα τωρινά όρια δεν σβήνεται τίποτα αυτή τη στιγμή."
-        return messagebox.askyesno("Αυτόματη διαγραφή", "Οι παλιές αυτόματες εγγραφές θα σβήνονται ΟΡΙΣΤΙΚΑ, χωρίς κάδο ανακύκλωσης.\n\n"
-                                   f"{now}\nΌσα έγραψες με το χέρι ή κλείδωσες δεν πειράζονται.\n\nΝα ενεργοποιηθεί;", parent=self)
+        now = T("Με τα τωρινά όρια θα σβηστούν {0} αρχεία.").format(len(doomed)) if doomed else T("Με τα τωρινά όρια δεν σβήνεται τίποτα αυτή τη στιγμή.")
+        return messagebox.askyesno(T("Αυτόματη διαγραφή"), T("Οι παλιές αυτόματες εγγραφές θα σβήνονται ΟΡΙΣΤΙΚΑ, χωρίς κάδο ανακύκλωσης.\n\n{0}\nΌσα έγραψες με το χέρι ή κλείδωσες δεν πειράζονται.\n\nΝα ενεργοποιηθεί;").format(now), parent=self)
 
     def open(self, idx):
         SettingsDialog.last = idx
@@ -594,13 +594,13 @@ class SettingsDialog(Dialog):
                 ttk.Label(f, text=label, wraplength=330, justify="left").grid(row=r, column=0, sticky="w", pady=4, padx=(0, 12))
                 getattr(self, "_" + typ)(f, key, o).grid(row=r, column=1, sticky="e", pady=4, padx=(0, 12))
             r += 1
-            hint = o.get("hint") or ("Ισχύει από το επόμενο άνοιγμα του προγράμματος" if o.get("restart") else "")
+            hint = o.get("hint") or (T("Ισχύει από το επόμενο άνοιγμα του προγράμματος") if o.get("restart") else "")
             if hint:
                 ttk.Label(f, text=hint, style="Dim.TLabel", font=("Segoe UI", 8), wraplength=580, justify="left").grid(
                     row=r, column=0, columnspan=2, sticky="w", pady=(0, 6), padx=(22 if typ == "bool" else 0, 0))
                 r += 1
-        if SCHEMA[idx][0] == "Πρόγραμμα":
-            ttk.Label(f, text=f"Αρχείο ρυθμίσεων: {CONFIG_PATH}", style="Dim.TLabel", font=("Segoe UI", 8), wraplength=580).grid(
+        if SCHEMA[idx][0] == T("Πρόγραμμα"):
+            ttk.Label(f, text=T("Αρχείο ρυθμίσεων: {0}").format(CONFIG_PATH), style="Dim.TLabel", font=("Segoe UI", 8), wraplength=580).grid(
                 row=r, column=0, columnspan=2, sticky="w", pady=(16, 0))
 
     # ---- ένα χειριστήριο ανά τύπο
@@ -661,7 +661,7 @@ class SettingsDialog(Dialog):
         return self._path(f, key, lambda: filedialog.askdirectory(parent=self, mustexist=True))
 
     def _file(self, f, key, o):
-        return self._path(f, key, lambda: filedialog.askopenfilename(parent=self, filetypes=[("Ήχος WAV", "*.wav")]))
+        return self._path(f, key, lambda: filedialog.askopenfilename(parent=self, filetypes=[(T("Ήχος WAV"), "*.wav")]))
 
     def _key(self, *a):
         if len(a) == 3:                       # κατασκευή κουμπιού
@@ -688,27 +688,27 @@ class SettingsDialog(Dialog):
 
     def _start_capture(self, key, b):
         self._capture = (key, b)
-        b.configure(text="Πάτα πλήκτρο…")
+        b.configure(text=T("Πάτα πλήκτρο…"))
         self.focus_set()
 
     # ---- ενέργειες
     def action(self, key):
         app = self.app
         if key == "test_alert":
-            ok = app.tray.notify("Δοκιμή ειδοποίησης", "Έτσι θα φαίνεται η ειδοποίηση κίνησης.")
+            ok = app.tray.notify(T("Δοκιμή ειδοποίησης"), T("Έτσι θα φαίνεται η ειδοποίηση κίνησης."))
             winsys.play_sound(app.cfg["sound_file"])
             if not ok:
-                messagebox.showwarning(APP_NAME, "Τα Windows δεν δέχτηκαν την ειδοποίηση.", parent=self)
+                messagebox.showwarning(APP_NAME, T("Τα Windows δεν δέχτηκαν την ειδοποίηση."), parent=self)
         elif key == "export":
-            p = filedialog.asksaveasfilename(parent=self, defaultextension=".json", initialfile="argos-pro-ρυθμίσεις.json",
-                                             filetypes=[("Ρυθμίσεις", "*.json")])
+            p = filedialog.asksaveasfilename(parent=self, defaultextension=".json", initialfile=T("argos-pro-ρυθμίσεις.json"),
+                                             filetypes=[(T("Ρυθμίσεις"), "*.json")])
             if p:
                 try:
                     write_json(p, export_settings(app.cfg))
                 except OSError as e:
-                    messagebox.showerror(APP_NAME, f"Δεν αποθηκεύτηκε: {e}", parent=self)
+                    messagebox.showerror(APP_NAME, T("Δεν αποθηκεύτηκε: {0}").format(e), parent=self)
         elif key == "import":
-            p = filedialog.askopenfilename(parent=self, filetypes=[("Ρυθμίσεις", "*.json")])
+            p = filedialog.askopenfilename(parent=self, filetypes=[(T("Ρυθμίσεις"), "*.json")])
             if p:
                 try:
                     with open(p, encoding="utf-8-sig") as f:
@@ -720,12 +720,12 @@ class SettingsDialog(Dialog):
                         app.cfg["clean"] = False
                         app.cfg["clean"] = self._confirm_clean()
                 except (OSError, ValueError) as e:
-                    messagebox.showerror(APP_NAME, f"Δεν διαβάστηκε: {e}", parent=self)
+                    messagebox.showerror(APP_NAME, T("Δεν διαβάστηκε: {0}").format(e), parent=self)
                     return
                 app.apply_setting(None)
                 self.open(SettingsDialog.last)
         elif key == "reset":
-            if messagebox.askyesno(APP_NAME, "Να επανέλθουν όλες οι ρυθμίσεις στις αρχικές;\nΟι κάμερες και οι εγγραφές μένουν.", parent=self):
+            if messagebox.askyesno(APP_NAME, T("Να επανέλθουν όλες οι ρυθμίσεις στις αρχικές;\nΟι κάμερες και οι εγγραφές μένουν."), parent=self):
                 auto = app.cfg["autostart"]
                 app.cfg.update(defaults())
                 if auto:
@@ -746,18 +746,18 @@ class ZoneDialog(Dialog):
     W, H = 768, 432
 
     def __init__(self, app, cam, parent=None):
-        super().__init__(parent or app.root, f"Περιοχές κίνησης — {cam['name']}")
+        super().__init__(parent or app.root, T("Περιοχές κίνησης — {0}").format(cam['name']))
         self.app, self.cam = app, cam
         rows = cam.get("mask")
         ok = isinstance(rows, list) and len(rows) == MASK_H and all(len(x) == MASK_W for x in rows)
         self.m = [[ch == "1" for ch in x] for x in rows] if ok else [[False] * MASK_W for _ in range(MASK_H)]
-        ttk.Label(self.body, text="Σύρε το ποντίκι πάνω σε ό,τι δεν θέλεις να ελέγχεται, π.χ. δρόμο ή δέντρα. Δεξί κουμπί: σβήσιμο.",
+        ttk.Label(self.body, text=T("Σύρε το ποντίκι πάνω σε ό,τι δεν θέλεις να ελέγχεται, π.χ. δρόμο ή δέντρα. Δεξί κουμπί: σβήσιμο."),
                   style="Dim.TLabel").pack(anchor="w", pady=(0, 8))
         self.cv = tk.Canvas(self.body, width=self.W, height=self.H, bg="black", highlightthickness=0, cursor="crosshair")
         self.cv.pack()
         self.photo = None
         self.bg = self.cv.create_image(self.W // 2, self.H // 2)
-        self.msg = self.cv.create_text(self.W // 2, self.H // 2, text="Αναμονή εικόνας…", fill=DIM, font=("Segoe UI", 12))
+        self.msg = self.cv.create_text(self.W // 2, self.H // 2, text=T("Αναμονή εικόνας…"), fill=DIM, font=("Segoe UI", 12))
         cw, ch = self.W / MASK_W, self.H / MASK_H
         self.cells = [[self.cv.create_rectangle(x * cw, y * ch, (x + 1) * cw, (y + 1) * ch, outline="", fill=ACCENT,
                                                 stipple="gray50", state="hidden") for x in range(MASK_W)] for y in range(MASK_H)]
@@ -774,9 +774,9 @@ class ZoneDialog(Dialog):
         self.info.pack(anchor="w", pady=(4, 0))
         row = ttk.Frame(self.body)
         row.pack(fill="x", pady=(12, 0))
-        flat_button(row, "Καθάρισε όλα", lambda: self.fill(False)).pack(side="left")
-        flat_button(row, "Άκυρο", self.destroy).pack(side="right", padx=(6, 0))
-        flat_button(row, "Αποθήκευση", self.save, bg=ACCENT).pack(side="right")
+        flat_button(row, T("Καθάρισε όλα"), lambda: self.fill(False)).pack(side="left")
+        flat_button(row, T("Άκυρο"), self.destroy).pack(side="right", padx=(6, 0))
+        flat_button(row, T("Αποθήκευση"), self.save, bg=ACCENT).pack(side="right")
         self.show(parent or app.root)
         self.refresh()
 
@@ -819,10 +819,9 @@ class ZoneDialog(Dialog):
                 self.meter.coords(self.bar, 0, 0, min(self.W, st.motion.frac * k), 22)
                 self.meter.itemconfigure(self.bar, fill=BAD if over else OK)
                 self.meter.coords(self.lim, lvl * k, 0, lvl * k, 22)
-                self.info.configure(text=f"Αλλαγή τώρα: {st.motion.frac * 100:.1f}%   ·   όριο κίνησης: {lvl * 100:.1f}%   "
-                                         "(με τις αποθηκευμένες περιοχές)")
+                self.info.configure(text=T("Αλλαγή τώρα: {0:.1f}%   ·   όριο κίνησης: {1:.1f}%   (με τις αποθηκευμένες περιοχές)").format(st.motion.frac * 100, lvl * 100))
             else:
-                self.info.configure(text="Η ανίχνευση κίνησης είναι κλειστή σε αυτή την κάμερα· άνοιξέ την για ζωντανό μετρητή.")
+                self.info.configure(text=T("Η ανίχνευση κίνησης είναι κλειστή σε αυτή την κάμερα· άνοιξέ την για ζωντανό μετρητή."))
         self.after(200, self.refresh)
 
     def save(self):
@@ -844,19 +843,19 @@ class DeviceDialog(Dialog):
     """Διαβάζει από την ίδια την κάμερα τι υποστηρίζει και χτίζει τα χειριστήρια. Όλες οι κλήσεις σε ένα νήμα, με τη σειρά."""
 
     def __init__(self, app, cam, parent=None):
-        super().__init__(parent or app.root, f"Ρυθμίσεις συσκευής — {cam['name']}")
+        super().__init__(parent or app.root, T("Ρυθμίσεις συσκευής — {0}").format(cam['name']))
         self.app, self.cam = app, dict(cam)
         self.drv = []                     # [(οδηγός, [Item])]
         self.jobs: queue.Queue = queue.Queue()
         self.done: queue.Queue = queue.Queue()
-        self.status = ttk.Label(self.body, text="Σύνδεση με την κάμερα…", style="Dim.TLabel", wraplength=600, justify="left")
+        self.status = ttk.Label(self.body, text=T("Σύνδεση με την κάμερα…"), style="Dim.TLabel", wraplength=600, justify="left")
         self.status.pack(anchor="w", pady=(0, 8))
         self.page = Scroll(self.body, 620, 480)
         self.page.pack(fill="both", expand=True)
         row = ttk.Frame(self.body)
         row.pack(fill="x", pady=(12, 0))
-        flat_button(row, "↻  Ανανέωση", self.load).pack(side="left")
-        flat_button(row, "Κλείσιμο", self.destroy).pack(side="right")
+        flat_button(row, T("↻  Ανανέωση"), self.load).pack(side="left")
+        flat_button(row, T("Κλείσιμο"), self.destroy).pack(side="right")
         self.bind("<Destroy>", lambda e: e.widget is self and self.jobs.put(None))
         threading.Thread(target=self._worker, daemon=True).start()
         self.show(parent or app.root)
@@ -895,7 +894,7 @@ class DeviceDialog(Dialog):
         self.status.configure(text=text, foreground=color)
 
     def load(self):
-        self.say("Διαβάζω τις ρυθμίσεις από την κάμερα…")
+        self.say(T("Διαβάζω τις ρυθμίσεις από την κάμερα…"))
         cam = self.cam
 
         def job(opened):
@@ -934,7 +933,7 @@ class DeviceDialog(Dialog):
 
     def _loaded(self, res, err):
         if err:
-            self.say(f"Δεν διαβάστηκαν: {err}", BAD)
+            self.say(T("Δεν διαβάστηκαν: {0}").format(err), BAD)
             return
         self.drv, note, presets = res
         self.page.clear()
@@ -945,7 +944,7 @@ class DeviceDialog(Dialog):
             for it in items:
                 groups.setdefault(it.group, []).append((d, it))
         self.r = 0
-        for g in sorted(groups, key=lambda g: ("Εικόνα", "Ανίχνευση από την κάμερα", "Συναγερμός", "Ήχος", "Συσκευή").index(g)):
+        for g in sorted(groups, key=lambda g: (T("Εικόνα"), T("Ανίχνευση από την κάμερα"), T("Συναγερμός"), T("Ήχος"), T("Συσκευή")).index(g)):
             self._head(f, g)
             for d, it in groups[g]:
                 self._row(f, d, it)
@@ -955,9 +954,9 @@ class DeviceDialog(Dialog):
         if note:
             self.say(note, WARN)
         elif self.drv:
-            self.say(f"Σύνδεση μέσω {names}. Κάθε αλλαγή στέλνεται αμέσως στην κάμερα.")
+            self.say(T("Σύνδεση μέσω {0}. Κάθε αλλαγή στέλνεται αμέσως στην κάμερα.").format(names))
         else:
-            self.say("Η κάμερα δεν έδωσε καμία ρύθμιση.", WARN)
+            self.say(T("Η κάμερα δεν έδωσε καμία ρύθμιση."), WARN)
 
     def _head(self, f, text):
         ttk.Label(f, text=text, style="Head.TLabel").grid(row=self.r, column=0, columnspan=2, sticky="w", pady=(14 if self.r else 0, 6))
@@ -1010,7 +1009,7 @@ class DeviceDialog(Dialog):
         if it.confirm and value is not False and not messagebox.askyesno(it.label, it.confirm, parent=self):
             revert()
             return
-        self.say(f"Αποστολή: {it.label}…")
+        self.say(T("Αποστολή: {0}…").format(it.label))
 
         def cb(_res, err):
             if err:
@@ -1021,18 +1020,18 @@ class DeviceDialog(Dialog):
                     pass
             else:
                 it.value = value
-                self.say(f"✓ {it.label}: η κάμερα το δέχτηκε", OK)
+                self.say(T("✓ {0}: η κάμερα το δέχτηκε").format(it.label), OK)
         self.jobs.put((lambda _o: d.set(it.key, value), cb))
 
     @staticmethod
     def _why(e):
         if isinstance(e, (drivers.DriverError, onvif.OnvifError)):
             return str(e)
-        return "η κάμερα δεν το δέχτηκε"       # τα μηνύματα του pytapo είναι ωμό JSON
+        return T("η κάμερα δεν το δέχτηκε")       # τα μηνύματα του pytapo είναι ωμό JSON
 
     # ---- θέσεις PTZ
     def _presets(self, f, presets):
-        self._head(f, "Αποθηκευμένες θέσεις")
+        self._head(f, T("Αποθηκευμένες θέσεις"))
         box = ttk.Frame(f)
         box.grid(row=self.r, column=0, columnspan=2, sticky="w")
         self.r += 1
@@ -1041,7 +1040,7 @@ class DeviceDialog(Dialog):
             row.pack(anchor="w", pady=2)
             flat_button(row, f"➜  {name}", lambda t=tok: self._ptz("goto_preset", t)).pack(side="left")
             flat_button(row, "✕", lambda t=tok, n=name: self._del(t, n), padx=8).pack(side="left", padx=4)
-        flat_button(box, "＋  Αποθήκευση της τωρινής θέσης", self._add).pack(anchor="w", pady=(6, 0))
+        flat_button(box, T("＋  Αποθήκευση της τωρινής θέσης"), self._add).pack(anchor="w", pady=(6, 0))
 
     def _ptz(self, op, arg, reload=False):
         cam = self.cam
@@ -1062,10 +1061,10 @@ class DeviceDialog(Dialog):
         self.jobs.put((job, cb))
 
     def _del(self, tok, name):
-        if messagebox.askyesno("Θέση", f"Να διαγραφεί η θέση «{name}» από την κάμερα;", parent=self):
+        if messagebox.askyesno(T("Θέση"), T("Να διαγραφεί η θέση «{0}» από την κάμερα;").format(name), parent=self):
             self._ptz("delete_preset", tok, True)
 
     def _add(self):
-        name = simpledialog.askstring("Νέα θέση", "Όνομα θέσης:", parent=self)
+        name = simpledialog.askstring(T("Νέα θέση"), T("Όνομα θέσης:"), parent=self)
         if name and name.strip():
             self._ptz("save_preset", name.strip()[:32], True)

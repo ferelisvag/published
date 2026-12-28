@@ -25,7 +25,7 @@ APPS={
  'veagle-size-matters':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-os':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-on-the-road':('TravelApplication','Any (web browser)','el_GR','en_US',['el','en']),
- 'veagle-survival-book':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-survival-book':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-timeline':None,   # έχει δικά του tags από το build.py
 }
 # Δευτερεύουσες σελίδες που μπορεί να μοιραστεί κάποιος: παίρνουν την εικόνα της εφαρμογής τους.

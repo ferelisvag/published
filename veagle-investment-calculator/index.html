@@ -84,14 +84,14 @@ footer.note p{ margin:0; }
 <meta name="twitter:title" content="Veagle Investment Calculator · Υπολογιστής Επένδυσης &amp; Σύνθετου Τόκου">
 <meta name="twitter:description" content="Υπολόγισε πόσο μεγαλώνουν τα χρήματά σου με αρχικό ποσό, μηνιαίες καταθέσεις και ανατοκισμό, με γράφημα ανά έτος.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-investment-calculator/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Investment Calculator", "url": "https://ferelisvag.github.io/published/veagle-investment-calculator/", "description": "Υπολόγισε πόσο μεγαλώνουν τα χρήματά σου με αρχικό ποσό, μηνιαίες καταθέσεις και ανατοκισμό, με γράφημα ανά έτος.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-investment-calculator/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Investment Calculator", "url": "https://ferelisvag.github.io/published/veagle-investment-calculator/", "description": "Υπολόγισε πόσο μεγαλώνουν τα χρήματά σου με αρχικό ποσό, μηνιαίες καταθέσεις και ανατοκισμό, με γράφημα ανά έτος.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-investment-calculator/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <a class="vt-skip" href="#calc">Μετάβαση στην εφαρμογή</a>
 <div class="vt-sky" aria-hidden="true"></div>
 <nav class="vt-nav"><div class="vt-wrap">
   <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
-  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+  <div class="vt-links"><button class="vt-pill" id="langSwitch" type="button">EN</button><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
 </div></nav>
     <div class="wrap vt-wrap">
         <header>
@@ -161,11 +161,67 @@ footer.note p{ margin:0; }
     </footer>
 <div class="vt-foot"><div class="vt-wrap">
   <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a></span>
-  <span class="vt-ver">Veagle Investment Calculator · Έκδοση 2712 2015</span>
+  <span class="vt-ver">Veagle Investment Calculator · Έκδοση 2912 0230</span>
 </div></div>
 
     <!-- JavaScript Λογική -->
     <script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Μετάβαση στην εφαρμογή":"Skip to the app",
+"Εφαρμογές":"Apps",
+"Υπολόγισε την ανάπτυξη των χρημάτων σου με μηνιαίες καταθέσεις και ανατοκισμό.":"See how your money grows with monthly deposits and compound interest.",
+"Παράμετροι":"Your numbers",
+"Αρχικό Ποσό (€)":"Starting amount (€)",
+"Μηνιαία Κατάθεση (€)":"Monthly deposit (€)",
+"Ετήσια Απόδοση (%)":"Yearly return (%)",
+"Διάρκεια (Έτη)":"Duration (years)",
+"Υπολογισμός":"Calculate",
+"Αποτελέσματα":"Results",
+"Συνολική Αξία":"Total value",
+"Καταθέσεις":"Deposits",
+"Κέρδος (Τόκοι)":"Profit (interest)",
+"Γράφημα εξέλιξης της επένδυσης ανά έτος":"Chart of the investment, year by year",
+"⚠️ <strong>Αποποίηση Ευθύνης (Disclaimer):<\/strong> Η παρούσα εφαρμογή παρέχεται αποκλειστικά για ενημερωτικούς, εκπαιδευτικούς και υπολογιστικούς σκοπούς. Τα αποτελέσματα βασίζονται σε θεωρητικές σταθερές αποδόσεις και δεν αποτελούν επενδυτική, χρηματοοικονομική ή νομική συμβουλή. Οι πραγματικές επενδύσεις ενέχουν ρίσκο και οι αποδόσεις ενδέχεται να διαφέρουν.":"⚠️ <strong>Disclaimer:<\/strong> This app is for information, education and calculation only. The results are based on theoretical, constant returns and are not investment, financial or legal advice. Real investments carry risk and actual returns may differ.",
+"Όλες οι εφαρμογές Veagle":"All Veagle apps",
+"Βοήθεια: info@ferelis.gr":"Help: info@ferelis.gr",
+"Veagle Investment Calculator · Έκδοση 2912 0230":"Veagle Investment Calculator · Version 2912 0230",
+"Έτος 0":"Year 0",
+"Έτος ":"Year ",
+"Συνολική Αξία (€)":"Total value (€)",
+"Καταθέσεις (€)":"Deposits (€)"};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle Investment Calculator";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{var o={};['initial','monthly','rate','years'].forEach(function(i){o[i]=document.getElementById(i).value});sessionStorage.setItem('inv.lang',JSON.stringify(o))}catch(e){}try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
+<script>
+        /* αλλαγή γλώσσας: τα νούμερα μένουν */ try{var sv=JSON.parse(sessionStorage.getItem('inv.lang')||'null');sessionStorage.removeItem('inv.lang');if(sv)['initial','monthly','rate','years'].forEach(function(i){document.getElementById(i).value=sv[i]})}catch(e){}
         let myChart = null;
 
         function calculate() {
@@ -180,7 +236,7 @@ footer.note p{ margin:0; }
             let currentTotal = initial;
             let totalDeposited = initial;
 
-            let labels = ['Έτος 0'];
+            let labels = [T$('Έτος 0')];
             let values = [initial];
             let deposits = [initial];
 
@@ -190,7 +246,7 @@ footer.note p{ margin:0; }
 
                 if (m % 12 === 0) {
                     let yearNum = m / 12;
-                    labels.push(`Έτος ${yearNum}`);
+                    labels.push(`${T$("Έτος ")}${yearNum}`);
                     values.push(Math.round(currentTotal));
                     deposits.push(Math.round(totalDeposited));
                 }
@@ -198,9 +254,9 @@ footer.note p{ margin:0; }
 
             let totalInterest = currentTotal - totalDeposited;
 
-            document.getElementById('resTotal').innerText = Math.round(currentTotal).toLocaleString('el-GR') + ' €';
-            document.getElementById('resDeposits').innerText = Math.round(totalDeposited).toLocaleString('el-GR') + ' €';
-            document.getElementById('resInterest').innerText = Math.round(totalInterest).toLocaleString('el-GR') + ' €';
+            document.getElementById('resTotal').innerText = Math.round(currentTotal).toLocaleString(LOC$()) + ' €';
+            document.getElementById('resDeposits').innerText = Math.round(totalDeposited).toLocaleString(LOC$()) + ' €';
+            document.getElementById('resInterest').innerText = Math.round(totalInterest).toLocaleString(LOC$()) + ' €';
 
             updateChart(labels, values, deposits);
         }
@@ -218,7 +274,7 @@ footer.note p{ margin:0; }
                     labels: labels,
                     datasets: [
                         {
-                            label: 'Συνολική Αξία (€)',
+                            label: T$('Συνολική Αξία (€)'),
                             data: values,
                             borderColor: '#34d399',
                             backgroundColor: 'rgba(52, 211, 153, 0.1)',
@@ -226,7 +282,7 @@ footer.note p{ margin:0; }
                             tension: 0.3
                         },
                         {
-                            label: 'Καταθέσεις (€)',
+                            label: T$('Καταθέσεις (€)'),
                             data: deposits,
                             borderColor: '#94a3b8',
                             backgroundColor: 'transparent',
@@ -238,7 +294,7 @@ footer.note p{ margin:0; }
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    locale: 'el-GR',
+                    locale: LOC$(),
                     plugins: {
                         legend: { labels: { color: '#c3cad5' } }
                     },

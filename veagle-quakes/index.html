@@ -229,14 +229,14 @@ h1{ font-weight:700; letter-spacing:-.025em; }
 <meta name="twitter:title" content="Veagle Quakes · Σεισμοί στην Ελλάδα 1964–2026, χάρτης &amp; χρονολόγιο">
 <meta name="twitter:description" content="Οι σεισμοί 5 Ρίχτερ και πάνω στην Ελλάδα από το 1964 ως σήμερα: διαδραστικός χάρτης, χρονολόγιο που παίζει σαν ταινία και στατιστικά. Δεδομένα από το gein.noa.gr.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-quakes/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Quakes", "url": "https://ferelisvag.github.io/published/veagle-quakes/", "description": "Οι σεισμοί 5 Ρίχτερ και πάνω στην Ελλάδα από το 1964 ως σήμερα: διαδραστικός χάρτης, χρονολόγιο που παίζει σαν ταινία και στατιστικά. Δεδομένα από το gein.noa.gr.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-quakes/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Quakes", "url": "https://ferelisvag.github.io/published/veagle-quakes/", "description": "Οι σεισμοί 5 Ρίχτερ και πάνω στην Ελλάδα από το 1964 ως σήμερα: διαδραστικός χάρτης, χρονολόγιο που παίζει σαν ταινία και στατιστικά. Δεδομένα από το gein.noa.gr.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-quakes/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <a class="vt-skip" href="#main">Μετάβαση στην εφαρμογή</a>
 <div class="vt-sky" aria-hidden="true"></div>
 <nav class="vt-nav"><div class="vt-wrap">
   <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
-  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+  <div class="vt-links"><button class="vt-pill" id="langSwitch" type="button">EN</button><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
 </div></nav>
 
 <header class="hero">
@@ -352,11 +352,287 @@ h1{ font-weight:700; letter-spacing:-.025em; }
 </main>
 <div class="vt-foot"><div class="vt-wrap">
   <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a></span>
-  <span class="vt-ver">Veagle Quakes · Έκδοση 2712 2015</span>
+  <span class="vt-ver">Veagle Quakes · Έκδοση 2912 0230</span>
 </div></div>
 
 <div id="tip"></div>
 
+<script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Μετάβαση στην εφαρμογή":"Skip to the app",
+"Εφαρμογές":"Apps",
+"<span class=\"live\"><\/span> Veagle Quakes · Σεισμολογικός κατάλογος · 1964–2026":"<span class=\"live\"><\/span> Veagle Quakes · Earthquake catalogue · 1964–2026",
+"Η Ελλάδα <span class=\"grad\">σείεται.<\/span>":"Greece is <span class=\"grad\">shaking.<\/span>",
+"Κάθε σεισμός 5 Ρίχτερ και πάνω στην Ελλάδα και γύρω της τα τελευταία 62 χρόνια. Δες τον χάρτη, πάτα ▶ για να τους δεις να έρχονται με τη σειρά, και φίλτραρε κατά μέγεθος, βάθος ή περιοχή.":"Every earthquake of magnitude 5 and above in and around Greece in the last 62 years. Look at the map, press ▶ to see them arrive in order, and filter by magnitude, depth or area.",
+"σεισμοί ≥ 5,0":"earthquakes ≥ 5.0",
+"ο ισχυρότερος":"the strongest",
+"σεισμοί τον χρόνο κατά μέσο όρο":"earthquakes a year on average",
+"αν όλη η ενέργεια ήταν ένας σεισμός":"if all the energy were one earthquake",
+"Φίλτρα":"Filters",
+"Μέγεθος":"Magnitude",
+"Βάθος":"Depth",
+"Όλα":"All",
+"≤ 30 χλμ":"≤ 30 km",
+"Περιοχή, π.χ. Κρήτη, Ζάκυνθος, Σάμος…":"Area, e.g. Crete, Zakynthos, Samos…",
+"Αναζήτηση περιοχής":"Search for an area",
+"Καθαρισμός":"Clear",
+"Χάρτης σεισμών":"Map of earthquakes",
+"<span class=\"dot\" style=\"background:var(--d1)\"><\/span>έως 10 χλμ":"<span class=\"dot\" style=\"background:var(--d1)\"><\/span>up to 10 km",
+"<span class=\"dot\" style=\"background:var(--d2)\"><\/span>11–30 χλμ":"<span class=\"dot\" style=\"background:var(--d2)\"><\/span>11–30 km",
+"<span class=\"dot\" style=\"background:var(--d3)\"><\/span>31–70 χλμ":"<span class=\"dot\" style=\"background:var(--d3)\"><\/span>31–70 km",
+"<span class=\"dot\" style=\"background:var(--d4)\"><\/span>πάνω από 70 χλμ":"<span class=\"dot\" style=\"background:var(--d4)\"><\/span>over 70 km",
+"Υπόμνημα":"Legend",
+"Αναπαραγωγή":"Play",
+"Έως ":"Up to ",
+"Χρονολόγιο":"Timeline",
+"Ταχύτητα":"Speed",
+"Ταχύτητα 1×":"Speed 1×",
+"Στον χάρτη":"On the map",
+"Ισχυρότερος":"Strongest",
+"Πιο πρόσφατος":"Most recent",
+"Μέσο βάθος":"Average depth",
+"Ισοδύναμο ενέργειας":"Equivalent energy",
+"όλοι μαζί σαν ένας σεισμός":"all of them as one earthquake",
+"Σε αριθμούς":"In numbers",
+"Τα γραφήματα ακολουθούν τα φίλτρα και το χρονολόγιο.":"The charts follow the filters and the timeline.",
+"Σεισμοί ανά έτος":"Earthquakes per year",
+"Το χρώμα δείχνει τον ισχυρότερο σεισμό της χρονιάς.":"The colour shows the strongest earthquake of the year.",
+"Πόσο μεγάλοι":"How strong",
+"Πλήθος ανά μέγεθος (ML). Οι μεγάλοι είναι σπάνιοι.":"Number by magnitude (ML). The big ones are rare.",
+"Πόσο βαθιά":"How deep",
+"Οι περισσότεροι γίνονται στα πρώτα 30 χιλιόμετρα.":"Most of them happen in the first 30 kilometres.",
+"Πού γίνονται":"Where they happen",
+"Κατά προσέγγιση, από την πλησιέστερη πόλη. Πάτα μια περιοχή για φίλτρο.":"Approximate, based on the nearest town. Press an area to filter by it.",
+"Οι 10 ισχυρότεροι":"The 10 strongest",
+"Πάτα για να τον δεις στον χάρτη.":"Press one to see it on the map.",
+"Ένα Ρίχτερ πάνω, 32 φορές περισσότερη ενέργεια":"One step up in magnitude, 32 times more energy",
+"Γιατί ένας 7άρης δεν είναι «λίγο μεγαλύτερος» από έναν 5άρη.":"Why a 7 is not “a little bigger” than a 5.",
+"Η κλίμακα είναι λογαριθμική. Κάθε μονάδα πάνω σημαίνει περίπου <b>32 φορές<\/b> περισσότερη ενέργεια, και δύο μονάδες σχεδόν <b>1.000 φορές<\/b>.":"The scale is logarithmic. Each step up means about <b>32 times<\/b> more energy, and two steps almost <b>1,000 times<\/b>.",
+"Έτσι ο σεισμός των 7,0 του 1964 (στη βορειοδυτική Τουρκία, 164 χλμ από τη Μυτιλήνη) απελευθέρωσε όση ενέργεια χίλιοι σεισμοί των 5,0. Στη μπάρα δίπλα, κάθε γραμμή έχει μήκος ανάλογο της ενέργειας.":"So the magnitude 7.0 earthquake of 1964 (in north-western Turkey, 164 km from Mytilini) released as much energy as a thousand earthquakes of 5.0. In the chart, the length of each bar is in proportion to the energy.",
+"Οι μπάρες κάτω από 5,5 είναι τόσο μικρές που μόλις φαίνονται. Αυτό ακριβώς είναι το νόημα.":"The bars below 5.5 are so small that you can hardly see them. That is exactly the point.",
+"Πηγή δεδομένων και αποποίηση ευθύνης":"Data source and disclaimer",
+"Τα δεδομένα προέρχονται από τη <b>Βάση Αναζήτησης του Γεωδυναμικού Ινστιτούτου του Εθνικού Αστεροσκοπείου Αθηνών<\/b> (<a href=\"https://www.gein.noa.gr\" target=\"_blank\" rel=\"noopener\">gein.noa.gr<\/a>). Αναζήτηση στις 31/10/2026 με κριτήρια: 01/01/1820 – 31/10/2026, γεωγρ. πλάτος 33,52°–42,44° Β, μήκος 18,28°–30,72° Α, βάθος 0–200 χλμ, μέγεθος 5–8. Ο κατάλογος ξεκινά το 1964.":"The data comes from the <b>search database of the Institute of Geodynamics of the National Observatory of Athens<\/b> (<a href=\"https://www.gein.noa.gr\" target=\"_blank\" rel=\"noopener\">gein.noa.gr<\/a>). Searched on 31/10/2026 with these criteria: 01/01/1820 – 31/10/2026, latitude 33.52°–42.44° N, longitude 18.28°–30.72° E, depth 0–200 km, magnitude 5–8. The catalogue starts in 1964.",
+"Η σελίδα αυτή είναι προσωπική και <b>δεν σχετίζεται με το Εθνικό Αστεροσκοπείο Αθηνών<\/b>. Τα στοιχεία παρουσιάζονται όπως είναι, μόνο για ενημέρωση, χωρίς καμία εγγύηση ακρίβειας ή πληρότητας, και μπορεί να έχουν αναθεωρηθεί από τότε. Δεν προβλέπει σεισμούς και δεν πρέπει να χρησιμοποιείται για αποφάσεις ασφάλειας. Για επίσημη και επίκαιρη πληροφόρηση ανατρέξτε στο <a href=\"https://www.gein.noa.gr\" target=\"_blank\" rel=\"noopener\">gein.noa.gr<\/a>.":"This is a personal page and is <b>not connected with the National Observatory of Athens<\/b>. The data is shown as it is, for information only, with no guarantee of accuracy or completeness, and may have been revised since then. It does not predict earthquakes and must not be used for safety decisions. For official and up-to-date information see <a href=\"https://www.gein.noa.gr\" target=\"_blank\" rel=\"noopener\">gein.noa.gr<\/a>.",
+"Για παλιότερους σεισμούς (περίπου πριν το 1985) οι συντεταγμένες είναι στρογγυλεμένες και το βάθος συχνά ορίζεται συμβατικά στα 10 χλμ. Η «περιοχή» βγαίνει από την πλησιέστερη πόλη του καταλόγου, γι' αυτό σεισμοί στα σύνορα ή στη θάλασσα μπορεί να αντιστοιχούν σε μακρινή πόλη. Οι ώρες εμφανίζονται σε ώρα Ελλάδας. Χαρτογραφικό υπόβαθρο: © Esri.":"For older earthquakes (roughly before 1985) the coordinates are rounded and the depth is often set to 10 km by convention. The “area” comes from the nearest town in the catalogue, so earthquakes at the borders or at sea may be matched with a distant town. Times are shown in Greek time. Base map: © Esri.",
+"Δεδομένα: Γεωδυναμικό Ινστιτούτο, Εθνικό Αστεροσκοπείο Αθηνών · <a href=\"https://www.gein.noa.gr\" target=\"_blank\" rel=\"noopener\">gein.noa.gr<\/a>":"Data: Institute of Geodynamics, National Observatory of Athens · <a href=\"https://www.gein.noa.gr\" target=\"_blank\" rel=\"noopener\">gein.noa.gr<\/a>",
+"Λήψη CSV":"Download CSV",
+"Εκτύπωση":"Print",
+"Όλες οι εφαρμογές Veagle":"All Veagle apps",
+"Βοήθεια: info@ferelis.gr":"Help: info@ferelis.gr",
+"Veagle Quakes · Έκδοση 2912 0230":"Veagle Quakes · Version 2912 0230",
+"Αίγιο":"Aigio",
+"Αιγίου":"Aigio",
+"Πελοπόννησος":"Peloponnese",
+"Αλεξανδρούπολη":"Alexandroupoli",
+"Αλεξανδρούπολης":"Alexandroupoli",
+"Θράκη":"Thrace",
+"Άμφισσα":"Amfissa",
+"Άμφισσας":"Amfissa",
+"Στερεά Ελλάδα":"Central Greece",
+"Ανδραβίδα":"Andravida",
+"Ανδραβίδας":"Andravida",
+"Άνδρος":"Andros",
+"Άνδρου":"Andros",
+"Κυκλάδες":"Cyclades",
+"Αργοστόλι":"Argostoli",
+"Αργοστολίου":"Argostoli",
+"Ιόνιο":"Ionian Sea",
+"Άρτα":"Arta",
+"Άρτας":"Arta",
+"Ήπειρος":"Epirus",
+"Αταλάντη":"Atalanti",
+"Αταλάντης":"Atalanti",
+"Αθήνα":"Athens",
+"Αθήνας":"Athens",
+"Χαλκίδα":"Chalkida",
+"Χαλκίδας":"Chalkida",
+"Χανιά":"Chania",
+"Χανίων":"Chania",
+"Κρήτη":"Crete",
+"Χίος":"Chios",
+"Χίου":"Chios",
+"Ανατολικό Αιγαίο":"East Aegean",
+"Δράμα":"Drama",
+"Δράμας":"Drama",
+"Μακεδονία":"Macedonia",
+"Έδεσσα":"Edessa",
+"Έδεσσας":"Edessa",
+"Φλώρινα":"Florina",
+"Φλώρινας":"Florina",
+"Γρεβενά":"Grevena",
+"Γρεβενών":"Grevena",
+"Ηγουμενίτσα":"Igoumenitsa",
+"Ηγουμενίτσας":"Igoumenitsa",
+"Ικαρία":"Ikaria",
+"Ικαρίας":"Ikaria",
+"Ιωάννινα":"Ioannina",
+"Ιωαννίνων":"Ioannina",
+"Ηράκλειο":"Heraklion",
+"Ηρακλείου":"Heraklion",
+"Καλαμάτα":"Kalamata",
+"Καλαμάτας":"Kalamata",
+"Καλάβρυτα":"Kalavryta",
+"Καλαβρύτων":"Kalavryta",
+"Καρδίτσα":"Karditsa",
+"Καρδίτσας":"Karditsa",
+"Θεσσαλία":"Thessaly",
+"Καρυές":"Karyes",
+"Καρυών":"Karyes",
+"Κάρπαθος":"Karpathos",
+"Καρπάθου":"Karpathos",
+"Δωδεκάνησα":"Dodecanese",
+"Καρπενήσι":"Karpenisi",
+"Καρπενησίου":"Karpenisi",
+"Καστοριά":"Kastoria",
+"Καστοριάς":"Kastoria",
+"Κέρκυρα":"Corfu",
+"Κέρκυρας":"Corfu",
+"Κιλκίς":"Kilkis",
+"Κύθηρα":"Kythira",
+"Κυθήρων":"Kythira",
+"Κόνιτσα":"Konitsa",
+"Κόνιτσας":"Konitsa",
+"Κόρινθος":"Corinth",
+"Κορίνθου":"Corinth",
+"Κως":"Kos",
+"Κω":"Kos",
+"Κοζάνη":"Kozani",
+"Κοζάνης":"Kozani",
+"Λαμία":"Lamia",
+"Λαμίας":"Lamia",
+"Λάρισα":"Larissa",
+"Λάρισας":"Larissa",
+"Λεωνίδιο":"Leonidio",
+"Λεωνιδίου":"Leonidio",
+"Λευκάδα":"Lefkada",
+"Λευκάδας":"Lefkada",
+"Λιβαδειά":"Livadeia",
+"Λιβαδειάς":"Livadeia",
+"Λήμνος":"Lemnos",
+"Λήμνου":"Lemnos",
+"Μεσολόγγι":"Messolonghi",
+"Μεσολογγίου":"Messolonghi",
+"Μεθώνη":"Methoni",
+"Μεθώνης":"Methoni",
+"Μήλος":"Milos",
+"Μήλου":"Milos",
+"Μυτιλήνη":"Mytilini",
+"Μυτιλήνης":"Mytilini",
+"Ναύπλιο":"Nafplio",
+"Ναυπλίου":"Nafplio",
+"Πάτρα":"Patras",
+"Πάτρας":"Patras",
+"Πολύγυρος":"Polygyros",
+"Πολυγύρου":"Polygyros",
+"Πρέβεζα":"Preveza",
+"Πρέβεζας":"Preveza",
+"Πύργος":"Pyrgos",
+"Πύργου":"Pyrgos",
+"Ρέθυμνο":"Rethymno",
+"Ρεθύμνου":"Rethymno",
+"Ρόδος":"Rhodes",
+"Ρόδου":"Rhodes",
+"Σάμος":"Samos",
+"Σάμου":"Samos",
+"Σαμοθράκη":"Samothraki",
+"Σαμοθράκης":"Samothraki",
+"Σέριφος":"Serifos",
+"Σερίφου":"Serifos",
+"Σέρρες":"Serres",
+"Σερρών":"Serres",
+"Σκιάθος":"Skiathos",
+"Σκιάθου":"Skiathos",
+"Σποράδες":"Sporades",
+"Σκύρος":"Skyros",
+"Σκύρου":"Skyros",
+"Θεσσαλονίκη":"Thessaloniki",
+"Θεσσαλονίκης":"Thessaloniki",
+"Σαντορίνη":"Santorini",
+"Σαντορίνης":"Santorini",
+"Τρίκαλα":"Trikala",
+"Τρικάλων":"Trikala",
+"Τρίπολη":"Tripoli",
+"Τρίπολης":"Tripoli",
+"Βόλος":"Volos",
+"Βόλου":"Volos",
+"Ζάκυνθος":"Zakynthos",
+"Ζακύνθου":"Zakynthos",
+"Β":"N",
+"Ν":"S",
+"Α":"E",
+"Δ":"W",
+"Άλλη":"Other",
+" χλμ ":" km ",
+"Υπόβαθρο © Esri · Δεδομένα: <a href=\"https://www.gein.noa.gr\">gein.noa.gr<\/a>":"Base map © Esri · Data: <a href=\"https://www.gein.noa.gr\">gein.noa.gr<\/a>",
+"<\/div>\n    <div>Βάθος <b>":"<\/div>\n    <div>Depth <b>",
+" χλμ<\/b> · ":" km<\/b> · ",
+"Αναφορά: ":"Reference: ",
+"× την ενέργεια ενός 5,0 · ":"× the energy of a 5.0 · ",
+"\" role=\"img\" aria-label=\"Σεισμοί ανά έτος\">":"\" role=\"img\" aria-label=\"Earthquakes per year\">",
+" · ισχυρότερος ":" · strongest ",
+"σεισμός":"earthquake",
+"σεισμοί":"earthquakes",
+"<\/b>: κανένας\"/>":"<\/b>: none\"/>",
+"\" role=\"img\" aria-label=\"Κατανομή μεγέθους\">":"\" role=\"img\" aria-label=\"Distribution by magnitude\">",
+"έως 10 χλμ":"up to 10 km",
+"πάνω από 100":"over 100",
+" σεισμοί":" earthquakes",
+"Κατανομή βάθους":"Distribution by depth",
+" σεισμοί · ισχυρότερος ":" earthquakes · strongest ",
+"Σεισμοί ανά περιοχή":"Earthquakes by area",
+"<p style=\"color:var(--muted)\">Κανένας σεισμός με αυτά τα φίλτρα.<\/p>":"<p style=\"color:var(--muted)\">No earthquakes with these filters.<\/p>",
+" χλμ<\/span><\/li>":" km<\/span><\/li>",
+"<li style=\"cursor:default\">Κανένας σεισμός με αυτά τα φίλτρα.<\/li>":"<li style=\"cursor:default\">No earthquakes with these filters.<\/li>",
+"αναφορά":"reference",
+"από ":"of ",
+" με αυτά τα φίλτρα":" with these filters",
+"όλος ο κατάλογος":"the whole catalogue",
+" συνολικά":" in total",
+" χλμ":" km",
+"% έως 30 χλμ":"% up to 30 km",
+"σήμερα":"today",
+"Παύση":"Pause",
+"Ταχύτητα ":"Speed ",
+"Ημερομηνία (GMT)":"Date (GMT)",
+"Γεωγρ. Πλάτος":"Latitude",
+"Γεωγρ. Μήκος":"Longitude",
+"Βάθος (χλμ)":"Depth (km)",
+"Μέγεθος (ML)":"Magnitude (ML)",
+"Θέση":"Location",
+"Περιοχή":"Area",
+"Δημιουργήθηκε με Veagle Quakes · ferelis.gr · Δεδομένα: gein.noa.gr (Γεωδυναμικό Ινστιτούτο, ΕΑΑ)":"Made with Veagle Quakes · ferelis.gr · Data: gein.noa.gr (Institute of Geodynamics, NOA)",
+"ο ισχυρότερος, ":"the strongest, "};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle Quakes · Earthquakes in Greece since 1964";Array.prototype.forEach.call(document.querySelectorAll('button[data-v]'),function(b){b.textContent=b.textContent.replace(/(\d),(\d)/,'$1.$2')});
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // Data: gein.noa.gr search export, [time GMT, lat, lon, depth km, ML, location]
@@ -894,36 +1170,36 @@ const RAW = [
 
 // English town name from the catalogue → [nominative, genitive, area]
 const TOWNS = {
-  Aegion:['Αίγιο','Αιγίου','Πελοπόννησος'], Alexandroupolis:['Αλεξανδρούπολη','Αλεξανδρούπολης','Θράκη'], Amfissa:['Άμφισσα','Άμφισσας','Στερεά Ελλάδα'],
-  Andravida:['Ανδραβίδα','Ανδραβίδας','Πελοπόννησος'], Andros:['Άνδρος','Άνδρου','Κυκλάδες'], Argostoli:['Αργοστόλι','Αργοστολίου','Ιόνιο'],
-  Arta:['Άρτα','Άρτας','Ήπειρος'], Atalanti:['Αταλάντη','Αταλάντης','Στερεά Ελλάδα'], Athens:['Αθήνα','Αθήνας','Στερεά Ελλάδα'],
-  Chalkida:['Χαλκίδα','Χαλκίδας','Στερεά Ελλάδα'], Chania:['Χανιά','Χανίων','Κρήτη'], Chios:['Χίος','Χίου','Ανατολικό Αιγαίο'],
-  Drama:['Δράμα','Δράμας','Μακεδονία'], Edhessa:['Έδεσσα','Έδεσσας','Μακεδονία'], Florina:['Φλώρινα','Φλώρινας','Μακεδονία'],
-  Grevena:['Γρεβενά','Γρεβενών','Μακεδονία'], Igoumenitsa:['Ηγουμενίτσα','Ηγουμενίτσας','Ήπειρος'], Ikaria:['Ικαρία','Ικαρίας','Ανατολικό Αιγαίο'],
-  Ioannina:['Ιωάννινα','Ιωαννίνων','Ήπειρος'], Iraklion:['Ηράκλειο','Ηρακλείου','Κρήτη'], Kalamata:['Καλαμάτα','Καλαμάτας','Πελοπόννησος'],
-  Kalavrita:['Καλάβρυτα','Καλαβρύτων','Πελοπόννησος'], Karditsa:['Καρδίτσα','Καρδίτσας','Θεσσαλία'], Kariai:['Καρυές','Καρυών','Μακεδονία'],
-  Karpathos:['Κάρπαθος','Καρπάθου','Δωδεκάνησα'], Karpenision:['Καρπενήσι','Καρπενησίου','Στερεά Ελλάδα'], Kastoria:['Καστοριά','Καστοριάς','Μακεδονία'],
-  Kerkyra:['Κέρκυρα','Κέρκυρας','Ιόνιο'], Kilkis:['Κιλκίς','Κιλκίς','Μακεδονία'], Kithira:['Κύθηρα','Κυθήρων','Πελοπόννησος'],
-  Konitsa:['Κόνιτσα','Κόνιτσας','Ήπειρος'], Korinthos:['Κόρινθος','Κορίνθου','Πελοπόννησος'], Kos:['Κως','Κω','Δωδεκάνησα'],
-  Kozani:['Κοζάνη','Κοζάνης','Μακεδονία'], Lamia:['Λαμία','Λαμίας','Στερεά Ελλάδα'], Larissa:['Λάρισα','Λάρισας','Θεσσαλία'],
-  Leonidhion:['Λεωνίδιο','Λεωνιδίου','Πελοπόννησος'], Leukada:['Λευκάδα','Λευκάδας','Ιόνιο'], Levadhia:['Λιβαδειά','Λιβαδειάς','Στερεά Ελλάδα'],
-  Limnos:['Λήμνος','Λήμνου','Ανατολικό Αιγαίο'], Mesolonghi:['Μεσολόγγι','Μεσολογγίου','Στερεά Ελλάδα'], Methoni:['Μεθώνη','Μεθώνης','Πελοπόννησος'],
-  Milos:['Μήλος','Μήλου','Κυκλάδες'], Mitilini:['Μυτιλήνη','Μυτιλήνης','Ανατολικό Αιγαίο'], Nafplio:['Ναύπλιο','Ναυπλίου','Πελοπόννησος'],
-  Patras:['Πάτρα','Πάτρας','Πελοπόννησος'], Poliyiros:['Πολύγυρος','Πολυγύρου','Μακεδονία'], Preveza:['Πρέβεζα','Πρέβεζας','Ήπειρος'],
-  Pyrgos:['Πύργος','Πύργου','Πελοπόννησος'], Rethimnon:['Ρέθυμνο','Ρεθύμνου','Κρήτη'], Rodhos:['Ρόδος','Ρόδου','Δωδεκάνησα'],
-  Samos:['Σάμος','Σάμου','Ανατολικό Αιγαίο'], Samothraki:['Σαμοθράκη','Σαμοθράκης','Θράκη'], Seriphos:['Σέριφος','Σερίφου','Κυκλάδες'],
-  Serres:['Σέρρες','Σερρών','Μακεδονία'], Skiathos:['Σκιάθος','Σκιάθου','Σποράδες'], Skyros:['Σκύρος','Σκύρου','Σποράδες'],
-  Thessaloniki:['Θεσσαλονίκη','Θεσσαλονίκης','Μακεδονία'], Thira:['Σαντορίνη','Σαντορίνης','Κυκλάδες'], Trikala:['Τρίκαλα','Τρικάλων','Θεσσαλία'],
-  Tripolis:['Τρίπολη','Τρίπολης','Πελοπόννησος'], Volos:['Βόλος','Βόλου','Θεσσαλία'], Zakynthos:['Ζάκυνθος','Ζακύνθου','Ιόνιο']
+  Aegion:[T$('Αίγιο'),T$('Αιγίου'),T$('Πελοπόννησος')], Alexandroupolis:[T$('Αλεξανδρούπολη'),T$('Αλεξανδρούπολης'),T$('Θράκη')], Amfissa:[T$('Άμφισσα'),T$('Άμφισσας'),T$('Στερεά Ελλάδα')],
+  Andravida:[T$('Ανδραβίδα'),T$('Ανδραβίδας'),T$('Πελοπόννησος')], Andros:[T$('Άνδρος'),T$('Άνδρου'),T$('Κυκλάδες')], Argostoli:[T$('Αργοστόλι'),T$('Αργοστολίου'),T$('Ιόνιο')],
+  Arta:[T$('Άρτα'),T$('Άρτας'),T$('Ήπειρος')], Atalanti:[T$('Αταλάντη'),T$('Αταλάντης'),T$('Στερεά Ελλάδα')], Athens:[T$('Αθήνα'),T$('Αθήνας'),T$('Στερεά Ελλάδα')],
+  Chalkida:[T$('Χαλκίδα'),T$('Χαλκίδας'),T$('Στερεά Ελλάδα')], Chania:[T$('Χανιά'),T$('Χανίων'),T$('Κρήτη')], Chios:[T$('Χίος'),T$('Χίου'),T$('Ανατολικό Αιγαίο')],
+  Drama:[T$('Δράμα'),T$('Δράμας'),T$('Μακεδονία')], Edhessa:[T$('Έδεσσα'),T$('Έδεσσας'),T$('Μακεδονία')], Florina:[T$('Φλώρινα'),T$('Φλώρινας'),T$('Μακεδονία')],
+  Grevena:[T$('Γρεβενά'),T$('Γρεβενών'),T$('Μακεδονία')], Igoumenitsa:[T$('Ηγουμενίτσα'),T$('Ηγουμενίτσας'),T$('Ήπειρος')], Ikaria:[T$('Ικαρία'),T$('Ικαρίας'),T$('Ανατολικό Αιγαίο')],
+  Ioannina:[T$('Ιωάννινα'),T$('Ιωαννίνων'),T$('Ήπειρος')], Iraklion:[T$('Ηράκλειο'),T$('Ηρακλείου'),T$('Κρήτη')], Kalamata:[T$('Καλαμάτα'),T$('Καλαμάτας'),T$('Πελοπόννησος')],
+  Kalavrita:[T$('Καλάβρυτα'),T$('Καλαβρύτων'),T$('Πελοπόννησος')], Karditsa:[T$('Καρδίτσα'),T$('Καρδίτσας'),T$('Θεσσαλία')], Kariai:[T$('Καρυές'),T$('Καρυών'),T$('Μακεδονία')],
+  Karpathos:[T$('Κάρπαθος'),T$('Καρπάθου'),T$('Δωδεκάνησα')], Karpenision:[T$('Καρπενήσι'),T$('Καρπενησίου'),T$('Στερεά Ελλάδα')], Kastoria:[T$('Καστοριά'),T$('Καστοριάς'),T$('Μακεδονία')],
+  Kerkyra:[T$('Κέρκυρα'),T$('Κέρκυρας'),T$('Ιόνιο')], Kilkis:[T$('Κιλκίς'),T$('Κιλκίς'),T$('Μακεδονία')], Kithira:[T$('Κύθηρα'),T$('Κυθήρων'),T$('Πελοπόννησος')],
+  Konitsa:[T$('Κόνιτσα'),T$('Κόνιτσας'),T$('Ήπειρος')], Korinthos:[T$('Κόρινθος'),T$('Κορίνθου'),T$('Πελοπόννησος')], Kos:[T$('Κως'),T$('Κω'),T$('Δωδεκάνησα')],
+  Kozani:[T$('Κοζάνη'),T$('Κοζάνης'),T$('Μακεδονία')], Lamia:[T$('Λαμία'),T$('Λαμίας'),T$('Στερεά Ελλάδα')], Larissa:[T$('Λάρισα'),T$('Λάρισας'),T$('Θεσσαλία')],
+  Leonidhion:[T$('Λεωνίδιο'),T$('Λεωνιδίου'),T$('Πελοπόννησος')], Leukada:[T$('Λευκάδα'),T$('Λευκάδας'),T$('Ιόνιο')], Levadhia:[T$('Λιβαδειά'),T$('Λιβαδειάς'),T$('Στερεά Ελλάδα')],
+  Limnos:[T$('Λήμνος'),T$('Λήμνου'),T$('Ανατολικό Αιγαίο')], Mesolonghi:[T$('Μεσολόγγι'),T$('Μεσολογγίου'),T$('Στερεά Ελλάδα')], Methoni:[T$('Μεθώνη'),T$('Μεθώνης'),T$('Πελοπόννησος')],
+  Milos:[T$('Μήλος'),T$('Μήλου'),T$('Κυκλάδες')], Mitilini:[T$('Μυτιλήνη'),T$('Μυτιλήνης'),T$('Ανατολικό Αιγαίο')], Nafplio:[T$('Ναύπλιο'),T$('Ναυπλίου'),T$('Πελοπόννησος')],
+  Patras:[T$('Πάτρα'),T$('Πάτρας'),T$('Πελοπόννησος')], Poliyiros:[T$('Πολύγυρος'),T$('Πολυγύρου'),T$('Μακεδονία')], Preveza:[T$('Πρέβεζα'),T$('Πρέβεζας'),T$('Ήπειρος')],
+  Pyrgos:[T$('Πύργος'),T$('Πύργου'),T$('Πελοπόννησος')], Rethimnon:[T$('Ρέθυμνο'),T$('Ρεθύμνου'),T$('Κρήτη')], Rodhos:[T$('Ρόδος'),T$('Ρόδου'),T$('Δωδεκάνησα')],
+  Samos:[T$('Σάμος'),T$('Σάμου'),T$('Ανατολικό Αιγαίο')], Samothraki:[T$('Σαμοθράκη'),T$('Σαμοθράκης'),T$('Θράκη')], Seriphos:[T$('Σέριφος'),T$('Σερίφου'),T$('Κυκλάδες')],
+  Serres:[T$('Σέρρες'),T$('Σερρών'),T$('Μακεδονία')], Skiathos:[T$('Σκιάθος'),T$('Σκιάθου'),T$('Σποράδες')], Skyros:[T$('Σκύρος'),T$('Σκύρου'),T$('Σποράδες')],
+  Thessaloniki:[T$('Θεσσαλονίκη'),T$('Θεσσαλονίκης'),T$('Μακεδονία')], Thira:[T$('Σαντορίνη'),T$('Σαντορίνης'),T$('Κυκλάδες')], Trikala:[T$('Τρίκαλα'),T$('Τρικάλων'),T$('Θεσσαλία')],
+  Tripolis:[T$('Τρίπολη'),T$('Τρίπολης'),T$('Πελοπόννησος')], Volos:[T$('Βόλος'),T$('Βόλου'),T$('Θεσσαλία')], Zakynthos:[T$('Ζάκυνθος'),T$('Ζακύνθου'),T$('Ιόνιο')]
 };
-const DIR = { N:'Β', S:'Ν', E:'Α', W:'Δ' };
+const DIR = { N:T$('Β'), S:T$('Ν'), E:T$('Α'), W:T$('Δ') };
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 const EQ = RAW.map(r => {
   const [t, lat, lon, dep, mag, loc] = r;
   const m = loc.match(/^([\d.]+) km (\w+) of (.+)$/);
   const town = m ? m[3] : loc;
-  const tw = TOWNS[town] || [town, town, 'Άλλη'];
+  const tw = TOWNS[town] || [town, town, T$('Άλλη')];
   const e = { t, d:new Date(t.replace(' ', 'T') + 'Z'), lat, lon, dep, mag, loc,
     km: m ? +m[1] : 0, dir: m ? m[2].replace(/[NSEW]/g, c => DIR[c]) : '', nom:tw[0], gen:tw[1], area:tw[2] };
   e.ms = e.d.getTime(); e.year = e.d.getUTCFullYear();
@@ -935,13 +1211,13 @@ const T0 = Date.UTC(1964, 0, 1), T1 = EQ[EQ.length - 1].ms + 864e5;
 const Y0 = 1964, Y1 = EQ[EQ.length - 1].year;
 
 // Formatting
-const nf1 = new Intl.NumberFormat('el-GR', { minimumFractionDigits:1, maximumFractionDigits:1 });
-const nf0 = new Intl.NumberFormat('el-GR');
-const fDate = new Intl.DateTimeFormat('el-GR', { timeZone:'Europe/Athens', day:'numeric', month:'long', year:'numeric' });
-const fShort = new Intl.DateTimeFormat('el-GR', { timeZone:'Europe/Athens', day:'numeric', month:'short', year:'numeric' });
-const fTime = new Intl.DateTimeFormat('el-GR', { timeZone:'Europe/Athens', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
-const fDay = new Intl.DateTimeFormat('el-GR', { timeZone:'Europe/Athens', weekday:'long' });
-const place = e => e.km ? `${nf1.format(e.km)} χλμ ${e.dir} ${e.gen}` : e.nom;
+const nf1 = new Intl.NumberFormat(LOC$(), { minimumFractionDigits:1, maximumFractionDigits:1 });
+const nf0 = new Intl.NumberFormat(LOC$());
+const fDate = new Intl.DateTimeFormat(LOC$(), { timeZone:'Europe/Athens', day:'numeric', month:'long', year:'numeric' });
+const fShort = new Intl.DateTimeFormat(LOC$(), { timeZone:'Europe/Athens', day:'numeric', month:'short', year:'numeric' });
+const fTime = new Intl.DateTimeFormat(LOC$(), { timeZone:'Europe/Athens', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+const fDay = new Intl.DateTimeFormat(LOC$(), { timeZone:'Europe/Athens', weekday:'long' });
+const place = e => e.km ? `${nf1.format(e.km)}${T$(" χλμ ")}${e.dir}${LANG$==='en'?' of':''} ${e.gen}` : e.nom;
 const depthColor = d => d <= 10 ? '#FFD166' : d <= 30 ? '#FF9F1C' : d <= 70 ? '#FF4D4D' : '#C13CFF';
 const magColor = m => m >= 6.5 ? '#C13CFF' : m >= 6 ? '#FF4D4D' : m >= 5.5 ? '#FF9F1C' : '#FFD166';
 const radius = m => 3 * Math.pow(2, m - 5) + 1;
@@ -959,7 +1235,7 @@ const visible = () => EQ.filter(e => e.ms <= state.upTo && passes(e));
 const map = L.map('map', { zoomControl:true, worldCopyJump:false, minZoom:4, maxZoom:11 }).fitBounds([[34.2, 19.4], [41.8, 28.6]]);
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
 L.tileLayer(ESRI + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-  maxZoom:16, attribution:'Υπόβαθρο © Esri · Δεδομένα: <a href="https://www.gein.noa.gr">gein.noa.gr</a>'
+  maxZoom:16, attribution:T$('Υπόβαθρο © Esri · Δεδομένα: <a href="https://www.gein.noa.gr">gein.noa.gr</a>')
 }).addTo(map);
 L.tileLayer(ESRI + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom:16 }).addTo(map);
 const layer = L.layerGroup().addTo(map);
@@ -968,9 +1244,8 @@ const recentMs = T1 - 365 * 864e5;
 function popupHtml(e){
   const energy = Math.pow(10, 1.5 * (e.mag - 5));
   return `<span class="pop-mag" style="background:${magColor(e.mag)}">${nf1.format(e.mag)}</span><span class="pop-where">${esc(place(e))}</span>
-    <div style="margin-top:6px">${fDay.format(e.d)}, ${fDate.format(e.d)} · ${fTime.format(e.d)}</div>
-    <div>Βάθος <b>${nf0.format(e.dep)} χλμ</b> · ${e.area}</div>
-    <div class="pop-meta">${nf1.format(energy) === '1,0' ? 'Αναφορά: ' : '≈ ' + nf0.format(Math.round(energy)) + '× την ενέργεια ενός 5,0 · '}${e.lat.toFixed(3)}°, ${e.lon.toFixed(3)}° · ${e.t} GMT</div>`;
+    <div style="margin-top:6px">${fDay.format(e.d)}, ${fDate.format(e.d)} · ${fTime.format(e.d)}${T$("<\/div>\n    <div>Βάθος <b>")}${nf0.format(e.dep)}${T$(" χλμ<\/b> · ")}${e.area}</div>
+    <div class="pop-meta">${nf1.format(energy).replace('.',',') === '1,0' ? T$('Αναφορά: ') : '≈ ' + nf0.format(Math.round(energy)) + T$('× την ενέργεια ενός 5,0 · ')}${e.lat.toFixed(3)}°, ${e.lon.toFixed(3)}° · ${e.t} GMT</div>`;
 }
 EQ.forEach(e => {
   e.mk = L.circleMarker([e.lat, e.lon], {
@@ -1019,12 +1294,12 @@ function yearChart(list){
   list.forEach(e => { const b = by[e.year - Y0]; b.c++; b.max = Math.max(b.max, e.mag); });
   const top = Math.max(5, ...by.map(b => b.c)), step = top > 30 ? 10 : 5, yMax = Math.ceil(top / step) * step;
   const y = v => pt + (H - pt - pb) * (1 - v / yMax);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Σεισμοί ανά έτος">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}${T$("\" role=\"img\" aria-label=\"Σεισμοί ανά έτος\">")}`;
   for (let v = 0; v <= yMax; v += step) s += `<line class="grid-l" x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
   by.forEach((b, i) => {
     const yr = Y0 + i, x = pl + i * bw;
-    if (b.c) s += `<rect class="bar" x="${x + 1}" y="${y(b.c)}" width="${Math.max(1, bw - 2)}" height="${y(0) - y(b.c)}" rx="2" fill="${magColor(b.max)}" data-tip="<b>${yr}</b>: ${b.c} ${b.c === 1 ? 'σεισμός' : 'σεισμοί'} · ισχυρότερος ${nf1.format(b.max)}"/>`;
-    else s += `<rect x="${x}" y="${pt}" width="${bw}" height="${H - pt - pb}" fill="transparent" data-tip="<b>${yr}</b>: κανένας"/>`;
+    if (b.c) s += `<rect class="bar" x="${x + 1}" y="${y(b.c)}" width="${Math.max(1, bw - 2)}" height="${y(0) - y(b.c)}" rx="2" fill="${magColor(b.max)}" data-tip="<b>${yr}</b>: ${b.c} ${b.c === 1 ? T$('σεισμός') : T$('σεισμοί')}${T$(" · ισχυρότερος ")}${nf1.format(b.max)}"/>`;
+    else s += `<rect x="${x}" y="${pt}" width="${bw}" height="${H - pt - pb}" fill="transparent" data-tip="<b>${yr}${T$("<\/b>: κανένας\"/>")}`;
     if (yr % every === 0) s += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
   });
   if (state.upTo < T1){
@@ -1041,11 +1316,11 @@ function magChart(list){
   list.forEach(e => { const i = Math.round(e.mag * 10) - 50; if (bins[i]) bins[i].c++; });
   const top = Math.max(5, ...bins.map(b => b.c)), step = top > 50 ? 20 : top > 20 ? 10 : 5, yMax = Math.ceil(top / step) * step;
   const bw = (W - pl) / bins.length, y = v => pt + (H - pt - pb) * (1 - v / yMax);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Κατανομή μεγέθους">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}${T$("\" role=\"img\" aria-label=\"Κατανομή μεγέθους\">")}`;
   for (let v = 0; v <= yMax; v += step) s += `<line class="grid-l" x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
   bins.forEach((b, i) => {
     const x = pl + i * bw;
-    s += `<rect class="bar" x="${x + 1.5}" y="${b.c ? y(b.c) : y(0) - 1}" width="${bw - 3}" height="${b.c ? y(0) - y(b.c) : 1}" rx="2" fill="${magColor(b.m)}" opacity="${b.c ? 1 : .3}" data-tip="<b>${nf1.format(b.m)}</b>: ${b.c} ${b.c === 1 ? 'σεισμός' : 'σεισμοί'}"/>`;
+    s += `<rect class="bar" x="${x + 1.5}" y="${b.c ? y(b.c) : y(0) - 1}" width="${bw - 3}" height="${b.c ? y(0) - y(b.c) : 1}" rx="2" fill="${magColor(b.m)}" opacity="${b.c ? 1 : .3}" data-tip="<b>${nf1.format(b.m)}</b>: ${b.c} ${b.c === 1 ? T$('σεισμός') : T$('σεισμοί')}"/>`;
     if (i % 5 === 0) s += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${nf1.format(b.m)}</text>`;
   });
   return s + '</svg>';
@@ -1066,19 +1341,19 @@ function hbars(rows, aria, onClick, W){
 }
 
 function depthChart(list){
-  const bins = [[0, 10, 'έως 10 χλμ'], [10, 20, '11–20'], [20, 30, '21–30'], [30, 50, '31–50'], [50, 70, '51–70'], [70, 100, '71–100'], [100, 999, 'πάνω από 100']];
+  const bins = [[0, 10, T$('έως 10 χλμ')], [10, 20, '11–20'], [20, 30, '21–30'], [30, 50, '31–50'], [50, 70, '51–70'], [70, 100, '71–100'], [100, 999, T$('πάνω από 100')]];
   return hbars(bins.map(([a, b, label]) => {
     const c = list.filter(e => e.dep > a && e.dep <= b || (a === 0 && e.dep === 0)).length;
-    return { label, c, color:depthColor(b), tip:`${label}: ${c} σεισμοί` };
-  }), 'Κατανομή βάθους', false, cw('cDepth'));
+    return { label, c, color:depthColor(b), tip:`${label}: ${c}${T$(" σεισμοί")}` };
+  }), T$('Κατανομή βάθους'), false, cw('cDepth'));
 }
 
 function areaChart(list){
   const m = new Map();
   list.forEach(e => { const r = m.get(e.area) || { c:0, max:0 }; r.c++; r.max = Math.max(r.max, e.mag); m.set(e.area, r); });
   const rows = [...m].sort((a, b) => b[1].c - a[1].c).slice(0, 9)
-    .map(([k, r]) => ({ k, label:k, c:r.c, color:magColor(r.max), tip:`<b>${k}</b>: ${r.c} σεισμοί · ισχυρότερος ${nf1.format(r.max)}` }));
-  return rows.length ? hbars(rows, 'Σεισμοί ανά περιοχή', true, cw('cArea')) : '<p style="color:var(--muted)">Κανένας σεισμός με αυτά τα φίλτρα.</p>';
+    .map(([k, r]) => ({ k, label:k, c:r.c, color:magColor(r.max), tip:`<b>${k}</b>: ${r.c}${T$(" σεισμοί · ισχυρότερος ")}${nf1.format(r.max)}` }));
+  return rows.length ? hbars(rows, T$('Σεισμοί ανά περιοχή'), true, cw('cArea')) : T$('<p style="color:var(--muted)">Κανένας σεισμός με αυτά τα φίλτρα.</p>');
 }
 
 function topList(list){
@@ -1087,20 +1362,20 @@ function topList(list){
   ul.innerHTML = top.length ? top.map(e => `<li data-i="${EQ.indexOf(e)}">
     <span class="m" style="background:${magColor(e.mag)}">${nf1.format(e.mag)}</span>
     <span class="w"><b>${esc(place(e))}</b><span>${fDate.format(e.d)}</span></span>
-    <span class="dp">${e.dep} χλμ</span></li>`).join('') : '<li style="cursor:default">Κανένας σεισμός με αυτά τα φίλτρα.</li>';
+    <span class="dp">${e.dep}${T$(" χλμ<\/span><\/li>")}`).join('') : T$('<li style="cursor:default">Κανένας σεισμός με αυτά τα φίλτρα.</li>');
 }
 
 function energyBars(){
   const rows = [5, 5.5, 6, 6.5, 7].map(m => ({ m, x:Math.pow(10, 1.5 * (m - 5)) }));
   document.getElementById('energyBars').innerHTML = rows.map(r => `<div class="r"><b>${nf1.format(r.m)}</b>
-    <div><div class="bar" style="width:${(r.x / 1000) * 100}%"></div></div><span>${r.x < 1.5 ? 'αναφορά' : '× ' + nf0.format(Math.round(r.x))}</span></div>`).join('');
+    <div><div class="bar" style="width:${(r.x / 1000) * 100}%"></div></div><span>${r.x < 1.5 ? T$('αναφορά') : '× ' + nf0.format(Math.round(r.x))}</span></div>`).join('');
 }
 
 // Stats strip
 function stats(list){
   const all = EQ.filter(passes);
   document.getElementById('sCount').textContent = nf0.format(list.length);
-  document.getElementById('sCountSub').textContent = state.upTo < T1 ? `από ${nf0.format(all.length)} με αυτά τα φίλτρα` : (all.length === EQ.length ? 'όλος ο κατάλογος' : `από ${nf0.format(EQ.length)} συνολικά`);
+  document.getElementById('sCountSub').textContent = state.upTo < T1 ? `${T$("από ")}${nf0.format(all.length)}${T$(" με αυτά τα φίλτρα")}` : (all.length === EQ.length ? T$('όλος ο κατάλογος') : `${T$("από ")}${nf0.format(EQ.length)}${T$(" συνολικά")}`);
   const max = list.reduce((a, e) => !a || e.mag > a.mag ? e : a, null);
   const last = list[list.length - 1];
   document.getElementById('sMax').textContent = max ? nf1.format(max.mag) : '—';
@@ -1108,8 +1383,8 @@ function stats(list){
   document.getElementById('sLast').textContent = last ? fShort.format(last.d) : '—';
   document.getElementById('sLastSub').textContent = last ? `${nf1.format(last.mag)} · ${place(last)}` : '—';
   const avg = list.length ? list.reduce((s, e) => s + e.dep, 0) / list.length : 0;
-  document.getElementById('sDepth').textContent = list.length ? `${nf0.format(Math.round(avg))} χλμ` : '—';
-  document.getElementById('sDepthSub').textContent = list.length ? `${Math.round(100 * list.filter(e => e.dep <= 30).length / list.length)}% έως 30 χλμ` : '—';
+  document.getElementById('sDepth').textContent = list.length ? `${nf0.format(Math.round(avg))}${T$(" χλμ")}` : '—';
+  document.getElementById('sDepthSub').textContent = list.length ? `${Math.round(100 * list.filter(e => e.dep <= 30).length / list.length)}${T$("% έως 30 χλμ")}` : '—';
   document.getElementById('sEq').textContent = list.length ? nf1.format(eqMag(list)) : '—';
 }
 
@@ -1128,8 +1403,8 @@ function timeLabels(list){
   const p = 1000 * (state.upTo - T0) / (T1 - T0);
   timeEl.value = p; timeEl.style.setProperty('--p', (p / 10) + '%');
   const d = new Date(Math.min(state.upTo, T1 - 864e5));
-  document.getElementById('upLabel').textContent = state.upTo >= T1 ? 'σήμερα' : fShort.format(d);
-  document.getElementById('visLabel').textContent = `${nf0.format(list.length)} σεισμοί`;
+  document.getElementById('upLabel').textContent = state.upTo >= T1 ? T$('σήμερα') : fShort.format(d);
+  document.getElementById('visLabel').textContent = `${nf0.format(list.length)}${T$(" σεισμοί")}`;
   document.getElementById('yearBig').firstChild.nodeValue = state.upTo >= T1 ? `${Y0}–${Y1}` : d.getUTCFullYear();
   const lastE = list[list.length - 1];
   document.getElementById('yearSub').textContent = state.playing && lastE ? `${nf1.format(lastE.mag)} · ${place(lastE)}` : '';
@@ -1145,7 +1420,7 @@ const PLAY_SECONDS = 40;
 function setPlaying(on){
   state.playing = on;
   document.getElementById('playIco').innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
-  document.getElementById('play').setAttribute('aria-label', on ? 'Παύση' : 'Αναπαραγωγή');
+  document.getElementById('play').setAttribute('aria-label', on ? T$('Παύση') : T$('Αναπαραγωγή'));
   if (on){
     if (state.upTo >= T1){ state.upTo = T0; render(); }
     map.closePopup();
@@ -1172,7 +1447,7 @@ document.getElementById('play').onclick = () => setPlaying(!state.playing);
 timeEl.addEventListener('input', () => { if (state.playing) setPlaying(false); state.upTo = toMs(+timeEl.value); if (+timeEl.value >= 1000) state.upTo = T1; render(); });
 document.getElementById('speed').onclick = ev => {
   state.speed = state.speed === 1 ? 2 : state.speed === 2 ? 4 : state.speed === 4 ? 0.5 : 1;
-  ev.currentTarget.textContent = `Ταχύτητα ${String(state.speed).replace('.', ',')}×`;
+  ev.currentTarget.textContent = `${T$("Ταχύτητα ")}${String(state.speed).replace('.', ',')}×`;
 };
 document.getElementById('showAll').onclick = () => {
   if (state.playing) setPlaying(false);
@@ -1215,9 +1490,9 @@ document.getElementById('topList').addEventListener('click', ev => {
 
 // CSV of what is on the map
 document.getElementById('csv').onclick = () => {
-  const rows = [['Ημερομηνία (GMT)', 'Γεωγρ. Πλάτος', 'Γεωγρ. Μήκος', 'Βάθος (χλμ)', 'Μέγεθος (ML)', 'Θέση', 'Περιοχή']];
+  const rows = [[T$('Ημερομηνία (GMT)'), T$('Γεωγρ. Πλάτος'), T$('Γεωγρ. Μήκος'), T$('Βάθος (χλμ)'), T$('Μέγεθος (ML)'), T$('Θέση'), T$('Περιοχή')]];
   visible().forEach(e => rows.push([e.t, e.lat, e.lon, e.dep, e.mag, place(e), e.area]));
-  rows.push([]); rows.push(['Δημιουργήθηκε με Veagle Quakes · ferelis.gr · Δεδομένα: gein.noa.gr (Γεωδυναμικό Ινστιτούτο, ΕΑΑ)']);
+  rows.push([]); rows.push([T$('Δημιουργήθηκε με Veagle Quakes · ferelis.gr · Δεδομένα: gein.noa.gr (Γεωδυναμικό Ινστιτούτο, ΕΑΑ)')]);
   const csv = '﻿' + rows.map(r => r.map(v => /[",;\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
@@ -1228,7 +1503,7 @@ document.getElementById('csv').onclick = () => {
 // Hero: count-up numbers
 (function heroStats(){
   const max = EQ.reduce((a, e) => e.mag > a.mag ? e : a);
-  document.getElementById('hsMaxWhere').textContent = `ο ισχυρότερος, ${max.nom} ${max.year}`;
+  document.getElementById('hsMaxWhere').textContent = `${T$("ο ισχυρότερος, ")}${max.nom} ${max.year}`;
   const vals = { total:[EQ.length, 0], max:[max.mag, 1], perYear:[EQ.length / (Y1 - Y0 + 1), 1], eq:[eqMag(EQ), 1] };
   const els = document.querySelectorAll('[data-count]'), start = performance.now(), dur = 1600;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

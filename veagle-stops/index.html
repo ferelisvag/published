@@ -39,7 +39,7 @@ html, body { height: 100%; margin: 0; }
 #map { height: 100%; width: 100%; background: var(--soft); }
 .panel {
   background: var(--panel); border-right: 1px solid var(--line);
-  overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+  position: relative; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;
   padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 @media (max-width: 760px) {
@@ -192,11 +192,12 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
 <meta name="twitter:title" content="Veagle Stops · Βέλτιστη διαδρομή για έως 30 στάσεις">
 <meta name="twitter:description" content="Βέλτιστη διαδρομή για έως 30 στάσεις, με αφετηρία και επιστροφή στο ίδιο σημείο. Δωρεάν, χωρίς εγγραφή.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-stops/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Stops", "url": "https://ferelisvag.github.io/published/veagle-stops/", "description": "Βέλτιστη διαδρομή για έως 30 στάσεις, με αφετηρία και επιστροφή στο ίδιο σημείο. Δωρεάν, χωρίς εγγραφή.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-stops/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Stops", "url": "https://ferelisvag.github.io/published/veagle-stops/", "description": "Βέλτιστη διαδρομή για έως 30 στάσεις, με αφετηρία και επιστροφή στο ίδιο σημείο. Δωρεάν, χωρίς εγγραφή.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-stops/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <div class="app">
   <aside class="panel">
+    <button class="vt-pill" id="langSwitch" type="button" style="position:absolute;top:16px;right:16px;z-index:5">EN</button>
     <a class="vt-brand top-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
     <div>
       <div class="brand">
@@ -353,7 +354,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
       </div>
     </section>
 
-    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle Stops · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 2712 2015</p>
+    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle Stops · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · Έκδοση 2912 0230</p>
   </aside>
   <div class="map-wrap">
     <div id="map"></div>
@@ -361,6 +362,226 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   </div>
 </div>
 
+<script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Η βέλτιστη διαδρομή για τις στάσεις σου. Πάτα στον χάρτη ή ψάξε διεύθυνση για να βάλεις στάσεις (έως 30).":"The best route for your stops. Press the map or search for an address to add stops (up to 30).",
+"Αφετηρία και επιστροφή":"Start and return",
+"Β":"S",
+"Ιωάννινα":"Ioannina",
+"Αλλαγή":"Change",
+"Αναζήτηση διεύθυνσης":"Search for an address",
+"π.χ. Εγνατίας 10, Βέροια":"e.g. Egnatias 10, Veria",
+"Βρες":"Find",
+"Από Google Maps":"From Google Maps",
+"Επικόλλησε το link κοινής χρήσης":"Paste the sharing link",
+"Link από Google Maps":"Link from Google Maps",
+"Εισαγωγή":"Import",
+" Το πρώτο σημείο γίνεται αφετηρία":" The first point becomes the start",
+"Πώς παίρνω το link":"How do I get the link",
+"Στο Google Maps φτιάξε τη διαδρομή (ή άνοιξε ένα μέρος).":"In Google Maps make the route (or open a place).",
+"Πάτα <b>Κοινοποίηση<\/b> → <b>Αντιγραφή συνδέσμου<\/b>.":"Press <b>Share<\/b> → <b>Copy link<\/b>.",
+"Επικόλλησέ το εδώ και πάτα <b>Εισαγωγή<\/b>. Τα σημεία μπαίνουν ως στάσεις και μετά πατάς «Βέλτιστη σειρά».":"Paste it here and press <b>Import<\/b>. The points are added as stops, and then you press “Find the best route”.",
+"Αν δεν περάσει σύντομο link (maps.app.goo.gl), άνοιξέ το στον browser και αντέγραψε τη διεύθυνση από επάνω.":"If a short link (maps.app.goo.gl) does not work, open it in the browser and copy the address from the top.",
+"Κριτήρια διαδρομής":"Route criteria",
+"Ελαχιστοποίηση":"Minimise",
+"Χρόνου":"Time",
+"Χιλιομέτρων":"Kilometres",
+"Αποφυγή":"Avoid",
+" Αυτοκινητόδρομοι":" Motorways",
+" Διόδια":" Tolls",
+" Πορθμεία":" Ferries",
+" Χωματόδρομοι":" Dirt roads",
+"Όχημα":"Vehicle",
+"Αυτοκίνητο / βαν":"Car / van",
+"Φορτηγό":"Truck",
+"Γρήγορα:":"Quick choices:",
+"Γρηγορότερη":"Fastest",
+"Λιγότερα km από τοπικούς":"Fewer km on local roads",
+"Χρόνοι":"Times",
+"Ώρα αναχώρησης":"Departure time",
+"Χρόνος ανά στάση (λεπτά)":"Time per stop (minutes)",
+"Για διαφορετικό χρόνο σε έναν πελάτη ή για σταθερή πρώτη/τελευταία στάση, πάτα πάνω στη στάση.":"For a different time at one customer, or for a fixed first/last stop, press the stop.",
+"Κόστος":"Cost",
+"Κατανάλωση (λίτρα/100 km)":"Consumption (litres/100 km)",
+"Τιμή καυσίμου (€/λίτρο)":"Fuel price (€/litre)",
+"Διόδια δρομολογίου (€)":"Tolls for the trip (€)",
+"Επιπλέον κόστη":"Extra costs",
+"+ Προσθήκη κόστους":"+ Add a cost",
+"π.χ. Οδηγός 10 €/ώρα, Φθορές ελαστικών 0,05 €/km, Ασφάλιση 12 €/δρομολόγιο, Συσκευασία 0,30 €/στάση.":"e.g. Driver 10 €/hour, Tyre wear 0.05 €/km, Insurance 12 €/trip, Packaging 0.30 €/stop.",
+"Στάσεις ":"Stops ",
+"Καθαρισμός":"Clear",
+"Δεν υπάρχουν στάσεις ακόμα. Πάτα σε ένα σημείο στον χάρτη ή πρόσθεσε αποθηκευμένους πελάτες.":"There are no stops yet. Press a point on the map or add saved customers.",
+"Βρες τη βέλτιστη διαδρομή":"Find the best route",
+"Αποτέλεσμα ":"Result ",
+"χιλιόμετρα":"kilometres",
+"οδήγηση":"driving",
+"με τις στάσεις":"with the stops",
+"επιστροφή":"return",
+"Κόστος δρομολογίου":"Cost of the trip",
+"Αποθήκευση και κοινή χρήση":"Save and share",
+"Κοινή χρήση link":"Share link",
+"Αρχείο GPX":"GPX file",
+"Λίστα Excel (CSV)":"Excel list (CSV)",
+"Link διαδρομής":"Route link",
+"Αντιγραφή":"Copy",
+"Το link ανοίγει την ίδια διαδρομή σε άλλο κινητό ή υπολογιστή. Το GPX ανοίγει σε εφαρμογές πλοήγησης (OsmAnd, Organic Maps, Google My Maps) και ξαναφορτώνεται εδώ.":"The link opens the same route on another phone or computer. The GPX opens in navigation apps (OsmAnd, Organic Maps, Google My Maps) and can be loaded here again.",
+"Πλοήγηση στο Google Maps":"Navigation in Google Maps",
+"Το Google Maps δέχεται περιορισμένες στάσεις ανά διαδρομή, οπότε η διαδρομή χωρίζεται σε κομμάτια. Άνοιξε το επόμενο όταν τελειώσεις το προηγούμενο.":"Google Maps accepts a limited number of stops per route, so the route is split into parts. Open the next one when you finish the previous one.",
+"Αποθηκευμένοι πελάτες ":"Saved customers ",
+"+ Όλοι":"+ All",
+"Πάτα ☆ σε μια στάση για να την κρατήσεις εδώ.":"Press ☆ on a stop to keep it here.",
+"Άνοιγμα αποθηκευμένης διαδρομής":"Open a saved route",
+"Άνοιγμα αρχείου GPX":"Open a GPX file",
+"Veagle Stops · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">ferelis.gr<\/a> · Έκδοση 2912 0230":"Veagle Stops · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">ferelis.gr<\/a> · Version 2912 0230",
+"Πάτα στον χάρτη για νέα αφετηρία":"Press the map for a new start",
+"€/ώρα":"€/hour",
+"€/στάση":"€/stop",
+"€/δρομολόγιο":"€/trip",
+"Λιγότερα km":"Fewer km",
+"αυτοκινητόδρομους":"motorways",
+"διόδια":"tolls",
+"πορθμεία":"ferries",
+"χωματόδρομους":"dirt roads",
+"χωρίς ":"without ",
+"φορτηγό":"truck",
+"ω ":"h ",
+"λ":"min",
+"Η δωρεάν υπηρεσία είναι φορτωμένη. Δοκίμασε ξανά σε λίγο.":"The free service is busy. Try again in a little while.",
+"Σφάλμα υπηρεσίας (":"Service error (",
+"Δεν υπάρχει σύνδεση με την υπηρεσία δρομολόγησης.":"There is no connection to the routing service.",
+"Καμία υπηρεσία δεν απάντησε.":"No service answered.",
+"Σημείο":"Point",
+"Αυτό είναι σύντομο link (maps.app.goo.gl). Άνοιξέ το στον browser, περίμενε να φορτώσει ο χάρτης και αντέγραψε τη διεύθυνση από τη γραμμή επάνω. Επικόλλησε εκείνη εδώ.":"This is a short link (maps.app.goo.gl). Open it in the browser, wait for the map to load and copy the address from the bar at the top. Paste that one here.",
+"Το σύντομο link δεν άνοιξε. Δοκίμασε με το πλήρες link.":"The short link did not open. Try the full link.",
+"Ανάγνωση link…":"Reading the link…",
+"Δεν βρέθηκαν σημεία σε αυτό το link.":"No points were found in this link.",
+"Δεν βρέθηκε η θέση των σημείων: ":"The position of these points was not found: ",
+"Μπήκε 1 στάση":"1 stop was added",
+"Μπήκαν ":"Added ",
+" στάσεις":" stops",
+" και η αφετηρία":" and the start",
+" Δεν βρέθηκαν: ":" Not found: ",
+" Έφτασες το όριο των ":" You reached the limit of ",
+" στάσεων.":" stops.",
+" Πάτα «Βέλτιστη σειρά» για τη διαδρομή.":" Press “Find the best route”.",
+"Δεν βρήκα link στο κείμενο. Επικόλλησε το link από το Google Maps.":"I did not find a link in the text. Paste the link from Google Maps.",
+"Αυτό δεν είναι link του Google Maps.":"This is not a Google Maps link.",
+"Μη έγκυρη απάντηση":"Invalid answer",
+"Σχεδίαση διαδρομής…":"Drawing the route…",
+"Υπολογισμός διαδρομής…":"Calculating the route…",
+"Η υπηρεσία με τα κριτήρια δεν απάντησε, χρήση εφεδρικής…":"The service with the criteria did not answer, using the backup one…",
+"Έτοιμο. Δεν υπάρχει διαδρομή εντελώς χωρίς διόδια για αυτές τις στάσεις, οπότε περνάει από όσο λιγότερα γίνεται.":"Done. There is no route completely without tolls for these stops, so it uses as few as possible.",
+"Έτοιμο, αλλά χωρίς όλα τα κριτήρια: η υπηρεσία δεν απάντησε και χρησιμοποιήθηκε η εφεδρική. Δοκίμασε ξανά σε λίγο.":"Done, but without all the criteria: the service did not answer and the backup one was used. Try again in a little while.",
+"Η διαδρομή είναι έτοιμη.":"The route is ready.",
+" Υπηρεσία: ":" Service: ",
+"Valhalla · διόδια στη διαδρομή: ":"Valhalla · tolls on the route: ",
+"ναι":"yes",
+"όχι":"no",
+"OSRM (δεν αποφεύγει διόδια)":"OSRM (does not avoid tolls)",
+" Προσοχή: ζήτησες αποφυγή διοδίων, αλλά η διαδρομή περνάει από διόδια. Η δωρεάν υπηρεσία δεν δέχεται αυστηρό αποκλεισμό και τα αποφεύγει μόνο όσο γίνεται.":" Note: you asked to avoid tolls, but the route passes through tolls. The free service does not accept a strict ban and only avoids them as far as possible.",
+"τα διόδια":"tolls",
+"τους χωματόδρομους":"dirt roads",
+" και ":" and ",
+" Η υπηρεσία αποφεύγει ":" The service avoids ",
+" όσο γίνεται, χωρίς εγγύηση.":" as far as possible, without a guarantee.",
+"Κάτι πήγε στραβά. Δοκίμασε ξανά.":"Something went wrong. Try again.",
+"Σημείο ":"Point ",
+"Έφτασες το όριο των ":"You reached the limit of ",
+"<button class=\"small ghost fav\" title=\"Αποθήκευση πελάτη\" aria-label=\"Αποθήκευση πελάτη\">":"<button class=\"small ghost fav\" title=\"Save customer\" aria-label=\"Save customer\">",
+"<button class=\"small ghost del\" title=\"Αφαίρεση\" aria-label=\"Αφαίρεση στάσης\">✕<\/button>":"<button class=\"small ghost del\" title=\"Remove\" aria-label=\"Remove stop\">✕<\/button>",
+"στάση ":"stop ",
+" <span class=\"tag\">πρώτη<\/span>":" <span class=\"tag\">first<\/span>",
+" <span class=\"tag\">τελευταία<\/span>":" <span class=\"tag\">last<\/span>",
+"<label>Χρόνος στάσης <input type=\"number\" min=\"0\" max=\"600\" step=\"1\" inputmode=\"numeric\" aria-label=\"Χρόνος στάσης σε λεπτά\"> λεπτά<\/label>":"<label>Time at the stop <input type=\"number\" min=\"0\" max=\"600\" step=\"1\" inputmode=\"numeric\" aria-label=\"Time at the stop in minutes\"> minutes<\/label>",
+"\">Πρώτη στάση<\/button>":"\">First stop<\/button>",
+"\">Τελευταία στάση<\/button>":"\">Last stop<\/button>",
+"<input type=\"text\" class=\"cl\" placeholder=\"Περιγραφή\" aria-label=\"Περιγραφή κόστους\">":"<input type=\"text\" class=\"cl\" placeholder=\"Description\" aria-label=\"Description of the cost\">",
+"<input type=\"number\" class=\"ca\" min=\"0\" step=\"0.01\" inputmode=\"decimal\" aria-label=\"Ποσό\">":"<input type=\"number\" class=\"ca\" min=\"0\" step=\"0.01\" inputmode=\"decimal\" aria-label=\"Amount\">",
+"<select class=\"cu\" aria-label=\"Μονάδα\">":"<select class=\"cu\" aria-label=\"Unit\">",
+"<button class=\"small ghost del\" aria-label=\"Διαγραφή κόστους\">✕<\/button>":"<button class=\"small ghost del\" aria-label=\"Delete cost\">✕<\/button>",
+"<div class=\"pin b\">Β<\/div><div class=\"grow\"><div class=\"name\"><\/div><div class=\"meta\"><\/div><\/div>":"<div class=\"pin b\">S<\/div><div class=\"grow\"><div class=\"name\"><\/div><div class=\"meta\"><\/div><\/div>",
+"Αναχώρηση: ":"Departure: ",
+"Επιστροφή: ":"Return: ",
+"✓ Στάση":"✓ Stop",
+"+ Στάση":"+ Stop",
+"<button class=\"small ghost del\" aria-label=\"Διαγραφή πελάτη\">✕<\/button>":"<button class=\"small ghost del\" aria-label=\"Delete customer\">✕<\/button>",
+"μ)":"m)",
+"Καύσιμο (":"Fuel (",
+" λίτρα)":" litres)",
+"Διόδια":"Tolls",
+"Άλλο κόστος":"Other cost",
+"Κομμάτι ":"Part ",
+" στάσεις · ":" stops · ",
+"<div class=\"total\"><span>Σύνολο<\/span><span>":"<div class=\"total\"><span>Total<\/span><span>",
+"<div><span>Ανά km<\/span><span>":"<div><span>Per km<\/span><span>",
+"<div><span>Ανά στάση<\/span><span>":"<div><span>Per stop<\/span><span>",
+" Το Google Maps χαράζει μόνο του τον δρόμο: για να κρατήσεις τις αποφυγές, πάτα εκεί ⋯ → Επιλογές διαδρομής και ενεργοποίησε τις ίδιες αποφυγές.":" Google Maps chooses the road by itself: to keep what you avoid, press ⋯ → Route options there and turn on the same options.",
+"στάσεις ":"stops ",
+"Δημιουργήθηκε με ":"Made with ",
+"Αναχώρηση ":"Departure ",
+"Άφιξη ":"Arrival ",
+", στάση ":", stop of ",
+" λεπτά":" minutes",
+"Αφετηρία: ":"Start: ",
+"Σειρά":"Order",
+"Στάση":"Stop",
+"Άφιξη":"Arrival",
+"Αναχώρηση":"Departure",
+"Χρόνος στάσης (λεπτά)":"Time at the stop (minutes)",
+"km από προηγούμενη":"km from previous",
+"Οδήγηση από προηγούμενη":"Driving from previous",
+"Σύνολο km":"Total km",
+"Πλάτος":"Latitude",
+"Μήκος":"Longitude",
+"Αφετηρία":"Start",
+"Επιστροφή":"Return",
+"Οδήγηση":"Driving",
+"Με τις στάσεις":"With the stops",
+"Κόστος σύνολο":"Total cost",
+"Άκυρο":"Cancel",
+"Προστέθηκαν ":"Added ",
+" πελάτες. Έφτασες το όριο των ":" customers. You reached the limit of ",
+" πελάτες.":" customers.",
+"<button type=\"button\" disabled>Αναζήτηση…<\/button>":"<button type=\"button\" disabled>Searching…<\/button>",
+"<button type=\"button\" disabled>Δεν βρέθηκε. Δοκίμασε με πόλη ή ΤΚ.<\/button>":"<button type=\"button\" disabled>Not found. Try with a town or postcode.<\/button>",
+"Διαδρομή ":"Route ",
+" στάσεων":" stops",
+"Αντιγράφηκε":"Copied",
+"Φορτώθηκαν ":"Loaded ",
+" στάσεις. Πάτα \"Βρες τη βέλτιστη διαδρομή\".":" stops. Press “Find the best route”.",
+"Το αρχείο δεν είναι έγκυρο GPX με στάσεις.":"The file is not a valid GPX with stops.",
+"Το link διαδρομής δεν είναι έγκυρο.":"The route link is not valid."};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle Stops · The best route for your stops";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function () {
@@ -376,7 +597,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
 
   var S = {
     key: '',
-    base: { lat: 39.6650, lng: 20.8537, name: 'Ιωάννινα' },
+    base: { lat: 39.6650, lng: 20.8537, name: T$('Ιωάννινα') },
     stops: [],
     favs: [],
     opt: { target: 'time', hw: false, toll: false, ferry: false, unpaved: false, vehicle: 'car' },
@@ -407,6 +628,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     if (!old.opt && old.mode === 'local') { S.opt.target = 'distance'; S.opt.hw = true; S.opt.toll = true; }
     if (!old.opt && old.profile === 'driving-hgv') S.opt.vehicle = 'truck';
     S.opt = normOpt(S.opt);
+    if (/^(Ιωάννινα|Ioannina)$/.test(S.base.name)) S.base.name = T$('Ιωάννινα');
     normSettings();
     S.stops.forEach(function (s) { if (s.id >= nextId) nextId = s.id + 1; });
   }
@@ -422,7 +644,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     if (max != null && n > max) n = max;
     return n;
   }
-  var UNITS = { km: '€/km', hour: '€/ώρα', stop: '€/στάση', route: '€/δρομολόγιο' };
+  var UNITS = { km: '€/km', hour: T$('€/ώρα'), stop: T$('€/στάση'), route: T$('€/δρομολόγιο') };
   function normSettings() {
     var t = S.time || {}, c = S.cost || {};
     S.time = { depart: /^\d{1,2}:\d{2}$/.test(t.depart || '') ? t.depart : DEFAULTS.time.depart, svc: num(t.svc, DEFAULTS.time.svc, 0, 600) };
@@ -437,12 +659,12 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   }
   function anyAvoid(o) { return o.hw || o.toll || o.ferry || o.unpaved; }
   function optLabel(o) {
-    var parts = [o.target === 'distance' ? 'Λιγότερα km' : 'Γρηγορότερη'];
+    var parts = [o.target === 'distance' ? T$('Λιγότερα km') : T$('Γρηγορότερη')];
     var av = [];
-    if (o.hw) av.push('αυτοκινητόδρομους'); if (o.toll) av.push('διόδια');
-    if (o.ferry) av.push('πορθμεία'); if (o.unpaved) av.push('χωματόδρομους');
-    if (av.length) parts.push('χωρίς ' + av.join(', '));
-    if (o.vehicle === 'truck') parts.push('φορτηγό');
+    if (o.hw) av.push(T$('αυτοκινητόδρομους')); if (o.toll) av.push(T$('διόδια'));
+    if (o.ferry) av.push(T$('πορθμεία')); if (o.unpaved) av.push(T$('χωματόδρομους'));
+    if (av.length) parts.push(T$('χωρίς ') + av.join(', '));
+    if (o.vehicle === 'truck') parts.push(T$('φορτηγό'));
     return parts.join(' · ');
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
@@ -451,10 +673,10 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   var $ = function (id) { return document.getElementById(id); };
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtCoord(p) { return p.lat.toFixed(5) + ', ' + p.lng.toFixed(5); }
-  function fmtKm(m) { return (m / 1000).toLocaleString('el-GR', { maximumFractionDigits: m < 100000 ? 1 : 0 }); }
+  function fmtKm(m) { return (m / 1000).toLocaleString(LOC$(), { maximumFractionDigits: m < 100000 ? 1 : 0 }); }
   function fmtTime(sec) {
     var m = Math.round(sec / 60), h = Math.floor(m / 60);
-    return h ? h + 'ω ' + String(m % 60).padStart(2, '0') + 'λ' : m + 'λ';
+    return h ? h + T$('ω ') + String(m % 60).padStart(2, '0') + T$('λ') : m + T$('λ');
   }
   function status(msg, kind) {
     var el = $('status');
@@ -469,17 +691,17 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (res) {
       if (t) clearTimeout(t);
       return res.json().catch(function () { return null; }).then(function (body) {
-        if (res.status === 429) throw new Error('Η δωρεάν υπηρεσία είναι φορτωμένη. Δοκίμασε ξανά σε λίγο.');
-        if (!res.ok) throw new Error('Σφάλμα υπηρεσίας (' + res.status + ')' + (body && (body.message || body.error) ? ': ' + (body.message || body.error) : ''));
+        if (res.status === 429) throw new Error(T$('Η δωρεάν υπηρεσία είναι φορτωμένη. Δοκίμασε ξανά σε λίγο.'));
+        if (!res.ok) throw new Error(T$('Σφάλμα υπηρεσίας (') + res.status + ')' + (body && (body.message || body.error) ? ': ' + (body.message || body.error) : ''));
         return body;
       });
-    }, function () { if (t) clearTimeout(t); throw new Error('Δεν υπάρχει σύνδεση με την υπηρεσία δρομολόγησης.'); });
+    }, function () { if (t) clearTimeout(t); throw new Error(T$('Δεν υπάρχει σύνδεση με την υπηρεσία δρομολόγησης.')); });
   }
   // Δοκιμάζει τους servers με τη σειρά μέχρι να απαντήσει ένας
   function tryHosts(hosts, build) {
     var i = 0, lastErr;
     function next() {
-      if (i >= hosts.length) return Promise.reject(lastErr || new Error('Καμία υπηρεσία δεν απάντησε.'));
+      if (i >= hosts.length) return Promise.reject(lastErr || new Error(T$('Καμία υπηρεσία δεν απάντησε.')));
       var h = hosts[i++];
       return getJSON(build(h)).then(function (d) {
         if (d && d.code && d.code !== 'Ok') throw new Error(d.message || d.code);
@@ -493,7 +715,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   function photonLabel(p) {
     var street = [p.street, p.housenumber].filter(Boolean).join(' ');
     var parts = [p.name && p.name !== p.street ? p.name : '', street, p.postcode, p.city || p.town || p.village || p.county];
-    return parts.filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') || 'Σημείο';
+    return parts.filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') || T$('Σημείο');
   }
   function geocode(q) {
     return getJSON(PHOTON + '/api/?q=' + encodeURIComponent(q) + '&limit=6&bbox=' + GR_BBOX + '&lat=' + S.base.lat + '&lon=' + S.base.lng)
@@ -565,17 +787,17 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   }
   function gmShort(r) {
     if (!r.short) return r;
-    if (!GM_RESOLVER) return Promise.reject(new Error('Αυτό είναι σύντομο link (maps.app.goo.gl). Άνοιξέ το στον browser, περίμενε να φορτώσει ο χάρτης και αντέγραψε τη διεύθυνση από τη γραμμή επάνω. Επικόλλησε εκείνη εδώ.'));
+    if (!GM_RESOLVER) return Promise.reject(new Error(T$('Αυτό είναι σύντομο link (maps.app.goo.gl). Άνοιξέ το στον browser, περίμενε να φορτώσει ο χάρτης και αντέγραψε τη διεύθυνση από τη γραμμή επάνω. Επικόλλησε εκείνη εδώ.')));
     return getJSON(GM_RESOLVER + '?u=' + encodeURIComponent(r.short), 15000).then(function (d) {
-      if (!d || !d.url) throw new Error('Το σύντομο link δεν άνοιξε. Δοκίμασε με το πλήρες link.');
+      if (!d || !d.url) throw new Error(T$('Το σύντομο link δεν άνοιξε. Δοκίμασε με το πλήρες link.'));
       return gmParse(d.url);
     });
   }
   function gmImport(text) {
-    gmMsg('Ανάγνωση link…');
+    gmMsg(T$('Ανάγνωση link…'));
     return gmResolve(text).then(function (r) {
       var pts = (r.points || []).slice(0, MAX + 1);
-      if (!pts.length) throw new Error('Δεν βρέθηκαν σημεία σε αυτό το link.');
+      if (!pts.length) throw new Error(T$('Δεν βρέθηκαν σημεία σε αυτό το link.'));
       var missing = [];
       // ονόματα χωρίς συντεταγμένες: αναζήτηση στον χάρτη, ένα-ένα
       return pts.reduce(function (acc, p) {
@@ -587,7 +809,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
         });
       }, Promise.resolve()).then(function () {
         var ok = pts.filter(function (p) { return p.lat != null && isFinite(p.lat) && isFinite(p.lng); });
-        if (!ok.length) throw new Error('Δεν βρέθηκε η θέση των σημείων: ' + missing.join(', '));
+        if (!ok.length) throw new Error(T$('Δεν βρέθηκε η θέση των σημείων: ') + missing.join(', '));
         var added = 0, asBase = $('gmBase').checked && ok.length > 1;
         if (asBase) { var b = ok.shift(); setBase(b.lat, b.lng, b.name || ''); }
         ok.forEach(function (p) { if (!isStop(p) && addStop(p.lat, p.lng, p.name || '', true)) added++; });
@@ -595,11 +817,11 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
         var all = ok.concat(asBase ? [S.base] : []);
         try { if (all.length) map.fitBounds(L.latLngBounds(all.map(function (p) { return [p.lat, p.lng]; })), { padding: [30, 30] }); } catch (e) {}
         $('gmInput').value = '';
-        gmMsg((added === 1 ? 'Μπήκε 1 στάση' : 'Μπήκαν ' + added + ' στάσεις') + (asBase ? ' και η αφετηρία' : '') + '.' + (missing.length ? ' Δεν βρέθηκαν: ' + missing.join(', ') + '.' : '') +
-          (S.stops.length >= MAX ? ' Έφτασες το όριο των ' + MAX + ' στάσεων.' : '') + ' Πάτα «Βέλτιστη σειρά» για τη διαδρομή.', missing.length ? 'err' : 'ok');
+        gmMsg((added === 1 ? T$('Μπήκε 1 στάση') : T$('Μπήκαν ') + added + T$(' στάσεις')) + (asBase ? T$(' και η αφετηρία') : '') + '.' + (missing.length ? T$(' Δεν βρέθηκαν: ') + missing.join(', ') + '.' : '') +
+          (S.stops.length >= MAX ? T$(' Έφτασες το όριο των ') + MAX + T$(' στάσεων.') : '') + T$(' Πάτα «Βέλτιστη σειρά» για τη διαδρομή.'), missing.length ? 'err' : 'ok');
       });
     }).catch(function (e) {
-      var m = e.message === 'nourl' ? 'Δεν βρήκα link στο κείμενο. Επικόλλησε το link από το Google Maps.' : e.message === 'notgmaps' ? 'Αυτό δεν είναι link του Google Maps.' : e.message;
+      var m = e.message === 'nourl' ? T$('Δεν βρήκα link στο κείμενο. Επικόλλησε το link από το Google Maps.') : e.message === 'notgmaps' ? T$('Αυτό δεν είναι link του Google Maps.') : e.message;
       gmMsg(m, 'err');
     });
   }
@@ -689,7 +911,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     var req = { sources: locs, targets: locs, costing: co.costing, costing_options: co.costing_options, units: 'kilometers' };
     return getJSON(VALHALLA + '/sources_to_targets?json=' + encodeURIComponent(JSON.stringify(req)), 40000).then(function (d) {
       var m = d && d.sources_to_targets;
-      if (!m) throw new Error('Μη έγκυρη απάντηση');
+      if (!m) throw new Error(T$('Μη έγκυρη απάντηση'));
       return m.map(function (row) { return row.map(function (c) {
         if (!c || c.distance == null) return BIG;
         return o.target === 'distance' ? c.distance * 1000 : c.time;
@@ -730,7 +952,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
           costing: co.costing, costing_options: co.costing_options, units: 'kilometers', directions_type: 'none' };
         return getJSON(VALHALLA + '/route?json=' + encodeURIComponent(JSON.stringify(req)), 40000).then(function (d) {
           var trip = d && d.trip;
-          if (!trip) throw new Error('Μη έγκυρη απάντηση');
+          if (!trip) throw new Error(T$('Μη έγκυρη απάντηση'));
           trip.legs.forEach(function (l) {
             sum.legs.push({ distance: l.summary.length * 1000, duration: l.summary.time });
             sum.geom = sum.geom.concat(decodePolyline(l.shape, 6));
@@ -748,7 +970,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   // ---------- βελτιστοποίηση ----------
   function withOrder(pts, order, routeFn) {
     var ordered = [S.base].concat(order.map(function (i) { return pts[i]; }), [S.base]);
-    status('Σχεδίαση διαδρομής…');
+    status(T$('Σχεδίαση διαδρομής…'));
     return routeFn(ordered).then(function (r) { r.order = order.map(function (i) { return pts[i].id; }); return r; });
   }
   function fixedIdx(pts) {
@@ -770,7 +992,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   }
   function compute(o) {
     var pts = [S.base].concat(S.stops);
-    status('Υπολογισμός διαδρομής…');
+    status(T$('Υπολογισμός διαδρομής…'));
     // Απλή γρηγορότερη με αυτοκίνητο: OSRM (γρήγορο), εφεδρεία Valhalla.
     if (o.target === 'time' && !anyAvoid(o) && o.vehicle === 'car') {
       return viaOSRM(pts, o).catch(function () { return viaValhalla(pts, o); });
@@ -781,7 +1003,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
       // δεν βρέθηκε διαδρομή εντελώς χωρίς διόδια: ξανά με απλή αποφυγή
       return viaValhalla(pts, Object.assign({}, o, { softToll: true })).then(function (r) { r.tollNote = true; return r; });
     }).catch(function () {
-      status('Η υπηρεσία με τα κριτήρια δεν απάντησε, χρήση εφεδρικής…');
+      status(T$('Η υπηρεσία με τα κριτήρια δεν απάντησε, χρήση εφεδρικής…'));
       return viaOSRM(pts, o).then(function (r) { r.approx = true; return r; });
     });
   }
@@ -796,19 +1018,19 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
       result = r;
       drawRoute();
       showResult();
-      if (r.tollNote && !r.approx) status('Έτοιμο. Δεν υπάρχει διαδρομή εντελώς χωρίς διόδια για αυτές τις στάσεις, οπότε περνάει από όσο λιγότερα γίνεται.', 'err');
-      else if (r.approx) status('Έτοιμο, αλλά χωρίς όλα τα κριτήρια: η υπηρεσία δεν απάντησε και χρησιμοποιήθηκε η εφεδρική. Δοκίμασε ξανά σε λίγο.', 'err');
-      else status('Η διαδρομή είναι έτοιμη.', 'ok');
+      if (r.tollNote && !r.approx) status(T$('Έτοιμο. Δεν υπάρχει διαδρομή εντελώς χωρίς διόδια για αυτές τις στάσεις, οπότε περνάει από όσο λιγότερα γίνεται.'), 'err');
+      else if (r.approx) status(T$('Έτοιμο, αλλά χωρίς όλα τα κριτήρια: η υπηρεσία δεν απάντησε και χρησιμοποιήθηκε η εφεδρική. Δοκίμασε ξανά σε λίγο.'), 'err');
+      else status(T$('Η διαδρομή είναι έτοιμη.'), 'ok');
       var el = $('status');
-      el.textContent += ' Υπηρεσία: ' + (r.engine === 'valhalla' ? 'Valhalla · διόδια στη διαδρομή: ' + (r.hasToll ? 'ναι' : 'όχι') : 'OSRM (δεν αποφεύγει διόδια)') + '.';
+      el.textContent += T$(' Υπηρεσία: ') + (r.engine === 'valhalla' ? T$('Valhalla · διόδια στη διαδρομή: ') + (r.hasToll ? T$('ναι') : T$('όχι')) : T$('OSRM (δεν αποφεύγει διόδια)')) + '.';
       if (o.toll && r.engine === 'valhalla' && r.hasToll && !r.tollNote) {
         el.className = 'status err';
-        el.textContent += ' Προσοχή: ζήτησες αποφυγή διοδίων, αλλά η διαδρομή περνάει από διόδια. Η δωρεάν υπηρεσία δεν δέχεται αυστηρό αποκλεισμό και τα αποφεύγει μόνο όσο γίνεται.';
+        el.textContent += T$(' Προσοχή: ζήτησες αποφυγή διοδίων, αλλά η διαδρομή περνάει από διόδια. Η δωρεάν υπηρεσία δεν δέχεται αυστηρό αποκλεισμό και τα αποφεύγει μόνο όσο γίνεται.');
       } else if (r.hardIgnored && !r.approx) {
-        var soft = [o.toll ? 'τα διόδια' : '', o.unpaved ? 'τους χωματόδρομους' : ''].filter(Boolean).join(' και ');
-        if (soft) el.textContent += ' Η υπηρεσία αποφεύγει ' + soft + ' όσο γίνεται, χωρίς εγγύηση.';
+        var soft = [o.toll ? T$('τα διόδια') : '', o.unpaved ? T$('τους χωματόδρομους') : ''].filter(Boolean).join(T$(' και '));
+        if (soft) el.textContent += T$(' Η υπηρεσία αποφεύγει ') + soft + T$(' όσο γίνεται, χωρίς εγγύηση.');
       }
-    }).catch(function (err) { status(err.message || 'Κάτι πήγε στραβά. Δοκίμασε ξανά.', 'err'); })
+    }).catch(function (err) { status(err.message || T$('Κάτι πήγε στραβά. Δοκίμασε ξανά.'), 'err'); })
       .then(function () { btn.disabled = S.stops.length === 0; render(); });
   }
 
@@ -825,14 +1047,14 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   }
   function drawMarkers() {
     if (baseMarker) baseMarker.remove();
-    baseMarker = L.marker([S.base.lat, S.base.lng], { icon: icon('b', 'Β'), zIndexOffset: 1000 }).addTo(map).bindTooltip(esc(S.base.name));
+    baseMarker = L.marker([S.base.lat, S.base.lng], { icon: icon('b', T$('Β')), zIndexOffset: 1000 }).addTo(map).bindTooltip(esc(S.base.name));
     Object.keys(stopMarkers).forEach(function (k) { stopMarkers[k].remove(); });
     stopMarkers = {};
     S.stops.forEach(function (s, i) {
       var n = result ? result.order.indexOf(s.id) + 1 : i + 1;
       var m = L.marker([s.lat, s.lng], { icon: icon('s', n || '?'), draggable: true }).addTo(map).bindTooltip(esc(s.name));
       m.on('dragend', function () {
-        var p = m.getLatLng(); s.lat = p.lat; s.lng = p.lng; s.name = 'Σημείο ' + fmtCoord(s);
+        var p = m.getLatLng(); s.lat = p.lat; s.lng = p.lng; s.name = T$('Σημείο ') + fmtCoord(s);
         invalidate(); render(); reverseName(s);
       });
       stopMarkers[s.id] = m;
@@ -865,8 +1087,8 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     $('shareBox').hidden = true;
   }
   function addStop(lat, lng, name, silent, svc) {
-    if (S.stops.length >= MAX) { status('Έφτασες το όριο των ' + MAX + ' στάσεων.', 'err'); return false; }
-    var s = { id: nextId++, lat: lat, lng: lng, name: name || ('Σημείο ' + fmtCoord({ lat: lat, lng: lng })), svc: svc != null ? svc : null };
+    if (S.stops.length >= MAX) { status(T$('Έφτασες το όριο των ') + MAX + T$(' στάσεων.'), 'err'); return false; }
+    var s = { id: nextId++, lat: lat, lng: lng, name: name || (T$('Σημείο ') + fmtCoord({ lat: lat, lng: lng })), svc: svc != null ? svc : null };
     S.stops.push(s);
     if (!silent) { invalidate(); status(''); render(); }
     if (!name) reverseName(s);
@@ -880,8 +1102,8 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     invalidate(); render();
   }
   function setBase(lat, lng, name) {
-    S.base = { lat: lat, lng: lng, name: name || ('Σημείο ' + fmtCoord({ lat: lat, lng: lng })) };
-    baseMode = false; $('modeBanner').hidden = true; $('baseBtn').textContent = 'Αλλαγή';
+    S.base = { lat: lat, lng: lng, name: name || (T$('Σημείο ') + fmtCoord({ lat: lat, lng: lng })) };
+    baseMode = false; $('modeBanner').hidden = true; $('baseBtn').textContent = T$('Αλλαγή');
     invalidate(); render();
     if (!name) reverseName(S.base);
   }
@@ -900,16 +1122,16 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     li.innerHTML =
       '<div class="pin ' + (result ? 's' : 'u') + '">' + pos + '</div>' +
       '<div class="grow"><div class="name"></div><div class="meta"></div></div>' +
-      '<button class="small ghost fav" title="Αποθήκευση πελάτη" aria-label="Αποθήκευση πελάτη">' + (isFav(s) ? '★' : '☆') + '</button>' +
-      '<button class="small ghost del" title="Αφαίρεση" aria-label="Αφαίρεση στάσης">✕</button>';
+      T$('<button class="small ghost fav" title="Αποθήκευση πελάτη" aria-label="Αποθήκευση πελάτη">') + (isFav(s) ? '★' : '☆') + '</button>' +
+      T$('<button class="small ghost del" title="Αφαίρεση" aria-label="Αφαίρεση στάσης">✕</button>');
     li.querySelector('.name').textContent = s.name;
     var meta = li.querySelector('.meta');
     var bits = [];
     if (slot) bits.push('<span class="eta">' + hhmm(slot.arr) + '</span>');
     bits.push(esc(leg ? ('+' + fmtKm(leg.distance) + ' km · ' + fmtTime(leg.duration)) : fmtCoord(s)));
-    if (s.svc != null && s.svc !== '') bits.push(esc('στάση ' + svcOf(s) + 'λ'));
+    if (s.svc != null && s.svc !== '') bits.push(esc(T$('στάση ') + svcOf(s) + T$('λ')));
     meta.innerHTML = bits.join(' · ') +
-      (S.firstId === s.id ? ' <span class="tag">πρώτη</span>' : '') + (S.lastId === s.id ? ' <span class="tag">τελευταία</span>' : '');
+      (S.firstId === s.id ? T$(' <span class="tag">πρώτη</span>') : '') + (S.lastId === s.id ? T$(' <span class="tag">τελευταία</span>') : '');
     li.querySelector('.fav').onclick = function () { toggleFav(s); };
     li.querySelector('.del').onclick = function () { removeStop(s.id); };
     var g = li.querySelector('.grow');
@@ -922,9 +1144,9 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     if (openId === s.id) {
       var ed = document.createElement('div');
       ed.className = 'stop-edit';
-      ed.innerHTML = '<label>Χρόνος στάσης <input type="number" min="0" max="600" step="1" inputmode="numeric" aria-label="Χρόνος στάσης σε λεπτά"> λεπτά</label>' +
-        '<button class="small first" aria-pressed="' + (S.firstId === s.id) + '">Πρώτη στάση</button>' +
-        '<button class="small last" aria-pressed="' + (S.lastId === s.id) + '">Τελευταία στάση</button>';
+      ed.innerHTML = T$('<label>Χρόνος στάσης <input type="number" min="0" max="600" step="1" inputmode="numeric" aria-label="Χρόνος στάσης σε λεπτά"> λεπτά</label>') +
+        '<button class="small first" aria-pressed="' + (S.firstId === s.id) + T$('">Πρώτη στάση</button>') +
+        '<button class="small last" aria-pressed="' + (S.lastId === s.id) + T$('">Τελευταία στάση</button>');
       var inp = ed.querySelector('input');
       inp.placeholder = String(S.time.svc);
       inp.value = s.svc != null && s.svc !== '' ? s.svc : '';
@@ -955,10 +1177,10 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     ol.innerHTML = '';
     S.cost.extra.forEach(function (x, i) {
       var li = document.createElement('li');
-      li.innerHTML = '<input type="text" class="cl" placeholder="Περιγραφή" aria-label="Περιγραφή κόστους">' +
-        '<input type="number" class="ca" min="0" step="0.01" inputmode="decimal" aria-label="Ποσό">' +
-        '<select class="cu" aria-label="Μονάδα">' + Object.keys(UNITS).map(function (u) { return '<option value="' + u + '">' + UNITS[u] + '</option>'; }).join('') + '</select>' +
-        '<button class="small ghost del" aria-label="Διαγραφή κόστους">✕</button>';
+      li.innerHTML = T$('<input type="text" class="cl" placeholder="Περιγραφή" aria-label="Περιγραφή κόστους">') +
+        T$('<input type="number" class="ca" min="0" step="0.01" inputmode="decimal" aria-label="Ποσό">') +
+        T$('<select class="cu" aria-label="Μονάδα">') + Object.keys(UNITS).map(function (u) { return '<option value="' + u + '">' + UNITS[u] + '</option>'; }).join('') + '</select>' +
+        T$('<button class="small ghost del" aria-label="Διαγραφή κόστους">✕</button>');
       li.querySelector('.cl').id = 'cost-l-' + i; li.querySelector('.ca').id = 'cost-a-' + i; li.querySelector('.cu').id = 'cost-u-' + i;
       li.querySelector('.cl').value = x.label;
       li.querySelector('.ca').value = x.amount || '';
@@ -993,16 +1215,16 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     if (result) {
       var sch = schedule();
       var start = document.createElement('li');
-      start.innerHTML = '<div class="pin b">Β</div><div class="grow"><div class="name"></div><div class="meta"></div></div>';
-      start.querySelector('.name').textContent = 'Αναχώρηση: ' + S.base.name;
+      start.innerHTML = T$('<div class="pin b">Β</div><div class="grow"><div class="name"></div><div class="meta"></div></div>');
+      start.querySelector('.name').textContent = T$('Αναχώρηση: ') + S.base.name;
       start.querySelector('.meta').innerHTML = '<span class="eta">' + hhmm(sch.start) + '</span>';
       list.appendChild(start);
       result.order.forEach(function (id, i) { if (byId[id]) list.appendChild(stopRow(byId[id], i + 1, result.legs[i], sch.stops[i])); });
       var back = result.legs[result.order.length];
       if (back) {
         var li = document.createElement('li');
-        li.innerHTML = '<div class="pin b">Β</div><div class="grow"><div class="name"></div><div class="meta"></div></div>';
-        li.querySelector('.name').textContent = 'Επιστροφή: ' + S.base.name;
+        li.innerHTML = T$('<div class="pin b">Β</div><div class="grow"><div class="name"></div><div class="meta"></div></div>');
+        li.querySelector('.name').textContent = T$('Επιστροφή: ') + S.base.name;
         li.querySelector('.meta').innerHTML = '<span class="eta">' + hhmm(sch.end) + '</span> · ' + esc('+' + fmtKm(back.distance) + ' km · ' + fmtTime(back.duration));
         list.appendChild(li);
       }
@@ -1018,8 +1240,8 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
       var li = document.createElement('li');
       var inRoute = isStop(f);
       li.innerHTML = '<div class="pin u">★</div><div class="grow"><div class="name"></div></div>' +
-        '<button class="small add"' + (inRoute ? ' disabled' : '') + '>' + (inRoute ? '✓ Στάση' : '+ Στάση') + '</button>' +
-        '<button class="small ghost del" aria-label="Διαγραφή πελάτη">✕</button>';
+        '<button class="small add"' + (inRoute ? ' disabled' : '') + '>' + (inRoute ? T$('✓ Στάση') : T$('+ Στάση')) + '</button>' +
+        T$('<button class="small ghost del" aria-label="Διαγραφή πελάτη">✕</button>');
       li.querySelector('.name').textContent = f.name;
       li.querySelector('.add').onclick = function () { addStop(f.lat, f.lng, f.name, false, f.svc); };
       li.querySelector('.del').onclick = function () { S.favs.splice(i, 1); render(); };
@@ -1034,7 +1256,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   function depSec() { var p = S.time.depart.split(':'); return (+p[0]) * 3600 + (+p[1]) * 60; }
   function hhmm(sec) {
     var m = Math.round(sec / 60), d = Math.floor(m / 1440); m = m % 1440;
-    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (d ? ' (+' + d + 'μ)' : '');
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (d ? ' (+' + d + T$('μ)') : '');
   }
   // Ώρες άφιξης/αναχώρησης ανά στάση, με βάση τη σειρά και τον χρόνο ανά στάση
   function schedule() {
@@ -1053,16 +1275,16 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   function costBreakdown(sch) {
     var km = result.km / 1000, hours = sch.total / 3600, n = result.order.length, C = S.cost;
     var litres = km * C.cons / 100;
-    var lines = [{ label: 'Καύσιμο (' + litres.toLocaleString('el-GR', { maximumFractionDigits: 1 }) + ' λίτρα)', v: litres * C.price }];
-    if (C.tolls > 0) lines.push({ label: 'Διόδια', v: C.tolls });
+    var lines = [{ label: T$('Καύσιμο (') + litres.toLocaleString(LOC$(), { maximumFractionDigits: 1 }) + T$(' λίτρα)'), v: litres * C.price }];
+    if (C.tolls > 0) lines.push({ label: T$('Διόδια'), v: C.tolls });
     C.extra.forEach(function (x) {
       var mult = x.unit === 'km' ? km : x.unit === 'hour' ? hours : x.unit === 'stop' ? n : 1;
-      if (x.amount > 0) lines.push({ label: (x.label || 'Άλλο κόστος') + ' (' + String(x.amount).replace('.', ',') + ' ' + UNITS[x.unit] + ')', v: x.amount * mult });
+      if (x.amount > 0) lines.push({ label: (x.label || T$('Άλλο κόστος')) + ' (' + String(x.amount).replace('.', ',') + ' ' + UNITS[x.unit] + ')', v: x.amount * mult });
     });
     var total = lines.reduce(function (a, l) { return a + l.v; }, 0);
     return { lines: lines, total: total, perKm: km ? total / km : 0, perStop: n ? total / n : 0 };
   }
-  function eur(v) { return v.toLocaleString('el-GR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function eur(v) { return v.toLocaleString(LOC$(), { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   function orderedPoints() {
     var byId = byIdMap();
@@ -1080,8 +1302,8 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
         '&origin=' + o.lat.toFixed(6) + ',' + o.lng.toFixed(6) +
         '&destination=' + d.lat.toFixed(6) + ',' + d.lng.toFixed(6) +
         (w.length ? '&waypoints=' + w.map(function (p) { return p.lat.toFixed(6) + ',' + p.lng.toFixed(6); }).join('%7C') : '');
-      var from = i === 0 ? 'Β' : String(i), to = (i + CH >= pts.length - 1) ? 'Β' : String(i + CH);
-      links.push({ url: url, label: 'Κομμάτι ' + (links.length + 1), range: from + ' → ' + to });
+      var from = i === 0 ? T$('Β') : String(i), to = (i + CH >= pts.length - 1) ? T$('Β') : String(i + CH);
+      links.push({ url: url, label: T$('Κομμάτι ') + (links.length + 1), range: from + ' → ' + to });
     }
     return links;
   }
@@ -1093,23 +1315,23 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     var sch = schedule();
     $('sumTotal').textContent = fmtTime(sch.total);
     $('sumBack').textContent = hhmm(sch.end);
-    $('resultMode').textContent = '· ' + result.order.length + ' στάσεις · ' + optLabel(result.opt);
+    $('resultMode').textContent = '· ' + result.order.length + T$(' στάσεις · ') + optLabel(result.opt);
 
     var cb = costBreakdown(sch);
     $('costTotal').textContent = eur(cb.total);
     $('costOut').innerHTML = cb.lines.map(function (l) { return '<div><span>' + esc(l.label) + '</span><span>' + eur(l.v) + '</span></div>'; }).join('') +
-      '<div class="total"><span>Σύνολο</span><span>' + eur(cb.total) + '</span></div>' +
-      '<div><span>Ανά km</span><span>' + eur(cb.perKm) + '</span></div>' +
-      '<div><span>Ανά στάση</span><span>' + eur(cb.perStop) + '</span></div>';
-    $('navHint').textContent = 'Το Google Maps δέχεται περιορισμένες στάσεις ανά διαδρομή, οπότε η διαδρομή χωρίζεται σε κομμάτια. Άνοιξε το επόμενο όταν τελειώσεις το προηγούμενο.' +
-      (anyAvoid(result.opt) ? ' Το Google Maps χαράζει μόνο του τον δρόμο: για να κρατήσεις τις αποφυγές, πάτα εκεί ⋯ → Επιλογές διαδρομής και ενεργοποίησε τις ίδιες αποφυγές.' : '');
+      T$('<div class="total"><span>Σύνολο</span><span>') + eur(cb.total) + '</span></div>' +
+      T$('<div><span>Ανά km</span><span>') + eur(cb.perKm) + '</span></div>' +
+      T$('<div><span>Ανά στάση</span><span>') + eur(cb.perStop) + '</span></div>';
+    $('navHint').textContent = T$('Το Google Maps δέχεται περιορισμένες στάσεις ανά διαδρομή, οπότε η διαδρομή χωρίζεται σε κομμάτια. Άνοιξε το επόμενο όταν τελειώσεις το προηγούμενο.') +
+      (anyAvoid(result.opt) ? T$(' Το Google Maps χαράζει μόνο του τον δρόμο: για να κρατήσεις τις αποφυγές, πάτα εκεί ⋯ → Επιλογές διαδρομής και ενεργοποίησε τις ίδιες αποφυγές.') : '');
     var nl = $('navLinks'); nl.innerHTML = '';
     gmapsLinks().forEach(function (l) {
       var a = document.createElement('a');
       a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
       a.innerHTML = '<b></b><span></span>';
       a.querySelector('b').textContent = l.label;
-      a.querySelector('span').textContent = 'στάσεις ' + l.range;
+      a.querySelector('span').textContent = T$('στάσεις ') + l.range;
       nl.appendChild(a);
     });
   }
@@ -1154,13 +1376,13 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     var title = APP_NAME + ' ' + fileStamp();
     var out = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<gpx version="1.1" creator="' + xmlEsc(APP_NAME) + ' (ferelis.gr)" xmlns="http://www.topografix.com/GPX/1/1">',
-      '<metadata><name>' + xmlEsc(title) + '</name><desc>' + xmlEsc('Δημιουργήθηκε με ' + APP_NAME + ' · ferelis.gr') + '</desc>' +
+      '<metadata><name>' + xmlEsc(title) + '</name><desc>' + xmlEsc(T$('Δημιουργήθηκε με ') + APP_NAME + ' · ferelis.gr') + '</desc>' +
       '<link href="https://ferelis.gr"><text>ferelis.gr</text></link></metadata>'];
     var sch = schedule();
     pts.forEach(function (p, i) {
-      var desc = i === 0 ? 'Αναχώρηση ' + hhmm(sch.start) : 'Άφιξη ' + hhmm(sch.stops[i - 1].arr) + ', στάση ' + Math.round(sch.stops[i - 1].svc / 60) + ' λεπτά';
+      var desc = i === 0 ? T$('Αναχώρηση ') + hhmm(sch.start) : T$('Άφιξη ') + hhmm(sch.stops[i - 1].arr) + T$(', στάση ') + Math.round(sch.stops[i - 1].svc / 60) + T$(' λεπτά');
       out.push('<wpt lat="' + p.lat.toFixed(6) + '" lon="' + p.lng.toFixed(6) + '"><name>' +
-        xmlEsc(i === 0 ? 'Αφετηρία: ' + p.name : i + '. ' + p.name) + '</name><desc>' + xmlEsc(desc) + '</desc>' +
+        xmlEsc(i === 0 ? T$('Αφετηρία: ') + p.name : i + '. ' + p.name) + '</name><desc>' + xmlEsc(desc) + '</desc>' +
         (i === 0 ? '<type>base</type>' : '<type>stop</type>') + '</wpt>');
     });
     out.push('<trk><name>' + xmlEsc(title) + '</name><trkseg>');
@@ -1171,14 +1393,14 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   function csvCell(v) { v = String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function buildCSV() {
     var pts = orderedPoints(), sch = schedule();
-    var rows = [['Σειρά', 'Στάση', 'Άφιξη', 'Αναχώρηση', 'Χρόνος στάσης (λεπτά)', 'km από προηγούμενη', 'Οδήγηση από προηγούμενη', 'Σύνολο km', 'Πλάτος', 'Μήκος', 'Google Maps']];
+    var rows = [[T$('Σειρά'), T$('Στάση'), T$('Άφιξη'), T$('Αναχώρηση'), T$('Χρόνος στάσης (λεπτά)'), T$('km από προηγούμενη'), T$('Οδήγηση από προηγούμενη'), T$('Σύνολο km'), T$('Πλάτος'), T$('Μήκος'), 'Google Maps']];
     var tot = 0;
     pts.forEach(function (p, i) {
       var leg = i > 0 ? result.legs[i - 1] : null, last = i === pts.length - 1;
       var slot = i > 0 && !last ? sch.stops[i - 1] : null;
       if (leg) tot += leg.distance;
       rows.push([
-        i === 0 ? 'Αφετηρία' : (last ? 'Επιστροφή' : i),
+        i === 0 ? T$('Αφετηρία') : (last ? T$('Επιστροφή') : i),
         p.name,
         i === 0 ? '' : (last ? hhmm(sch.end) : hhmm(slot.arr)),
         i === 0 ? hhmm(sch.start) : (last ? '' : hhmm(slot.dep)),
@@ -1192,21 +1414,21 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     });
     var cb = costBreakdown(sch);
     rows.push([]);
-    rows.push(['', 'Σύνολο km', fmtKm(result.km)]);
-    rows.push(['', 'Οδήγηση', fmtTime(result.sec)]);
-    rows.push(['', 'Με τις στάσεις', fmtTime(sch.total)]);
+    rows.push(['', T$('Σύνολο km'), fmtKm(result.km)]);
+    rows.push(['', T$('Οδήγηση'), fmtTime(result.sec)]);
+    rows.push(['', T$('Με τις στάσεις'), fmtTime(sch.total)]);
     cb.lines.forEach(function (l) { rows.push(['', l.label, l.v.toFixed(2).replace('.', ',') + ' €']); });
-    rows.push(['', 'Κόστος σύνολο', cb.total.toFixed(2).replace('.', ',') + ' €']);
+    rows.push(['', T$('Κόστος σύνολο'), cb.total.toFixed(2).replace('.', ',') + ' €']);
     rows.push([]);
-    rows.push(['', 'Δημιουργήθηκε με ' + APP_NAME + ' · ferelis.gr']);
+    rows.push(['', T$('Δημιουργήθηκε με ') + APP_NAME + ' · ferelis.gr']);
     return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(';'); }).join('\r\n');
   }
   function loadState(data) {
     if (!data || !data.b || !data.s) throw new Error('bad');
-    S.base = { lat: +data.b[0], lng: +data.b[1], name: String(data.b[2] || 'Αφετηρία') };
+    S.base = { lat: +data.b[0], lng: +data.b[1], name: String(data.b[2] || T$('Αφετηρία')) };
     S.stops = [];
     data.s.slice(0, MAX).forEach(function (p) {
-      S.stops.push({ id: nextId++, lat: +p[0], lng: +p[1], name: String(p[2] || 'Στάση'), svc: p[3] != null ? num(p[3], null, 0, 600) : null });
+      S.stops.push({ id: nextId++, lat: +p[0], lng: +p[1], name: String(p[2] || T$('Στάση')), svc: p[3] != null ? num(p[3], null, 0, 600) : null });
     });
     S.firstId = data.f >= 0 && S.stops[data.f] ? S.stops[data.f].id : null;
     S.lastId = data.l >= 0 && S.stops[data.l] ? S.stops[data.l].id : null;
@@ -1226,7 +1448,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     wpts.forEach(function (w) {
       var nameEl = w.getElementsByTagName('name')[0], typeEl = w.getElementsByTagName('type')[0];
       var p = { lat: parseFloat(w.getAttribute('lat')), lng: parseFloat(w.getAttribute('lon')),
-        name: nameEl ? nameEl.textContent.replace(/^Αφετηρία:\s*/, '').replace(/^\d+\.\s*/, '') : 'Στάση' };
+        name: nameEl ? nameEl.textContent.replace(/^(Αφετηρία|Start):\s*/, '').replace(/^\d+\.\s*/, '') : T$('Στάση') };
       if (isNaN(p.lat) || isNaN(p.lng)) return;
       if (!base && typeEl && typeEl.textContent === 'base') base = p; else stops.push(p);
     });
@@ -1242,7 +1464,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   $('baseBtn').onclick = function () {
     baseMode = !baseMode;
     $('modeBanner').hidden = !baseMode;
-    $('baseBtn').textContent = baseMode ? 'Άκυρο' : 'Αλλαγή';
+    $('baseBtn').textContent = baseMode ? T$('Άκυρο') : T$('Αλλαγή');
   };
   function changeOpt(patch) {
     var had = !!result;
@@ -1280,7 +1502,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
       addStop(f.lat, f.lng, f.name, true, f.svc); added++;
     });
     invalidate(); render(); fitAll();
-    status(full ? 'Προστέθηκαν ' + added + ' πελάτες. Έφτασες το όριο των ' + MAX + ' στάσεων.' : 'Προστέθηκαν ' + added + ' πελάτες.', full ? 'err' : 'ok');
+    status(full ? T$('Προστέθηκαν ') + added + T$(' πελάτες. Έφτασες το όριο των ') + MAX + T$(' στάσεων.') : T$('Προστέθηκαν ') + added + T$(' πελάτες.'), full ? 'err' : 'ok');
   };
 
   $('gmForm').addEventListener('submit', function (e) { e.preventDefault(); var t = $('gmInput').value.trim(); if (t) gmImport(t); });
@@ -1288,10 +1510,10 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     e.preventDefault();
     var q = $('searchInput').value.trim(), box = $('searchResults');
     if (!q) return;
-    box.hidden = false; box.innerHTML = '<button type="button" disabled>Αναζήτηση…</button>';
+    box.hidden = false; box.innerHTML = T$('<button type="button" disabled>Αναζήτηση…</button>');
     geocode(q).then(function (items) {
       box.innerHTML = '';
-      if (!items.length) { box.innerHTML = '<button type="button" disabled>Δεν βρέθηκε. Δοκίμασε με πόλη ή ΤΚ.</button>'; return; }
+      if (!items.length) { box.innerHTML = T$('<button type="button" disabled>Δεν βρέθηκε. Δοκίμασε με πόλη ή ΤΚ.</button>'); return; }
       items.forEach(function (it) {
         var b = document.createElement('button');
         b.type = 'button'; b.textContent = it.label;
@@ -1309,17 +1531,17 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
     var url = shareLink();
     $('shareUrl').value = url; $('shareBox').hidden = false;
     if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
-      navigator.share({ title: APP_NAME, text: 'Διαδρομή ' + result.order.length + ' στάσεων', url: url }).catch(function () {});
+      navigator.share({ title: APP_NAME, text: T$('Διαδρομή ') + result.order.length + T$(' στάσεων'), url: url }).catch(function () {});
     }
   };
   $('copyBtn').onclick = function () {
     var inp = $('shareUrl');
-    var done = function () { $('copyBtn').textContent = 'Αντιγράφηκε'; setTimeout(function () { $('copyBtn').textContent = 'Αντιγραφή'; }, 2000); };
+    var done = function () { $('copyBtn').textContent = T$('Αντιγράφηκε'); setTimeout(function () { $('copyBtn').textContent = T$('Αντιγραφή'); }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, function () { inp.select(); });
     else { inp.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
   };
-  $('gpxBtn').onclick = function () { saveFile(buildGPX(), 'diadromi-' + fileStamp() + '.gpx', 'application/gpx+xml'); };
-  $('csvBtn').onclick = function () { saveFile(buildCSV(), 'diadromi-' + fileStamp() + '.csv', 'text/csv;charset=utf-8'); };
+  $('gpxBtn').onclick = function () { saveFile(buildGPX(), (LANG$ === 'en' ? 'route-' : 'diadromi-') + fileStamp() + '.gpx', 'application/gpx+xml'); };
+  $('csvBtn').onclick = function () { saveFile(buildCSV(), (LANG$ === 'en' ? 'route-' : 'diadromi-') + fileStamp() + '.csv', 'text/csv;charset=utf-8'); };
   $('gpxInput').onchange = function (e) {
     var f = e.target.files && e.target.files[0];
     if (!f) return;
@@ -1328,8 +1550,8 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
       try {
         var n = importGPX(String(rd.result));
         invalidate(); render(); fitAll();
-        status('Φορτώθηκαν ' + n + ' στάσεις. Πάτα "Βρες τη βέλτιστη διαδρομή".', 'ok');
-      } catch (err) { status('Το αρχείο δεν είναι έγκυρο GPX με στάσεις.', 'err'); }
+        status(T$('Φορτώθηκαν ') + n + T$(' στάσεις. Πάτα "Βρες τη βέλτιστη διαδρομή".'), 'ok');
+      } catch (err) { status(T$('Το αρχείο δεν είναι έγκυρο GPX με στάσεις.'), 'err'); }
       e.target.value = '';
     };
     rd.readAsText(f);
@@ -1341,7 +1563,7 @@ input[type=text], input[type=password], input[type=number], input[type=time], se
   var m = location.hash.match(/^#r=([A-Za-z0-9_-]+)/);
   if (m) {
     try { loadState(JSON.parse(b64decode(m[1]))); fromLink = true; }
-    catch (e) { status('Το link διαδρομής δεν είναι έγκυρο.', 'err'); }
+    catch (e) { status(T$('Το link διαδρομής δεν είναι έγκυρο.'), 'err'); }
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
   }
   render();

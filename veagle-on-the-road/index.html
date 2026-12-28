@@ -37,7 +37,7 @@
 html, body { height: 100%; margin: 0; }
 .vt body { font: 15px/1.45 var(--font); }
 .app { display: grid; grid-template-columns: 400px 1fr; height: 100%; }
-.panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+.panel { background: var(--panel); border-right: 1px solid var(--line); position: relative; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;
   padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 .panel > * { flex-shrink: 0; }
 .map-wrap { position: relative; min-height: 0; }
@@ -231,11 +231,12 @@ section > input[type=text], section > textarea { flex: none; }
 <meta name="twitter:title" content="Veagle on the road">
 <meta name="twitter:description" content="Διαδρομές με μηχανή: σχεδίαση, πολυήμερα ταξίδια και δημόσιες διαδρομές για όλους.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-on-the-road/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle on the road", "url": "https://ferelisvag.github.io/published/veagle-on-the-road/", "description": "Διαδρομές με μηχανή: σχεδίαση, πολυήμερα ταξίδια και δημόσιες διαδρομές για όλους.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-on-the-road/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle on the road", "url": "https://ferelisvag.github.io/published/veagle-on-the-road/", "description": "Διαδρομές με μηχανή: σχεδίαση, πολυήμερα ταξίδια και δημόσιες διαδρομές για όλους.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-on-the-road/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <div class="app">
   <aside class="panel">
+    <button class="small" id="langSwitch" type="button" style="position:absolute;top:16px;right:16px;z-index:5">EN</button>
     <div class="brand play" id="brand">
       <button class="emblem" id="emblem" type="button" aria-label="Παίξε ξανά την κίνηση του λογότυπου">
         <span class="streak s1"></span><span class="streak s2"></span><span class="streak s3"></span>
@@ -448,7 +449,7 @@ section > input[type=text], section > textarea { flex: none; }
         <div id="pubStatus" class="status" hidden></div>
       </section>
     </div>
-    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle on the road · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · <a class="apps-link" href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές</a> · Έκδοση 2712 2015</p>
+    <p class="hint app-foot" style="margin-top:auto;font-size:11.5px">Veagle on the road · <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">ferelis.gr</a> · <a class="apps-link" href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές</a> · Έκδοση 2912 0230</p>
   </aside>
   <div class="map-wrap">
     <div id="map"></div>
@@ -456,6 +457,297 @@ section > input[type=text], section > textarea { flex: none; }
   </div>
 </div>
 
+<script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Παίξε ξανά την κίνηση του λογότυπου":"Play the logo animation again",
+"Βλέπεις τις δημόσιες διαδρομές.":"You are viewing the public routes.",
+"Είσοδος":"Sign in",
+"Όνομα (π.χ. Βαγγέλης)":"Name (e.g. Nick)",
+"Όνομα":"Name",
+"Κωδικός πρόσβασης":"Access code",
+"Σχεδίαση":"Plan",
+"Δικές μου":"Mine",
+"Διαδρομές":"Routes",
+"Διαχείριση":"Manage",
+"Νέα διαδρομή":"New route",
+"Νέα":"New",
+"Όνομα διαδρομής, π.χ. Ζαγόρι – Μέτσοβο":"Route name, e.g. Zagori – Metsovo",
+"Όνομα διαδρομής":"Route name",
+"Σημειώσεις: δρόμοι, θέα, πού φάγαμε…":"Notes: roads, views, where we ate…",
+"Περιγραφή":"Description",
+"Κατάσταση":"Status",
+"Προσχέδιο":"Draft",
+"Δοκιμασμένη":"Tested",
+"Ορατότητα":"Visibility",
+"Ιδιωτική":"Private",
+"Δημόσια":"Public",
+" Εκδρομή παρέας":" Group trip",
+"Αρχηγός εκδρομής":"Trip leader",
+"Συμμετέχουν":"Who is coming",
+"Ο αρχηγός αλλάζει την κοινή πορεία. Τα μέλη τη βλέπουν, κάνουν προτάσεις και την αντιγράφουν στο προφίλ τους με τη δική τους αφετηρία.":"The leader changes the shared route. The members see it, make suggestions and copy it to their profile with their own start.",
+"Στυλ διαδρομής":"Route style",
+"Στροφές &amp; επαρχία":"Curves &amp; country roads",
+"Άμεση με διόδια":"Direct, with tolls",
+"Αποφυγή":"Avoid",
+" Διόδια":" Tolls",
+" Χωματόδρομοι":" Dirt roads",
+" Πορθμεία":" Ferries",
+" Επιστροφή στην αφετηρία μετά τον προορισμό":" Return to the start after the destination",
+"Χρόνοι":"Times",
+"Αναχώρηση από την αφετηρία":"Departure from the start",
+"Ώρα αναχώρησης":"Departure time",
+"Σε κάθε στάση ορίζεις πόσα λεπτά θα μείνετε (π.χ. καφές 30'). Βγαίνει η ώρα άφιξης σε κάθε σημείο και στον προορισμό. Μετά από διανυκτέρευση η επόμενη μέρα ξεκινάει την ίδια ώρα.":"For every stop you set how many minutes you will stay (e.g. coffee 30'). You get the arrival time at each point and at the destination. After an overnight stay, the next day starts at the same time.",
+"Αναζήτηση σημείου":"Search for a point",
+"π.χ. Μέτσοβο, Βίκος, Πράμαντα":"e.g. Metsovo, Vikos, Pramanta",
+"Βρες":"Find",
+"Σημεία ":"Points ",
+"Καθαρισμός":"Clear",
+"Πάτα στον χάρτη για να βάλεις σημεία με τη σειρά που θες να περάσεις. Το πρώτο είναι η αφετηρία σου, το τελευταίο ο προορισμός. Στα ενδιάμεσα διαλέγεις τύπο: σημείο συνάντησης, καφές, φωτογραφία, φαγητό, βενζίνη, θέα, στάση ή διανυκτέρευση.":"Press the map to add points in the order you want to pass through them. The first is your start, the last is the destination. For those in between you choose a type: meeting point, coffee, photo, food, fuel, view, stop or overnight stay.",
+"+ Η αφετηρία μου στην αρχή":"+ My start at the beginning",
+"Πάτα στον χάρτη ή ψάξε σημείο για την αφετηρία σου.":"Press the map or search for a point for your start.",
+"Υπολόγισε τη διαδρομή":"Calculate the route",
+"Καθαρίζει όλη τη σχεδίαση":"Clears the whole plan",
+"Εκκαθάριση":"Clear all",
+"Προτάσεις αλλαγών ":"Suggested changes ",
+"Ανανέωση":"Refresh",
+"Πρόταση αλλαγής":"Suggest a change",
+"Η διαδρομή είναι του αρχηγού. Άλλαξε σημεία στον χάρτη και στη λίστα, γράψε τι προτείνεις και στείλ' το. Δεν αλλάζει το πρωτότυπο μέχρι να το εγκρίνει.":"This route belongs to the leader. Change points on the map and in the list, write what you suggest and send it. The original does not change until the leader approves it.",
+"π.χ. Καφές στο Μέτσοβο αντί για Βοβούσα, έχει θέα":"e.g. Coffee in Metsovo instead of Vovousa, it has a view",
+"Σημείωση πρότασης":"Note for the suggestion",
+"Αποστολή πρότασης":"Send the suggestion",
+"Αντιγραφή στο προφίλ μου":"Copy to my profile",
+"Αποθήκευση":"Save",
+"Διαγραφή":"Delete",
+"Αποθηκευμένες ":"Saved ",
+"Χρήστες":"Users",
+"+ Χρήστης":"+ User",
+"Διαχειριστής: χρήστες, παρέες, όλες οι διαδρομές":"Administrator: users, groups, all routes",
+"Διαχ.":"Admin",
+"Μπορεί να κάνει διαδρομές δημόσιες":"Can make routes public",
+"Δημοσ.":"Publish",
+"Μπορεί να σημειώνει «Δοκιμασμένη»":"Can mark a route as “Tested”",
+"Δοκιμ.":"Tested",
+"Το όνομα πρέπει να είναι ίδιο με αυτό που γράφει ο φίλος στην Είσοδο. Η «Δημοσίευση» δουλεύει μόνο αν ο κωδικός του έχει πρόσβαση και στο repo <b>published<\/b>.":"The name must be the same as the one your friend writes in Sign in. “Publish” works only if their code also has access to the <b>published<\/b> repo.",
+"Παρέες":"Groups",
+"+ Παρέα":"+ Group",
+"Κάθε μέλος βλέπει τις διαδρομές των μελών της παρέας του. Αν δεν υπάρχει καμία παρέα, όλοι βλέπουν όλες.":"Each member sees the routes of the members of their group. If there is no group, everyone sees all of them.",
+"Πώς δίνω κωδικό σε φίλο":"How do I give a friend a code",
+"Όνομα π.χ. «Veagle – Νίκος», λήξη π.χ. 1 χρόνος.":"Name e.g. “Veagle – Nick”, expiry e.g. 1 year.",
+"Repository access → Only select → <b>veagleontheroad-data<\/b> (και <b>published<\/b> αν θα δημοσιεύει).":"Repository access → Only select → <b>veagleontheroad-data<\/b> (and <b>published<\/b> if they will publish).",
+"Στείλε του τον κωδικό και πρόσθεσέ τον εδώ με το ίδιο όνομα που θα γράφει στην Είσοδο.":"Send them the code and add them here with the same name they will write in Sign in.",
+"Για ακύρωση: Delete στο token από την ίδια σελίδα.":"To cancel it: Delete the token on the same page.",
+"Δημόσιες διαδρομές ":"Public routes ",
+" Μόνο δοκιμασμένες":" Tested only",
+"Veagle on the road · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">ferelis.gr<\/a> · <a class=\"apps-link\" href=\"https://ferelis.gr/el/ferelisapps.html\">Όλες οι εφαρμογές<\/a> · Έκδοση 2912 0230":"Veagle on the road · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">ferelis.gr<\/a> · <a class=\"apps-link\" href=\"https://ferelis.gr/ferelisapps.html\">All apps<\/a> · Version 2912 0230",
+"Αφετηρία":"Start",
+"Σημείο συνάντησης":"Meeting point",
+"Καφές":"Coffee",
+"Φωτογραφία":"Photo",
+"Φαγητό":"Food",
+"Βενζίνη":"Fuel",
+"Αξιοθέατο / θέα":"Sight / view",
+"Στάση":"Stop",
+"Διανυκτέρευση":"Overnight stay",
+"Προορισμός":"Destination",
+" (μέρα ":" (day ",
+"Στροφές & επαρχία":"Curves & country roads",
+"ω ":"h ",
+"λ":"m",
+"Σημείο":"Point",
+"Η δωρεάν υπηρεσία είναι φορτωμένη. Δοκίμασε ξανά σε λίγο.":"The free service is busy. Try again in a little while.",
+"Σφάλμα υπηρεσίας (":"Service error (",
+"Δεν υπάρχει σύνδεση με την υπηρεσία.":"There is no connection to the service.",
+"Καμία υπηρεσία δεν απάντησε.":"No service answered.",
+"Ο κωδικός δεν ισχύει ή έληξε.":"The code is not valid or has expired.",
+"Δεν υπάρχει σύνδεση με το GitHub.":"There is no connection to GitHub.",
+"Ο κωδικός δεν έχει δικαίωμα αποθήκευσης.":"The code is not allowed to save.",
+"Ο κωδικός δεν έχει πρόσβαση στις διαδρομές.":"The code has no access to the routes.",
+"Μη έγκυρη απάντηση":"Invalid answer",
+"Έφτασες το όριο των ":"You reached the limit of ",
+" σημείων.":" points.",
+"Προς το σημείο συνάντησης":"To the meeting point",
+"Από την αφετηρία σου":"From your start",
+"Κοινή διαδρομή της παρέας":"Shared route of the group",
+"Κοινή διαδρομή":"Shared route",
+"Κομμάτι":"Part",
+"Επιστροφή":"Return",
+"Επιστροφή στην αφετηρία":"Return to the start",
+"Διαδρομή":"Route",
+"Δημιουργήθηκε με Veagle on the road · ferelis.gr":"Made with Veagle on the road · ferelis.gr",
+"<div><span>🏠 Αναχώρηση<\/span><span class=\"eta\">":"<div><span>🏠 Departure<\/span><span class=\"eta\">",
+"<div><span>🤝 Στο σημείο συνάντησης<\/span><span class=\"eta\">":"<div><span>🤝 At the meeting point<\/span><span class=\"eta\">",
+"<div><span>🏁 Άφιξη στον προορισμό<\/span><span class=\"eta\">":"<div><span>🏁 Arrival at the destination<\/span><span class=\"eta\">",
+"<div><span>🏠 Πίσω στο σπίτι<\/span><span class=\"eta\">":"<div><span>🏠 Back home<\/span><span class=\"eta\">",
+"<div><span>Χρόνος σε στάσεις<\/span><span>":"<div><span>Time at stops<\/span><span>",
+"<h2>Αποτέλεσμα<\/h2>":"<h2>Result<\/h2>",
+"km συνολικά για σένα":"km in total for you",
+"χιλιόμετρα":"kilometres",
+"<\/b><span>οδήγηση<\/span><\/div>":"<\/b><span>riding<\/span><\/div>",
+"μέρα":"day",
+"μέρες":"days",
+"<div><span>🏠 → 🤝 Ως το σημείο συνάντησης<\/span><span>":"<div><span>🏠 → 🤝 To the meeting point<\/span><span>",
+"<div><span><b>🤝 → 🏁 Κοινή διαδρομή<\/b><\/span><span><b>":"<div><span><b>🤝 → 🏁 Shared route<\/b><\/span><span><b>",
+"<div><span>🏁 → 🏠 Επιστροφή<\/span><span>":"<div><span>🏁 → 🏠 Return<\/span><span>",
+"<div><span><b>Μέρα ":"<div><span><b>Day ",
+"<p class=\"hint\">Υπηρεσία: ":"<p class=\"hint\">Service: ",
+"Valhalla, προφίλ μηχανής":"Valhalla, motorcycle profile",
+"OSRM, εφεδρική":"OSRM, backup",
+" · Διόδια στη διαδρομή: <b>":" · Tolls on the route: <b>",
+"ναι":"yes",
+"όχι":"no",
+" · δεν ξέρει να αποφεύγει διόδια":" · it cannot avoid tolls",
+"<p class=\"hint\">Δεν υπάρχει διαδρομή εντελώς χωρίς διόδια ανάμεσα σε αυτά τα σημεία, οπότε περνάει από όσο λιγότερα γίνεται.<\/p>":"<p class=\"hint\">There is no route completely without tolls between these points, so it uses as few as possible.<\/p>",
+"τα διόδια":"tolls",
+"τους χωματόδρομους":"dirt roads",
+" και ":" and ",
+"<p class=\"hint\">Η υπηρεσία δεν δέχεται αυστηρό αποκλεισμό, οπότε αποφεύγει ":"<p class=\"hint\">The service does not accept a strict ban, so it avoids ",
+" όσο γίνεται, χωρίς εγγύηση.<\/p>":" as far as possible, without a guarantee.<\/p>",
+"<p class=\"hint\"><b>Προσοχή:<\/b> ζήτησες αποφυγή διοδίων, αλλά η διαδρομή περνάει από διόδια.<\/p>":"<p class=\"hint\"><b>Note:<\/b> you asked to avoid tolls, but the route passes through tolls.<\/p>",
+"<p class=\"hint\">Η υπηρεσία για μηχανή δεν απάντησε, οπότε η διαδρομή βγήκε με το απλό προφίλ αυτοκινήτου. Δοκίμασε ξανά σε λίγο.<\/p>":"<p class=\"hint\">The motorcycle service did not answer, so the route was made with the simple car profile. Try again in a little while.<\/p>",
+"<p class=\"hint\">Η κοινή χρήση και το GPX μοιράζονται την <b>κοινή διαδρομή<\/b>, από το σημείο συνάντησης ως τον προορισμό. Ο καθένας προσθέτει τη δική του αφετηρία.<\/p>":"<p class=\"hint\">Sharing and the GPX give out the <b>shared route<\/b>, from the meeting point to the destination. Everyone adds their own start.<\/p>",
+"Κοινή χρήση κοινής διαδρομής":"Share the shared route",
+"Κοινή χρήση link":"Share link",
+"GPX κοινής διαδρομής":"GPX of the shared route",
+"Αρχείο GPX":"GPX file",
+"<button class=\"small ghost\" data-act=\"gpxall\">GPX όλης της δικής μου<\/button>":"<button class=\"small ghost\" data-act=\"gpxall\">GPX of my whole route<\/button>",
+"<div class=\"row\" data-share hidden><input type=\"text\" readonly aria-label=\"Link διαδρομής\"><button class=\"small\" data-act=\"copy\">Αντιγραφή<\/button><\/div>":"<div class=\"row\" data-share hidden><input type=\"text\" readonly aria-label=\"Route link\"><button class=\"small\" data-act=\"copy\">Copy<\/button><\/div>",
+"<h2 style=\"margin-top:6px\">Πλοήγηση στο Google Maps<\/h2><div class=\"nav-links\">":"<h2 style=\"margin-top:6px\">Navigation in Google Maps<\/h2><div class=\"nav-links\">",
+"<\/b><span>σημεία ":"<\/b><span>points ",
+"<\/div><p class=\"hint\">Το Google Maps χαράζει μόνο του τον δρόμο ανάμεσα στα σημεία. Για να κρατήσεις τους επαρχιακούς, βάλε εκεί αποφυγή αυτοκινητοδρόμων και διοδίων, ή άνοιξε το GPX σε εφαρμογή όπως OsmAnd ή Calimoto.<\/p>":"<\/div><p class=\"hint\">Google Maps chooses the road between the points by itself. To keep the country roads, set it to avoid motorways and tolls, or open the GPX in an app like OsmAnd or Calimoto.<\/p>",
+"Αντιγράφηκε":"Copied",
+"Αντιγραφή":"Copy",
+"Επεξεργασία διαδρομής":"Edit route",
+"Η «Άμεση με διόδια» περνάει από διόδια":"“Direct, with tolls” passes through tolls",
+"Θα εμφανίζεται στις Διαδρομές για όλους μετά την αποθήκευση.":"It will appear in Routes for everyone after you save it.",
+"Τη βλέπεις εσύ και όσοι έχουν κωδικό, ανάλογα με την παρέα.":"You see it, and so do those who have a code, depending on the group.",
+"Δημοσίευση κάνει όποιος έχει το δικαίωμα από τη Διαχείριση.":"Only those who were given the right in Manage can publish.",
+"🔗 Αντίγραφο κοινής διαδρομής. Τα σημεία από το 🤝 και μετά ενημερώνονται αυτόματα από τον αρχηγό. Εσύ αλλάζεις την αφετηρία σου και ό,τι είναι πριν τη συνάντηση.":"🔗 Copy of a shared route. The points from the 🤝 onwards are updated automatically by the leader. You change your start and everything before the meeting.",
+"<div class=\"grow\"><div class=\"name\" title=\"Πάτα για μετονομασία\"><\/div><div class=\"meta\"><\/div><\/div>":"<div class=\"grow\"><div class=\"name\" title=\"Press to rename\"><\/div><div class=\"meta\"><\/div><\/div>",
+"<span class=\"lock\" title=\"Κοινή διαδρομή: την αλλάζει ο αρχηγός\">🔒<\/span>":"<span class=\"lock\" title=\"Shared route: the leader changes it\">🔒<\/span>",
+"<button class=\"small ghost icon-btn\" data-a=\"up\" aria-label=\"Πάνω\"":"<button class=\"small ghost icon-btn\" data-a=\"up\" aria-label=\"Up\"",
+"<button class=\"small ghost icon-btn\" data-a=\"down\" aria-label=\"Κάτω\"":"<button class=\"small ghost icon-btn\" data-a=\"down\" aria-label=\"Down\"",
+"<button class=\"small ghost danger icon-btn\" data-a=\"del\" aria-label=\"Αφαίρεση\">✕<\/button>":"<button class=\"small ghost danger icon-btn\" data-a=\"del\" aria-label=\"Remove\">✕<\/button>",
+"<select class=\"type-sel\" aria-label=\"Τύπος σημείου\" title=\"Τύπος σημείου\">":"<select class=\"type-sel\" aria-label=\"Type of point\" title=\"Type of point\">",
+"<label class=\"wait-lbl\"><input class=\"wait-in\" type=\"number\" min=\"0\" max=\"600\" step=\"5\" inputmode=\"numeric\" title=\"Λεπτά στάσης\" aria-label=\"Λεπτά στάσης\"> λεπτά<\/label>":"<label class=\"wait-lbl\"><input class=\"wait-in\" type=\"number\" min=\"0\" max=\"600\" step=\"5\" inputmode=\"numeric\" title=\"Minutes at the stop\" aria-label=\"Minutes at the stop\"> minutes<\/label>",
+" · στάση ":" · stop ",
+"Όνομα σημείου":"Name of the point",
+"Αποθήκευση αλλαγών":"Save changes",
+"Για αποθήκευση χρειάζεται είσοδος. Μέχρι τότε η διαδρομή κρατιέται σε αυτή τη συσκευή.":"You need to sign in to save. Until then the route is kept on this device.",
+"Η διαδρομή είναι άλλου μέλους. Μπορείς να την προβάλεις.":"This route belongs to another member. You can view it.",
+"Υπολογισμός διαδρομής για μηχανή…":"Calculating the motorcycle route…",
+"Έτοιμο, με εφεδρική υπηρεσία.":"Done, with the backup service.",
+"Η διαδρομή είναι έτοιμη.":"The route is ready.",
+"Κάτι πήγε στραβά. Δοκίμασε ξανά.":"Something went wrong. Try again.",
+"Η κοινή διαδρομή άλλαξε από τον αρχηγό και ενημερώθηκε. Πάτα «Υπολόγισε».":"The leader changed the shared route and it was updated. Press “Calculate the route”.",
+"Η διαδρομή δεν έχει σημείο συνάντησης, οπότε δεν υπάρχει κοινό κομμάτι για αντιγραφή.":"The route has no meeting point, so there is no shared part to copy.",
+"Αντιγράφηκε. Βάλε την αφετηρία σου (σπίτι) στον χάρτη ή με αναζήτηση, πάτα «Υπολόγισε» και «Αποθήκευση».":"Copied. Add your start (home) on the map or by searching, then press “Calculate the route” and “Save”.",
+"Αλλαγή σειράς σημείων":"Changed order of points",
+"Χωρίς αλλαγή στα σημεία":"No change in the points",
+"Φόρτωση…":"Loading…",
+"Καμία ανοιχτή πρόταση.":"No open suggestions.",
+"Δεν φορτώθηκαν: ":"They did not load: ",
+"<div class=\"row\"><button class=\"small\" data-a=\"view\">Προβολή<\/button><button class=\"small primary\" data-a=\"ok\">Αποδοχή<\/button><button class=\"small ghost danger\" data-a=\"no\">Απόρριψη<\/button><\/div>":"<div class=\"row\"><button class=\"small\" data-a=\"view\">View<\/button><button class=\"small primary\" data-a=\"ok\">Accept<\/button><button class=\"small ghost danger\" data-a=\"no\">Reject<\/button><\/div>",
+"Ο χάρτης δείχνει την πρόταση του ":"The map shows the suggestion by ",
+". Πάτα σε ένα σημείο της λίστας ή «Υπολόγισε» για να γυρίσεις.":". Press a point in the list or “Calculate the route” to go back.",
+"Αποθήκευση απόφασης…":"Saving the decision…",
+"Αποδοχή":"Accept",
+"Απόρριψη":"Reject",
+" πρότασης: ":" suggestion: ",
+"Η πρόταση μπήκε στη διαδρομή. Πάτα «Υπολόγισε» και «Αποθήκευση αλλαγών» για να ενημερωθούν όλοι.":"The suggestion is now in the route. Press “Calculate the route” and “Save changes” so that everyone gets it.",
+"Η πρόταση απορρίφθηκε.":"The suggestion was rejected.",
+"Δεν αποθηκεύτηκε: ":"It was not saved: ",
+"Αποστολή…":"Sending…",
+"Πρόταση από ":"Suggestion by ",
+"Η πρόταση στάλθηκε στον αρχηγό. Θα τη δει στη διαδρομή και θα αποφασίσει.":"The suggestion was sent to the leader, who will see it in the route and decide.",
+"Δεν στάλθηκε: ":"It was not sent: ",
+"<td><input type=\"text\" aria-label=\"Όνομα χρήστη\"><\/td>":"<td><input type=\"text\" aria-label=\"User name\"><\/td>",
+"<td class=\"c\"><button class=\"small ghost danger icon-btn\" aria-label=\"Αφαίρεση χρήστη\">✕<\/button><\/td>":"<td class=\"c\"><button class=\"small ghost danger icon-btn\" aria-label=\"Remove user\">✕<\/button><\/td>",
+"Δεν μπορείς να αφαιρέσεις τον εαυτό σου.":"You cannot remove yourself.",
+"<div class=\"row\"><input type=\"text\" aria-label=\"Όνομα παρέας\" placeholder=\"Όνομα παρέας\"><button class=\"small ghost danger icon-btn\" aria-label=\"Διαγραφή παρέας\">✕<\/button><\/div><div class=\"member-list\"><\/div>":"<div class=\"row\"><input type=\"text\" aria-label=\"Group name\" placeholder=\"Group name\"><button class=\"small ghost danger icon-btn\" aria-label=\"Delete group\">✕<\/button><\/div><div class=\"member-list\"><\/div>",
+"Χρειάζεται τουλάχιστον ένας διαχειριστής.":"At least one administrator is needed.",
+"Αποθήκευση…":"Saving…",
+"Ομάδα: χρήστες και παρέες":"Team: users and groups",
+"Αποθηκεύτηκε.":"Saved.",
+" Κάποιος άλλος το άλλαξε. Ανανέωσε τη σελίδα.":" Someone else changed it. Refresh the page.",
+"Δημοσίευση: ":"Publish: ",
+"Ευρετήριο: ":"Index: ",
+"Απόσυρση: ":"Withdraw: ",
+"Ευρετήριο: απόσυρση ":"Index: withdraw ",
+"Δώσε ένα όνομα στη διαδρομή.":"Give the route a name.",
+"Βάλε τουλάχιστον δύο σημεία.":"Add at least two points.",
+"Υπολογισμός διαδρομής πριν την αποθήκευση…":"Calculating the route before saving…",
+"Αποθήκευση: ":"Save: ",
+"Δημοσίευση…":"Publishing…",
+"Απόσυρση από τις δημόσιες…":"Withdrawing from the public routes…",
+"Αποθηκεύτηκε και δημοσιεύτηκε. Θα εμφανιστεί στις Διαδρομές σε 1–2 λεπτά.":"Saved and published. It will appear in Routes in 1–2 minutes.",
+"Αποθηκεύτηκε ως ιδιωτική και αποσύρθηκε από τις δημόσιες.":"Saved as private and withdrawn from the public routes.",
+"σφάλμα":"error",
+"Σίγουρα; Πάτα ξανά":"Sure? Press again",
+"Διαγραφή…":"Deleting…",
+"Διαγραφή: ":"Delete: ",
+"Η διαδρομή διαγράφηκε.":"The route was deleted.",
+"Δεν διαγράφηκε: ":"It was not deleted: ",
+"Χωρίς όνομα":"No name",
+" μέρες<\/span>":" days<\/span>",
+"<span>από ":"<span>by ",
+"Δεν υπάρχουν αποθηκευμένες διαδρομές ακόμα. Σχεδίασε μία και πάτα Αποθήκευση.":"There are no saved routes yet. Plan one and press Save.",
+"<span class=\"badge trip\">Εκδρομή":"<span class=\"badge trip\">Trip",
+"<span class=\"badge link\">🔗 Συνδεδεμένη<\/span>":"<span class=\"badge link\">🔗 Linked<\/span>",
+"Δεν υπάρχουν δημόσιες διαδρομές ακόμα.":"There are no public routes yet.",
+"Φόρτωση διαδρομής…":"Loading the route…",
+"Η διαδρομή δεν βρέθηκε. Ίσως αποσύρθηκε ή δεν έχει ανέβει ακόμα.":"The route was not found. It may have been withdrawn or not uploaded yet.",
+"<button class=\"small ghost\" data-act=\"close\">← Όλες<\/button><\/div>":"<button class=\"small ghost\" data-act=\"close\">← All<\/button><\/div>",
+"Επεξεργασία":"Edit",
+"Αντιγραφή για επεξεργασία":"Copy to edit",
+"<h2>Σημεία<\/h2><ol class=\"pts\">":"<h2>Points<\/h2><ol class=\"pts\">",
+"<p class=\"hint\">Υπολογισμός διαδρομής…<\/p>":"<p class=\"hint\">Calculating the route…<\/p>",
+" (αντίγραφο)":" (copy)",
+"Προβολή: ":"View: ",
+"Η διαδρομή δεν υπολογίστηκε. Δοκίμασε ξανά σε λίγο.":"The route was not calculated. Try again in a little while.",
+"Συνδεδεμένος: <b>":"Signed in: <b>",
+"διαχειριστής":"administrator",
+"μέλος":"member",
+"Έξοδος":"Sign out",
+"Βλέπεις τις δημόσιες διαδρομές. Για σχεδίαση και αποθήκευση, κάνε είσοδο.":"You are viewing the public routes. To plan and save, sign in.",
+"Άκυρο":"Cancel",
+"Συμπλήρωσε όνομα και κωδικό.":"Write a name and a code.",
+"Έλεγχος κωδικού…":"Checking the code…",
+"Παρέα ":"Group ",
+"Σίγουρα;":"Sure?",
+"Η σχεδίαση καθαρίστηκε. Οι αποθηκευμένες διαδρομές δεν πειράχτηκαν.":"The plan was cleared. Your saved routes were not touched.",
+"<button type=\"button\" disabled>Αναζήτηση…<\/button>":"<button type=\"button\" disabled>Searching…<\/button>",
+"<button type=\"button\" disabled>Δεν βρέθηκε. Δοκίμασε άλλη λέξη.<\/button>":"<button type=\"button\" disabled>Not found. Try another word.<\/button>"};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle on the road · Motorcycle routes";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function () {
@@ -468,9 +760,9 @@ section > input[type=text], section > textarea { flex: none; }
   var MAX_PTS = 60;
   var LS_AUTH = 'veagle.auth', LS_DRAFT = 'veagle.draft';
   var TYPES = {
-    start: { i: '🏠', l: 'Αφετηρία' }, meet: { i: '🤝', l: 'Σημείο συνάντησης' }, coffee: { i: '☕', l: 'Καφές' },
-    photo: { i: '📷', l: 'Φωτογραφία' }, food: { i: '🍽️', l: 'Φαγητό' }, fuel: { i: '⛽', l: 'Βενζίνη' },
-    sight: { i: '🏞️', l: 'Αξιοθέατο / θέα' }, stop: { i: '📍', l: 'Στάση' }, night: { i: '🌙', l: 'Διανυκτέρευση' }, dest: { i: '🏁', l: 'Προορισμός' }
+    start: { i: '🏠', l: T$('Αφετηρία') }, meet: { i: '🤝', l: T$('Σημείο συνάντησης') }, coffee: { i: '☕', l: T$('Καφές') },
+    photo: { i: '📷', l: T$('Φωτογραφία') }, food: { i: '🍽️', l: T$('Φαγητό') }, fuel: { i: '⛽', l: T$('Βενζίνη') },
+    sight: { i: '🏞️', l: T$('Αξιοθέατο / θέα') }, stop: { i: '📍', l: T$('Στάση') }, night: { i: '🌙', l: T$('Διανυκτέρευση') }, dest: { i: '🏁', l: T$('Προορισμός') }
   };
   var MID_TYPES = ['stop', 'meet', 'coffee', 'photo', 'food', 'fuel', 'sight', 'night'];
   // Ρόλος σημείου: πρώτο = αφετηρία (ή συνάντηση σε κοινή διαδρομή), τελευταίο = προορισμός, ενδιάμεσα = ο τύπος τους
@@ -485,7 +777,7 @@ section > input[type=text], section > textarea { flex: none; }
   function depSec(r) { var m = /^(\d{1,2}):(\d{2})$/.exec(r.prefs.depart || ''); return m ? (+m[1]) * 3600 + (+m[2]) * 60 : 9 * 3600; }
   function hhmm(sec, withDay) {
     var m = Math.round(sec / 60), d = Math.floor(m / 1440); m %= 1440;
-    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (withDay && d ? ' (μέρα ' + (d + 1) + ')' : '');
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (withDay && d ? T$(' (μέρα ') + (d + 1) + ')' : '');
   }
   // Ώρες άφιξης σε κάθε σημείο της routePoints(r)
   function schedule(r, legs) {
@@ -504,13 +796,13 @@ section > input[type=text], section > textarea { flex: none; }
   function linkStart(r) { return r && r.linkTo ? meetIdx(r) : -1; }
   function meetIdx(r) { for (var i = 0; i < r.points.length - 1; i++) if (ptType(r, i) === 'meet') return i; return -1; }
   function typeTitle(r, i) { var t = TYPES[ptType(r, i)]; return t.l; }
-  var STYLE_LABEL = { curvy: 'Στροφές & επαρχία', fast: 'Άμεση με διόδια' };
+  var STYLE_LABEL = { curvy: T$('Στροφές & επαρχία'), fast: T$('Άμεση με διόδια') };
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmtKm(m) { return (m / 1000).toLocaleString('el-GR', { maximumFractionDigits: m < 100000 ? 1 : 0 }); }
-  function fmtTime(sec) { var m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? h + 'ω ' + String(m % 60).padStart(2, '0') + 'λ' : m + 'λ'; }
-  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('el-GR', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
+  function fmtKm(m) { return (m / 1000).toLocaleString(LOC$(), { maximumFractionDigits: m < 100000 ? 1 : 0 }); }
+  function fmtTime(sec) { var m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? h + T$('ω ') + String(m % 60).padStart(2, '0') + T$('λ') : m + T$('λ'); }
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(LOC$(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
   function msg(id, text, kind) { var el = $(id); if (!text) { el.hidden = true; return; } el.hidden = false; el.className = 'status' + (kind ? ' ' + kind : ''); el.textContent = text; }
   function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -548,7 +840,7 @@ section > input[type=text], section > textarea { flex: none; }
       points: (Array.isArray(r.points) ? r.points : []).slice(0, MAX_PTS).map(function (p) {
         var t = p.type || (p.night ? 'night' : 'stop'); if (!TYPES[t]) t = 'stop';
         var w = p.wait == null || p.wait === '' ? null : Math.max(0, Math.min(600, +p.wait || 0));
-        return { lat: +p.lat, lng: +p.lng, name: String(p.name || 'Σημείο'), type: t, wait: w };
+        return { lat: +p.lat, lng: +p.lng, name: String(p.name || T$('Σημείο')), type: t, wait: w };
       }).filter(function (p) { return isFinite(p.lat) && isFinite(p.lng); }).map(function (p, i, a) {
         if (p.type === 'meet' && a.slice(0, i).some(function (q) { return q.type === 'meet'; })) p.type = 'stop';
         return p;
@@ -570,16 +862,16 @@ section > input[type=text], section > textarea { flex: none; }
     return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (res) {
       if (t) clearTimeout(t);
       return res.json().catch(function () { return null; }).then(function (body) {
-        if (res.status === 429) throw new Error('Η δωρεάν υπηρεσία είναι φορτωμένη. Δοκίμασε ξανά σε λίγο.');
-        if (!res.ok) throw new Error('Σφάλμα υπηρεσίας (' + res.status + ')');
+        if (res.status === 429) throw new Error(T$('Η δωρεάν υπηρεσία είναι φορτωμένη. Δοκίμασε ξανά σε λίγο.'));
+        if (!res.ok) throw new Error(T$('Σφάλμα υπηρεσίας (') + res.status + ')');
         return body;
       });
-    }, function () { if (t) clearTimeout(t); throw new Error('Δεν υπάρχει σύνδεση με την υπηρεσία.'); });
+    }, function () { if (t) clearTimeout(t); throw new Error(T$('Δεν υπάρχει σύνδεση με την υπηρεσία.')); });
   }
   function tryHosts(hosts, build) {
     var i = 0, lastErr;
     function next() {
-      if (i >= hosts.length) return Promise.reject(lastErr || new Error('Καμία υπηρεσία δεν απάντησε.'));
+      if (i >= hosts.length) return Promise.reject(lastErr || new Error(T$('Καμία υπηρεσία δεν απάντησε.')));
       var h = hosts[i++];
       return getJSON(build(h)).then(function (d) { if (d && d.code && d.code !== 'Ok') throw new Error(d.message || d.code); return d; })
         .catch(function (e) { lastErr = e; return next(); });
@@ -594,11 +886,11 @@ section > input[type=text], section > textarea { flex: none; }
     return fetch(GH.api + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
       .then(function (res) {
         return res.json().catch(function () { return null; }).then(function (d) {
-          if (res.status === 401) throw Object.assign(new Error('Ο κωδικός δεν ισχύει ή έληξε.'), { status: 401 });
+          if (res.status === 401) throw Object.assign(new Error(T$('Ο κωδικός δεν ισχύει ή έληξε.')), { status: 401 });
           if (!res.ok) throw Object.assign(new Error((d && d.message) || ('GitHub ' + res.status)), { status: res.status });
           return d;
         });
-      }, function () { throw new Error('Δεν υπάρχει σύνδεση με το GitHub.'); });
+      }, function () { throw new Error(T$('Δεν υπάρχει σύνδεση με το GitHub.')); });
   }
   function repoPath(repo, path) { return '/repos/' + GH.owner + '/' + repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/'); }
   function ghGetFile(repo, path) {
@@ -619,13 +911,13 @@ section > input[type=text], section > textarea { flex: none; }
 
   function login(name, token) {
     return gh('GET', '/repos/' + GH.owner + '/' + GH.dataRepo, null, token).then(function (repo) {
-      if (!repo.permissions || !repo.permissions.push) throw new Error('Ο κωδικός δεν έχει δικαίωμα αποθήκευσης.');
+      if (!repo.permissions || !repo.permissions.push) throw new Error(T$('Ο κωδικός δεν έχει δικαίωμα αποθήκευσης.'));
       return gh('GET', '/repos/' + GH.owner + '/' + GH.pubRepo, null, token).then(function (pub) {
         return pub.permissions && pub.permissions.push ? 'owner' : 'friend';
       }, function () { return 'friend'; });
     }, function (e) {
-      if (e.status === 401) throw new Error('Ο κωδικός δεν ισχύει ή έληξε.');
-      if (e.status === 404) throw new Error('Ο κωδικός δεν έχει πρόσβαση στις διαδρομές.');
+      if (e.status === 401) throw new Error(T$('Ο κωδικός δεν ισχύει ή έληξε.'));
+      if (e.status === 404) throw new Error(T$('Ο κωδικός δεν έχει πρόσβαση στις διαδρομές.'));
       throw e;
     }).then(function (role) {
       auth = { name: name, token: token, role: role };
@@ -668,7 +960,7 @@ section > input[type=text], section > textarea { flex: none; }
   // ---------- διευθύνσεις ----------
   function photonLabel(p) {
     var parts = [p.name, p.street ? [p.street, p.housenumber].filter(Boolean).join(' ') : '', p.city || p.town || p.village || p.county];
-    return parts.filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') || 'Σημείο';
+    return parts.filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') || T$('Σημείο');
   }
   function geocode(q) {
     var c = map.getCenter();
@@ -720,7 +1012,7 @@ section > input[type=text], section > textarea { flex: none; }
         var req = { locations: part.map(function (p) { return { lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6) }; }),
           costing: co.costing, costing_options: co.costing_options, units: 'kilometers', directions_type: 'none' };
         return getJSON(VALHALLA + '/route?json=' + encodeURIComponent(JSON.stringify(req)), 45000).then(function (d) {
-          var trip = d && d.trip; if (!trip) throw new Error('Μη έγκυρη απάντηση');
+          var trip = d && d.trip; if (!trip) throw new Error(T$('Μη έγκυρη απάντηση'));
           trip.legs.forEach(function (l) {
             sum.legs.push({ distance: l.summary.length * 1000, duration: l.summary.time });
             sum.geom = sum.geom.concat(decodePolyline(l.shape, 6));
@@ -809,7 +1101,7 @@ section > input[type=text], section > textarea { flex: none; }
       var t = ptType(r, i);
       var m = L.marker([p.lat, p.lng], { icon: mkIcon('t ' + t, TYPES[t].i), draggable: !!editable, title: TYPES[t].l, alt: TYPES[t].l, zIndexOffset: t === 'meet' ? 900 : 0 })
         .addTo(map).bindTooltip('<b>' + esc(TYPES[t].l) + '</b><br>' + esc((i + 1) + '. ' + p.name));
-      if (editable) m.on('dragend', function () { var ll = m.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; p.name = 'Σημείο'; changed(); reverseName(p); });
+      if (editable) m.on('dragend', function () { var ll = m.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; p.name = T$('Σημείο'); changed(); reverseName(p); });
       markers.push(m);
     });
     if (res && res.geom && res.geom.length) {
@@ -825,8 +1117,8 @@ section > input[type=text], section > textarea { flex: none; }
   }
   map.on('click', function (e) {
     if (tab !== 'plan' || !cur) return;
-    if (cur.points.length >= MAX_PTS) { msg('status', 'Έφτασες το όριο των ' + MAX_PTS + ' σημείων.', 'err'); return; }
-    var p = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Σημείο', type: 'stop' };
+    if (cur.points.length >= MAX_PTS) { msg('status', T$('Έφτασες το όριο των ') + MAX_PTS + T$(' σημείων.'), 'err'); return; }
+    var p = { lat: e.latlng.lat, lng: e.latlng.lng, name: T$('Σημείο'), type: 'stop' };
     addPoint(p); reverseName(p);
   });
 
@@ -855,19 +1147,19 @@ section > input[type=text], section > textarea { flex: none; }
   function gmapsSections(r) {
     var pts = routePoints(r), m = meetIdx(r), last = r.points.length - 1, out = [];
     if (m > 0) {
-      out.push({ title: 'Προς το σημείο συνάντησης', cls: '', links: chunkLinks(pts.slice(0, m + 1), 'Από την αφετηρία σου', 1) });
-      out.push({ title: 'Κοινή διαδρομή της παρέας', cls: 'shared', links: chunkLinks(pts.slice(m, last + 1), 'Κοινή διαδρομή', m + 1) });
+      out.push({ title: T$('Προς το σημείο συνάντησης'), cls: '', links: chunkLinks(pts.slice(0, m + 1), T$('Από την αφετηρία σου'), 1) });
+      out.push({ title: T$('Κοινή διαδρομή της παρέας'), cls: 'shared', links: chunkLinks(pts.slice(m, last + 1), T$('Κοινή διαδρομή'), m + 1) });
     } else {
-      out.push({ title: '', cls: '', links: chunkLinks(pts.slice(0, last + 1), 'Κομμάτι', 1) });
+      out.push({ title: '', cls: '', links: chunkLinks(pts.slice(0, last + 1), T$('Κομμάτι'), 1) });
     }
-    if (pts.length > last + 1) out.push({ title: 'Επιστροφή', cls: '', links: chunkLinks(pts.slice(last), 'Επιστροφή στην αφετηρία', last + 1) });
+    if (pts.length > last + 1) out.push({ title: T$('Επιστροφή'), cls: '', links: chunkLinks(pts.slice(last), T$('Επιστροφή στην αφετηρία'), last + 1) });
     return out;
   }
   function xmlEsc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]; }); }
   function buildGPX(r, res) {
-    var name = r.title || 'Διαδρομή';
+    var name = r.title || T$('Διαδρομή');
     var out = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="Veagle on the road (ferelis.gr)" xmlns="http://www.topografix.com/GPX/1/1">',
-      '<metadata><name>' + xmlEsc(name) + '</name><desc>' + xmlEsc((r.desc ? r.desc + '\n\n' : '') + 'Δημιουργήθηκε με Veagle on the road · ferelis.gr') + '</desc>' +
+      '<metadata><name>' + xmlEsc(name) + '</name><desc>' + xmlEsc((r.desc ? r.desc + '\n\n' : '') + T$('Δημιουργήθηκε με Veagle on the road · ferelis.gr')) + '</desc>' +
       '<link href="https://ferelis.gr"><text>ferelis.gr</text></link></metadata>'];
     r.points.forEach(function (p, i) {
       var t = ptType(r, i);
@@ -899,50 +1191,50 @@ section > input[type=text], section > textarea { flex: none; }
     var days = splitDays(r, res.legs);
     var parts = splitParts(r, res), sch = schedule(r, res.legs), last = r.points.length - 1;
     var timesHTML = '<div class="days">' +
-      '<div><span>🏠 Αναχώρηση</span><span class="eta">' + hhmm(depSec(r)) + '</span></div>' +
-      (parts ? '<div><span>🤝 Στο σημείο συνάντησης</span><span class="eta">' + hhmm(sch.arr[parts.meet], true) + '</span></div>' : '') +
-      '<div><span>🏁 Άφιξη στον προορισμό</span><span class="eta">' + (sch.dest != null ? hhmm(sch.dest, true) : '–') + '</span></div>' +
-      (routePoints(r).length > r.points.length ? '<div><span>🏠 Πίσω στο σπίτι</span><span class="eta">' + hhmm(sch.end, true) + '</span></div>' : '') +
-      (sch.stops ? '<div><span>Χρόνος σε στάσεις</span><span>' + fmtTime(sch.stops) + '</span></div>' : '') + '</div>';
-    var h = '<h2>Αποτέλεσμα</h2>' +
+      T$('<div><span>🏠 Αναχώρηση</span><span class="eta">') + hhmm(depSec(r)) + '</span></div>' +
+      (parts ? T$('<div><span>🤝 Στο σημείο συνάντησης</span><span class="eta">') + hhmm(sch.arr[parts.meet], true) + '</span></div>' : '') +
+      T$('<div><span>🏁 Άφιξη στον προορισμό</span><span class="eta">') + (sch.dest != null ? hhmm(sch.dest, true) : '–') + '</span></div>' +
+      (routePoints(r).length > r.points.length ? T$('<div><span>🏠 Πίσω στο σπίτι</span><span class="eta">') + hhmm(sch.end, true) + '</span></div>' : '') +
+      (sch.stops ? T$('<div><span>Χρόνος σε στάσεις</span><span>') + fmtTime(sch.stops) + '</span></div>' : '') + '</div>';
+    var h = T$('<h2>Αποτέλεσμα</h2>') +
       '<div class="summary">' +
-      '<div class="stat"><b>' + fmtKm(res.km) + '</b><span>' + (parts ? 'km συνολικά για σένα' : 'χιλιόμετρα') + '</span></div>' +
-      '<div class="stat"><b>' + fmtTime(res.sec) + '</b><span>οδήγηση</span></div>' +
-      '<div class="stat"><b>' + days.length + '</b><span>' + (days.length === 1 ? 'μέρα' : 'μέρες') + '</span></div></div>';
+      '<div class="stat"><b>' + fmtKm(res.km) + '</b><span>' + (parts ? T$('km συνολικά για σένα') : T$('χιλιόμετρα')) + '</span></div>' +
+      '<div class="stat"><b>' + fmtTime(res.sec) + T$('</b><span>οδήγηση</span></div>') +
+      '<div class="stat"><b>' + days.length + '</b><span>' + (days.length === 1 ? T$('μέρα') : T$('μέρες')) + '</span></div></div>';
     if (parts) {
       h += '<div class="days">' +
-        '<div><span>🏠 → 🤝 Ως το σημείο συνάντησης</span><span>' + fmtKm(parts.personal.km) + ' km · ' + fmtTime(parts.personal.sec) + '</span></div>' +
-        '<div><span><b>🤝 → 🏁 Κοινή διαδρομή</b></span><span><b>' + fmtKm(parts.shared.km) + ' km · ' + fmtTime(parts.shared.sec) + '</b></span></div>' +
-        (parts.back.km ? '<div><span>🏁 → 🏠 Επιστροφή</span><span>' + fmtKm(parts.back.km) + ' km · ' + fmtTime(parts.back.sec) + '</span></div>' : '') +
+        T$('<div><span>🏠 → 🤝 Ως το σημείο συνάντησης</span><span>') + fmtKm(parts.personal.km) + ' km · ' + fmtTime(parts.personal.sec) + '</span></div>' +
+        T$('<div><span><b>🤝 → 🏁 Κοινή διαδρομή</b></span><span><b>') + fmtKm(parts.shared.km) + ' km · ' + fmtTime(parts.shared.sec) + '</b></span></div>' +
+        (parts.back.km ? T$('<div><span>🏁 → 🏠 Επιστροφή</span><span>') + fmtKm(parts.back.km) + ' km · ' + fmtTime(parts.back.sec) + '</span></div>' : '') +
         '</div>';
     }
     if (days.length > 1) {
       h += '<div class="days">' + days.map(function (d, i) {
-        return '<div><span><b>Μέρα ' + (i + 1) + '</b> · ' + esc(d.from) + ' → ' + esc(d.to) + '</span><span>' + fmtKm(d.km) + ' km · ' + fmtTime(d.sec) + '</span></div>';
+        return T$('<div><span><b>Μέρα ') + (i + 1) + '</b> · ' + esc(d.from) + ' → ' + esc(d.to) + '</span><span>' + fmtKm(d.km) + ' km · ' + fmtTime(d.sec) + '</span></div>';
       }).join('') + '</div>';
     }
     h += timesHTML;
-    if (res.engine) h += '<p class="hint">Υπηρεσία: ' + (res.engine === 'valhalla' ? 'Valhalla, προφίλ μηχανής' : 'OSRM, εφεδρική') +
-      (res.engine === 'valhalla' ? ' · Διόδια στη διαδρομή: <b>' + (res.hasToll ? 'ναι' : 'όχι') + '</b>' : ' · δεν ξέρει να αποφεύγει διόδια') + '</p>';
-    if (res.tollNote && !res.approx) h += '<p class="hint">Δεν υπάρχει διαδρομή εντελώς χωρίς διόδια ανάμεσα σε αυτά τα σημεία, οπότε περνάει από όσο λιγότερα γίνεται.</p>';
+    if (res.engine) h += T$('<p class="hint">Υπηρεσία: ') + (res.engine === 'valhalla' ? T$('Valhalla, προφίλ μηχανής') : T$('OSRM, εφεδρική')) +
+      (res.engine === 'valhalla' ? T$(' · Διόδια στη διαδρομή: <b>') + (res.hasToll ? T$('ναι') : T$('όχι')) + '</b>' : T$(' · δεν ξέρει να αποφεύγει διόδια')) + '</p>';
+    if (res.tollNote && !res.approx) h += T$('<p class="hint">Δεν υπάρχει διαδρομή εντελώς χωρίς διόδια ανάμεσα σε αυτά τα σημεία, οπότε περνάει από όσο λιγότερα γίνεται.</p>');
     var avoidToll = r.prefs.toll && r.prefs.style !== 'fast';
     if (res.hardIgnored && !res.approx) {
-      var soft = [avoidToll ? 'τα διόδια' : '', r.prefs.unpaved ? 'τους χωματόδρομους' : ''].filter(Boolean).join(' και ');
-      if (soft) h += '<p class="hint">Η υπηρεσία δεν δέχεται αυστηρό αποκλεισμό, οπότε αποφεύγει ' + soft + ' όσο γίνεται, χωρίς εγγύηση.</p>';
+      var soft = [avoidToll ? T$('τα διόδια') : '', r.prefs.unpaved ? T$('τους χωματόδρομους') : ''].filter(Boolean).join(T$(' και '));
+      if (soft) h += T$('<p class="hint">Η υπηρεσία δεν δέχεται αυστηρό αποκλεισμό, οπότε αποφεύγει ') + soft + T$(' όσο γίνεται, χωρίς εγγύηση.</p>');
     }
-    if (avoidToll && res.engine === 'valhalla' && res.hasToll && !res.tollNote) h += '<p class="hint"><b>Προσοχή:</b> ζήτησες αποφυγή διοδίων, αλλά η διαδρομή περνάει από διόδια.</p>';
-    if (res.approx) h += '<p class="hint">Η υπηρεσία για μηχανή δεν απάντησε, οπότε η διαδρομή βγήκε με το απλό προφίλ αυτοκινήτου. Δοκίμασε ξανά σε λίγο.</p>';
-    h += (parts ? '<p class="hint">Η κοινή χρήση και το GPX μοιράζονται την <b>κοινή διαδρομή</b>, από το σημείο συνάντησης ως τον προορισμό. Ο καθένας προσθέτει τη δική του αφετηρία.</p>' : '') +
-      '<div class="row"><button class="small" data-act="share">' + (parts ? 'Κοινή χρήση κοινής διαδρομής' : 'Κοινή χρήση link') + '</button>' +
-      '<button class="small" data-act="gpx">' + (parts ? 'GPX κοινής διαδρομής' : 'Αρχείο GPX') + '</button>' +
-      (parts ? '<button class="small ghost" data-act="gpxall">GPX όλης της δικής μου</button>' : '') + '</div>' +
-      '<div class="row" data-share hidden><input type="text" readonly aria-label="Link διαδρομής"><button class="small" data-act="copy">Αντιγραφή</button></div>' +
-      '<h2 style="margin-top:6px">Πλοήγηση στο Google Maps</h2><div class="nav-links">' +
+    if (avoidToll && res.engine === 'valhalla' && res.hasToll && !res.tollNote) h += T$('<p class="hint"><b>Προσοχή:</b> ζήτησες αποφυγή διοδίων, αλλά η διαδρομή περνάει από διόδια.</p>');
+    if (res.approx) h += T$('<p class="hint">Η υπηρεσία για μηχανή δεν απάντησε, οπότε η διαδρομή βγήκε με το απλό προφίλ αυτοκινήτου. Δοκίμασε ξανά σε λίγο.</p>');
+    h += (parts ? T$('<p class="hint">Η κοινή χρήση και το GPX μοιράζονται την <b>κοινή διαδρομή</b>, από το σημείο συνάντησης ως τον προορισμό. Ο καθένας προσθέτει τη δική του αφετηρία.</p>') : '') +
+      '<div class="row"><button class="small" data-act="share">' + (parts ? T$('Κοινή χρήση κοινής διαδρομής') : T$('Κοινή χρήση link')) + '</button>' +
+      '<button class="small" data-act="gpx">' + (parts ? T$('GPX κοινής διαδρομής') : T$('Αρχείο GPX')) + '</button>' +
+      (parts ? T$('<button class="small ghost" data-act="gpxall">GPX όλης της δικής μου</button>') : '') + '</div>' +
+      T$('<div class="row" data-share hidden><input type="text" readonly aria-label="Link διαδρομής"><button class="small" data-act="copy">Αντιγραφή</button></div>') +
+      T$('<h2 style="margin-top:6px">Πλοήγηση στο Google Maps</h2><div class="nav-links">') +
       gmapsSections(r).map(function (sec) {
         return (sec.title ? '<div class="part-title ' + sec.cls + '">' + esc(sec.title) + '</div>' : '') +
-          sec.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.label) + '</b><span>σημεία ' + l.range + '</span></a>'; }).join('');
+          sec.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.label) + T$('</b><span>σημεία ') + l.range + '</span></a>'; }).join('');
       }).join('') +
-      '</div><p class="hint">Το Google Maps χαράζει μόνο του τον δρόμο ανάμεσα στα σημεία. Για να κρατήσεις τους επαρχιακούς, βάλε εκεί αποφυγή αυτοκινητοδρόμων και διοδίων, ή άνοιξε το GPX σε εφαρμογή όπως OsmAnd ή Calimoto.</p>';
+      T$('</div><p class="hint">Το Google Maps χαράζει μόνο του τον δρόμο ανάμεσα στα σημεία. Για να κρατήσεις τους επαρχιακούς, βάλε εκεί αποφυγή αυτοκινητοδρόμων και διοδίων, ή άνοιξε το GPX σε εφαρμογή όπως OsmAnd ή Calimoto.</p>');
     return h;
   }
   function wireResult(box, r, res) {
@@ -955,11 +1247,11 @@ section > input[type=text], section > textarea { flex: none; }
     box.querySelector('[data-act="share"]').onclick = function () {
       var url = shareUrl(r), row = box.querySelector('[data-share]');
       row.hidden = false; row.querySelector('input').value = url;
-      if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) navigator.share({ title: r.title || 'Διαδρομή', url: url }).catch(function () {});
+      if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) navigator.share({ title: r.title || T$('Διαδρομή'), url: url }).catch(function () {});
     };
     box.querySelector('[data-act="copy"]').onclick = function (e) {
       var inp = box.querySelector('[data-share] input'), btn = e.target;
-      var done = function () { btn.textContent = 'Αντιγράφηκε'; setTimeout(function () { btn.textContent = 'Αντιγραφή'; }, 2000); };
+      var done = function () { btn.textContent = T$('Αντιγράφηκε'); setTimeout(function () { btn.textContent = T$('Αντιγραφή'); }, 2000); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, function () { inp.select(); }); else inp.select();
     };
   }
@@ -975,25 +1267,25 @@ section > input[type=text], section > textarea { flex: none; }
   function renderPlan() {
     if (!cur) cur = blankRoute();
     var edit = !cur.id || canEdit(cur);
-    $('editHeading').textContent = cur.id ? 'Επεξεργασία διαδρομής' : 'Νέα διαδρομή';
+    $('editHeading').textContent = cur.id ? T$('Επεξεργασία διαδρομής') : T$('Νέα διαδρομή');
     if (document.activeElement !== $('rTitle')) $('rTitle').value = cur.title;
     if (document.activeElement !== $('rDesc')) $('rDesc').value = cur.desc;
     setSeg('status', cur.status); setSeg('vis', cur.visibility); setSeg('style', cur.prefs.style);
     if (document.activeElement !== $('departAt')) $('departAt').value = cur.prefs.depart;
     var fastStyle = cur.prefs.style === 'fast';
-    $('avToll').disabled = fastStyle; $('avToll').parentNode.title = fastStyle ? 'Η «Άμεση με διόδια» περνάει από διόδια' : '';
+    $('avToll').disabled = fastStyle; $('avToll').parentNode.title = fastStyle ? T$('Η «Άμεση με διόδια» περνάει από διόδια') : '';
     $('avToll').parentNode.style.opacity = fastStyle ? '.5' : '';
     $('avToll').checked = !!cur.prefs.toll && !fastStyle; $('avUnpaved').checked = !!cur.prefs.unpaved; $('avFerry').checked = !!cur.prefs.ferry; $('loop').checked = !!cur.prefs.loop;
     var pubBtn = document.querySelector('[data-vis="public"]');
     pubBtn.disabled = !canPublish();
     document.querySelector('[data-status="tested"]').disabled = !!auth && !canTested() && cur.status !== 'tested';
     $('visHint').textContent = canPublish()
-      ? (cur.visibility === 'public' ? 'Θα εμφανίζεται στις Διαδρομές για όλους μετά την αποθήκευση.' : 'Τη βλέπεις εσύ και όσοι έχουν κωδικό, ανάλογα με την παρέα.')
-      : 'Δημοσίευση κάνει όποιος έχει το δικαίωμα από τη Διαχείριση.';
+      ? (cur.visibility === 'public' ? T$('Θα εμφανίζεται στις Διαδρομές για όλους μετά την αποθήκευση.') : T$('Τη βλέπεις εσύ και όσοι έχουν κωδικό, ανάλογα με την παρέα.'))
+      : T$('Δημοσίευση κάνει όποιος έχει το δικαίωμα από τη Διαχείριση.');
     renderTrip(edit);
     var li0 = linkStart(cur);
     $('linkInfo').hidden = !cur.linkTo;
-    if (cur.linkTo) $('linkInfo').innerHTML = '🔗 Αντίγραφο κοινής διαδρομής. Τα σημεία από το 🤝 και μετά ενημερώνονται αυτόματα από τον αρχηγό. Εσύ αλλάζεις την αφετηρία σου και ό,τι είναι πριν τη συνάντηση.';
+    if (cur.linkTo) $('linkInfo').innerHTML = T$('🔗 Αντίγραφο κοινής διαδρομής. Τα σημεία από το 🤝 και μετά ενημερώνονται αυτόματα από τον αρχηγό. Εσύ αλλάζεις την αφετηρία σου και ό,τι είναι πριν τη συνάντηση.');
     var proposeMode = !!(auth && cur.id && !edit && isMember(cur));
     $('proposeBox').hidden = !proposeMode;
     $('propSection').hidden = !(auth && cur.id && edit && cur.trip && cur.trip.on);
@@ -1006,22 +1298,22 @@ section > input[type=text], section > textarea { flex: none; }
       var li = document.createElement('li');
       var t = ptType(cur, i), locked = li0 >= 0 && i >= li0, mid = i > 0 && i < cur.points.length - 1 && !locked;
       li.innerHTML = '<div class="pin t ' + t + '" title="' + esc(TYPES[t].l) + '" aria-label="' + esc(TYPES[t].l) + '">' + TYPES[t].i + '</div>' +
-        '<div class="grow"><div class="name" title="Πάτα για μετονομασία"></div><div class="meta"></div></div>' +
-        (locked ? '<span class="lock" title="Κοινή διαδρομή: την αλλάζει ο αρχηγός">🔒</span>' :
-        '<button class="small ghost icon-btn" data-a="up" aria-label="Πάνω"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
-        '<button class="small ghost icon-btn" data-a="down" aria-label="Κάτω"' + (i === cur.points.length - 1 || (li0 >= 0 && i === li0 - 1) ? ' disabled' : '') + '>↓</button>' +
-        '<button class="small ghost danger icon-btn" data-a="del" aria-label="Αφαίρεση">✕</button>') +
+        T$('<div class="grow"><div class="name" title="Πάτα για μετονομασία"></div><div class="meta"></div></div>') +
+        (locked ? T$('<span class="lock" title="Κοινή διαδρομή: την αλλάζει ο αρχηγός">🔒</span>') :
+        T$('<button class="small ghost icon-btn" data-a="up" aria-label="Πάνω"') + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        T$('<button class="small ghost icon-btn" data-a="down" aria-label="Κάτω"') + (i === cur.points.length - 1 || (li0 >= 0 && i === li0 - 1) ? ' disabled' : '') + '>↓</button>' +
+        T$('<button class="small ghost danger icon-btn" data-a="del" aria-label="Αφαίρεση">✕</button>')) +
         (mid ? '<div class="pt-ctrl">' : '') +
-        (mid ? '<select class="type-sel" aria-label="Τύπος σημείου" title="Τύπος σημείου">' + MID_TYPES.map(function (k) {
+        (mid ? T$('<select class="type-sel" aria-label="Τύπος σημείου" title="Τύπος σημείου">') + MID_TYPES.map(function (k) {
           return '<option value="' + k + '"' + (k === t ? ' selected' : '') + '>' + TYPES[k].i + ' ' + TYPES[k].l + '</option>'; }).join('') + '</select>' : '') +
-        (mid && t !== 'night' ? '<label class="wait-lbl"><input class="wait-in" type="number" min="0" max="600" step="5" inputmode="numeric" title="Λεπτά στάσης" aria-label="Λεπτά στάσης"> λεπτά</label>' : '') +
+        (mid && t !== 'night' ? T$('<label class="wait-lbl"><input class="wait-in" type="number" min="0" max="600" step="5" inputmode="numeric" title="Λεπτά στάσης" aria-label="Λεπτά στάσης"> λεπτά</label>') : '') +
         (mid ? '</div>' : '');
       var nm = li.querySelector('.name'); nm.textContent = p.name;
       var meta = li.querySelector('.meta');
       var eta = sch ? (i === 0 ? hhmm(depSec(cur)) : (sch.arr[i] != null ? hhmm(sch.arr[i], true) : '')) : '';
       meta.innerHTML = (eta ? '<span class="eta">' + eta + '</span> · ' : '') + esc((i + 1) + ' · ' + TYPES[t].l) +
         (legs && i > 0 && legs[i - 1] ? esc(' · +' + fmtKm(legs[i - 1].distance) + ' km · ' + fmtTime(legs[i - 1].duration)) : '') +
-        (mid && t !== 'night' ? esc(' · στάση ' + waitOf(cur, i) + '\'') : '');
+        (mid && t !== 'night' ? esc(T$(' · στάση ') + waitOf(cur, i) + '\'') : '');
       var wi = li.querySelector('.wait-in');
       if (wi) {
         wi.placeholder = String(DEF_WAIT[t]); wi.value = p.wait != null ? p.wait : '';
@@ -1035,7 +1327,7 @@ section > input[type=text], section > textarea { flex: none; }
         if (curRes) { renderPlan(); saveDraft(); showPlanResult(); } else changed(true);
       };
       nm.onclick = function () {
-        var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'name-input'; inp.value = p.name; inp.setAttribute('aria-label', 'Όνομα σημείου');
+        var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'name-input'; inp.value = p.name; inp.setAttribute('aria-label', T$('Όνομα σημείου'));
         nm.replaceWith(inp); inp.focus(); inp.select();
         var done = function () { p.name = inp.value.trim() || p.name; renderPlan(); saveDraft(); };
         inp.onblur = done; inp.onkeydown = function (e) { if (e.key === 'Enter') inp.blur(); };
@@ -1054,10 +1346,10 @@ section > input[type=text], section > textarea { flex: none; }
 
     // αποθήκευση
     $('saveBtn').disabled = !auth || !edit;
-    $('saveBtn').textContent = cur.id ? 'Αποθήκευση αλλαγών' : 'Αποθήκευση';
+    $('saveBtn').textContent = cur.id ? T$('Αποθήκευση αλλαγών') : T$('Αποθήκευση');
     $('deleteBtn').hidden = !(auth && cur.id && edit);
-    $('saveHint').textContent = !auth ? 'Για αποθήκευση χρειάζεται είσοδος. Μέχρι τότε η διαδρομή κρατιέται σε αυτή τη συσκευή.'
-      : (cur.id && !edit ? 'Η διαδρομή είναι άλλου μέλους. Μπορείς να την προβάλεις.' : '');
+    $('saveHint').textContent = !auth ? T$('Για αποθήκευση χρειάζεται είσοδος. Μέχρι τότε η διαδρομή κρατιέται σε αυτή τη συσκευή.')
+      : (cur.id && !edit ? T$('Η διαδρομή είναι άλλου μέλους. Μπορείς να την προβάλεις.') : '');
     if (tab === 'plan') drawMap(cur, curRes, true);
   }
   function showPlanResult() {
@@ -1067,12 +1359,12 @@ section > input[type=text], section > textarea { flex: none; }
   }
   function calc() {
     if (!cur || cur.points.length < 2) return;
-    $('calcBtn').disabled = true; msg('status', 'Υπολογισμός διαδρομής για μηχανή…');
+    $('calcBtn').disabled = true; msg('status', T$('Υπολογισμός διαδρομής για μηχανή…'));
     computeRoute(cur).then(function (res) {
       curRes = res; cur.stats = statsFrom(res); cur.poly = encodePolyline(res.geom);
       renderPlan(); showPlanResult(); fitTo(cur, curRes); saveDraft();
-      msg('status', res.approx ? 'Έτοιμο, με εφεδρική υπηρεσία.' : 'Η διαδρομή είναι έτοιμη.', res.approx ? 'err' : 'ok');
-    }).catch(function (e) { msg('status', e.message || 'Κάτι πήγε στραβά. Δοκίμασε ξανά.', 'err'); })
+      msg('status', res.approx ? T$('Έτοιμο, με εφεδρική υπηρεσία.') : T$('Η διαδρομή είναι έτοιμη.'), res.approx ? 'err' : 'ok');
+    }).catch(function (e) { msg('status', e.message || T$('Κάτι πήγε στραβά. Δοκίμασε ξανά.'), 'err'); })
       .then(function () { $('calcBtn').disabled = !cur || cur.points.length < 2; });
   }
   function loadIntoPlan(r, sha) {
@@ -1107,19 +1399,19 @@ section > input[type=text], section > textarea { flex: none; }
     fetchRoute(cur.linkTo).then(function (src) {
       if (!cur || cur.id !== id) return;
       var u = relink(cur, src);
-      if (u) { cur = u; curRes = null; renderPlan(); showPlanResult(); saveDraft(); msg('status', 'Η κοινή διαδρομή άλλαξε από τον αρχηγό και ενημερώθηκε. Πάτα «Υπολόγισε».', 'ok'); }
+      if (u) { cur = u; curRes = null; renderPlan(); showPlanResult(); saveDraft(); msg('status', T$('Η κοινή διαδρομή άλλαξε από τον αρχηγό και ενημερώθηκε. Πάτα «Υπολόγισε».'), 'ok'); }
     }).catch(function () {});
   }
   function copyToProfile() {
     if (!auth || !cur.id) return;
     var m = meetIdx(cur);
-    if (m < 0) { msg('proposeStatus', 'Η διαδρομή δεν έχει σημείο συνάντησης, οπότε δεν υπάρχει κοινό κομμάτι για αντιγραφή.', 'err'); return; }
+    if (m < 0) { msg('proposeStatus', T$('Η διαδρομή δεν έχει σημείο συνάντησης, οπότε δεν υπάρχει κοινό κομμάτι για αντιγραφή.'), 'err'); return; }
     var c = normRoute({ title: cur.title + ' · ' + me(), desc: cur.desc, prefs: Object.assign({}, cur.prefs, { loop: true }),
       points: cur.points.slice(m), author: me(), linkTo: cur.id });
     cur = c; curSha = null; curRes = null; insertStart = true;
     renderPlan(); showPlanResult(); saveDraft();
     $('insertBanner').hidden = false;
-    msg('status', 'Αντιγράφηκε. Βάλε την αφετηρία σου (σπίτι) στον χάρτη ή με αναζήτηση, πάτα «Υπολόγισε» και «Αποθήκευση».', 'ok');
+    msg('status', T$('Αντιγράφηκε. Βάλε την αφετηρία σου (σπίτι) στον χάρτη ή με αναζήτηση, πάτα «Υπολόγισε» και «Αποθήκευση».'), 'ok');
   }
 
   // ---------- προτάσεις αλλαγών ----------
@@ -1131,17 +1423,17 @@ section > input[type=text], section > textarea { flex: none; }
     b.forEach(function (p, i) { if (ka.indexOf(kb[i]) < 0) out.push('<b>+</b> ' + esc(TYPES[p.type] ? TYPES[p.type].i : '') + ' ' + esc(p.name)); });
     a.forEach(function (p, i) { if (kb.indexOf(ka[i]) < 0) out.push('<b>−</b> ' + esc(p.name)); });
     a.forEach(function (p, i) { var j = kb.indexOf(ka[i]); if (j >= 0 && b[j].type !== p.type) out.push('<b>≈</b> ' + esc(p.name) + ': ' + esc(TYPES[p.type].l) + ' → ' + esc(TYPES[b[j].type].l)); });
-    if (!out.length && JSON.stringify(ka) !== JSON.stringify(kb)) out.push('Αλλαγή σειράς σημείων');
-    return out.length ? out.join('<br>') : 'Χωρίς αλλαγή στα σημεία';
+    if (!out.length && JSON.stringify(ka) !== JSON.stringify(kb)) out.push(T$('Αλλαγή σειράς σημείων'));
+    return out.length ? out.join('<br>') : T$('Χωρίς αλλαγή στα σημεία');
   }
   function loadProposals() {
     var id = cur.id;
-    msg('propStatus', 'Φόρτωση…');
+    msg('propStatus', T$('Φόρτωση…'));
     ghGetFile(GH.dataRepo, propPath(id)).then(function (f) {
       if (!cur || cur.id !== id) return;
       props = f && Array.isArray(f.data) ? f.data : []; propsSha = f ? f.sha : null;
-      renderProposals(); msg('propStatus', props.some(function (p) { return p.status === 'open'; }) ? '' : 'Καμία ανοιχτή πρόταση.');
-    }).catch(function (e) { msg('propStatus', 'Δεν φορτώθηκαν: ' + e.message, 'err'); });
+      renderProposals(); msg('propStatus', props.some(function (p) { return p.status === 'open'; }) ? '' : T$('Καμία ανοιχτή πρόταση.'));
+    }).catch(function (e) { msg('propStatus', T$('Δεν φορτώθηκαν: ') + e.message, 'err'); });
   }
   function renderProposals() {
     var box = $('propList'); box.innerHTML = '';
@@ -1152,8 +1444,8 @@ section > input[type=text], section > textarea { flex: none; }
       d.innerHTML = '<span class="who">' + esc(pr.by) + ' <span class="meta">· ' + fmtDate(pr.at) + '</span></span>' +
         (pr.note ? '<span>' + esc(pr.note) + '</span>' : '') +
         '<span class="diff">' + diffPoints(cur.points, normRoute({ points: pr.points }).points) + '</span>' +
-        '<div class="row"><button class="small" data-a="view">Προβολή</button><button class="small primary" data-a="ok">Αποδοχή</button><button class="small ghost danger" data-a="no">Απόρριψη</button></div>';
-      d.querySelector('[data-a="view"]').onclick = function () { drawMap(normRoute({ points: pr.points, prefs: cur.prefs }), null, false); fitTo(normRoute({ points: pr.points }), null); msg('propStatus', 'Ο χάρτης δείχνει την πρόταση του ' + pr.by + '. Πάτα σε ένα σημείο της λίστας ή «Υπολόγισε» για να γυρίσεις.', 'ok'); };
+        T$('<div class="row"><button class="small" data-a="view">Προβολή</button><button class="small primary" data-a="ok">Αποδοχή</button><button class="small ghost danger" data-a="no">Απόρριψη</button></div>');
+      d.querySelector('[data-a="view"]').onclick = function () { drawMap(normRoute({ points: pr.points, prefs: cur.prefs }), null, false); fitTo(normRoute({ points: pr.points }), null); msg('propStatus', T$('Ο χάρτης δείχνει την πρόταση του ') + pr.by + T$('. Πάτα σε ένα σημείο της λίστας ή «Υπολόγισε» για να γυρίσεις.'), 'ok'); };
       d.querySelector('[data-a="ok"]').onclick = function () { decide(pr, 'accepted'); };
       d.querySelector('[data-a="no"]').onclick = function () { decide(pr, 'rejected'); };
       box.appendChild(d);
@@ -1161,29 +1453,29 @@ section > input[type=text], section > textarea { flex: none; }
   }
   function decide(pr, status) {
     pr.status = status; pr.decidedBy = me(); pr.decidedAt = new Date().toISOString();
-    msg('propStatus', 'Αποθήκευση απόφασης…');
-    ghPutFile(GH.dataRepo, propPath(cur.id), props, propsSha, (status === 'accepted' ? 'Αποδοχή' : 'Απόρριψη') + ' πρότασης: ' + cur.title).then(function (sha) {
+    msg('propStatus', T$('Αποθήκευση απόφασης…'));
+    ghPutFile(GH.dataRepo, propPath(cur.id), props, propsSha, (status === 'accepted' ? T$('Αποδοχή') : T$('Απόρριψη')) + T$(' πρότασης: ') + cur.title).then(function (sha) {
       propsSha = sha;
       if (status === 'accepted') {
         cur.points = normRoute({ points: pr.points }).points; changed(); showPlanResult();
-        msg('propStatus', 'Η πρόταση μπήκε στη διαδρομή. Πάτα «Υπολόγισε» και «Αποθήκευση αλλαγών» για να ενημερωθούν όλοι.', 'ok');
-      } else msg('propStatus', 'Η πρόταση απορρίφθηκε.', 'ok');
+        msg('propStatus', T$('Η πρόταση μπήκε στη διαδρομή. Πάτα «Υπολόγισε» και «Αποθήκευση αλλαγών» για να ενημερωθούν όλοι.'), 'ok');
+      } else msg('propStatus', T$('Η πρόταση απορρίφθηκε.'), 'ok');
       renderProposals();
-    }).catch(function (e) { msg('propStatus', 'Δεν αποθηκεύτηκε: ' + e.message, 'err'); });
+    }).catch(function (e) { msg('propStatus', T$('Δεν αποθηκεύτηκε: ') + e.message, 'err'); });
   }
   function sendProposal() {
     if (!auth || !cur.id) return;
     var id = cur.id, entry = { pid: Date.now().toString(36), by: me(), at: new Date().toISOString(), note: $('propNote').value.trim(),
       points: cur.points.map(function (p) { return { lat: p.lat, lng: p.lng, name: p.name, type: p.type, wait: p.wait }; }), status: 'open' };
-    $('propSend').disabled = true; msg('proposeStatus', 'Αποστολή…');
+    $('propSend').disabled = true; msg('proposeStatus', T$('Αποστολή…'));
     ghGetFile(GH.dataRepo, propPath(id)).then(function (f) {
       var list = f && Array.isArray(f.data) ? f.data : [];
       list.push(entry);
-      return ghPutFile(GH.dataRepo, propPath(id), list, f ? f.sha : null, 'Πρόταση από ' + me() + ': ' + cur.title);
+      return ghPutFile(GH.dataRepo, propPath(id), list, f ? f.sha : null, T$('Πρόταση από ') + me() + ': ' + cur.title);
     }).then(function () {
       $('propNote').value = '';
-      msg('proposeStatus', 'Η πρόταση στάλθηκε στον αρχηγό. Θα τη δει στη διαδρομή και θα αποφασίσει.', 'ok');
-    }).catch(function (e) { msg('proposeStatus', 'Δεν στάλθηκε: ' + e.message, 'err'); })
+      msg('proposeStatus', T$('Η πρόταση στάλθηκε στον αρχηγό. Θα τη δει στη διαδρομή και θα αποφασίσει.'), 'ok');
+    }).catch(function (e) { msg('proposeStatus', T$('Δεν στάλθηκε: ') + e.message, 'err'); })
       .then(function () { $('propSend').disabled = false; });
   }
 
@@ -1225,9 +1517,9 @@ section > input[type=text], section > textarea { flex: none; }
     if (!team.users.length && auth) team.users.push({ name: me(), admin: true, publish: true, tested: true });
     team.users.forEach(function (u, i) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td><input type="text" aria-label="Όνομα χρήστη"></td>' +
+      tr.innerHTML = T$('<td><input type="text" aria-label="Όνομα χρήστη"></td>') +
         ['admin', 'publish', 'tested'].map(function (k) { return '<td class="c"><input type="checkbox" data-k="' + k + '" aria-label="' + k + '"></td>'; }).join('') +
-        '<td class="c"><button class="small ghost danger icon-btn" aria-label="Αφαίρεση χρήστη">✕</button></td>';
+        T$('<td class="c"><button class="small ghost danger icon-btn" aria-label="Αφαίρεση χρήστη">✕</button></td>');
       var nm = tr.querySelector('input[type=text]'); nm.value = u.name; nm.id = 'u-n-' + i;
       nm.onchange = function () { u.name = nm.value.trim(); };
       Array.prototype.forEach.call(tr.querySelectorAll('[data-k]'), function (cb) {
@@ -1235,7 +1527,7 @@ section > input[type=text], section > textarea { flex: none; }
         cb.onchange = function () { u[cb.dataset.k] = cb.checked; };
       });
       tr.querySelector('button').onclick = function () {
-        if (sameName(u.name, me()) && u.admin) { msg('teamStatus', 'Δεν μπορείς να αφαιρέσεις τον εαυτό σου.', 'err'); return; }
+        if (sameName(u.name, me()) && u.admin) { msg('teamStatus', T$('Δεν μπορείς να αφαιρέσεις τον εαυτό σου.'), 'err'); return; }
         team.users.splice(i, 1); renderAdmin();
       };
       tb.appendChild(tr);
@@ -1243,7 +1535,7 @@ section > input[type=text], section > textarea { flex: none; }
     var gl = $('groupList'); gl.innerHTML = '';
     team.groups.forEach(function (g, gi) {
       var d = document.createElement('div'); d.className = 'group';
-      d.innerHTML = '<div class="row"><input type="text" aria-label="Όνομα παρέας" placeholder="Όνομα παρέας"><button class="small ghost danger icon-btn" aria-label="Διαγραφή παρέας">✕</button></div><div class="member-list"></div>';
+      d.innerHTML = T$('<div class="row"><input type="text" aria-label="Όνομα παρέας" placeholder="Όνομα παρέας"><button class="small ghost danger icon-btn" aria-label="Διαγραφή παρέας">✕</button></div><div class="member-list"></div>');
       var gn = d.querySelector('input'); gn.value = g.name; gn.onchange = function () { g.name = gn.value.trim(); };
       d.querySelector('button').onclick = function () { team.groups.splice(gi, 1); renderAdmin(); };
       var ml = d.querySelector('.member-list');
@@ -1260,11 +1552,11 @@ section > input[type=text], section > textarea { flex: none; }
   }
   function saveTeam() {
     team.users = team.users.filter(function (u) { return u.name; });
-    if (!team.users.some(function (u) { return u.admin; })) { msg('teamStatus', 'Χρειάζεται τουλάχιστον ένας διαχειριστής.', 'err'); return; }
-    msg('teamStatus', 'Αποθήκευση…');
-    ghPutFile(GH.dataRepo, 'team.json', team, teamSha, 'Ομάδα: χρήστες και παρέες').then(function (sha) {
-      teamSha = sha; mineLoaded = false; renderAuth(); renderAdmin(); msg('teamStatus', 'Αποθηκεύτηκε.', 'ok');
-    }).catch(function (e) { msg('teamStatus', 'Δεν αποθηκεύτηκε: ' + e.message + (e.status === 409 ? ' Κάποιος άλλος το άλλαξε. Ανανέωσε τη σελίδα.' : ''), 'err'); });
+    if (!team.users.some(function (u) { return u.admin; })) { msg('teamStatus', T$('Χρειάζεται τουλάχιστον ένας διαχειριστής.'), 'err'); return; }
+    msg('teamStatus', T$('Αποθήκευση…'));
+    ghPutFile(GH.dataRepo, 'team.json', team, teamSha, T$('Ομάδα: χρήστες και παρέες')).then(function (sha) {
+      teamSha = sha; mineLoaded = false; renderAuth(); renderAdmin(); msg('teamStatus', T$('Αποθηκεύτηκε.'), 'ok');
+    }).catch(function (e) { msg('teamStatus', T$('Δεν αποθηκεύτηκε: ') + e.message + (e.status === 409 ? T$(' Κάποιος άλλος το άλλαξε. Ανανέωσε τη σελίδα.') : ''), 'err'); });
   }
 
   // ---------- αποθήκευση / δημοσίευση ----------
@@ -1284,25 +1576,25 @@ section > input[type=text], section > textarea { flex: none; }
   function publish(r) {
     var path = GH.pubDir + '/' + r.id + '.json';
     return ghGetFile(GH.pubRepo, path).then(function (f) {
-      return ghPutFile(GH.pubRepo, path, r, f ? f.sha : null, 'Δημοσίευση: ' + r.title);
+      return ghPutFile(GH.pubRepo, path, r, f ? f.sha : null, T$('Δημοσίευση: ') + r.title);
     }).then(function () {
-      return updatePublicIndex(function (list) { return list.filter(function (x) { return x.id !== r.id; }).concat([summaryOf(r)]); }, 'Ευρετήριο: ' + r.title);
+      return updatePublicIndex(function (list) { return list.filter(function (x) { return x.id !== r.id; }).concat([summaryOf(r)]); }, T$('Ευρετήριο: ') + r.title);
     });
   }
   function unpublish(id, title) {
     var path = GH.pubDir + '/' + id + '.json';
     return ghGetFile(GH.pubRepo, path).then(function (f) {
       if (!f) return null;
-      return ghDelete(GH.pubRepo, path, f.sha, 'Απόσυρση: ' + title);
+      return ghDelete(GH.pubRepo, path, f.sha, T$('Απόσυρση: ') + title);
     }).then(function () {
-      return updatePublicIndex(function (list) { return list.filter(function (x) { return x.id !== id; }); }, 'Ευρετήριο: απόσυρση ' + title);
+      return updatePublicIndex(function (list) { return list.filter(function (x) { return x.id !== id; }); }, T$('Ευρετήριο: απόσυρση ') + title);
     });
   }
   function save() {
     if (!auth || !cur) return;
-    if (!cur.title.trim()) { msg('saveStatus', 'Δώσε ένα όνομα στη διαδρομή.', 'err'); $('rTitle').focus(); return; }
-    if (cur.points.length < 2) { msg('saveStatus', 'Βάλε τουλάχιστον δύο σημεία.', 'err'); return; }
-    var go = curRes ? Promise.resolve() : (msg('saveStatus', 'Υπολογισμός διαδρομής πριν την αποθήκευση…'), computeRoute(cur).then(function (res) {
+    if (!cur.title.trim()) { msg('saveStatus', T$('Δώσε ένα όνομα στη διαδρομή.'), 'err'); $('rTitle').focus(); return; }
+    if (cur.points.length < 2) { msg('saveStatus', T$('Βάλε τουλάχιστον δύο σημεία.'), 'err'); return; }
+    var go = curRes ? Promise.resolve() : (msg('saveStatus', T$('Υπολογισμός διαδρομής πριν την αποθήκευση…')), computeRoute(cur).then(function (res) {
       curRes = res; cur.stats = statsFrom(res); cur.poly = encodePolyline(res.geom); showPlanResult();
     }));
     $('saveBtn').disabled = true;
@@ -1310,54 +1602,54 @@ section > input[type=text], section > textarea { flex: none; }
     go.then(function () {
       if (!cur.id) { cur.id = slug(cur.title) + '-' + Date.now().toString(36); cur.created = now; cur.author = auth.name; }
       cur.updated = now;
-      msg('saveStatus', 'Αποθήκευση…');
+      msg('saveStatus', T$('Αποθήκευση…'));
       var path = GH.dataDir + '/' + cur.id + '.json';
       return ghGetFile(GH.dataRepo, path).then(function (f) {
         wasPublic = !!(f && f.data && f.data.visibility === 'public');
         if (!canPublish()) cur.visibility = wasPublic ? 'public' : 'private';   // χωρίς δικαίωμα δεν αλλάζει η ορατότητα
-        return ghPutFile(GH.dataRepo, path, cur, f ? f.sha : null, 'Αποθήκευση: ' + cur.title);
+        return ghPutFile(GH.dataRepo, path, cur, f ? f.sha : null, T$('Αποθήκευση: ') + cur.title);
       });
     }).then(function (sha) {
       curSha = sha;
-      if (canPublish() && cur.visibility === 'public') { msg('saveStatus', 'Δημοσίευση…'); return publish(cur).then(function () { return 'published'; }); }
-      if (isOwner() && wasPublic && cur.visibility !== 'public') { msg('saveStatus', 'Απόσυρση από τις δημόσιες…'); return unpublish(cur.id, cur.title).then(function () { return 'unpublished'; }); }
+      if (canPublish() && cur.visibility === 'public') { msg('saveStatus', T$('Δημοσίευση…')); return publish(cur).then(function () { return 'published'; }); }
+      if (isOwner() && wasPublic && cur.visibility !== 'public') { msg('saveStatus', T$('Απόσυρση από τις δημόσιες…')); return unpublish(cur.id, cur.title).then(function () { return 'unpublished'; }); }
       return 'saved';
     }).then(function (what) {
       saveDraft(); renderPlan();
-      msg('saveStatus', what === 'published' ? 'Αποθηκεύτηκε και δημοσιεύτηκε. Θα εμφανιστεί στις Διαδρομές σε 1–2 λεπτά.'
-        : what === 'unpublished' ? 'Αποθηκεύτηκε ως ιδιωτική και αποσύρθηκε από τις δημόσιες.' : 'Αποθηκεύτηκε.', 'ok');
+      msg('saveStatus', what === 'published' ? T$('Αποθηκεύτηκε και δημοσιεύτηκε. Θα εμφανιστεί στις Διαδρομές σε 1–2 λεπτά.')
+        : what === 'unpublished' ? T$('Αποθηκεύτηκε ως ιδιωτική και αποσύρθηκε από τις δημόσιες.') : T$('Αποθηκεύτηκε.'), 'ok');
       mineLoaded = false;
-    }).catch(function (e) { msg('saveStatus', 'Δεν αποθηκεύτηκε: ' + (e.message || 'σφάλμα'), 'err'); })
+    }).catch(function (e) { msg('saveStatus', T$('Δεν αποθηκεύτηκε: ') + (e.message || T$('σφάλμα')), 'err'); })
       .then(function () { renderPlan(); });
   }
   var confirmDelete = false;
   function del() {
     if (!auth || !cur || !cur.id) return;
-    if (!confirmDelete) { confirmDelete = true; $('deleteBtn').textContent = 'Σίγουρα; Πάτα ξανά'; setTimeout(function () { confirmDelete = false; $('deleteBtn').textContent = 'Διαγραφή'; }, 4000); return; }
-    confirmDelete = false; $('deleteBtn').textContent = 'Διαγραφή';
+    if (!confirmDelete) { confirmDelete = true; $('deleteBtn').textContent = T$('Σίγουρα; Πάτα ξανά'); setTimeout(function () { confirmDelete = false; $('deleteBtn').textContent = T$('Διαγραφή'); }, 4000); return; }
+    confirmDelete = false; $('deleteBtn').textContent = T$('Διαγραφή');
     var id = cur.id, title = cur.title, path = GH.dataDir + '/' + id + '.json';
-    msg('saveStatus', 'Διαγραφή…');
+    msg('saveStatus', T$('Διαγραφή…'));
     ghGetFile(GH.dataRepo, path).then(function (f) {
       var pub = f && f.data && f.data.visibility === 'public';
-      return (f ? ghDelete(GH.dataRepo, path, f.sha, 'Διαγραφή: ' + title) : Promise.resolve()).then(function () { if (pub && isOwner()) return unpublish(id, title); });
+      return (f ? ghDelete(GH.dataRepo, path, f.sha, T$('Διαγραφή: ') + title) : Promise.resolve()).then(function () { if (pub && isOwner()) return unpublish(id, title); });
     }).then(function () {
       cur = blankRoute(); curSha = null; curRes = null; mineLoaded = false;
-      renderPlan(); showPlanResult(); saveDraft(); msg('saveStatus', 'Η διαδρομή διαγράφηκε.', 'ok');
-    }).catch(function (e) { msg('saveStatus', 'Δεν διαγράφηκε: ' + e.message, 'err'); });
+      renderPlan(); showPlanResult(); saveDraft(); msg('saveStatus', T$('Η διαδρομή διαγράφηκε.'), 'ok');
+    }).catch(function (e) { msg('saveStatus', T$('Δεν διαγράφηκε: ') + e.message, 'err'); });
   }
 
   // ---------- κάρτες ----------
   function badges(r) {
-    return '<span class="badge ' + r.status + '">' + (r.status === 'tested' ? 'Δοκιμασμένη' : 'Προσχέδιο') + '</span>' +
-      (r.visibility ? '<span class="badge ' + r.visibility + '">' + (r.visibility === 'public' ? 'Δημόσια' : 'Ιδιωτική') + '</span>' : '');
+    return '<span class="badge ' + r.status + '">' + (r.status === 'tested' ? T$('Δοκιμασμένη') : T$('Προσχέδιο')) + '</span>' +
+      (r.visibility ? '<span class="badge ' + r.visibility + '">' + (r.visibility === 'public' ? T$('Δημόσια') : T$('Ιδιωτική')) + '</span>' : '');
   }
   function cardHTML(s, extra) {
-    return '<span class="card-title">' + esc(s.title || 'Χωρίς όνομα') + '</span>' +
+    return '<span class="card-title">' + esc(s.title || T$('Χωρίς όνομα')) + '</span>' +
       (s.desc ? '<span class="card-desc">' + esc(s.desc) + '</span>' : '') +
       '<span class="card-meta">' + badges(s) +
       (s.km ? '<span>' + fmtKm(s.km) + ' km</span><span>' + fmtTime(s.sec) + '</span>' : '') +
-      (s.days > 1 ? '<span>' + s.days + ' μέρες</span>' : '') +
-      (s.author ? '<span>από ' + esc(s.author) + '</span>' : '') +
+      (s.days > 1 ? '<span>' + s.days + T$(' μέρες</span>') : '') +
+      (s.author ? T$('<span>από ') + esc(s.author) + '</span>' : '') +
       (s.updated ? '<span>' + fmtDate(s.updated) + '</span>' : '') + (extra || '') + '</span>';
   }
 
@@ -1365,7 +1657,7 @@ section > input[type=text], section > textarea { flex: none; }
   var mineLoaded = false;
   function loadMine() {
     if (!auth) return;
-    msg('mineStatus', 'Φόρτωση…');
+    msg('mineStatus', T$('Φόρτωση…'));
     ghList(GH.dataRepo, GH.dataDir).then(function (files) {
       files = files.filter(function (f) { return /\.json$/.test(f.name) && !/\.proposals\.json$/.test(f.name); });
       return Promise.all(files.map(function (f) { return ghGetFile(GH.dataRepo, GH.dataDir + '/' + f.name).catch(function () { return null; }); }));
@@ -1379,8 +1671,8 @@ section > input[type=text], section > textarea { flex: none; }
       }).filter(function (m) { return canSee(m.route); });
       mine.sort(function (a, b) { return String(b.route.updated).localeCompare(String(a.route.updated)); });
       mineLoaded = true; renderMine();
-      msg('mineStatus', mine.length ? '' : 'Δεν υπάρχουν αποθηκευμένες διαδρομές ακόμα. Σχεδίασε μία και πάτα Αποθήκευση.');
-    }).catch(function (e) { msg('mineStatus', 'Δεν φορτώθηκαν: ' + e.message, 'err'); if (e.status === 401) logout(); });
+      msg('mineStatus', mine.length ? '' : T$('Δεν υπάρχουν αποθηκευμένες διαδρομές ακόμα. Σχεδίασε μία και πάτα Αποθήκευση.'));
+    }).catch(function (e) { msg('mineStatus', T$('Δεν φορτώθηκαν: ') + e.message, 'err'); if (e.status === 401) logout(); });
   }
   function renderMine() {
     var box = $('mineList'); box.innerHTML = '';
@@ -1389,8 +1681,8 @@ section > input[type=text], section > textarea { flex: none; }
       var r = m.route, b = document.createElement('button');
       b.className = 'card'; b.type = 'button';
       var s = summaryOf(r); s.visibility = r.visibility;
-      b.innerHTML = cardHTML(s, (r.trip && r.trip.on ? '<span class="badge trip">Εκδρομή' + (r.trip.leader ? ' · ' + esc(r.trip.leader) : '') + '</span>' : '') +
-        (r.linkTo ? '<span class="badge link">🔗 Συνδεδεμένη</span>' : ''));
+      b.innerHTML = cardHTML(s, (r.trip && r.trip.on ? T$('<span class="badge trip">Εκδρομή') + (r.trip.leader ? ' · ' + esc(r.trip.leader) : '') + '</span>' : '') +
+        (r.linkTo ? T$('<span class="badge link">🔗 Συνδεδεμένη</span>') : ''));
       b.onclick = function () { loadIntoPlan(r, m.sha); };
       box.appendChild(b);
     });
@@ -1398,11 +1690,11 @@ section > input[type=text], section > textarea { flex: none; }
 
   // ---------- δημόσιες ----------
   function loadPublic() {
-    msg('pubStatus', 'Φόρτωση…');
+    msg('pubStatus', T$('Φόρτωση…'));
     getJSON('routes/index.json?t=' + Date.now()).then(function (list) {
       pubIndex = Array.isArray(list) ? list : []; renderPublic();
-      msg('pubStatus', pubIndex.length ? '' : 'Δεν υπάρχουν δημόσιες διαδρομές ακόμα.');
-    }).catch(function () { pubIndex = []; renderPublic(); msg('pubStatus', 'Δεν υπάρχουν δημόσιες διαδρομές ακόμα.'); });
+      msg('pubStatus', pubIndex.length ? '' : T$('Δεν υπάρχουν δημόσιες διαδρομές ακόμα.'));
+    }).catch(function () { pubIndex = []; renderPublic(); msg('pubStatus', T$('Δεν υπάρχουν δημόσιες διαδρομές ακόμα.')); });
   }
   function renderPublic() {
     var only = $('onlyTested').checked, box = $('pubList'); box.innerHTML = '';
@@ -1416,10 +1708,10 @@ section > input[type=text], section > textarea { flex: none; }
     });
   }
   function openPublic(id) {
-    msg('pubStatus', 'Φόρτωση διαδρομής…');
+    msg('pubStatus', T$('Φόρτωση διαδρομής…'));
     getJSON('routes/' + encodeURIComponent(id) + '.json?t=' + Date.now()).then(function (r) {
       msg('pubStatus', ''); showViewer(normRoute(r));
-    }).catch(function () { msg('pubStatus', 'Η διαδρομή δεν βρέθηκε. Ίσως αποσύρθηκε ή δεν έχει ανέβει ακόμα.', 'err'); });
+    }).catch(function () { msg('pubStatus', T$('Η διαδρομή δεν βρέθηκε. Ίσως αποσύρθηκε ή δεν έχει ανέβει ακόμα.'), 'err'); });
   }
   function showViewer(r, fromLink) {
     switchTab('public');
@@ -1427,20 +1719,20 @@ section > input[type=text], section > textarea { flex: none; }
     var res = resFromSaved(r);
     var box = $('viewer'); box.hidden = false; $('publicListBox').hidden = true;
     var head = '<div class="viewer-head"><div class="row spread"><span class="card-meta">' + badges(Object.assign({}, r, { visibility: null })) + '</span>' +
-      '<button class="small ghost" data-act="close">← Όλες</button></div>' +
-      '<span class="card-title">' + esc(r.title || 'Διαδρομή') + '</span>' +
+      T$('<button class="small ghost" data-act="close">← Όλες</button></div>') +
+      '<span class="card-title">' + esc(r.title || T$('Διαδρομή')) + '</span>' +
       (r.desc ? '<span class="card-desc" style="-webkit-line-clamp:unset">' + esc(r.desc) + '</span>' : '') +
-      '<span class="card-meta">' + (r.author ? '<span>από ' + esc(r.author) + '</span>' : '') + (r.updated ? '<span>' + fmtDate(r.updated) + '</span>' : '') +
+      '<span class="card-meta">' + (r.author ? T$('<span>από ') + esc(r.author) + '</span>' : '') + (r.updated ? '<span>' + fmtDate(r.updated) + '</span>' : '') +
       '<span>' + esc(STYLE_LABEL[r.prefs.style]) + '</span></span>' +
-      (auth ? '<div class="row"><button class="small" data-act="copyedit">' + (canEdit(r) && r.id ? 'Επεξεργασία' : 'Αντιγραφή για επεξεργασία') + '</button></div>' : '') +
+      (auth ? '<div class="row"><button class="small" data-act="copyedit">' + (canEdit(r) && r.id ? T$('Επεξεργασία') : T$('Αντιγραφή για επεξεργασία')) + '</button></div>' : '') +
       '</div>';
     var vsch = res ? schedule(r, res.legs) : null;
-    var pts = '<h2>Σημεία</h2><ol class="pts">' + r.points.map(function (p, i) {
+    var pts = T$('<h2>Σημεία</h2><ol class="pts">') + r.points.map(function (p, i) {
       var t = ptType(r, i);
       return '<li><div class="pin t ' + t + '" title="' + esc(TYPES[t].l) + '">' + TYPES[t].i + '</div><div class="grow"><div class="name" style="cursor:default">' + esc(p.name) + '</div>' +
         '<div class="meta">' + (vsch ? '<span class="eta">' + (i === 0 ? hhmm(depSec(r)) : (vsch.arr[i] != null ? hhmm(vsch.arr[i], true) : '')) + '</span> · ' : '') + (i + 1) + ' · ' + esc(TYPES[t].l) + (res && i > 0 && res.legs[i - 1] ? ' · +' + fmtKm(res.legs[i - 1].distance) + ' km · ' + fmtTime(res.legs[i - 1].duration) : '') + '</div></div></li>';
     }).join('') + '</ol>';
-    box.innerHTML = head + (res ? '<section>' + resultHTML(r, res) + '</section>' : '<p class="hint">Υπολογισμός διαδρομής…</p>') + pts;
+    box.innerHTML = head + (res ? '<section>' + resultHTML(r, res) + '</section>' : T$('<p class="hint">Υπολογισμός διαδρομής…</p>')) + pts;
     var wire = function (rr) {
       if (rr) wireResult(box, r, rr);
       box.querySelector('[data-act="close"]').onclick = closeViewer;
@@ -1448,16 +1740,16 @@ section > input[type=text], section > textarea { flex: none; }
       if (ce) ce.onclick = function () {
         var own = mine.filter(function (m) { return m.route.id === r.id; })[0];
         if (canEdit(r) && r.id) loadIntoPlan(own ? own.route : r, own ? own.sha : null);
-        else { var c = JSON.parse(JSON.stringify(r)); c.id = null; c.author = auth.name; c.visibility = 'private'; c.title = r.title + ' (αντίγραφο)'; loadIntoPlan(c, null); }
+        else { var c = JSON.parse(JSON.stringify(r)); c.id = null; c.author = auth.name; c.visibility = 'private'; c.title = r.title + T$(' (αντίγραφο)'); loadIntoPlan(c, null); }
       };
     };
     wire(res);
-    $('viewBanner').hidden = false; $('viewBanner').textContent = 'Προβολή: ' + (r.title || 'Διαδρομή');
+    $('viewBanner').hidden = false; $('viewBanner').textContent = T$('Προβολή: ') + (r.title || T$('Διαδρομή'));
     drawMap(r, res, false); fitTo(r, res);
     if (!res) computeRoute(r).then(function (rr) {
       r.stats = statsFrom(rr); r.poly = encodePolyline(rr.geom);
       if (viewing === r) showViewer(r, fromLink);
-    }).catch(function () { box.querySelector('.hint').textContent = 'Η διαδρομή δεν υπολογίστηκε. Δοκίμασε ξανά σε λίγο.'; });
+    }).catch(function () { box.querySelector('.hint').textContent = T$('Η διαδρομή δεν υπολογίστηκε. Δοκίμασε ξανά σε λίγο.'); });
   }
   function closeViewer() {
     viewing = null; $('viewer').hidden = true; $('viewer').innerHTML = ''; $('publicListBox').hidden = false; $('viewBanner').hidden = true;
@@ -1486,11 +1778,11 @@ section > input[type=text], section > textarea { flex: none; }
     $('tabMine').disabled = !auth;
     $('tabAdmin').hidden = !isAdmin();
     if (auth) {
-      $('authWho').innerHTML = 'Συνδεδεμένος: <b>' + esc(auth.name) + '</b> · ' + (isAdmin() ? 'διαχειριστής' : 'μέλος');
-      $('authToggle').textContent = 'Έξοδος'; $('loginForm').hidden = true;
+      $('authWho').innerHTML = T$('Συνδεδεμένος: <b>') + esc(auth.name) + '</b> · ' + (isAdmin() ? T$('διαχειριστής') : T$('μέλος'));
+      $('authToggle').textContent = T$('Έξοδος'); $('loginForm').hidden = true;
     } else {
-      $('authWho').textContent = 'Βλέπεις τις δημόσιες διαδρομές. Για σχεδίαση και αποθήκευση, κάνε είσοδο.';
-      $('authToggle').textContent = $('loginForm').hidden ? 'Είσοδος' : 'Άκυρο';
+      $('authWho').textContent = T$('Βλέπεις τις δημόσιες διαδρομές. Για σχεδίαση και αποθήκευση, κάνε είσοδο.');
+      $('authToggle').textContent = $('loginForm').hidden ? T$('Είσοδος') : T$('Άκυρο');
     }
   }
   function logout() { team = { users: [], groups: [] }; teamSha = null; auth = null; lsSet(LS_AUTH, null); mine = []; mineLoaded = false; if (tab === 'mine') switchTab('plan'); renderAuth(); renderPlan(); }
@@ -1502,8 +1794,8 @@ section > input[type=text], section > textarea { flex: none; }
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('loginName').value.trim(), code = $('loginCode').value.trim();
-    if (!name || !code) { msg('loginStatus', 'Συμπλήρωσε όνομα και κωδικό.', 'err'); return; }
-    msg('loginStatus', 'Έλεγχος κωδικού…');
+    if (!name || !code) { msg('loginStatus', T$('Συμπλήρωσε όνομα και κωδικό.'), 'err'); return; }
+    msg('loginStatus', T$('Έλεγχος κωδικού…'));
     login(name, code).then(function (role) {
       $('loginCode').value = ''; msg('loginStatus', '');
       if (cur && !cur.id) cur.author = name;
@@ -1528,7 +1820,7 @@ section > input[type=text], section > textarea { flex: none; }
   $('copyBtn').onclick = copyToProfile;
   $('propReload').onclick = loadProposals;
   $('addUserBtn').onclick = function () { team.users.push({ name: '', admin: false, publish: false, tested: false }); renderAdmin(); var el = $('u-n-' + (team.users.length - 1)); if (el) el.focus(); };
-  $('addGroupBtn').onclick = function () { team.groups.push({ name: 'Παρέα ' + (team.groups.length + 1), members: [] }); renderAdmin(); };
+  $('addGroupBtn').onclick = function () { team.groups.push({ name: T$('Παρέα ') + (team.groups.length + 1), members: [] }); renderAdmin(); };
   $('teamSave').onclick = saveTeam;
   $('tripOn').onchange = function (e) {
     cur.trip = e.target.checked ? (cur.trip || { on: true, leader: me(), members: [me()] }) : null;
@@ -1538,13 +1830,13 @@ section > input[type=text], section > textarea { flex: none; }
   $('tripLeader').onchange = function (e) { cur.trip.leader = e.target.value; if (!cur.trip.members.some(function (m) { return sameName(m, e.target.value); })) cur.trip.members.push(e.target.value); renderPlan(); saveDraft(); };
   var confirmReset = false;
   $('resetBtn').onclick = function () {
-    if (!confirmReset) { confirmReset = true; $('resetBtn').textContent = 'Σίγουρα;'; setTimeout(function () { confirmReset = false; $('resetBtn').textContent = 'Εκκαθάριση'; }, 4000); return; }
-    confirmReset = false; $('resetBtn').textContent = 'Εκκαθάριση';
+    if (!confirmReset) { confirmReset = true; $('resetBtn').textContent = T$('Σίγουρα;'); setTimeout(function () { confirmReset = false; $('resetBtn').textContent = T$('Εκκαθάριση'); }, 4000); return; }
+    confirmReset = false; $('resetBtn').textContent = T$('Εκκαθάριση');
     var keep = cur ? cur.prefs : null;
     cur = blankRoute(); if (keep) cur.prefs = Object.assign({}, keep, { loop: false });
     curSha = null; curRes = null; insertStart = false; $('insertBanner').hidden = true; props = [];
     msg('status', ''); msg('saveStatus', ''); renderPlan(); showPlanResult(); saveDraft();
-    msg('status', 'Η σχεδίαση καθαρίστηκε. Οι αποθηκευμένες διαδρομές δεν πειράχτηκαν.', 'ok');
+    msg('status', T$('Η σχεδίαση καθαρίστηκε. Οι αποθηκευμένες διαδρομές δεν πειράχτηκαν.'), 'ok');
   };
   $('deleteBtn').onclick = del;
   $('newBtn').onclick = function () { cur = blankRoute(); curSha = null; curRes = null; msg('status', ''); msg('saveStatus', ''); renderPlan(); showPlanResult(); saveDraft(); };
@@ -1553,10 +1845,10 @@ section > input[type=text], section > textarea { flex: none; }
     e.preventDefault();
     var q = $('searchInput').value.trim(), box = $('searchResults');
     if (!q) return;
-    box.hidden = false; box.innerHTML = '<button type="button" disabled>Αναζήτηση…</button>';
+    box.hidden = false; box.innerHTML = T$('<button type="button" disabled>Αναζήτηση…</button>');
     geocode(q).then(function (items) {
       box.innerHTML = '';
-      if (!items.length) { box.innerHTML = '<button type="button" disabled>Δεν βρέθηκε. Δοκίμασε άλλη λέξη.</button>'; return; }
+      if (!items.length) { box.innerHTML = T$('<button type="button" disabled>Δεν βρέθηκε. Δοκίμασε άλλη λέξη.</button>'); return; }
       items.forEach(function (it) {
         var b = document.createElement('button'); b.type = 'button'; b.textContent = it.label;
         b.onclick = function () {
@@ -1589,7 +1881,7 @@ section > input[type=text], section > textarea { flex: none; }
   else if (hr) {
     try {
       var d = JSON.parse(unb64url(hr[1]));
-      var shared = normRoute({ title: d.t || 'Κοινή διαδρομή', prefs: d.o, points: (d.p || []).map(function (p) { return { lat: p[0], lng: p[1], name: p[2], type: p[3] === 1 ? 'night' : (typeof p[3] === 'string' ? p[3] : 'stop'), wait: p[4] }; }) });
+      var shared = normRoute({ title: d.t || T$('Κοινή διαδρομή'), prefs: d.o, points: (d.p || []).map(function (p) { return { lat: p[0], lng: p[1], name: p[2], type: p[3] === 1 ? 'night' : (typeof p[3] === 'string' ? p[3] : 'stop'), wait: p[4] }; }) });
       showViewer(shared, true);
     } catch (e) { switchTab('plan'); }
   } else {

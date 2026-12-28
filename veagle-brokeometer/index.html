@@ -268,14 +268,14 @@ button, input, select { font: inherit; color: inherit; }
 <meta name="twitter:title" content="Veagle BrokeOMeter · Βγαίνεις τον μήνα ή όχι;">
 <meta name="twitter:description" content="Βγαίνεις τον μήνα ή όχι; Μηνιαίος προϋπολογισμός με μετρητή, κατανομή εξόδων, στόχο αποταμίευσης και εξαγωγή σε Excel και PDF.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-brokeometer/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle BrokeOMeter", "url": "https://ferelisvag.github.io/published/veagle-brokeometer/", "description": "Βγαίνεις τον μήνα ή όχι; Μηνιαίος προϋπολογισμός με μετρητή, κατανομή εξόδων, στόχο αποταμίευσης και εξαγωγή σε Excel και PDF.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-brokeometer/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle BrokeOMeter", "url": "https://ferelisvag.github.io/published/veagle-brokeometer/", "description": "Βγαίνεις τον μήνα ή όχι; Μηνιαίος προϋπολογισμός με μετρητή, κατανομή εξόδων, στόχο αποταμίευσης και εξαγωγή σε Excel και PDF.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-brokeometer/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <a class="vt-skip" href="#app">Μετάβαση στην εφαρμογή</a>
 <div class="vt-sky" aria-hidden="true"></div>
 <nav class="vt-nav"><div class="vt-wrap">
   <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
-  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+  <div class="vt-links"><button class="vt-pill" id="langSwitch" type="button">EN</button><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
 </div></nav>
 <div class="wrap">
   <header class="top">
@@ -376,54 +376,297 @@ button, input, select { font: inherit; color: inherit; }
 </div>
 <div class="vt-foot"><div class="vt-wrap">
   <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a> · <a href="mailto:info@ferelis.gr">Βοήθεια: info@ferelis.gr</a></span>
-  <span class="vt-ver">Veagle BrokeOMeter · Έκδοση 2712 2015</span>
+  <span class="vt-ver">Veagle BrokeOMeter · Έκδοση 2912 0230</span>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Μετάβαση στην εφαρμογή":"Skip to the app",
+"Εφαρμογές":"Apps",
+"Βγαίνεις τον μήνα ή όχι; Γράψε τι μπαίνει και τι βγαίνει.":"Do you make it to the end of the month? Write what comes in and what goes out.",
+"Φόρτωση παραδείγματος":"Load the example",
+"Ξεκίνα από το μηδέν":"Start from zero",
+"<strong>Παράδειγμα.<\/strong> Τα ποσά είναι ενδεικτικά. Άλλαξέ τα με τα δικά σου, όλα υπολογίζονται αμέσως.":"<strong>Example.<\/strong> The amounts are only examples. Change them to your own, and everything is calculated at once.",
+"Να σβηστούν όλα;":"Delete everything?",
+"Ναι, σβήσ' τα":"Yes, delete it",
+"Άκυρο":"Cancel",
+"Αποτέλεσμα":"Result",
+"Τέλος του μήνα":"End of the month",
+"Δείξε το αποτέλεσμα μόνο με τα έσοδα που είναι σίγουρα":"Show the result only with the income that is certain",
+"Μόνο σίγουρα έσοδα":"Certain income only",
+"Μετρητής":"Meter",
+"Μπαίνουν":"Coming in",
+"Βγαίνουν":"Going out",
+"Περισσεύουν":"Left over",
+"Πού πάνε τα λεφτά":"Where the money goes",
+"Κατανομή εξόδων":"Breakdown of expenses",
+"Τι πρέπει να προσέξεις":"What to watch out for",
+"Ταμείο έκτακτης ανάγκης":"Emergency fund",
+"Ο «χρυσός κανόνας»: κράτα στην άκρη 3 έως 6 μήνες από τα έξοδά σου, για να είσαι ασφαλής και ανεξάρτητος. Πόσους ακριβώς, εξαρτάται από το ρίσκο της ζωής σου.":"The “golden rule”: keep 3 to 6 months of expenses aside, so that you are safe and independent. How many exactly depends on how risky your life is.",
+"Πόσους μήνες":"How many months",
+"Έχω ήδη μαζέψει (€)":"Already saved (€)",
+"Στόχος αποταμίευσης":"Savings goal",
+"Θέλω να μαζέψω (€)":"I want to save (€)",
+"Σε μήνες":"In months",
+"Εξαγωγή":"Export",
+"Το Excel έχει έτοιμους τύπους: αλλάζεις ένα ποσό και ξαναϋπολογίζονται όλα.":"The Excel file has ready formulas: change an amount and everything is recalculated.",
+"Τα στοιχεία σου μένουν μόνο σε αυτή τη συσκευή. Δεν στέλνονται πουθενά, ούτε στην πεθερά σου.":"Your data stays only on this device. It is not sent anywhere, not even to your mother-in-law.",
+"Όλες οι εφαρμογές Veagle":"All Veagle apps",
+"Βοήθεια: info@ferelis.gr":"Help: info@ferelis.gr",
+"Veagle BrokeOMeter · Έκδοση 2912 0230":"Veagle BrokeOMeter · Version 2912 0230",
+"τον μήνα":"a month",
+"τον μήνα (14 μισθοί)":"a month (14 salaries)",
+"την ημέρα":"a day",
+"την εβδομάδα":"a week",
+"ανά 3 μήνες":"every 3 months",
+"τον χρόνο":"a year",
+"ανά 2 χρόνια":"every 2 years",
+"Σπίτι":"Home",
+"Αυτοκίνητο":"Car",
+"Μοτοσυκλέτα":"Motorcycle",
+"Καθημερινά":"Everyday",
+"Εκπαίδευση":"Education",
+"Δόσεις & έξοδοι":"Loans & going out",
+"Άλλα":"Other",
+"Ασφάλεια":"Insurance",
+"Τέλη κυκλοφορίας":"Road tax",
+"Λάστιχα":"Tyres",
+"Λάδια & σέρβις":"Oil & service",
+"Καύσιμα":"Fuel",
+"Μισθός (καθαρός)":"Salary (net)",
+"Επιπλέον έσοδα Α":"Extra income A",
+"Επιπλέον έσοδα Β (γιαγιά, παππούς)":"Extra income B (grandma, grandpa)",
+"Ενοίκιο":"Rent",
+"Ρεύμα":"Electricity",
+"Νερό":"Water",
+"Κοινόχρηστα":"Building fees",
+"Σούπερ μάρκετ":"Supermarket",
+"Κινητό":"Mobile phone",
+"Καφές":"Coffee",
+"Τσιγάρα":"Cigarettes",
+"Δίδακτρα & μαθήματα (σχολή, φροντιστήριο, ξένες γλώσσες)":"Tuition & lessons (school, tutoring, languages)",
+"Δόσεις":"Loan payments",
+"Έξοδοι":"Going out",
+"Ένας άδειος προϋπολογισμός είναι ο μόνος που βγαίνει πάντα.":"An empty budget is the only one that always balances.",
+"Το πορτοφόλι σου κυματίζει μεσίστιο.":"Your wallet is flying at half-mast.",
+"Ο Άγιος Φανούριος έχει πολλή δουλειά μαζί σου.":"The patron saint of lost things has a lot of work with you.",
+"Μέχρι τις 20 του μήνα φακές. Μετά, σκέτο νερό.":"Lentils until the 20th. After that, just water.",
+"Ζεις στην κόψη του ξυραφιού. Και του πορτοφολιού.":"You live on a knife edge. So does your wallet.",
+"Μια κλήση της Τροχαίας και πας για «Δεν βγαίνεις».":"One parking ticket and you drop to “Broke”.",
+"Το σουβλάκι μόνο Παρασκευή.":"Takeaway on Fridays only.",
+"Βγαίνεις. Μην το πεις δυνατά, θα σε ακούσει ο σπιτονοικοκύρης.":"You make it. Do not say it out loud, your landlord might hear.",
+"Όχι πλούσιος, αλλά ούτε θέμα για ρεπορτάζ.":"Not rich, but not a news story either.",
+"Ο λογαριασμός του ρεύματος δεν σε τρομάζει πια.":"The electricity bill no longer scares you.",
+"Άνετα. Κέρνα καφέ.":"Comfortable. The coffee is on you.",
+"Οι φίλοι σου μόλις έμαθαν ποιος πληρώνει απόψε.":"Your friends have just learned who is paying tonight.",
+"Η γιαγιά θα είναι περήφανη. Και θα σου δώσει κι άλλα.":"Grandma will be proud. And she will give you some more.",
+"Η βελόνα έφτασε στο τέρμα. Πιο κάτω δεν πάει, εσύ όμως μπορείς.":"The needle has hit the bottom. It cannot go lower, but you can.",
+"Τίποτα εδώ ακόμα. Ή είσαι πολύ οργανωμένος ή πολύ αισιόδοξος.":"Nothing here yet. You are either very organised or very optimistic.",
+"Άδειο. Σαν το ψυγείο στις 29 του μήνα.":"Empty. Like the fridge on the 29th.",
+"Τίποτα εδώ. Ζηλευτό.":"Nothing here. Enviable.",
+"Τα τσιγάρα κάνουν ":"Cigarettes cost ",
+" τον χρόνο. Αυτό είναι ένα ταξίδι στη Νάξο, με ταβέρνα.":" a year. That is a trip to Naxos, dinners included.",
+"Ο καφές βγαίνει ":"Coffee comes to ",
+" τον χρόνο. Ο barista σε έχει ήδη στις επαφές του.":" a year. The barista already has you in his contacts.",
+"Το Τζόκερ δεν μετράει για επενδυτικό πλάνο. Το ελέγξαμε.":"The lottery does not count as an investment plan. We checked.",
+"Δουλεύεις μισό μήνα για τον σπιτονοικοκύρη.":"You work half the month for your landlord.",
+"Με τέτοια έσοδα δεν χρειάζεσαι εφαρμογή. Χρειάζεσαι λογιστή. Και σκάφος.":"With an income like this you do not need an app. You need an accountant. And a yacht.",
+"Συμπλήρωσε τα ποσά":"Fill in the amounts",
+"Ξεκίνα από τα έσοδα και μετά πρόσθεσε τα έξοδα.":"Start with the income and then add the expenses.",
+"Δεν βγαίνεις":"Broke",
+"Ξοδεύεις ":"You spend ",
+" παραπάνω απ' όσα μπαίνουν κάθε μήνα.":" more than what comes in every month.",
+"Στο τσακ":"Just about",
+"Περισσεύουν ":"You have ",
+" τον μήνα. Μια απρόβλεπτη δαπάνη σε βγάζει μείον.":" left a month. One unexpected expense puts you in the red.",
+"Βγαίνεις":"You make it",
+" τον μήνα, περίπου ":" left a month, about ",
+" την ημέρα.":" a day.",
+"Άνετα":"Comfortable",
+" τον μήνα. Υπάρχει χώρος για αποταμίευση.":" left a month. There is room to save.",
+"<select class=\"freq\" aria-label=\"Συχνότητα\">":"<select class=\"freq\" aria-label=\"How often\">",
+"\" rows=\"1\" aria-label=\"Περιγραφή\" placeholder=\"":"\" rows=\"1\" aria-label=\"Description\" placeholder=\"",
+"\" inputmode=\"decimal\" aria-label=\"Ποσό σε ευρώ\" placeholder=\"0,00\" value=\"":"\" inputmode=\"decimal\" aria-label=\"Amount in euros\" placeholder=\"0.00\" value=\"",
+"\n    <button type=\"button\" class=\"del\" aria-label=\"Διαγραφή ":"\n    <button type=\"button\" class=\"del\" aria-label=\"Delete ",
+"π.χ. Μισθός":"e.g. Salary",
+"π.χ. Ενοίκιο":"e.g. Rent",
+"<label class=\"sure\" title=\"Έσοδο που έρχεται σίγουρα κάθε μήνα\"><input type=\"checkbox\" class=\"sure-cb\"":"<label class=\"sure\" title=\"Income that certainly comes every month\"><input type=\"checkbox\" class=\"sure-cb\"",
+">Σίγουρο<\/label>":">Certain<\/label>",
+"Οι 14 μισθοί είναι οι 12 μηνιάτικοι μαζί με το δώρο Χριστουγέννων, το δώρο Πάσχα και το επίδομα αδείας. Τα μοιράζουμε σε κάθε μήνα, για να ξέρεις πόσα έχεις πραγματικά τον μήνα.":"In Greece an employee gets 14 salaries: the 12 monthly ones plus the Christmas bonus, the Easter bonus and the holiday allowance. We spread them over every month, so that you know what you really have per month.",
+" τον χρόνο ÷ 12 = ":" a year ÷ 12 = ",
+" τον μήνα.<\/b> ":" a month.<\/b> ",
+"<div class=\"cols\"><span>Περιγραφή<\/span><span class=\"r\">Ποσό<\/span><span>Πόσο συχνά<\/span><span class=\"r\">Τον μήνα<\/span>":"<div class=\"cols\"><span>Description<\/span><span class=\"r\">Amount<\/span><span>How often<\/span><span class=\"r\">Per month<\/span>",
+"\n    <button type=\"button\" class=\"add\">+ Προσθήκη":"\n    <button type=\"button\" class=\"add\">+ Add",
+"Δεν υπάρχουν έσοδα ακόμα. Ζεις με αέρα;":"No income yet. Do you live on air?",
+"<p class=\"hint\">Για τον μισθό γράψε τον καθαρό μηνιάτικο και διάλεξε «τον μήνα (14 μισθοί)». Ό,τι δεν έρχεται σταθερά κάθε μήνα, άφησέ το χωρίς «Σίγουρο».<\/p>":"<p class=\"hint\">For your salary, write the net monthly amount and choose “a month (14 salaries)” if you are an employee in Greece. If something does not come steadily every month, leave “Certain” unticked.<\/p>",
+" εσόδου":" income",
+"Έσοδα":"Income",
+"\" text-anchor=\"middle\">ΜΕΙΟΝ<\/text>\n    <text x=\"":"\" text-anchor=\"middle\">BROKE<\/text>\n    <text x=\"",
+"\" text-anchor=\"middle\">ΑΝΕΤΑ<\/text>\n    <text x=\"":"\" text-anchor=\"middle\">COMFY<\/text>\n    <text x=\"",
+"Μετρητής: ":"Meter: ",
+"% των εσόδων περισσεύει":"% of the income is left over",
+"\">έξοδα / μήνα<\/text>":"\">expenses / month<\/text>",
+"<small>/μήνα<\/small>":"<small>/month<\/small>",
+" / έτος":" / year",
+"<li class=\"empty\">Πρόσθεσε έξοδα για να δεις την κατανομή. Ή απόλαυσε τη στιγμή.<\/li>":"<li class=\"empty\">Add expenses to see the breakdown. Or enjoy the moment.<\/li>",
+"Μόνο με τα σίγουρα έσοδα λείπουν ":"With the certain income only, you are short by ",
+" τον μήνα. Τα υπόλοιπα έσοδα κρατάνε τον προϋπολογισμό.":" a month. The rest of the income holds the budget together.",
+"Το σπίτι παίρνει ":"Your home takes ",
+"% των εσόδων. Συνήθως προτείνεται κάτω από 35–40%.":"% of the income. Below 35–40% is usually recommended.",
+"Χωρίς ποσό: ":"No amount for: ",
+". Αν ξοδεύεις κάτι εκεί, γράψ' το.":". If you spend something there, write it down.",
+"Γράψε ποσό και μήνες για να δεις αν βγαίνει.":"Write an amount and months to see if it works.",
+"Χρειάζεσαι ":"You need ",
+" τον μήνα, αλλά τώρα δεν περισσεύει τίποτα. Ο στόχος θα περιμένει.":" a month, but right now nothing is left over. The goal will have to wait.",
+" τον μήνα. Βγαίνει, και σου μένουν ":" a month. It works, and you still have ",
+" ακόμα. Ξεκίνα να κοιτάς εισιτήρια.":" left. Start looking at tickets.",
+" τον μήνα. Με το τωρινό περίσσευμα θέλεις ":" a month. With what is left over now you need ",
+" μήνες αντί για ":" months instead of ",
+"Σταθερή δουλειά":"Steady job",
+"<b>3 μήνες:<\/b> για μισθωτούς με σταθερή δουλειά και χωρίς οικογενειακές υποχρεώσεις.":"<b>3 months:<\/b> for employees with a steady job and no family obligations.",
+"Πιο πολύ ρίσκο":"More risk",
+"<b>6 μήνες:<\/b> για ελεύθερους επαγγελματίες, όσους έχουν κυμαινόμενο εισόδημα, παιδιά ή δάνεια.":"<b>6 months:<\/b> for freelancers and anyone with a changing income, children or loans.",
+"Ελευθερία":"Freedom",
+"<b>12+ μήνες:<\/b> τα λεγόμενα «FU money». Σου δίνουν την ελευθερία να παραιτηθείς, να αλλάξεις καριέρα ή να πάρεις μεγάλα ρίσκα χωρίς άγχος.":"<b>12+ months:<\/b> the so-called “FU money”. It gives you the freedom to quit, change career or take big risks without stress.",
+" μήνες<\/span><span class=\"a\">":" months<\/span><span class=\"a\">",
+"Πρόσθεσε τα έξοδά σου για να δεις πόσα χρειάζεσαι.":"Add your expenses to see how much you need.",
+"Το ταμείο των ":"The fund for ",
+" μηνών (":" months (",
+") είναι γεμάτο. Σεβασμός.":") is full. Respect.",
+"Στόχος ":"Goal ",
+", λείπουν ":", still missing ",
+". Με αρνητικό υπόλοιπο δεν μαζεύεται: πρώτα πρέπει να κοπεί κάποιο έξοδο.":". With a negative balance you cannot save it: an expense has to go first.",
+". Αν βάζεις στην άκρη όλο το περίσσευμα (":". If you put aside everything that is left over (",
+" τον μήνα), το γεμίζεις σε ":" a month), you fill it in ",
+" μήνες.":" months.",
+"Φορτώθηκε το παράδειγμα":"The example was loaded",
+"Όλα καθαρά. Σαν τον λογαριασμό στις 28 του μήνα.":"All clean. Like your account on the 28th.",
+"Βρήκες τον κρυφό κουμπαρά. Δυστυχώς είναι άδειος.":"You found the secret piggy bank. Unfortunately it is empty.",
+"Δεν φορτώθηκε η βιβλιοθήκη εξαγωγής. Έλεγξε τη σύνδεση και ξαναδοκίμασε.":"The export library did not load. Check your connection and try again.",
+"Συχνότητες":"Frequencies",
+"'Συχνότητες'!$A$2:$B$":"'Frequencies'!$A$2:$B$",
+"'Συχνότητες'!$A$2:$A$":"'Frequencies'!$A$2:$A$",
+"Συχνότητα":"Frequency",
+"Μήνες (συντελεστής)":"Months (factor)",
+"Βγαίνεις τον μήνα ή όχι;  ·  ":"Do you make it to the end of the month?  ·  ",
+"  ·  ferelis.gr  ·  Τα κίτρινα κελιά αλλάζουν, τα υπόλοιπα υπολογίζονται.":"  ·  ferelis.gr  ·  Change the yellow cells, the rest is calculated.",
+"Περιγραφή":"Description",
+"Ποσό":"Amount",
+"Πόσο συχνά":"How often",
+"Τον μήνα":"Per month",
+"Τον χρόνο":"Per year",
+"Σίγουρο":"Certain",
+"Διάλεξε από τη λίστα.":"Choose from the list.",
+"Ναι":"Yes",
+"Όχι":"No",
+"\"Ναι,Όχι\"":"\"Yes,No\"",
+"Σύνολο · ":"Total · ",
+"ΑΠΟΤΕΛΕΣΜΑ":"RESULT",
+"Περισσεύουν μόνο με τα σίγουρα έσοδα":"Left over with the certain income only",
+",\"Ναι\",D":",\"Yes\",D",
+"Ετυμηγορία":"Verdict",
+"<0,\"Δεν βγαίνεις\",IF(D":"<0,\"Broke\",IF(D",
+"<0.1,\"Στο τσακ\",IF(D":"<0.1,\"Just about\",IF(D",
+"<0.25,\"Βγαίνεις\",\"Άνετα\"))))":"<0.25,\"You make it\",\"Comfortable\"))))",
+"«τον μήνα (14 μισθοί)» = μηνιάτικο × 14 ÷ 12, δηλαδή μαζί με δώρο Χριστουγέννων, δώρο Πάσχα και επίδομα αδείας. Οι συχνότητες είναι στο φύλλο «Συχνότητες».":"“a month (14 salaries)” = monthly salary × 14 ÷ 12, that is, with the Greek Christmas bonus, Easter bonus and holiday allowance. The frequencies are on the “Frequencies” sheet.",
+"Φτιαγμένο με Veagle BrokeOMeter · ferelis.gr":"Made with Veagle BrokeOMeter · ferelis.gr",
+"&L&8Veagle BrokeOMeter · ferelis.gr&R&8Σελίδα &P από &N":"&L&8Veagle BrokeOMeter · ferelis.gr&R&8Page &P of &N",
+"<\/th><th class=\"n\">Ποσό<\/th><th>Συχνότητα<\/th><th class=\"n\">Μήνας<\/th><th class=\"n\">Έτος<\/th><\/tr><\/thead><tbody>\n    ":"<\/th><th class=\"n\">Amount<\/th><th>Frequency<\/th><th class=\"n\">Month<\/th><th class=\"n\">Year<\/th><\/tr><\/thead><tbody>\n    ",
+"\n    <tr class=\"tot\"><td>Σύνολο<\/td><td><\/td><td><\/td><td class=\"n\">":"\n    <tr class=\"tot\"><td>Total<\/td><td><\/td><td><\/td><td class=\"n\">",
+" <span style=\"color:#5B6B64\">(μη σίγουρο)<\/span>":" <span style=\"color:#5B6B64\">(not certain)<\/span>",
+"<\/th><th class=\"n\">Μήνας<\/th><th class=\"n\">Έτος<\/th><\/tr><\/thead><tbody>\n    ":"<\/th><th class=\"n\">Month<\/th><th class=\"n\">Year<\/th><\/tr><\/thead><tbody>\n    ",
+"\n    <tr class=\"tot\"><td>Σύνολο<\/td><td class=\"n\">":"\n    <tr class=\"tot\"><td>Total<\/td><td class=\"n\">",
+"<h1>Veagle Broke<b>O<\/b>Meter<\/h1><div class=\"d\">Προϋπολογισμός<br>":"<h1>Veagle Broke<b>O<\/b>Meter<\/h1><div class=\"d\">Budget<br>",
+"<\/p><\/div>\n      <div>\n        <div class=\"r-kpis\">\n          <div class=\"r-kpi\"><div class=\"k\">Μπαίνουν":"<\/p><\/div>\n      <div>\n        <div class=\"r-kpis\">\n          <div class=\"r-kpi\"><div class=\"k\">Coming in",
+" / έτος<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Βγαίνουν<\/div><div class=\"v\">":" / year<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Going out<\/div><div class=\"v\">",
+" / έτος<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Περισσεύουν<\/div><div class=\"v\" style=\"color:":" / year<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Left over<\/div><div class=\"v\" style=\"color:",
+" / έτος<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Μόνο με τα σίγουρα έσοδα<\/div><div class=\"v\" style=\"color:":" / year<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">With the certain income only<\/div><div class=\"v\" style=\"color:",
+" / έτος<\/div><\/div>\n        <\/div>\n        <div style=\"display:flex;gap:14px;align-items:center;margin-top:12px\">":" / year<\/div><\/div>\n        <\/div>\n        <div style=\"display:flex;gap:14px;align-items:center;margin-top:12px\">",
+"<\/div>\n    <div class=\"r-foot\"><span>Φτιαγμένο με Veagle BrokeOMeter · ferelis.gr<\/span><span>14 μισθοί = μηνιάτικο × 14 ÷ 12 (με δώρο Χριστουγέννων, Πάσχα και επίδομα αδείας)<\/span><\/div>":"<\/div>\n    <div class=\"r-foot\"><span>Made with Veagle BrokeOMeter · ferelis.gr<\/span><span>14 salaries = monthly salary × 14 ÷ 12 (with the Greek Christmas and Easter bonuses and the holiday allowance)<\/span><\/div>",
+" (μόνο σίγουρα)":" (certain only)",
+"Το Excel κατέβηκε. Τώρα είσαι επίσημα ενήλικας.":"The Excel file was downloaded. You are now officially an adult.",
+"Το PDF κατέβηκε. Τύπωσέ το και κόλλα το στο ψυγείο.":"The PDF was downloaded. Print it and stick it on the fridge.",
+"Το αρχείο κατέβηκε":"The file was downloaded",
+"Η αποθήκευση αρχείων δεν επιτρέπεται σε αυτή την προβολή.":"Saving files is not allowed in this view.",
+"Η αποθήκευση ακυρώθηκε":"Saving was cancelled",
+"Δεν έγινε η αποθήκευση. Ξαναδοκίμασε.":"The file was not saved. Try again.",
+"Κάτι πήγε στραβά στην εξαγωγή.":"Something went wrong with the export."};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle BrokeOMeter · Do you make it to the end of the month?";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
 <script>
 (() => {
 'use strict';
 
 /* ---------- Model ---------- */
 const FREQS = [
-  { k: 'm',   label: 'τον μήνα',      f: 1 },
-  { k: 'm14', label: 'τον μήνα (14 μισθοί)', f: 14 / 12 },
-  { k: 'd',   label: 'την ημέρα',     f: 30 },
-  { k: 'w',   label: 'την εβδομάδα',  f: 52 / 12 },
-  { k: 'q',   label: 'ανά 3 μήνες',   f: 1 / 3 },
-  { k: 'y',   label: 'τον χρόνο',     f: 1 / 12 },
-  { k: 'y2',  label: 'ανά 2 χρόνια',  f: 1 / 24 },
+  { k: 'm',   label: T$('τον μήνα'),      f: 1 },
+  { k: 'm14', label: T$('τον μήνα (14 μισθοί)'), f: 14 / 12 },
+  { k: 'd',   label: T$('την ημέρα'),     f: 30 },
+  { k: 'w',   label: T$('την εβδομάδα'),  f: 52 / 12 },
+  { k: 'q',   label: T$('ανά 3 μήνες'),   f: 1 / 3 },
+  { k: 'y',   label: T$('τον χρόνο'),     f: 1 / 12 },
+  { k: 'y2',  label: T$('ανά 2 χρόνια'),  f: 1 / 24 },
 ];
 const CATS = {
-  home:  { name: 'Σπίτι',            color: '--c-home',  xl: 'FF3B7DD8' },
-  car:   { name: 'Αυτοκίνητο',       color: '--c-car',   xl: 'FF8B5CF6' },
-  moto:  { name: 'Μοτοσυκλέτα',      color: '--c-moto',  xl: 'FF6E9E2E' },
-  daily: { name: 'Καθημερινά',       color: '--c-daily', xl: 'FF14A3A3' },
-  edu:   { name: 'Εκπαίδευση',       color: '--c-edu',   xl: 'FFE07B1A' },
-  debt:  { name: 'Δόσεις & έξοδοι',  color: '--c-debt',  xl: 'FFC2417A' },
-  other: { name: 'Άλλα',             color: '--c-other', xl: 'FF7A8B83' },
+  home:  { name: T$('Σπίτι'),            color: '--c-home',  xl: 'FF3B7DD8' },
+  car:   { name: T$('Αυτοκίνητο'),       color: '--c-car',   xl: 'FF8B5CF6' },
+  moto:  { name: T$('Μοτοσυκλέτα'),      color: '--c-moto',  xl: 'FF6E9E2E' },
+  daily: { name: T$('Καθημερινά'),       color: '--c-daily', xl: 'FF14A3A3' },
+  edu:   { name: T$('Εκπαίδευση'),       color: '--c-edu',   xl: 'FFE07B1A' },
+  debt:  { name: T$('Δόσεις & έξοδοι'),  color: '--c-debt',  xl: 'FFC2417A' },
+  other: { name: T$('Άλλα'),             color: '--c-other', xl: 'FF7A8B83' },
 };
 const STORE = 'brokeometer.v2';
 const uid = () => Math.random().toString(36).slice(2, 10);
 const row = (name, amount, freq = 'm', sure) => ({ id: uid(), name, amount, freq, ...(sure === undefined ? {} : { sure }) });
 const cat = (key, rows) => ({ id: key, key, name: CATS[key].name, rows });
 
-const vehicleRows = () => [row('Ασφάλεια', 0, 'y'), row('Τέλη κυκλοφορίας', 0, 'y'), row('Λάστιχα', 0, 'y2'), row('Λάδια & σέρβις', 0, 'y'), row('Καύσιμα', 0)];
+const vehicleRows = () => [row(T$('Ασφάλεια'), 0, 'y'), row(T$('Τέλη κυκλοφορίας'), 0, 'y'), row(T$('Λάστιχα'), 0, 'y2'), row(T$('Λάδια & σέρβις'), 0, 'y'), row(T$('Καύσιμα'), 0)];
 function sampleState() {
   return {
     v: 1, sample: true, onlySure: false, goal: { amount: 2000, months: 6 }, fund: { months: 3, saved: 0 },
     income: [
-      row('Μισθός (καθαρός)', 820, 'm14', true),
-      row('Επιπλέον έσοδα Α', 0, 'm', false),
-      row('Επιπλέον έσοδα Β (γιαγιά, παππούς)', 0, 'm', false),
+      row(T$('Μισθός (καθαρός)'), 820, 'm14', true),
+      row(T$('Επιπλέον έσοδα Α'), 0, 'm', false),
+      row(T$('Επιπλέον έσοδα Β (γιαγιά, παππούς)'), 0, 'm', false),
     ],
     cats: [
-      cat('home',  [row('Ενοίκιο', 300), row('Ρεύμα', 60), row('Νερό', 45, 'q'), row('Κοινόχρηστα', 50), row('Internet', 25)]),
+      cat('home',  [row(T$('Ενοίκιο'), 300), row(T$('Ρεύμα'), 60), row(T$('Νερό'), 45, 'q'), row(T$('Κοινόχρηστα'), 50), row('Internet', 25)]),
       cat('car',   vehicleRows()),
       cat('moto',  vehicleRows()),
-      cat('daily', [row('Σούπερ μάρκετ', 100), row('Κινητό', 20), row('Καφές', 0.5, 'd'), row('Τσιγάρα', 40)]),
-      cat('edu',   [row('Δίδακτρα & μαθήματα (σχολή, φροντιστήριο, ξένες γλώσσες)', 0)]),
-      cat('debt',  [row('Δόσεις', 0), row('Έξοδοι', 0)]),
+      cat('daily', [row(T$('Σούπερ μάρκετ'), 100), row(T$('Κινητό'), 20), row(T$('Καφές'), 0.5, 'd'), row(T$('Τσιγάρα'), 40)]),
+      cat('edu',   [row(T$('Δίδακτρα & μαθήματα (σχολή, φροντιστήριο, ξένες γλώσσες)'), 0)]),
+      cat('debt',  [row(T$('Δόσεις'), 0), row(T$('Έξοδοι'), 0)]),
       cat('other', []),
     ],
   };
@@ -431,7 +674,7 @@ function sampleState() {
 function emptyState() {
   return {
     v: 1, sample: false, onlySure: false, goal: { amount: 0, months: 0 }, fund: { months: 3, saved: 0 },
-    income: [row('Μισθός (καθαρός)', 0, 'm14', true)],
+    income: [row(T$('Μισθός (καθαρός)'), 0, 'm14', true)],
     cats: Object.keys(CATS).map(k => cat(k, [])),
   };
 }
@@ -442,6 +685,12 @@ function load() {
     const s = JSON.parse(localStorage.getItem(STORE));
     if (!(s && s.v === 1 && Array.isArray(s.cats))) return null;
     s.fund ||= { months: 3, saved: 0 };
+    // Τα έτοιμα ονόματα ακολουθούν τη γλώσσα. Ό,τι έγραψε ο χρήστης μένει όπως είναι.
+    const el = ['income', 'cats'].flatMap(k => sampleState()[k]).flatMap(x => x.rows || [x]).map(r => r.name), all = {};
+    Object.keys(EN$).forEach(k => { all[EN$[k]] = k; });
+    const own = n => { const g = all[n] !== undefined ? all[n] : n; return el.includes(T$(g)) ? T$(g) : n; };
+    s.income.forEach(r => { r.name = own(r.name); });
+    s.cats.forEach(c => { if (CATS[c.key]) c.name = CATS[c.key].name; c.rows.forEach(r => { r.name = own(r.name); }); });
     return s;
   } catch { return null; }
 }
@@ -461,50 +710,51 @@ function calc(s = state) {
 }
 /* ---------- Χιούμορ (μόνο στην οθόνη, όχι στο Excel/PDF) ---------- */
 const QUIPS = {
-  none: ['Ένας άδειος προϋπολογισμός είναι ο μόνος που βγαίνει πάντα.'],
-  bad:  ['Το πορτοφόλι σου κυματίζει μεσίστιο.', 'Ο Άγιος Φανούριος έχει πολλή δουλειά μαζί σου.', 'Μέχρι τις 20 του μήνα φακές. Μετά, σκέτο νερό.'],
-  warn: ['Ζεις στην κόψη του ξυραφιού. Και του πορτοφολιού.', 'Μια κλήση της Τροχαίας και πας για «Δεν βγαίνεις».', 'Το σουβλάκι μόνο Παρασκευή.'],
-  ok:   ['Βγαίνεις. Μην το πεις δυνατά, θα σε ακούσει ο σπιτονοικοκύρης.', 'Όχι πλούσιος, αλλά ούτε θέμα για ρεπορτάζ.', 'Ο λογαριασμός του ρεύματος δεν σε τρομάζει πια.'],
-  good: ['Άνετα. Κέρνα καφέ.', 'Οι φίλοι σου μόλις έμαθαν ποιος πληρώνει απόψε.', 'Η γιαγιά θα είναι περήφανη. Και θα σου δώσει κι άλλα.'],
-  floor: ['Η βελόνα έφτασε στο τέρμα. Πιο κάτω δεν πάει, εσύ όμως μπορείς.'],
+  none: [T$('Ένας άδειος προϋπολογισμός είναι ο μόνος που βγαίνει πάντα.')],
+  bad:  [T$('Το πορτοφόλι σου κυματίζει μεσίστιο.'), T$('Ο Άγιος Φανούριος έχει πολλή δουλειά μαζί σου.'), T$('Μέχρι τις 20 του μήνα φακές. Μετά, σκέτο νερό.')],
+  warn: [T$('Ζεις στην κόψη του ξυραφιού. Και του πορτοφολιού.'), T$('Μια κλήση της Τροχαίας και πας για «Δεν βγαίνεις».'), T$('Το σουβλάκι μόνο Παρασκευή.')],
+  ok:   [T$('Βγαίνεις. Μην το πεις δυνατά, θα σε ακούσει ο σπιτονοικοκύρης.'), T$('Όχι πλούσιος, αλλά ούτε θέμα για ρεπορτάζ.'), T$('Ο λογαριασμός του ρεύματος δεν σε τρομάζει πια.')],
+  good: [T$('Άνετα. Κέρνα καφέ.'), T$('Οι φίλοι σου μόλις έμαθαν ποιος πληρώνει απόψε.'), T$('Η γιαγιά θα είναι περήφανη. Και θα σου δώσει κι άλλα.')],
+  floor: [T$('Η βελόνα έφτασε στο τέρμα. Πιο κάτω δεν πάει, εσύ όμως μπορείς.')],
 };
 const quipSeed = Math.floor(Math.random() * 1000);
 const quipFor = k => QUIPS[k][quipSeed % QUIPS[k].length];
-const EMPTY_CAT = ['Τίποτα εδώ ακόμα. Ή είσαι πολύ οργανωμένος ή πολύ αισιόδοξος.', 'Άδειο. Σαν το ψυγείο στις 29 του μήνα.', 'Τίποτα εδώ. Ζηλευτό.'];
+const EMPTY_CAT = [T$('Τίποτα εδώ ακόμα. Ή είσαι πολύ οργανωμένος ή πολύ αισιόδοξος.'), T$('Άδειο. Σαν το ψυγείο στις 29 του μήνα.'), T$('Τίποτα εδώ. Ζηλευτό.')];
 function funNotes(c) {
   const out = [], all = sections().flatMap(s => s.rows), yr = r => monthly(r) * 12;
   const find = re => all.filter(r => re.test(r.name || '') && monthly(r) > 0);
-  const smoke = find(/τσιγ|καπν|στριφτ/i);
-  if (smoke.length) out.push(`Τα τσιγάρα κάνουν ${eur0(sum(smoke.map(yr)))} τον χρόνο. Αυτό είναι ένα ταξίδι στη Νάξο, με ταβέρνα.`);
-  const coffee = find(/καφ|coffee|freddo|φρέντο/i);
-  if (coffee.length) out.push(`Ο καφές βγαίνει ${eur0(sum(coffee.map(yr)))} τον χρόνο. Ο barista σε έχει ήδη στις επαφές του.`);
-  if (find(/λόττο|λοττο|λότο|λοτο|τζόκερ|τζοκερ|joker|οπαπ|στοίχημα|στοιχημα|κίνο|κινο|kino|ξυστό|ξυστο/i).length) out.push('Το Τζόκερ δεν μετράει για επενδυτικό πλάνο. Το ελέγξαμε.');
-  const rent = find(/ενοίκ|ενοικ/i);
-  if (rent.length && c.inc > 0 && sum(rent.map(monthly)) / c.inc > 0.5) out.push('Δουλεύεις μισό μήνα για τον σπιτονοικοκύρη.');
-  if (c.inc > 20000) out.push('Με τέτοια έσοδα δεν χρειάζεσαι εφαρμογή. Χρειάζεσαι λογιστή. Και σκάφος.');
+  const smoke = find(/τσιγ|καπν|στριφτ|cigar|tobac|smok/i);
+  if (smoke.length) out.push(`${T$("Τα τσιγάρα κάνουν ")}${eur0(sum(smoke.map(yr)))}${T$(" τον χρόνο. Αυτό είναι ένα ταξίδι στη Νάξο, με ταβέρνα.")}`);
+  const coffee = find(/καφ|coffee|espresso|freddo|φρέντο/i);
+  if (coffee.length) out.push(`${T$("Ο καφές βγαίνει ")}${eur0(sum(coffee.map(yr)))}${T$(" τον χρόνο. Ο barista σε έχει ήδη στις επαφές του.")}`);
+  if (find(/λόττο|λοττο|λότο|λοτο|τζόκερ|τζοκερ|joker|lotter|lotto|betting|οπαπ|στοίχημα|στοιχημα|κίνο|κινο|kino|ξυστό|ξυστο/i).length) out.push(T$('Το Τζόκερ δεν μετράει για επενδυτικό πλάνο. Το ελέγξαμε.'));
+  const rent = find(/ενοίκ|ενοικ|\brent\b/i);
+  if (rent.length && c.inc > 0 && sum(rent.map(monthly)) / c.inc > 0.5) out.push(T$('Δουλεύεις μισό μήνα για τον σπιτονοικοκύρη.'));
+  if (c.inc > 20000) out.push(T$('Με τέτοια έσοδα δεν χρειάζεσαι εφαρμογή. Χρειάζεσαι λογιστή. Και σκάφος.'));
   return out;
 }
 function verdict(inc, rem, exp) {
-  if (inc <= 0 && exp <= 0) return { k: 'none', label: 'Συμπλήρωσε τα ποσά', text: 'Ξεκίνα από τα έσοδα και μετά πρόσθεσε τα έξοδα.' };
+  if (inc <= 0 && exp <= 0) return { k: 'none', label: T$('Συμπλήρωσε τα ποσά'), text: T$('Ξεκίνα από τα έσοδα και μετά πρόσθεσε τα έξοδα.') };
   const r = inc > 0 ? rem / inc : -1;
-  if (rem < 0) return { k: 'bad', label: 'Δεν βγαίνεις', text: `Ξοδεύεις ${eur(-rem)} παραπάνω απ' όσα μπαίνουν κάθε μήνα.` };
-  if (r < 0.10) return { k: 'warn', label: 'Στο τσακ', text: `Περισσεύουν ${eur(rem)} τον μήνα. Μια απρόβλεπτη δαπάνη σε βγάζει μείον.` };
-  if (r < 0.25) return { k: 'ok', label: 'Βγαίνεις', text: `Περισσεύουν ${eur(rem)} τον μήνα, περίπου ${eur(rem / 30)} την ημέρα.` };
-  return { k: 'good', label: 'Άνετα', text: `Περισσεύουν ${eur(rem)} τον μήνα. Υπάρχει χώρος για αποταμίευση.` };
+  if (rem < 0) return { k: 'bad', label: T$('Δεν βγαίνεις'), text: `${T$("Ξοδεύεις ")}${eur(-rem)}${T$(" παραπάνω απ' όσα μπαίνουν κάθε μήνα.")}` };
+  if (r < 0.10) return { k: 'warn', label: T$('Στο τσακ'), text: `${T$("Περισσεύουν ")}${eur(rem)}${T$(" τον μήνα. Μια απρόβλεπτη δαπάνη σε βγάζει μείον.")}` };
+  if (r < 0.25) return { k: 'ok', label: T$('Βγαίνεις'), text: `${T$("Περισσεύουν ")}${eur(rem)}${T$(" τον μήνα, περίπου ")}${eur(rem / 30)}${T$(" την ημέρα.")}` };
+  return { k: 'good', label: T$('Άνετα'), text: `${T$("Περισσεύουν ")}${eur(rem)}${T$(" τον μήνα. Υπάρχει χώρος για αποταμίευση.")}` };
 }
 
 /* ---------- Formatting ---------- */
-const fmt = new Intl.NumberFormat('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = new Intl.NumberFormat(LOC$(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const eur = n => fmt.format(Math.round((n || 0) * 100) / 100) + ' €';
-const eur0 = n => new Intl.NumberFormat('el-GR', { maximumFractionDigits: 0 }).format(Math.round(n || 0)) + ' €';
+const eur0 = n => new Intl.NumberFormat(LOC$(), { maximumFractionDigits: 0 }).format(Math.round(n || 0)) + ' €';
 function parseNum(s) {
   s = String(s).trim().replace(/\s|€/g, '');
   if (!s) return 0;
+  if (LANG$ === 'en' && /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
   const n = parseFloat(s);
   return isFinite(n) ? n : 0;
 }
-const showNum = n => (n === 0 || n == null) ? '' : String(n).replace('.', ',');
+const showNum = n => (n === 0 || n == null) ? '' : (LANG$ === 'en' ? String(n) : String(n).replace('.', ','));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cssVar = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -513,38 +763,36 @@ const $ = id => document.getElementById(id);
 const ICON_X = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
 
 function freqSelect(sel) {
-  return `<select class="freq" aria-label="Συχνότητα">${FREQS.map(f => `<option value="${f.k}"${f.k === sel ? ' selected' : ''}>${f.label}</option>`).join('')}</select>`;
+  return `${T$("<select class=\"freq\" aria-label=\"Συχνότητα\">")}${FREQS.map(f => `<option value="${f.k}"${f.k === sel ? ' selected' : ''}>${f.label}</option>`).join('')}</select>`;
 }
 function rowHTML(r, income) {
   return `<div class="row" data-row="${r.id}">
-    <textarea class="name" id="n-${r.id}" rows="1" aria-label="Περιγραφή" placeholder="${income ? 'π.χ. Μισθός' : 'π.χ. Ενοίκιο'}">${esc(r.name)}</textarea>
-    <input type="text" class="amt" id="a-${r.id}" inputmode="decimal" aria-label="Ποσό σε ευρώ" placeholder="0,00" value="${showNum(r.amount)}">
+    <textarea class="name" id="n-${r.id}${T$("\" rows=\"1\" aria-label=\"Περιγραφή\" placeholder=\"")}${income ? T$('π.χ. Μισθός') : T$('π.χ. Ενοίκιο')}">${esc(r.name)}</textarea>
+    <input type="text" class="amt" id="a-${r.id}${T$("\" inputmode=\"decimal\" aria-label=\"Ποσό σε ευρώ\" placeholder=\"0,00\" value=\"")}${showNum(r.amount)}">
     ${freqSelect(r.freq)}
     <output class="mo" data-mo="${r.id}"></output>
-    ${income ? `<label class="sure" title="Έσοδο που έρχεται σίγουρα κάθε μήνα"><input type="checkbox" class="sure-cb"${r.sure ? ' checked' : ''}>Σίγουρο</label>` : ''}
-    <button type="button" class="del" aria-label="Διαγραφή ${esc(r.name)}">${ICON_X}</button>
+    ${income ? `${T$("<label class=\"sure\" title=\"Έσοδο που έρχεται σίγουρα κάθε μήνα\"><input type=\"checkbox\" class=\"sure-cb\"")}${r.sure ? ' checked' : ''}${T$(">Σίγουρο<\/label>")}` : ''}${T$("\n    <button type=\"button\" class=\"del\" aria-label=\"Διαγραφή ")}${esc(r.name)}">${ICON_X}</button>
   </div>${income ? `<p class="calc14" data-calc="${r.id}" hidden></p>` : ''}`;
 }
 function calc14Text(r) {
   const a = Number(r.amount) || 0;
-  const why = 'Οι 14 μισθοί είναι οι 12 μηνιάτικοι μαζί με το δώρο Χριστουγέννων, το δώρο Πάσχα και το επίδομα αδείας. Τα μοιράζουμε σε κάθε μήνα, για να ξέρεις πόσα έχεις πραγματικά τον μήνα.';
+  const why = T$('Οι 14 μισθοί είναι οι 12 μηνιάτικοι μαζί με το δώρο Χριστουγέννων, το δώρο Πάσχα και το επίδομα αδείας. Τα μοιράζουμε σε κάθε μήνα, για να ξέρεις πόσα έχεις πραγματικά τον μήνα.');
   return a > 0
-    ? `<b>${eur(a)} × 14 = ${eur(a * 14)} τον χρόνο ÷ 12 = ${eur(a * 14 / 12)} τον μήνα.</b> ${why}`
+    ? `<b>${eur(a)} × 14 = ${eur(a * 14)}${T$(" τον χρόνο ÷ 12 = ")}${eur(a * 14 / 12)}${T$(" τον μήνα.<\/b> ")}${why}`
     : why;
 }
 function sectionHTML(sec) {
   const income = sec.id === 'income';
-  const cols = `<div class="cols"><span>Περιγραφή</span><span class="r">Ποσό</span><span>Πόσο συχνά</span><span class="r">Τον μήνα</span>${income ? '<span></span>' : ''}<span></span></div>`;
+  const cols = `${T$("<div class=\"cols\"><span>Περιγραφή<\/span><span class=\"r\">Ποσό<\/span><span>Πόσο συχνά<\/span><span class=\"r\">Τον μήνα<\/span>")}${income ? '<span></span>' : ''}<span></span></div>`;
   return `<section class="cat${income ? ' is-income' : ''}" data-sec="${sec.id}" style="--c: var(${sec.color})">
     <div class="cat-head"><span class="dot"></span><h3>${esc(sec.name)}</h3><span class="tot" data-tot="${sec.id}"></span></div>
-    ${sec.rows.length ? cols + `<div class="rows">${sec.rows.map(r => rowHTML(r, income)).join('')}</div>` : `<div class="empty-row">${income ? 'Δεν υπάρχουν έσοδα ακόμα. Ζεις με αέρα;' : EMPTY_CAT[(sec.id.length + quipSeed) % EMPTY_CAT.length]}</div>`}
-    ${income ? '<p class="hint">Για τον μισθό γράψε τον καθαρό μηνιάτικο και διάλεξε «τον μήνα (14 μισθοί)». Ό,τι δεν έρχεται σταθερά κάθε μήνα, άφησέ το χωρίς «Σίγουρο».</p>' : ''}
-    <button type="button" class="add">+ Προσθήκη${income ? ' εσόδου' : ''}</button>
+    ${sec.rows.length ? cols + `<div class="rows">${sec.rows.map(r => rowHTML(r, income)).join('')}</div>` : `<div class="empty-row">${income ? T$('Δεν υπάρχουν έσοδα ακόμα. Ζεις με αέρα;') : EMPTY_CAT[(sec.id.length + quipSeed) % EMPTY_CAT.length]}</div>`}
+    ${income ? T$('<p class="hint">Για τον μισθό γράψε τον καθαρό μηνιάτικο και διάλεξε «τον μήνα (14 μισθοί)». Ό,τι δεν έρχεται σταθερά κάθε μήνα, άφησέ το χωρίς «Σίγουρο».</p>') : ''}${T$("\n    <button type=\"button\" class=\"add\">+ Προσθήκη")}${income ? T$(' εσόδου') : ''}</button>
   </section>`;
 }
 function sections() {
   return [
-    { id: 'income', name: 'Έσοδα', color: '--c-income', rows: state.income },
+    { id: 'income', name: T$('Έσοδα'), color: '--c-income', rows: state.income },
     ...state.cats.map(c => ({ id: c.id, name: c.name, color: CATS[c.key].color, rows: c.rows })),
   ];
 }
@@ -605,9 +853,7 @@ function gaugeSVG(colors) {
   for (let v = -0.3; v <= 0.5001; v += 0.05) { const a = ang(v), [x0, y0] = pt(a, GR - 16), [x1, y1] = pt(a, GR - 21); ticks.push(`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${colors.tick}" stroke-width="1.2"/>`); }
   const [zx, zy] = pt(ang(0), GR + 16);
   return `${arcs}${ticks.join('')}
-    <text x="${GX - GR}" y="${GY + 16}" text-anchor="middle">ΜΕΙΟΝ</text>
-    <text x="${GX + GR}" y="${GY + 16}" text-anchor="middle">ΑΝΕΤΑ</text>
-    <text x="${zx.toFixed(1)}" y="${zy.toFixed(1)}" text-anchor="middle">0</text>
+    <text x="${GX - GR}" y="${GY + 16}${T$("\" text-anchor=\"middle\">ΜΕΙΟΝ<\/text>\n    <text x=\"")}${GX + GR}" y="${GY + 16}${T$("\" text-anchor=\"middle\">ΑΝΕΤΑ<\/text>\n    <text x=\"")}${zx.toFixed(1)}" y="${zy.toFixed(1)}" text-anchor="middle">0</text>
     <g${colors.static ? '' : ` class="needle" style="transform: rotate(${colors.rot}deg)"`} transform="rotate(${colors.rot.toFixed(2)} ${GX} ${GY})"><path d="M${GX - 4} ${GY} L${GX} ${GY - GR + 26} L${GX + 4} ${GY} Z" fill="${colors.needle}"/></g>
     <circle cx="${GX}" cy="${GY}" r="11" fill="${colors.hub}"/><circle cx="${GX}" cy="${GY}" r="4" fill="${colors.hubDot}"/>`;
 }
@@ -619,7 +865,7 @@ function updateGauge(c) {
   const g = $('gauge');
   if (!gaugeBuilt) { g.innerHTML = gaugeSVG({ ...GAUGE_COLORS, tick: cssVar('--panel-muted') || '#9FB8AD', rot: -90 }); gaugeBuilt = true; }
   requestAnimationFrame(() => { const n = g.querySelector('.needle'); if (n) n.style.transform = `rotate(${rot}deg)`; });
-  g.setAttribute('aria-label', `Μετρητής: ${Math.round(ratio * 100)}% των εσόδων περισσεύει`);
+  g.setAttribute('aria-label', `${T$("Μετρητής: ")}${Math.round(ratio * 100)}${T$("% των εσόδων περισσεύει")}`);
 }
 function donutSVG(c, colorFor, opts = {}) {
   const parts = c.cats.filter(k => k.total > 0);
@@ -631,7 +877,7 @@ function donutSVG(c, colorFor, opts = {}) {
     off += len; return s;
   }).join('');
   const track = `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${opts.track}" stroke-width="22"/>`;
-  return `${track}${segs}<text x="80" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="${opts.ink}">${eur0(c.exp)}</text><text x="80" y="96" text-anchor="middle" class="sub" font-size="9" fill="${opts.muted}">έξοδα / μήνα</text>`;
+  return `${track}${segs}<text x="80" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="${opts.ink}">${eur0(c.exp)}</text><text x="80" y="96" text-anchor="middle" class="sub" font-size="9" fill="${opts.muted}${T$("\">έξοδα / μήνα<\/text>")}`;
 }
 
 function update() {
@@ -645,7 +891,7 @@ function update() {
       if (cx) { cx.hidden = r.freq !== 'm14'; if (!cx.hidden) cx.innerHTML = calc14Text(r); }
     }
     const t = ledger.querySelector(`[data-tot="${sec.id}"]`);
-    if (t) { const tot = sum(sec.rows.map(monthly)); t.innerHTML = `${eur(tot)}<small>/μήνα</small>`; }
+    if (t) { const tot = sum(sec.rows.map(monthly)); t.innerHTML = `${eur(tot)}${T$("<small>/μήνα<\/small>")}`; }
   }
   // meter
   updateGauge(c);
@@ -653,34 +899,34 @@ function update() {
   $('vLabel').textContent = v.label; $('vLabel').dataset.k = v.k; $('vText').textContent = v.text;
   const pinned = c.useInc > 0 && c.useRem / c.useInc <= VMIN;
   $('vQuip').textContent = quipFor(pinned ? 'floor' : v.k);
-  $('kInc').textContent = eur(c.useInc); $('kIncY').textContent = eur0(c.useInc * 12) + ' / έτος';
-  $('kExp').textContent = eur(c.exp); $('kExpY').textContent = eur0(c.exp * 12) + ' / έτος';
-  $('kRem').textContent = eur(c.useRem); $('kRem').dataset.neg = String(c.useRem < 0); $('kRemY').textContent = eur0(c.useRem * 12) + ' / έτος';
+  $('kInc').textContent = eur(c.useInc); $('kIncY').textContent = eur0(c.useInc * 12) + T$(' / έτος');
+  $('kExp').textContent = eur(c.exp); $('kExpY').textContent = eur0(c.exp * 12) + T$(' / έτος');
+  $('kRem').textContent = eur(c.useRem); $('kRem').dataset.neg = String(c.useRem < 0); $('kRemY').textContent = eur0(c.useRem * 12) + T$(' / έτος');
   $('onlySure').checked = !!state.onlySure;
   // donut + legend
   $('donut').innerHTML = donutSVG(c, k => cssVar(CATS[k].color), { track: cssVar('--sunken'), ink: cssVar('--ink'), muted: cssVar('--muted') });
   const parts = c.cats.filter(k => k.total > 0).sort((a, b) => b.total - a.total);
   $('legend').innerHTML = parts.length
     ? parts.map(k => `<li><span class="sw" style="background: var(${CATS[k.key].color})"></span><span class="nm">${esc(k.name)} · <span class="num">${eur0(k.total)}</span></span><span class="pc">${Math.round(k.total / c.exp * 100)}%</span></li>`).join('')
-    : '<li class="empty">Πρόσθεσε έξοδα για να δεις την κατανομή. Ή απόλαυσε τη στιγμή.</li>';
+    : T$('<li class="empty">Πρόσθεσε έξοδα για να δεις την κατανομή. Ή απόλαυσε τη στιγμή.</li>');
   // notes
   const notes = [];
-  if (c.inc > 0 && c.remSure < 0 && c.rem >= 0) notes.push({ k: 'bad', t: `Μόνο με τα σίγουρα έσοδα λείπουν ${eur(-c.remSure)} τον μήνα. Τα υπόλοιπα έσοδα κρατάνε τον προϋπολογισμό.` });
+  if (c.inc > 0 && c.remSure < 0 && c.rem >= 0) notes.push({ k: 'bad', t: `${T$("Μόνο με τα σίγουρα έσοδα λείπουν ")}${eur(-c.remSure)}${T$(" τον μήνα. Τα υπόλοιπα έσοδα κρατάνε τον προϋπολογισμό.")}` });
   const home = c.cats.find(k => k.key === 'home');
-  if (home && c.inc > 0 && home.total / c.inc > 0.4) notes.push({ k: 'warn', t: `Το σπίτι παίρνει ${Math.round(home.total / c.inc * 100)}% των εσόδων. Συνήθως προτείνεται κάτω από 35–40%.` });
+  if (home && c.inc > 0 && home.total / c.inc > 0.4) notes.push({ k: 'warn', t: `${T$("Το σπίτι παίρνει ")}${Math.round(home.total / c.inc * 100)}${T$("% των εσόδων. Συνήθως προτείνεται κάτω από 35–40%.")}` });
   const zeros = sections().slice(1).map(s => ({ name: s.name, rows: s.rows.filter(r => r.name && !monthly(r)) })).filter(s => s.rows.length);
-  if (zeros.length) notes.push({ k: 'warn', t: `Χωρίς ποσό: ${zeros.map(s => s.rows.length === 1 ? esc(s.rows[0].name) : `${esc(s.name)} (${s.rows.length})`).join(', ')}. Αν ξοδεύεις κάτι εκεί, γράψ' το.` });
+  if (zeros.length) notes.push({ k: 'warn', t: `${T$("Χωρίς ποσό: ")}${zeros.map(s => s.rows.length === 1 ? esc(s.rows[0].name) : `${esc(s.name)} (${s.rows.length})`).join(', ')}${T$(". Αν ξοδεύεις κάτι εκεί, γράψ' το.")}` });
   funNotes(c).forEach(t => notes.push({ k: 'fun', t }));
   $('notes').innerHTML = notes.map(n => `<li data-k="${n.k}">${n.t}</li>`).join('');
   $('notesCard').hidden = notes.length === 0;
   // goal
   const ga = Number(state.goal.amount) || 0, gm = Number(state.goal.months) || 0;
-  let go = 'Γράψε ποσό και μήνες για να δεις αν βγαίνει.';
+  let go = T$('Γράψε ποσό και μήνες για να δεις αν βγαίνει.');
   if (ga > 0 && gm > 0) {
     const need = ga / gm;
-    if (c.useRem <= 0) go = `Χρειάζεσαι ${eur(need)} τον μήνα, αλλά τώρα δεν περισσεύει τίποτα. Ο στόχος θα περιμένει.`;
-    else if (c.useRem >= need) go = `Χρειάζεσαι ${eur(need)} τον μήνα. Βγαίνει, και σου μένουν ${eur(c.useRem - need)} ακόμα. Ξεκίνα να κοιτάς εισιτήρια.`;
-    else go = `Χρειάζεσαι ${eur(need)} τον μήνα. Με το τωρινό περίσσευμα θέλεις ${Math.ceil(ga / c.useRem)} μήνες αντί για ${gm}.`;
+    if (c.useRem <= 0) go = `${T$("Χρειάζεσαι ")}${eur(need)}${T$(" τον μήνα, αλλά τώρα δεν περισσεύει τίποτα. Ο στόχος θα περιμένει.")}`;
+    else if (c.useRem >= need) go = `${T$("Χρειάζεσαι ")}${eur(need)}${T$(" τον μήνα. Βγαίνει, και σου μένουν ")}${eur(c.useRem - need)}${T$(" ακόμα. Ξεκίνα να κοιτάς εισιτήρια.")}`;
+    else go = `${T$("Χρειάζεσαι ")}${eur(need)}${T$(" τον μήνα. Με το τωρινό περίσσευμα θέλεις ")}${Math.ceil(ga / c.useRem)}${T$(" μήνες αντί για ")}${gm}.`;
   }
   $('goalOut').textContent = go;
   updateFund(c);
@@ -688,21 +934,21 @@ function update() {
 
 /* ---------- Ταμείο έκτακτης ανάγκης ---------- */
 const FUND = [
-  { m: 3,  t: 'Σταθερή δουλειά', d: '<b>3 μήνες:</b> για μισθωτούς με σταθερή δουλειά και χωρίς οικογενειακές υποχρεώσεις.' },
-  { m: 6,  t: 'Πιο πολύ ρίσκο',  d: '<b>6 μήνες:</b> για ελεύθερους επαγγελματίες, όσους έχουν κυμαινόμενο εισόδημα, παιδιά ή δάνεια.' },
-  { m: 12, t: 'Ελευθερία',       d: '<b>12+ μήνες:</b> τα λεγόμενα «FU money». Σου δίνουν την ελευθερία να παραιτηθείς, να αλλάξεις καριέρα ή να πάρεις μεγάλα ρίσκα χωρίς άγχος.' },
+  { m: 3,  t: T$('Σταθερή δουλειά'), d: T$('<b>3 μήνες:</b> για μισθωτούς με σταθερή δουλειά και χωρίς οικογενειακές υποχρεώσεις.') },
+  { m: 6,  t: T$('Πιο πολύ ρίσκο'),  d: T$('<b>6 μήνες:</b> για ελεύθερους επαγγελματίες, όσους έχουν κυμαινόμενο εισόδημα, παιδιά ή δάνεια.') },
+  { m: 12, t: T$('Ελευθερία'),       d: T$('<b>12+ μήνες:</b> τα λεγόμενα «FU money». Σου δίνουν την ελευθερία να παραιτηθείς, να αλλάξεις καριέρα ή να πάρεις μεγάλα ρίσκα χωρίς άγχος.') },
 ];
 function updateFund(c) {
   const f = state.fund, opt = FUND.find(o => o.m === f.months) || FUND[0];
-  $('fundOpts').innerHTML = FUND.map(o => `<button type="button" class="fund-opt" role="radio" aria-checked="${o.m === opt.m}" data-m="${o.m}"><span class="t">${o.t}</span><span class="m">${o.m} μήνες</span><span class="a">${eur0(c.exp * o.m)}</span></button>`).join('');
+  $('fundOpts').innerHTML = FUND.map(o => `<button type="button" class="fund-opt" role="radio" aria-checked="${o.m === opt.m}" data-m="${o.m}"><span class="t">${o.t}</span><span class="m">${o.m}${T$(" μήνες<\/span><span class=\"a\">")}${eur0(c.exp * o.m)}</span></button>`).join('');
   $('fundDesc').innerHTML = opt.d;
   const target = c.exp * opt.m, saved = Number(f.saved) || 0, left = Math.max(0, target - saved);
   $('fundBar').style.width = target > 0 ? Math.min(100, saved / target * 100) + '%' : '0';
   let out;
-  if (c.exp <= 0) out = 'Πρόσθεσε τα έξοδά σου για να δεις πόσα χρειάζεσαι.';
-  else if (left === 0) out = `Το ταμείο των ${opt.m} μηνών (${eur0(target)}) είναι γεμάτο. Σεβασμός.`;
-  else if (c.useRem <= 0) out = `Στόχος ${eur0(target)}, λείπουν ${eur0(left)}. Με αρνητικό υπόλοιπο δεν μαζεύεται: πρώτα πρέπει να κοπεί κάποιο έξοδο.`;
-  else out = `Στόχος ${eur0(target)}, λείπουν ${eur0(left)}. Αν βάζεις στην άκρη όλο το περίσσευμα (${eur0(c.useRem)} τον μήνα), το γεμίζεις σε ${Math.ceil(left / c.useRem)} μήνες.`;
+  if (c.exp <= 0) out = T$('Πρόσθεσε τα έξοδά σου για να δεις πόσα χρειάζεσαι.');
+  else if (left === 0) out = `${T$("Το ταμείο των ")}${opt.m}${T$(" μηνών (")}${eur0(target)}${T$(") είναι γεμάτο. Σεβασμός.")}`;
+  else if (c.useRem <= 0) out = `${T$("Στόχος ")}${eur0(target)}${T$(", λείπουν ")}${eur0(left)}${T$(". Με αρνητικό υπόλοιπο δεν μαζεύεται: πρώτα πρέπει να κοπεί κάποιο έξοδο.")}`;
+  else out = `${T$("Στόχος ")}${eur0(target)}${T$(", λείπουν ")}${eur0(left)}${T$(". Αν βάζεις στην άκρη όλο το περίσσευμα (")}${eur0(c.useRem)}${T$(" τον μήνα), το γεμίζεις σε ")}${Math.ceil(left / c.useRem)}${T$(" μήνες.")}`;
   $('fundOut').textContent = out;
 }
 $('fundOpts').addEventListener('click', e => {
@@ -717,10 +963,10 @@ $('goalAmt').addEventListener('input', e => { state.goal.amount = parseNum(e.tar
 $('goalMonths').addEventListener('input', e => { state.goal.months = Math.max(0, Math.round(parseNum(e.target.value))); update(); save(); });
 function fillGoal() { $('goalAmt').value = showNum(state.goal.amount); $('goalMonths').value = state.goal.months || ''; $('fundSaved').value = showNum(state.fund.saved); }
 
-$('btnSample').addEventListener('click', () => { state = sampleState(); fillGoal(); renderLedger(); save(); toast('Φορτώθηκε το παράδειγμα'); });
+$('btnSample').addEventListener('click', () => { state = sampleState(); fillGoal(); renderLedger(); save(); toast(T$('Φορτώθηκε το παράδειγμα')); });
 $('btnClear').addEventListener('click', () => { $('notice').hidden = false; $('confirmClear').hidden = false; $('yesClear').focus(); });
 $('noClear').addEventListener('click', () => { $('confirmClear').hidden = true; $('notice').hidden = !state.sample; });
-$('yesClear').addEventListener('click', () => { state = emptyState(); $('confirmClear').hidden = true; fillGoal(); renderLedger(); save(); toast('Όλα καθαρά. Σαν τον λογαριασμό στις 28 του μήνα.'); });
+$('yesClear').addEventListener('click', () => { state = emptyState(); $('confirmClear').hidden = true; fillGoal(); renderLedger(); save(); toast(T$('Όλα καθαρά. Σαν τον λογαριασμό στις 28 του μήνα.')); });
 
 // Easter egg: 5 κλικ στο λογότυπο.
 let logoClicks = 0, logoT;
@@ -728,7 +974,7 @@ document.querySelector('.brand svg').addEventListener('click', () => {
   clearTimeout(logoT); logoT = setTimeout(() => { logoClicks = 0; }, 1500);
   if (++logoClicks < 5) return;
   logoClicks = 0;
-  toast('Βρήκες τον κρυφό κουμπαρά. Δυστυχώς είναι άδειος.');
+  toast(T$('Βρήκες τον κρυφό κουμπαρά. Δυστυχώς είναι άδειος.'));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for (let i = 0; i < 24; i++) {
     const s = document.createElement('span');
@@ -757,11 +1003,11 @@ const loaded = {};
 function loadScript(src) {
   return loaded[src] ||= new Promise((res, rej) => {
     const s = document.createElement('script'); s.src = src; s.onload = res;
-    s.onerror = () => { delete loaded[src]; rej(new Error('Δεν φορτώθηκε η βιβλιοθήκη εξαγωγής. Έλεγξε τη σύνδεση και ξαναδοκίμασε.')); };
+    s.onerror = () => { delete loaded[src]; rej(new Error(T$('Δεν φορτώθηκε η βιβλιοθήκη εξαγωγής. Έλεγξε τη σύνδεση και ξαναδοκίμασε.'))); };
     document.head.appendChild(s);
   });
 }
-const today = () => new Date().toLocaleDateString('el-GR');
+const today = () => new Date().toLocaleDateString(LOC$());
 const stamp = () => new Date().toISOString().slice(0, 10);
 
 async function buildXlsx() {
@@ -769,9 +1015,9 @@ async function buildXlsx() {
   const c = calc();
   const wb = new ExcelJS.Workbook(); wb.creator = 'Veagle BrokeOMeter · ferelis.gr'; wb.created = new Date();
   const ws = wb.addWorksheet('Veagle BrokeOMeter', { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }], properties: { tabColor: { argb: 'FF12302A' } } });
-  const fq = wb.addWorksheet('Συχνότητες');
-  const N = FREQS.length + 1, LOOK = `'Συχνότητες'!$A$2:$B$${N}`, LIST = `'Συχνότητες'!$A$2:$A$${N}`;
-  fq.columns = [{ header: 'Συχνότητα', width: 20 }, { header: 'Μήνες (συντελεστής)', width: 22 }];
+  const fq = wb.addWorksheet(T$('Συχνότητες'));
+  const N = FREQS.length + 1, LOOK = `${T$("'Συχνότητες'!$A$2:$B$")}${N}`, LIST = `${T$("'Συχνότητες'!$A$2:$A$")}${N}`;
+  fq.columns = [{ header: T$('Συχνότητα'), width: 20 }, { header: T$('Μήνες (συντελεστής)'), width: 22 }];
   FREQS.forEach(f => fq.addRow([f.label, f.f]));
   fq.getRow(1).font = { bold: true }; fq.getColumn(2).numFmt = '0.0000';
 
@@ -784,14 +1030,14 @@ async function buildXlsx() {
   Object.assign(ws.getCell('A1'), { value: 'Veagle BrokeOMeter', font: { size: 22, bold: true, color: { argb: 'FFFFFFFF' } }, fill: solid(INK), alignment: { vertical: 'middle', indent: 1 } });
   ws.getRow(1).height = 40;
   ws.mergeCells('A2:F2');
-  Object.assign(ws.getCell('A2'), { value: `Βγαίνεις τον μήνα ή όχι;  ·  ${today()}  ·  ferelis.gr  ·  Τα κίτρινα κελιά αλλάζουν, τα υπόλοιπα υπολογίζονται.`, font: { italic: true, color: { argb: MUTED } } });
+  Object.assign(ws.getCell('A2'), { value: `${T$("Βγαίνεις τον μήνα ή όχι;  ·  ")}${today()}${T$("  ·  ferelis.gr  ·  Τα κίτρινα κελιά αλλάζουν, τα υπόλοιπα υπολογίζονται.")}`, font: { italic: true, color: { argb: MUTED } } });
   const hdr = ws.getRow(4);
-  hdr.values = ['Περιγραφή', 'Ποσό', 'Πόσο συχνά', 'Τον μήνα', 'Τον χρόνο', 'Σίγουρο'];
+  hdr.values = [T$('Περιγραφή'), T$('Ποσό'), T$('Πόσο συχνά'), T$('Τον μήνα'), T$('Τον χρόνο'), T$('Σίγουρο')];
   hdr.eachCell(cl => { cl.font = { bold: true, color: { argb: 'FFFFFFFF' } }; cl.fill = solid('FF1B4038'); cl.alignment = { horizontal: cl.col >= 2 && cl.col <= 5 && cl.col !== 3 ? 'right' : 'left', vertical: 'middle' }; });
   hdr.getCell(6).alignment = { horizontal: 'center' };
   hdr.height = 22;
 
-  const secs = [{ name: 'Έσοδα', xl: 'FF1E9E62', rows: state.income, income: true }, ...c.cats.map(k => ({ name: k.name, xl: CATS[k.key].xl, rows: k.rows, total: k.total }))];
+  const secs = [{ name: T$('Έσοδα'), xl: 'FF1E9E62', rows: state.income, income: true }, ...c.cats.map(k => ({ name: k.name, xl: CATS[k.key].xl, rows: k.rows, total: k.total }))];
   let r = 5; const subs = []; let incStart, incEnd, incSub;
   for (const sec of secs) {
     ws.mergeCells(`A${r}:F${r}`);
@@ -804,14 +1050,14 @@ async function buildXlsx() {
       ws.getCell(`A${r}`).value = it ? (it.name || null) : null;
       ws.getCell(`B${r}`).value = it ? (Number(it.amount) || 0) : null;
       ws.getCell(`C${r}`).value = it ? freqOf(it.freq).label : null;
-      ws.getCell(`C${r}`).dataValidation = { type: 'list', allowBlank: true, formulae: [LIST], showErrorMessage: true, errorTitle: 'Συχνότητα', error: 'Διάλεξε από τη λίστα.' };
+      ws.getCell(`C${r}`).dataValidation = { type: 'list', allowBlank: true, formulae: [LIST], showErrorMessage: true, errorTitle: T$('Συχνότητα'), error: T$('Διάλεξε από τη λίστα.') };
       ws.getCell(`D${r}`).value = { formula: `IFERROR(B${r}*VLOOKUP(C${r},${LOOK},2,FALSE),0)`, result: mo };
       ws.getCell(`E${r}`).value = { formula: `D${r}*12`, result: mo * 12 };
       const inputs = ['A', 'B', 'C'];
       if (sec.income) {
         const f = ws.getCell(`F${r}`);
-        f.value = it ? (it.sure ? 'Ναι' : 'Όχι') : null;
-        f.dataValidation = { type: 'list', allowBlank: true, formulae: ['"Ναι,Όχι"'] };
+        f.value = it ? (it.sure ? T$('Ναι') : T$('Όχι')) : null;
+        f.dataValidation = { type: 'list', allowBlank: true, formulae: [T$('"Ναι,Όχι"')] };
         f.alignment = { horizontal: 'center' };
         inputs.push('F');
       }
@@ -822,7 +1068,7 @@ async function buildXlsx() {
     }
     const end = r - 1;
     const tot = sec.income ? c.inc : sec.total;
-    ws.getCell(`A${r}`).value = `Σύνολο · ${sec.name}`;
+    ws.getCell(`A${r}`).value = `${T$("Σύνολο · ")}${sec.name}`;
     ws.getCell(`D${r}`).value = { formula: `SUM(D${start}:D${end})`, result: tot };
     ws.getCell(`E${r}`).value = { formula: `SUM(E${start}:E${end})`, result: tot * 12 };
     ['A', 'B', 'C', 'D', 'E', 'F'].forEach(col => { const cl = ws.getCell(`${col}${r}`); cl.font = { bold: true }; cl.border = { top: { style: 'thin', color: { argb: INK } } }; });
@@ -832,7 +1078,7 @@ async function buildXlsx() {
   }
 
   ws.mergeCells(`A${r}:F${r}`);
-  Object.assign(ws.getCell(`A${r}`), { value: 'ΑΠΟΤΕΛΕΣΜΑ', font: { bold: true, color: { argb: 'FFFFFFFF' } }, fill: solid(INK), alignment: { indent: 1 } });
+  Object.assign(ws.getCell(`A${r}`), { value: T$('ΑΠΟΤΕΛΕΣΜΑ'), font: { bold: true, color: { argb: 'FFFFFFFF' } }, fill: solid(INK), alignment: { indent: 1 } });
   r++;
   const R = { inc: r, exp: r + 1, rem: r + 2, sure: r + 3, ver: r + 4 };
   const line = (row, label, f, res) => {
@@ -842,28 +1088,28 @@ async function buildXlsx() {
     ['D', 'E'].forEach(col => { ws.getCell(`${col}${row}`).numFmt = EUR; });
     ['A', 'B', 'C', 'D', 'E', 'F'].forEach(col => { ws.getCell(`${col}${row}`).border = hair; });
   };
-  line(R.inc, 'Μπαίνουν', `D${incSub}`, c.inc);
-  line(R.exp, 'Βγαίνουν', subs.map(s => `D${s}`).join('+'), c.exp);
-  line(R.rem, 'Περισσεύουν', `D${R.inc}-D${R.exp}`, c.rem);
-  line(R.sure, 'Περισσεύουν μόνο με τα σίγουρα έσοδα', `SUMIF(F${incStart}:F${incEnd},"Ναι",D${incStart}:D${incEnd})-D${R.exp}`, c.remSure);
+  line(R.inc, T$('Μπαίνουν'), `D${incSub}`, c.inc);
+  line(R.exp, T$('Βγαίνουν'), subs.map(s => `D${s}`).join('+'), c.exp);
+  line(R.rem, T$('Περισσεύουν'), `D${R.inc}-D${R.exp}`, c.rem);
+  line(R.sure, T$('Περισσεύουν μόνο με τα σίγουρα έσοδα'), `SUMIF(F${incStart}:F${incEnd}${T$(",\"Ναι\",D")}${incStart}:D${incEnd})-D${R.exp}`, c.remSure);
   ['A', 'D', 'E'].forEach(col => { ws.getCell(`${col}${R.rem}`).font = { bold: true, size: 12 }; });
-  ws.getCell(`A${R.ver}`).value = 'Ετυμηγορία';
+  ws.getCell(`A${R.ver}`).value = T$('Ετυμηγορία');
   ws.getCell(`A${R.ver}`).font = { bold: true };
   ws.mergeCells(`D${R.ver}:E${R.ver}`);
   const vv = verdict(c.inc, c.rem, c.exp).label;
   Object.assign(ws.getCell(`D${R.ver}`), {
-    value: { formula: `IF(AND(D${R.inc}<=0,D${R.exp}<=0),"—",IF(D${R.rem}<0,"Δεν βγαίνεις",IF(D${R.rem}/D${R.inc}<0.1,"Στο τσακ",IF(D${R.rem}/D${R.inc}<0.25,"Βγαίνεις","Άνετα"))))`, result: vv },
+    value: { formula: `IF(AND(D${R.inc}<=0,D${R.exp}<=0),"—",IF(D${R.rem}${T$("<0,\"Δεν βγαίνεις\",IF(D")}${R.rem}/D${R.inc}${T$("<0.1,\"Στο τσακ\",IF(D")}${R.rem}/D${R.inc}${T$("<0.25,\"Βγαίνεις\",\"Άνετα\"))))")}`, result: vv },
     font: { bold: true, size: 14, color: { argb: INK } }, fill: solid('FFF5B700'), alignment: { horizontal: 'center', vertical: 'middle' },
   });
   ws.getRow(R.ver).height = 26;
   ws.addConditionalFormatting({ ref: `D${R.rem}:E${R.sure}`, rules: [{ type: 'cellIs', operator: 'lessThan', formulae: [0], priority: 1, style: { font: { bold: true, color: { argb: 'FFD7443E' } } } }] });
-  ws.getCell(`A${R.ver + 2}`).value = '«τον μήνα (14 μισθοί)» = μηνιάτικο × 14 ÷ 12, δηλαδή μαζί με δώρο Χριστουγέννων, δώρο Πάσχα και επίδομα αδείας. Οι συχνότητες είναι στο φύλλο «Συχνότητες».';
-  ws.getCell(`A${R.ver + 3}`).value = { text: 'Φτιαγμένο με Veagle BrokeOMeter · ferelis.gr', hyperlink: 'https://ferelis.gr' };
+  ws.getCell(`A${R.ver + 2}`).value = T$('«τον μήνα (14 μισθοί)» = μηνιάτικο × 14 ÷ 12, δηλαδή μαζί με δώρο Χριστουγέννων, δώρο Πάσχα και επίδομα αδείας. Οι συχνότητες είναι στο φύλλο «Συχνότητες».');
+  ws.getCell(`A${R.ver + 3}`).value = { text: T$('Φτιαγμένο με Veagle BrokeOMeter · ferelis.gr'), hyperlink: 'https://ferelis.gr' };
   ws.getCell(`A${R.ver + 3}`).font = { size: 9, color: { argb: MUTED }, underline: true };
   ws.getCell(`A${R.ver + 2}`).font = { italic: true, size: 9, color: { argb: MUTED } };
   ws.pageSetup = { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.5, right: 0.5, top: 0.6, bottom: 0.6, header: 0.3, footer: 0.3 } };
   ws.pageSetup.printTitlesRow = '4:4';
-  ws.headerFooter.oddFooter = '&L&8Veagle BrokeOMeter · ferelis.gr&R&8Σελίδα &P από &N';
+  ws.headerFooter.oddFooter = T$('&L&8Veagle BrokeOMeter · ferelis.gr&R&8Σελίδα &P από &N');
   fq.headerFooter.oddFooter = '&L&8Veagle BrokeOMeter · ferelis.gr';
   const buf = await wb.xlsx.writeBuffer();
   return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -875,30 +1121,17 @@ function reportHTML() {
   const light = { home: '#3B7DD8', car: '#8B5CF6', moto: '#6E9E2E', daily: '#14A3A3', edu: '#E07B1A', debt: '#C2417A', other: '#7A8B83' };
   const ratio = c.useInc > 0 ? c.useRem / c.useInc : (c.exp > 0 ? -1 : 0);
   const gauge = `<svg viewBox="0 0 240 150" width="220" height="138">${gaugeSVG({ ...GAUGE_COLORS, tick: '#9FB8AD', rot: 90 - ang(ratio), static: true }).replace(/<text /g, '<text fill="#A3C4B6" font-size="9" font-family="JetBrains Mono, monospace" ')}</svg>`;
-  const table = (name, color, rows, total, income) => `<table><thead><tr style="background:${color}"><th>${esc(name)}</th><th class="n">Ποσό</th><th>Συχνότητα</th><th class="n">Μήνας</th><th class="n">Έτος</th></tr></thead><tbody>
-    ${rows.length ? rows.map(r => `<tr><td>${esc(r.name || '—')}${income && !r.sure ? ' <span style="color:#5B6B64">(μη σίγουρο)</span>' : ''}</td><td class="n">${eur(Number(r.amount) || 0)}</td><td>${freqOf(r.freq).label}</td><td class="n">${eur(monthly(r))}</td><td class="n">${eur(monthly(r) * 12)}</td></tr>`).join('') : '<tr><td colspan="5" style="color:#5B6B64">—</td></tr>'}
-    <tr class="tot"><td>Σύνολο</td><td></td><td></td><td class="n">${eur(total)}</td><td class="n">${eur(total * 12)}</td></tr></tbody></table>`;
-  const mini = (name, color, rows, total) => `<table><colgroup><col><col style="width:92px"><col style="width:92px"></colgroup><thead><tr style="background:${color}"><th>${esc(name)}</th><th class="n">Μήνας</th><th class="n">Έτος</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.name || '—')}<small>${eur(Number(r.amount) || 0)} ${freqOf(r.freq).label}</small></td><td class="n">${eur(monthly(r))}</td><td class="n">${eur(monthly(r) * 12)}</td></tr>`).join('')}
-    <tr class="tot"><td>Σύνολο</td><td class="n">${eur(total)}</td><td class="n">${eur(total * 12)}</td></tr></tbody></table>`;
+  const table = (name, color, rows, total, income) => `<table><thead><tr style="background:${color}"><th>${esc(name)}${T$("<\/th><th class=\"n\">Ποσό<\/th><th>Συχνότητα<\/th><th class=\"n\">Μήνας<\/th><th class=\"n\">Έτος<\/th><\/tr><\/thead><tbody>\n    ")}${rows.length ? rows.map(r => `<tr><td>${esc(r.name || '—')}${income && !r.sure ? T$(' <span style="color:#5B6B64">(μη σίγουρο)</span>') : ''}</td><td class="n">${eur(Number(r.amount) || 0)}</td><td>${freqOf(r.freq).label}</td><td class="n">${eur(monthly(r))}</td><td class="n">${eur(monthly(r) * 12)}</td></tr>`).join('') : '<tr><td colspan="5" style="color:#5B6B64">—</td></tr>'}${T$("\n    <tr class=\"tot\"><td>Σύνολο<\/td><td><\/td><td><\/td><td class=\"n\">")}${eur(total)}</td><td class="n">${eur(total * 12)}</td></tr></tbody></table>`;
+  const mini = (name, color, rows, total) => `<table><colgroup><col><col style="width:92px"><col style="width:92px"></colgroup><thead><tr style="background:${color}"><th>${esc(name)}${T$("<\/th><th class=\"n\">Μήνας<\/th><th class=\"n\">Έτος<\/th><\/tr><\/thead><tbody>\n    ")}${rows.map(r => `<tr><td>${esc(r.name || '—')}<small>${eur(Number(r.amount) || 0)} ${freqOf(r.freq).label}</small></td><td class="n">${eur(monthly(r))}</td><td class="n">${eur(monthly(r) * 12)}</td></tr>`).join('')}${T$("\n    <tr class=\"tot\"><td>Σύνολο<\/td><td class=\"n\">")}${eur(total)}</td><td class="n">${eur(total * 12)}</td></tr></tbody></table>`;
   const donut = `<svg viewBox="0 0 160 160" width="120" height="120">${donutSVG(c, k => light[k], { track: '#EEF2EE', ink: '#10251F', muted: '#5B6B64' })}</svg>`;
   const parts = c.cats.filter(k => k.total > 0).sort((a, b) => b.total - a.total);
-  return `<div class="r-head">${MARK}<h1>Veagle Broke<b>O</b>Meter</h1><div class="d">Προϋπολογισμός<br>${today()}</div></div>
+  return `<div class="r-head">${MARK}${T$("<h1>Veagle Broke<b>O<\/b>Meter<\/h1><div class=\"d\">Προϋπολογισμός<br>")}${today()}</div></div>
     <div class="r-top">
-      <div class="r-meter">${gauge}<div class="lab" style="color:${{ bad: '#FF7A72', warn: '#FFB25C', ok: '#A6E28F', good: '#5FE0A0', none: '#A3C4B6' }[v.k]}">${v.label}</div><p>${esc(v.text)}</p></div>
-      <div>
-        <div class="r-kpis">
-          <div class="r-kpi"><div class="k">Μπαίνουν${state.onlySure ? ' (μόνο σίγουρα)' : ''}</div><div class="v">${eur(c.useInc)}</div><div class="y">${eur(c.useInc * 12)} / έτος</div></div>
-          <div class="r-kpi"><div class="k">Βγαίνουν</div><div class="v">${eur(c.exp)}</div><div class="y">${eur(c.exp * 12)} / έτος</div></div>
-          <div class="r-kpi"><div class="k">Περισσεύουν</div><div class="v" style="color:${c.useRem < 0 ? '#D7443E' : '#1E9E62'}">${eur(c.useRem)}</div><div class="y">${eur(c.useRem * 12)} / έτος</div></div>
-          <div class="r-kpi"><div class="k">Μόνο με τα σίγουρα έσοδα</div><div class="v" style="color:${c.remSure < 0 ? '#D7443E' : '#1E9E62'}">${eur(c.remSure)}</div><div class="y">${eur(c.remSure * 12)} / έτος</div></div>
-        </div>
-        <div style="display:flex;gap:14px;align-items:center;margin-top:12px">${donut}<div style="display:grid;gap:4px;font-size:11.5px">${parts.map(k => `<div><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${light[k.key]};margin-right:6px"></span>${esc(k.name)} · ${eur0(k.total)} (${Math.round(k.total / c.exp * 100)}%)</div>`).join('')}</div></div>
+      <div class="r-meter">${gauge}<div class="lab" style="color:${{ bad: '#FF7A72', warn: '#FFB25C', ok: '#A6E28F', good: '#5FE0A0', none: '#A3C4B6' }[v.k]}">${v.label}</div><p>${esc(v.text)}${T$("<\/p><\/div>\n      <div>\n        <div class=\"r-kpis\">\n          <div class=\"r-kpi\"><div class=\"k\">Μπαίνουν")}${state.onlySure ? T$(' (μόνο σίγουρα)') : ''}</div><div class="v">${eur(c.useInc)}</div><div class="y">${eur(c.useInc * 12)}${T$(" / έτος<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Βγαίνουν<\/div><div class=\"v\">")}${eur(c.exp)}</div><div class="y">${eur(c.exp * 12)}${T$(" / έτος<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Περισσεύουν<\/div><div class=\"v\" style=\"color:")}${c.useRem < 0 ? '#D7443E' : '#1E9E62'}">${eur(c.useRem)}</div><div class="y">${eur(c.useRem * 12)}${T$(" / έτος<\/div><\/div>\n          <div class=\"r-kpi\"><div class=\"k\">Μόνο με τα σίγουρα έσοδα<\/div><div class=\"v\" style=\"color:")}${c.remSure < 0 ? '#D7443E' : '#1E9E62'}">${eur(c.remSure)}</div><div class="y">${eur(c.remSure * 12)}${T$(" / έτος<\/div><\/div>\n        <\/div>\n        <div style=\"display:flex;gap:14px;align-items:center;margin-top:12px\">")}${donut}<div style="display:grid;gap:4px;font-size:11.5px">${parts.map(k => `<div><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${light[k.key]};margin-right:6px"></span>${esc(k.name)} · ${eur0(k.total)} (${Math.round(k.total / c.exp * 100)}%)</div>`).join('')}</div></div>
       </div>
     </div>
-    ${table('Έσοδα', '#1E9E62', state.income, c.inc, true)}
-    <div class="cols2">${c.cats.filter(k => k.rows.length).map(k => mini(k.name, light[k.key], k.rows, k.total)).join('')}</div>
-    <div class="r-foot"><span>Φτιαγμένο με Veagle BrokeOMeter · ferelis.gr</span><span>14 μισθοί = μηνιάτικο × 14 ÷ 12 (με δώρο Χριστουγέννων, Πάσχα και επίδομα αδείας)</span></div>`;
+    ${table(T$('Έσοδα'), '#1E9E62', state.income, c.inc, true)}
+    <div class="cols2">${c.cats.filter(k => k.rows.length).map(k => mini(k.name, light[k.key], k.rows, k.total)).join('')}${T$("<\/div>\n    <div class=\"r-foot\"><span>Φτιαγμένο με Veagle BrokeOMeter · ferelis.gr<\/span><span>14 μισθοί = μηνιάτικο × 14 ÷ 12 (με δώρο Χριστουγέννων, Πάσχα και επίδομα αδείας)<\/span><\/div>")}`;
 }
 async function buildPdf() {
   await Promise.all([loadScript(LIBS.h2c), loadScript(LIBS.jspdf)]);
@@ -931,14 +1164,14 @@ async function buildPdf() {
   return pdf.output('blob');
 }
 
-const SAVED = { xlsx: 'Το Excel κατέβηκε. Τώρα είσαι επίσημα ενήλικας.', pdf: 'Το PDF κατέβηκε. Τύπωσέ το και κόλλα το στο ψυγείο.' };
+const SAVED = { xlsx: T$('Το Excel κατέβηκε. Τώρα είσαι επίσημα ενήλικας.'), pdf: T$('Το PDF κατέβηκε. Τύπωσέ το και κόλλα το στο ψυγείο.') };
 async function offer(filename, blob) {
-  const ok = SAVED[filename.split('.').pop()] || 'Το αρχείο κατέβηκε';
+  const ok = SAVED[filename.split('.').pop()] || T$('Το αρχείο κατέβηκε');
   if (window.claude && typeof window.claude.use === 'function') {
     const dl = await window.claude.use('downloads');
-    if (!dl) { toast('Η αποθήκευση αρχείων δεν επιτρέπεται σε αυτή την προβολή.'); return; }
+    if (!dl) { toast(T$('Η αποθήκευση αρχείων δεν επιτρέπεται σε αυτή την προβολή.')); return; }
     try { await dl.save({ filename, data: blob }); toast(ok); }
-    catch (e) { toast(e && e.code === 'declined' ? 'Η αποθήκευση ακυρώθηκε' : 'Δεν έγινε η αποθήκευση. Ξαναδοκίμασε.'); }
+    catch (e) { toast(e && e.code === 'declined' ? T$('Η αποθήκευση ακυρώθηκε') : T$('Δεν έγινε η αποθήκευση. Ξαναδοκίμασε.')); }
     return;
   }
   const a = document.createElement('a');
@@ -950,7 +1183,7 @@ async function offer(filename, blob) {
 async function runExport(btn, build, name) {
   btn.setAttribute('aria-busy', 'true');
   try { await offer(name, await build()); }
-  catch (e) { toast(e.message || 'Κάτι πήγε στραβά στην εξαγωγή.'); }
+  catch (e) { toast(e.message || T$('Κάτι πήγε στραβά στην εξαγωγή.')); }
   finally { btn.removeAttribute('aria-busy'); }
 }
 $('btnXlsx').addEventListener('click', e => runExport(e.currentTarget, buildXlsx, `BrokeOMeter-${stamp()}.xlsx`));

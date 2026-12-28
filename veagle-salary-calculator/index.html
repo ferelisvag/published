@@ -179,14 +179,14 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
 <meta name="twitter:title" content="Veagle Salary Calculator · Υπολόγισε τον μισθό σου">
 <meta name="twitter:description" content="Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα, με Σάββατα, 12ωρα, Κυριακές, υπερεργασία και υπερωρίες. Κλίμακα φόρου 2026.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-salary-calculator/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Salary Calculator", "url": "https://ferelisvag.github.io/published/veagle-salary-calculator/", "description": "Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα, με Σάββατα, 12ωρα, Κυριακές, υπερεργασία και υπερωρίες. Κλίμακα φόρου 2026.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-salary-calculator/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Salary Calculator", "url": "https://ferelisvag.github.io/published/veagle-salary-calculator/", "description": "Από μικτά σε καθαρά για μισθωτούς στην Ελλάδα, με Σάββατα, 12ωρα, Κυριακές, υπερεργασία και υπερωρίες. Κλίμακα φόρου 2026.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-salary-calculator/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <a class="vt-skip" href="#calc">Μετάβαση στον υπολογισμό</a>
 <div class="vt-sky" aria-hidden="true"></div>
 <nav class="vt-nav"><div class="vt-wrap">
   <a class="vt-brand" href="https://ferelis.gr/el/ferelisapps.html"><img src="../shared/eagle-white.png" alt=""><span>VEAGLE<small>TECH</small></span></a>
-  <div class="vt-links"><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
+  <div class="vt-links"><button class="vt-pill" id="langSwitch" type="button">EN</button><a class="vt-pill" href="https://ferelis.gr/el/ferelisapps.html">Εφαρμογές</a></div>
 </div></nav>
 <div class="wrap vt-wrap">
   <header class="top">
@@ -343,11 +343,183 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
 </div>
 <div class="vt-foot"><div class="vt-wrap">
   <span><a href="https://ferelis.gr/el/ferelisapps.html">Όλες οι εφαρμογές Veagle</a> · <a href="https://ferelis.gr">ferelis.gr</a></span>
-  <span class="vt-ver">Veagle Salary Calculator · Έκδοση 2712 1805</span>
+  <span class="vt-ver">Veagle Salary Calculator · Έκδοση 2912 0230</span>
 </div></div>
 
 <button type="button" class="bar" id="bar" aria-label="Δες την ανάλυση"><span>Καθαρά στο χέρι</span><b id="barNet">–</b></button>
 
+<script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Μετάβαση στον υπολογισμό":"Skip to the calculator",
+"Εφαρμογές":"Apps",
+"Υπολόγισε τον μισθό σου: από μικτά σε καθαρά για μισθωτούς, με τα Σάββατα, τα 12ωρα και τις υπερωρίες του μήνα.":"Calculate your salary in Greece, from gross to net, for private-sector employees, with this month's Saturdays, 12-hour days and overtime.",
+"Μισθός":"Salary",
+"Βάλε τον μηνιαίο μισθό της σύμβασής σου, σε μικτά ή σε καθαρά.":"Enter the monthly salary in your contract, gross or net.",
+"Τι μισθό ξέρεις":"Which salary do you know",
+"Ξέρω τα μικτά":"I know the gross",
+"Ξέρω τα καθαρά":"I know the net",
+"Μικτός μηνιαίος μισθός":"Gross monthly salary",
+"Κατώτατος μισθός από 1/4/2026: 920 € μικτά.":"Minimum wage in Greece from 1/4/2026: €920 gross.",
+"Ηλικία":"Age",
+"ετών":"years old",
+"Έως 25 και 26–30 ετών ισχύουν μειωμένοι συντελεστές φόρου.":"Up to 25 and 26–30 years old have reduced tax rates.",
+"Εξαρτώμενα παιδιά":"Dependent children",
+"Λιγότερα":"Fewer",
+"Περισσότερα":"More",
+"Επιπλέον δουλειά αυτόν τον μήνα":"Extra work this month",
+"Για πλήρη απασχόληση σε πενθήμερο. Άφησε 0 ό,τι δεν έκανες.":"For full-time work, five days a week. Leave 0 for anything you did not do.",
+"Σάββατα (6η μέρα)":"Saturdays (6th day)",
+"Ολόκληρες μέρες των 8 ωρών, με +30%. Σε επιχείρηση συνεχούς λειτουργίας είναι +40%: άλλαξέ το στις ρυθμίσεις.":"Full 8-hour days, with +30%. In a business that runs non-stop it is +40%: change it in the settings.",
+"12ωρα":"12-hour days",
+"Μέρες που έκατσες 4 ώρες παραπάνω: 1 ώρα υπερεργασία και 3 υπερωρία.":"Days when you stayed 4 hours longer: 1 hour of overwork (yperergasia) and 3 of overtime (yperoria).",
+"12ωρα με παράνομη υπερωρία":"12-hour days with illegal overtime",
+"Όταν η υπερωρία δεν έχει δηλωθεί ή έχει περάσει το όριο: +120%.":"When the overtime was not declared or is over the limit: +120%.",
+"Ώρες Κυριακής ή αργίας":"Sunday or public holiday hours",
+"Λιγότερες":"Fewer",
+"Περισσότερες":"More",
+"Ώρες, όχι μέρες. +75%.":"Hours, not days. +75%.",
+"Ώρες υπερεργασίας":"Overwork hours",
+"Σκόρπιες ώρες από 41 έως 45 την εβδομάδα. +20%.":"Single hours from the 41st to the 45th of the week. +20%.",
+"Ώρες υπερωρίας":"Overtime hours",
+"Σκόρπιες ώρες πάνω από 45 την εβδομάδα. +40%.":"Single hours above 45 a week. +40%.",
+"Ρυθμίσεις για ειδικές περιπτώσεις":"Settings for special cases",
+"Οι προεπιλογές ισχύουν για τους περισσότερους μισθωτούς του ιδιωτικού τομέα. Άλλαξέ τες μόνο αν ξέρεις ότι σε αφορά κάτι διαφορετικό, π.χ. βαρέα και ανθυγιεινά ή δημόσιο.":"The defaults are right for most private-sector employees. Change them only if you know that something different applies to you, e.g. heavy and hazardous work or the public sector.",
+"Εισφορά ΕΦΚΑ εργαζομένου":"Employee social insurance (EFKA)",
+"13,37% για τους περισσότερους. Στα βαρέα είναι μεγαλύτερη.":"13.37% for most people. It is higher for heavy work.",
+"Πληρωμές τον χρόνο":"Payments a year",
+"14 = 12 μισθοί, 2 δώρα και επίδομα αδείας. Στο δημόσιο 12.":"14 = 12 salaries, 2 bonuses and the holiday allowance. In the public sector 12.",
+"Προσαύξηση Σαββάτου":"Saturday extra pay",
+"30% σε επιχείρηση με πενθήμερο, 40% σε επιχείρηση συνεχούς λειτουργίας (ν. 5053/2023). Σε εξαήμερο το Σάββατο είναι κανονική μέρα: βάλε 0.":"30% in a business with a five-day week, 40% in a business that runs non-stop (law 5053/2023). In a six-day week Saturday is a normal day: enter 0.",
+"Ώρες ανά Σάββατο":"Hours per Saturday",
+"Προσαύξηση υπερεργασίας":"Overwork extra pay",
+"Προσαύξηση υπερωρίας":"Overtime extra pay",
+"Προσαύξηση παράνομης υπερωρίας":"Illegal overtime extra pay",
+"Προσαύξηση Κυριακής":"Sunday extra pay",
+"12ωρο: ώρες υπερεργασίας":"12-hour day: overwork hours",
+"12ωρο: ώρες υπερωρίας":"12-hour day: overtime hours",
+"Όριο νόμιμων υπερωριών τον χρόνο":"Limit of legal overtime a year",
+"ώρες":"hours",
+"Αντιγραφή link με αυτά τα νούμερα":"Copy a link with these numbers",
+"Επαναφορά":"Reset",
+"Απόδειξη πληρωμής μήνα":"This month's payslip",
+"εκτίμηση":"estimate",
+"Καθαρά στο χέρι":"Net in your hand",
+"Πώς βγήκε ο φόρος":"How the tax was calculated",
+"Δώρα και επίδομα αδείας ":"Bonuses and holiday allowance ",
+"Υπολογίζονται από τον βασικό μισθό. Αν ξεκίνησες φέτος, βάλε πότε, για να βγουν αναλογικά.":"Calculated from the basic salary. If you started this year, enter when, so that they come out in proportion.",
+"Ξεκίνησα σε αυτόν τον εργοδότη":"I started at this employer",
+"Άφησέ το κενό αν δουλεύεις εκεί από πέρσι ή νωρίτερα.":"Leave it empty if you have worked there since last year or earlier.",
+"Το Δώρο Πάσχα και το Δώρο Χριστουγέννων περιλαμβάνουν την προσαύξηση 4,166% που ορίζει ο νόμος. Ο φόρος τους υπολογίζεται με τον ίδιο μέσο συντελεστή με τον μισθό. Αν παίρνεις σταθερά υπερωρίες ή επιδόματα κάθε μήνα, τα δώρα μπορεί να βγουν μεγαλύτερα.":"The Easter and Christmas bonuses include the extra 4.166% that the law sets. Their tax is calculated with the same average rate as the salary. If you regularly get overtime or allowances every month, the bonuses may be higher.",
+"Πηγές":"Sources",
+"Κλίμακες φορολογίας μισθωτών 2026 ανά ηλικία και παιδιά":"Income tax scales for employees 2026 by age and children (in Greek)",
+"Μείωση φόρου μισθωτών, άρθρο 16 ν. 4172/2013":"Tax reduction for employees, article 16, law 4172/2013 (in Greek)",
+"Εισφορές ΕΦΚΑ 13,37% και κατώτατος μισθός 920 €":"EFKA contributions 13.37% and minimum wage €920 (in Greek)",
+"Εργασία 6ης ημέρας με προσαύξηση 40%, ν. 5053/2023":"6th-day work with 40% extra pay, law 5053/2023 (in Greek)",
+"6η μέρα σε πενθήμερο +30%, υπερωρίες, Κυριακές":"6th day in a five-day week +30%, overtime, Sundays (in Greek)",
+"Υπερεργασία, υπερωρία και πρόσθετη εργασία":"Overwork, overtime and additional work (in Greek)",
+"<a href=\"https://www.hli.gov.gr/ergasiakes-scheseis/nomothesia-ergasiakes-scheseis/amoivi/doro-christougennon/dikaiouchoi-chronos-katavolis-2/\" target=\"_blank\" rel=\"noopener\">Δώρο Χριστουγέννων: δικαιούχοι και χρόνος καταβολής<\/a> (Επιθεώρηση Εργασίας)":"<a href=\"https://www.hli.gov.gr/ergasiakes-scheseis/nomothesia-ergasiakes-scheseis/amoivi/doro-christougennon/dikaiouchoi-chronos-katavolis-2/\" target=\"_blank\" rel=\"noopener\">Christmas bonus: who gets it and when it is paid<\/a> (Labour Inspectorate, in Greek)",
+"Υπολογισμός δώρου: μέρες × 2 / 19, μισθός / 25 × 1,04166":"How the bonus is calculated: days × 2 / 19, salary / 25 × 1.04166 (in Greek)",
+"Τι πρέπει να ξέρεις":"What you need to know",
+"Τα αποτελέσματα είναι ενδεικτικά και δεν αποτελούν λογιστική, φορολογική ή νομική συμβουλή. Δεν φέρουμε καμία ευθύνη για λάθη, παραλείψεις ή αλλαγές στη νομοθεσία, στους συντελεστές και στις κλίμακες μετά την τελευταία ενημέρωση της εφαρμογής (Οκτώβριος 2026), ούτε για αποφάσεις που θα πάρεις με βάση αυτά τα νούμερα. Για την πραγματική σου μισθοδοσία ρώτα τον λογιστή του εργοδότη σου ή έναν λογιστή.":"The results are indicative and are not accounting, tax or legal advice. We take no responsibility for mistakes, omissions or changes in the law, the rates and the tax scales after the last update of the app (October 2026), nor for decisions you make based on these numbers. For your real payroll, ask your employer's accountant or an accountant of your own.",
+"Ο φόρος υπολογίζεται όπως στην παρακράτηση της μισθοδοσίας: τα μηνιαία μικτά μετά τον ΕΦΚΑ αναγάγονται σε ετήσια (× 14). Ο τελικός φόρος βγαίνει στη δήλωση με όλα τα εισοδήματα της χρονιάς και μπορεί να διαφέρει, ειδικά αν έχεις και άλλα εισοδήματα. Δεν καλύπτονται ημερομίσθιοι, μερική απασχόληση, αναπηρία και άλλες ειδικές περιπτώσεις.":"The tax is calculated the way payroll withholds it: the monthly gross after EFKA is turned into a yearly amount (× 14). The final tax comes out in your tax return with all the income of the year and may be different, especially if you have other income too. Workers paid by the day, part-time work, disability and other special cases are not covered.",
+"Ό,τι γράφεις μένει στη συσκευή σου. Δεν στέλνεται πουθενά.":"Whatever you write stays on your device. It is not sent anywhere.",
+"Όλες οι εφαρμογές Veagle":"All Veagle apps",
+"Veagle Salary Calculator · Έκδοση 2912 0230":"Veagle Salary Calculator · Version 2912 0230",
+"Δες την ανάλυση":"See the breakdown",
+"Σάββατα":"Saturdays",
+" ώρες, +":" hours, +",
+" μέρες: ":" days: ",
+" ώρα υπερεργασία, ":" h overwork, ",
+" υπερωρία":" h overtime",
+" μέρες, υπερωρία +":" days, overtime +",
+"Κυριακή / αργία":"Sunday / holiday",
+"Υπερεργασία":"Overwork",
+"Υπερωρία":"Overtime",
+"Καθαρός μηνιαίος μισθός (χωρίς επιπλέον ώρες)":"Net monthly salary (without extra hours)",
+"Αντιστοιχεί σε περίπου ":"It is equal to about ",
+" μικτά τον μήνα.":" gross a month.",
+"<tr><td>Βασικός μισθός<span class=\"q\">ωρομίσθιο ":"<tr><td>Basic salary<span class=\"q\">hourly rate ",
+"<tr class=\"sum\"><td>Σύνολο μικτά<\/td><td>":"<tr class=\"sum\"><td>Total gross<\/td><td>",
+"<tr class=\"minus\"><td>ΕΦΚΑ εργαζομένου<span class=\"q\">":"<tr class=\"minus\"><td>Employee EFKA<span class=\"q\">",
+"% στα μικτά<\/span><\/td><td>− ":"% of the gross<\/span><\/td><td>− ",
+"<tr class=\"minus\"><td>Φόρος εισοδήματος<span class=\"q\">παρακράτηση μήνα<\/span><\/td><td>− ":"<tr class=\"minus\"><td>Income tax<span class=\"q\">withheld this month<\/span><\/td><td>− ",
+"<\/b><span>καθαρά από τις επιπλέον ώρες (":"<\/b><span>net from the extra hours (",
+"% του μικτού τους)<\/span><\/div>":"% of their gross)<\/span><\/div>",
+"<\/b><span>καθαρά χωρίς επιπλέον ώρες<\/span><\/div>":"<\/b><span>net without extra hours<\/span><\/div>",
+"%<\/b><span>κρατήσεις συνολικά (ΕΦΚΑ και φόρος)<\/span><\/div>":"%<\/b><span>total deductions (EFKA and tax)<\/span><\/div>",
+"<\/b><span>καθαρά τον χρόνο από τον βασικό (× ":"<\/b><span>net a year from the basic salary (× ",
+" ώρες νόμιμης υπερωρίας αυτόν τον μήνα. Αν συνεχίσεις έτσι, φτάνεις το ετήσιο όριο των ":" hours of legal overtime this month. If you go on like this, you reach the yearly limit of ",
+" ωρών σε ":" hours in ",
+"περισσότερο από χρόνο":"more than a year",
+"περίπου ":"about ",
+" μήνες":" months",
+". Από εκεί και πέρα η υπερωρία λογίζεται παράνομη και πληρώνεται +":". After that the overtime counts as illegal and is paid +",
+"<p class=\"sub\" style=\"margin-top:8px\">(μικτά ":"<p class=\"sub\" style=\"margin-top:8px\">(gross ",
+" − ΕΦΚΑ ":" − EFKA ",
+"<\/b> ετήσιο φορολογητέο.<\/p>":"<\/b> taxable a year.<\/p>",
+"<table><tr><th>Κλιμάκιο<\/th><th>Συντελεστής<\/th><th>Φόρος<\/th><\/tr>":"<table><tr><th>Bracket<\/th><th>Rate<\/th><th>Tax<\/th><\/tr>",
+"πάνω από ":"over ",
+"<tr><td>Φόρος κλίμακας<\/td><td><\/td><td>":"<tr><td>Tax from the scale<\/td><td><\/td><td>",
+"<tr><td>Μείωση φόρου<\/td><td><\/td><td>− ":"<tr><td>Tax reduction<\/td><td><\/td><td>− ",
+"<tr><td><b>Φόρος έτους<\/b><\/td><td><\/td><td><b>":"<tr><td><b>Tax for the year<\/b><\/td><td><\/td><td><b>",
+"<tr><td><b>Ανά πληρωμή (÷ ":"<tr><td><b>Per payment (÷ ",
+"Δώρο Πάσχα":"Easter bonus",
+"έως Μ. Τετάρτη ":"by Holy Wednesday ",
+"Επίδομα αδείας":"Holiday allowance",
+"μαζί με την άδεια":"with the holiday",
+"αναλογικά, πρώτος χρόνος":"in proportion, first year",
+"μισός μισθός":"half a salary",
+"Δώρο Χριστουγέννων":"Christmas bonus",
+"έως 21/12":"by 21/12",
+"<tr><td>Περίοδος<\/td>":"<tr><td>Period<\/td>",
+" από ":" of ",
+" μέρες<\/span>":" days<\/span>",
+"<tr><td>Μικτά<\/td>":"<tr><td>Gross<\/td>",
+"<tr class=\"minus\"><td>ΕΦΚΑ<\/td>":"<tr class=\"minus\"><td>EFKA<\/td>",
+"<tr class=\"minus\"><td>Φόρος<\/td>":"<tr class=\"minus\"><td>Tax<\/td>",
+"<tr class=\"netrow\"><td>Καθαρά<\/td>":"<tr class=\"netrow\"><td>Net<\/td>",
+" μέρες":" days",
+"<dt>Μικτά<\/dt><dd>":"<dt>Gross<\/dt><dd>",
+"<\/dd><dt>ΕΦΚΑ<\/dt><dd class=\"m\">− ":"<\/dd><dt>EFKA<\/dt><dd class=\"m\">− ",
+"<\/dd><dt>Φόρος<\/dt><dd class=\"m\">− ":"<\/dd><dt>Tax<\/dt><dd class=\"m\">− ",
+"<dt class=\"n\">Καθαρά<\/dt><dd class=\"n\">":"<dt class=\"n\">Net<\/dt><dd class=\"n\">",
+"Καθαρά της χρονιάς από τον βασικό: <b>":"Net for the year from the basic salary: <b>",
+" μισθοί) + <b>":" salaries) + <b>",
+"<\/b> δώρα = <b>":"<\/b> bonuses = <b>",
+"<\/b>. Χωρίς τις επιπλέον ώρες.":"<\/b>. Without the extra hours.",
+"Αντιγράφηκε":"Copied",
+"Αντέγραψε το link:":"Copy the link:"};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle Salary Calculator · Gross to net salary in Greece";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -391,25 +563,26 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
   function num(v) {
     if (typeof v === 'number') return v;
     var s = String(v == null ? '' : v).trim().replace(/\s/g, '');
+    if (LANG$ === 'en' && /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
     if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
     var n = parseFloat(s);
     return isFinite(n) ? n : 0;
   }
-  var fmtE = new Intl.NumberFormat('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  var fmtN = new Intl.NumberFormat('el-GR', { maximumFractionDigits: 2 });
+  var fmtE = new Intl.NumberFormat(LOC$(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var fmtN = new Intl.NumberFormat(LOC$(), { maximumFractionDigits: 2 });
   var eur = function (x) { return fmtE.format(x) + ' €'; };
-  var fmtIn = function (x) { return fmtN.format(x).replace(/\./g, ''); };  // χωρίς τελείες χιλιάδων στα πεδία
+  var fmtIn = function (x) { return fmtN.format(x).replace(LANG$ === 'en' ? /,/g : /\./g, ''); };  // χωρίς τελείες χιλιάδων στα πεδία
 
   // Υπολογισμός ενός μήνα από μικτό βασικό μισθό
   function calc(base, s) {
     var hr = base / 25 * 6 / 40;
     var items = [
-      { t: 'Σάββατα', q: s.sat + ' × ' + fmtN.format(s.hSat) + ' ώρες, +' + fmtN.format(s.pSat) + '%', v: s.sat * hr * (1 + s.pSat / 100) * s.hSat, n: s.sat },
-      { t: '12ωρα', q: s.d12 + ' μέρες: ' + fmtN.format(s.h12e) + ' ώρα υπερεργασία, ' + fmtN.format(s.h12o) + ' υπερωρία', v: s.d12 * (hr * (1 + s.pYpe / 100) * s.h12e + hr * (1 + s.pYpo / 100) * s.h12o), n: s.d12 },
-      { t: '12ωρα με παράνομη υπερωρία', q: s.d12p + ' μέρες, υπερωρία +' + fmtN.format(s.pPar) + '%', v: s.d12p * (hr * (1 + s.pYpe / 100) * s.h12e + hr * (1 + s.pPar / 100) * s.h12o), n: s.d12p },
-      { t: 'Κυριακή / αργία', q: fmtN.format(s.sun) + ' ώρες, +' + fmtN.format(s.pSun) + '%', v: s.sun * hr * (1 + s.pSun / 100), n: s.sun },
-      { t: 'Υπερεργασία', q: fmtN.format(s.ype) + ' ώρες, +' + fmtN.format(s.pYpe) + '%', v: s.ype * hr * (1 + s.pYpe / 100), n: s.ype },
-      { t: 'Υπερωρία', q: fmtN.format(s.ypo) + ' ώρες, +' + fmtN.format(s.pYpo) + '%', v: s.ypo * hr * (1 + s.pYpo / 100), n: s.ypo }
+      { t: T$('Σάββατα'), q: s.sat + ' × ' + fmtN.format(s.hSat) + T$(' ώρες, +') + fmtN.format(s.pSat) + '%', v: s.sat * hr * (1 + s.pSat / 100) * s.hSat, n: s.sat },
+      { t: T$('12ωρα'), q: s.d12 + T$(' μέρες: ') + fmtN.format(s.h12e) + T$(' ώρα υπερεργασία, ') + fmtN.format(s.h12o) + T$(' υπερωρία'), v: s.d12 * (hr * (1 + s.pYpe / 100) * s.h12e + hr * (1 + s.pYpo / 100) * s.h12o), n: s.d12 },
+      { t: T$('12ωρα με παράνομη υπερωρία'), q: s.d12p + T$(' μέρες, υπερωρία +') + fmtN.format(s.pPar) + '%', v: s.d12p * (hr * (1 + s.pYpe / 100) * s.h12e + hr * (1 + s.pPar / 100) * s.h12o), n: s.d12p },
+      { t: T$('Κυριακή / αργία'), q: fmtN.format(s.sun) + T$(' ώρες, +') + fmtN.format(s.pSun) + '%', v: s.sun * hr * (1 + s.pSun / 100), n: s.sun },
+      { t: T$('Υπερεργασία'), q: fmtN.format(s.ype) + T$(' ώρες, +') + fmtN.format(s.pYpe) + '%', v: s.ype * hr * (1 + s.pYpe / 100), n: s.ype },
+      { t: T$('Υπερωρία'), q: fmtN.format(s.ypo) + T$(' ώρες, +') + fmtN.format(s.pYpo) + '%', v: s.ypo * hr * (1 + s.pYpo / 100), n: s.ypo }
     ];
     var extra = items.reduce(function (a, i) { return a + i.v; }, 0);
     var gross = base + extra;
@@ -439,22 +612,22 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
     $('hire').value = st.hire || '';
     var g = st.mode === 'gross';
     $('modeGross').setAttribute('aria-pressed', g); $('modeNet').setAttribute('aria-pressed', !g);
-    $('salaryLabel').textContent = g ? 'Μικτός μηνιαίος μισθός' : 'Καθαρός μηνιαίος μισθός (χωρίς επιπλέον ώρες)';
+    $('salaryLabel').textContent = g ? T$('Μικτός μηνιαίος μισθός') : T$('Καθαρός μηνιαίος μισθός (χωρίς επιπλέον ώρες)');
   }
 
   function render() {
     var base = st.mode === 'gross' ? st.salary : grossFromNet(st.salary, st);
     $('salaryHint').textContent = st.mode === 'gross'
-      ? 'Κατώτατος μισθός από 1/4/2026: 920 € μικτά.'
-      : 'Αντιστοιχεί σε περίπου ' + eur(base) + ' μικτά τον μήνα.';
+      ? T$('Κατώτατος μισθός από 1/4/2026: 920 € μικτά.')
+      : T$('Αντιστοιχεί σε περίπου ') + eur(base) + T$(' μικτά τον μήνα.');
     var r = calc(base, st);
     var plain = calc(base, Object.assign({}, st, { sat: 0, d12: 0, d12p: 0, sun: 0, ype: 0, ypo: 0 }));
 
-    var h = '<tr><td>Βασικός μισθός<span class="q">ωρομίσθιο ' + eur(r.hr) + '</span></td><td>' + eur(base) + '</td></tr>';
+    var h = T$('<tr><td>Βασικός μισθός<span class="q">ωρομίσθιο ') + eur(r.hr) + '</span></td><td>' + eur(base) + '</td></tr>';
     r.items.forEach(function (i) { if (i.n > 0) h += '<tr class="plus"><td>' + i.t + '<span class="q">' + i.q + '</span></td><td>+ ' + eur(i.v) + '</td></tr>'; });
-    h += '<tr class="sum"><td>Σύνολο μικτά</td><td>' + eur(r.gross) + '</td></tr>';
-    h += '<tr class="minus"><td>ΕΦΚΑ εργαζομένου<span class="q">' + fmtN.format(st.efka) + '% στα μικτά</span></td><td>− ' + eur(r.efka) + '</td></tr>';
-    h += '<tr class="minus"><td>Φόρος εισοδήματος<span class="q">παρακράτηση μήνα</span></td><td>− ' + eur(r.tax) + '</td></tr>';
+    h += T$('<tr class="sum"><td>Σύνολο μικτά</td><td>') + eur(r.gross) + '</td></tr>';
+    h += T$('<tr class="minus"><td>ΕΦΚΑ εργαζομένου<span class="q">') + fmtN.format(st.efka) + T$('% στα μικτά</span></td><td>− ') + eur(r.efka) + '</td></tr>';
+    h += T$('<tr class="minus"><td>Φόρος εισοδήματος<span class="q">παρακράτηση μήνα</span></td><td>− ') + eur(r.tax) + '</td></tr>';
     $('lines').innerHTML = h;
     $('netOut').textContent = eur(r.net);
     $('barNet').textContent = eur(r.net);
@@ -462,35 +635,35 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
     var f = '';
     if (r.extra > 0) {
       var gain = r.net - plain.net;
-      f += '<div class="fact"><b>+ ' + eur(gain) + '</b><span>καθαρά από τις επιπλέον ώρες (' + Math.round(gain / r.extra * 100) + '% του μικτού τους)</span></div>';
-      f += '<div class="fact"><b>' + eur(plain.net) + '</b><span>καθαρά χωρίς επιπλέον ώρες</span></div>';
+      f += '<div class="fact"><b>+ ' + eur(gain) + T$('</b><span>καθαρά από τις επιπλέον ώρες (') + Math.round(gain / r.extra * 100) + T$('% του μικτού τους)</span></div>');
+      f += '<div class="fact"><b>' + eur(plain.net) + T$('</b><span>καθαρά χωρίς επιπλέον ώρες</span></div>');
     }
     var ded = r.gross > 0 ? (r.efka + r.tax) / r.gross * 100 : 0;
-    f += '<div class="fact"><b>' + fmtN.format(Math.round(ded * 10) / 10) + '%</b><span>κρατήσεις συνολικά (ΕΦΚΑ και φόρος)</span></div>';
-    f += '<div class="fact"><b>' + eur(plain.net * st.pays) + '</b><span>καθαρά τον χρόνο από τον βασικό (× ' + fmtN.format(st.pays) + ')</span></div>';
+    f += '<div class="fact"><b>' + fmtN.format(Math.round(ded * 10) / 10) + T$('%</b><span>κρατήσεις συνολικά (ΕΦΚΑ και φόρος)</span></div>');
+    f += '<div class="fact"><b>' + eur(plain.net * st.pays) + T$('</b><span>καθαρά τον χρόνο από τον βασικό (× ') + fmtN.format(st.pays) + ')</span></div>';
     $('facts').innerHTML = f;
 
     // υπερωρίες και ετήσιο όριο
     var otHours = st.d12 * st.h12o + st.ypo, n = '';
     if (otHours > 0 && st.limit > 0) {
       var months = st.limit / otHours;
-      n = '<div class="note">' + fmtN.format(otHours) + ' ώρες νόμιμης υπερωρίας αυτόν τον μήνα. Αν συνεχίσεις έτσι, φτάνεις το ετήσιο όριο των ' + fmtN.format(st.limit) +
-        ' ωρών σε ' + (months >= 12 ? 'περισσότερο από χρόνο' : 'περίπου ' + fmtN.format(Math.round(months * 10) / 10) + ' μήνες') +
-        '. Από εκεί και πέρα η υπερωρία λογίζεται παράνομη και πληρώνεται +' + fmtN.format(st.pPar) + '%.</div>';
+      n = '<div class="note">' + fmtN.format(otHours) + T$(' ώρες νόμιμης υπερωρίας αυτόν τον μήνα. Αν συνεχίσεις έτσι, φτάνεις το ετήσιο όριο των ') + fmtN.format(st.limit) +
+        T$(' ωρών σε ') + (months >= 12 ? T$('περισσότερο από χρόνο') : T$('περίπου ') + fmtN.format(Math.round(months * 10) / 10) + T$(' μήνες')) +
+        T$('. Από εκεί και πέρα η υπερωρία λογίζεται παράνομη και πληρώνεται +') + fmtN.format(st.pPar) + '%.</div>';
     }
     $('notes').innerHTML = n;
 
-    var t = '<p class="sub" style="margin-top:8px">(μικτά ' + eur(r.gross) + ' − ΕΦΚΑ ' + eur(r.efka) + ') × ' + fmtN.format(st.pays) + ' = <b>' + eur(r.annual) + '</b> ετήσιο φορολογητέο.</p>';
-    t += '<table><tr><th>Κλιμάκιο</th><th>Συντελεστής</th><th>Φόρος</th></tr>';
+    var t = T$('<p class="sub" style="margin-top:8px">(μικτά ') + eur(r.gross) + T$(' − ΕΦΚΑ ') + eur(r.efka) + ') × ' + fmtN.format(st.pays) + ' = <b>' + eur(r.annual) + T$('</b> ετήσιο φορολογητέο.</p>');
+    t += T$('<table><tr><th>Κλιμάκιο</th><th>Συντελεστής</th><th>Φόρος</th></tr>');
     r.tx.bands.forEach(function (b) {
       if (b.lo > r.annual && b.lo > 0) return;
-      var lab = b.hi === Infinity ? 'πάνω από ' + fmtN.format(b.lo) : fmtN.format(b.lo) + ' – ' + fmtN.format(b.hi);
+      var lab = b.hi === Infinity ? T$('πάνω από ') + fmtN.format(b.lo) : fmtN.format(b.lo) + ' – ' + fmtN.format(b.hi);
       t += '<tr><td>' + lab + '</td><td>' + Math.round(b.rate * 100) + '%</td><td>' + eur(b.tax) + '</td></tr>';
     });
-    t += '<tr><td>Φόρος κλίμακας</td><td></td><td>' + eur(r.tx.gross) + '</td></tr>';
-    t += '<tr><td>Μείωση φόρου</td><td></td><td>− ' + eur(r.tx.red) + '</td></tr>';
-    t += '<tr><td><b>Φόρος έτους</b></td><td></td><td><b>' + eur(r.tx.net) + '</b></td></tr>';
-    t += '<tr><td><b>Ανά πληρωμή (÷ ' + fmtN.format(st.pays) + ')</b></td><td></td><td><b>' + eur(r.tax) + '</b></td></tr></table>';
+    t += T$('<tr><td>Φόρος κλίμακας</td><td></td><td>') + eur(r.tx.gross) + '</td></tr>';
+    t += T$('<tr><td>Μείωση φόρου</td><td></td><td>− ') + eur(r.tx.red) + '</td></tr>';
+    t += T$('<tr><td><b>Φόρος έτους</b></td><td></td><td><b>') + eur(r.tx.net) + '</b></td></tr>';
+    t += T$('<tr><td><b>Ανά πληρωμή (÷ ') + fmtN.format(st.pays) + ')</b></td><td></td><td><b>' + eur(r.tax) + '</b></td></tr></table>';
     $('taxDetail').innerHTML = t;
     renderBonus(base, plain);
   }
@@ -526,9 +699,9 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
     if (hire != null && hire > utc(year, 12, 31)) leave = 0;
     var holyWed = new Date(orthodoxEaster(year) - 4 * DAY);
     return { year: year, firstYear: firstYear, items: [
-      { k: 'Δώρο Πάσχα', when: 'έως Μ. Τετάρτη ' + holyWed.getUTCDate() + '/' + (holyWed.getUTCMonth() + 1), period: '1/1 – 30/4', days: eDays, full: eFull, g: easter },
-      { k: 'Επίδομα αδείας', when: 'μαζί με την άδεια', period: firstYear ? 'αναλογικά, πρώτος χρόνος' : 'μισός μισθός', days: yDays, full: yFull, g: leave },
-      { k: 'Δώρο Χριστουγέννων', when: 'έως 21/12', period: '1/5 – 31/12', days: cDays, full: 245, g: xmas }
+      { k: T$('Δώρο Πάσχα'), when: T$('έως Μ. Τετάρτη ') + holyWed.getUTCDate() + '/' + (holyWed.getUTCMonth() + 1), period: '1/1 – 30/4', days: eDays, full: eFull, g: easter },
+      { k: T$('Επίδομα αδείας'), when: T$('μαζί με την άδεια'), period: firstYear ? T$('αναλογικά, πρώτος χρόνος') : T$('μισός μισθός'), days: yDays, full: yFull, g: leave },
+      { k: T$('Δώρο Χριστουγέννων'), when: T$('έως 21/12'), period: '1/5 – 31/12', days: cDays, full: 245, g: xmas }
     ] };
   }
   function renderBonus(base, plain) {
@@ -542,21 +715,21 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
     });
     var cell = function (f) { return b.items.map(function (i) { return '<td>' + f(i) + '</td>'; }).join(''); };
     var h = '<thead><tr><th></th>' + b.items.map(function (i) { return '<th>' + i.k + '<span class="q">' + i.when + '</span></th>'; }).join('') + '</tr></thead><tbody>';
-    h += '<tr><td>Περίοδος</td>' + cell(function (i) { return i.period + (i.days < i.full ? '<span class="q">' + i.days + ' από ' + i.full + ' μέρες</span>' : ''); }) + '</tr>';
-    h += '<tr><td>Μικτά</td>' + cell(function (i) { return eur(i.g); }) + '</tr>';
-    h += '<tr class="minus"><td>ΕΦΚΑ</td>' + cell(function (i) { return '− ' + eur(i.e); }) + '</tr>';
-    h += '<tr class="minus"><td>Φόρος</td>' + cell(function (i) { return '− ' + eur(i.t); }) + '</tr>';
-    h += '<tr class="netrow"><td>Καθαρά</td>' + cell(function (i) { return eur(i.n); }) + '</tr></tbody>';
+    h += T$('<tr><td>Περίοδος</td>') + cell(function (i) { return i.period + (i.days < i.full ? '<span class="q">' + i.days + T$(' από ') + i.full + T$(' μέρες</span>') : ''); }) + '</tr>';
+    h += T$('<tr><td>Μικτά</td>') + cell(function (i) { return eur(i.g); }) + '</tr>';
+    h += T$('<tr class="minus"><td>ΕΦΚΑ</td>') + cell(function (i) { return '− ' + eur(i.e); }) + '</tr>';
+    h += T$('<tr class="minus"><td>Φόρος</td>') + cell(function (i) { return '− ' + eur(i.t); }) + '</tr>';
+    h += T$('<tr class="netrow"><td>Καθαρά</td>') + cell(function (i) { return eur(i.n); }) + '</tr></tbody>';
     $('bTable').innerHTML = h;
     $('bCards').innerHTML = b.items.map(function (i) {
-      return '<div class="bc"><h3>' + i.k + '</h3><p class="q">' + i.when + ' · ' + i.period + (i.days < i.full ? ', ' + i.days + ' από ' + i.full + ' μέρες' : '') + '</p><dl>' +
-        '<dt>Μικτά</dt><dd>' + eur(i.g) + '</dd><dt>ΕΦΚΑ</dt><dd class="m">− ' + eur(i.e) + '</dd><dt>Φόρος</dt><dd class="m">− ' + eur(i.t) + '</dd>' +
-        '<dt class="n">Καθαρά</dt><dd class="n">' + eur(i.n) + '</dd></dl></div>';
+      return '<div class="bc"><h3>' + i.k + '</h3><p class="q">' + i.when + ' · ' + i.period + (i.days < i.full ? ', ' + i.days + T$(' από ') + i.full + T$(' μέρες') : '') + '</p><dl>' +
+        T$('<dt>Μικτά</dt><dd>') + eur(i.g) + T$('</dd><dt>ΕΦΚΑ</dt><dd class="m">− ') + eur(i.e) + T$('</dd><dt>Φόρος</dt><dd class="m">− ') + eur(i.t) + '</dd>' +
+        T$('<dt class="n">Καθαρά</dt><dd class="n">') + eur(i.n) + '</dd></dl></div>';
     }).join('');
     $('bYear').textContent = year;
     var months = 12;
     if (st.hire) { var p = st.hire.split('-').map(Number); if (p[0] === year) months = Math.max(0, 13 - p[1] - (p[2] > 1 ? 1 : 0)); else if (p[0] > year) months = 0; }
-    $('bTotal').innerHTML = 'Καθαρά της χρονιάς από τον βασικό: <b>' + eur(plain.net * months) + '</b> (' + months + ' μισθοί) + <b>' + eur(tot) + '</b> δώρα = <b>' + eur(plain.net * months + tot) + '</b>. Χωρίς τις επιπλέον ώρες.';
+    $('bTotal').innerHTML = T$('Καθαρά της χρονιάς από τον βασικό: <b>') + eur(plain.net * months) + '</b> (' + months + T$(' μισθοί) + <b>') + eur(tot) + T$('</b> δώρα = <b>') + eur(plain.net * months + tot) + T$('</b>. Χωρίς τις επιπλέον ώρες.');
   }
 
   function update() { read(); save(); render(); }
@@ -608,9 +781,9 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); out
     for (var k in DEF) if (st[k] !== DEF[k]) q.set(k, st[k]);
     var url = location.origin + location.pathname + (q.toString() ? '?' + q : '');
     var btn = $('shareBtn'), txt = btn.textContent;
-    var done = function () { btn.textContent = 'Αντιγράφηκε'; setTimeout(function () { btn.textContent = txt; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt('Αντέγραψε το link:', url); });
-    else prompt('Αντέγραψε το link:', url);
+    var done = function () { btn.textContent = T$('Αντιγράφηκε'); setTimeout(function () { btn.textContent = txt; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt(T$('Αντέγραψε το link:'), url); });
+    else prompt(T$('Αντέγραψε το link:'), url);
   };
   $('bar').onclick = function () { $('slipCol').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 

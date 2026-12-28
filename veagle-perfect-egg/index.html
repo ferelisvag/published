@@ -196,7 +196,7 @@ footer small{display:block;color:#e6dcc6;max-width:720px;margin:12px auto 0;font
 <meta name="twitter:title" content="Veagle Perfect Egg · Το Τέλειο Αυγό: χρονόμετρο, memes και μυστικά">
 <meta name="twitter:description" content="Λειτουργικός υπολογιστής για τον τέλειο βρασμό αυγού, με χρονόμετρο, παγόλουτρο, memes και οδηγός για βραστό, μάτι, scrambled και ποσέ.">
 <meta name="twitter:image" content="https://ferelisvag.github.io/published/veagle-perfect-egg/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Perfect Egg", "url": "https://ferelisvag.github.io/published/veagle-perfect-egg/", "description": "Λειτουργικός υπολογιστής για τον τέλειο βρασμό αυγού, με χρονόμετρο, παγόλουτρο, memes και οδηγός για βραστό, μάτι, scrambled και ποσέ.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-perfect-egg/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Perfect Egg", "url": "https://ferelisvag.github.io/published/veagle-perfect-egg/", "description": "Λειτουργικός υπολογιστής για τον τέλειο βρασμό αυγού, με χρονόμετρο, παγόλουτρο, memes και οδηγός για βραστό, μάτι, scrambled και ποσέ.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-perfect-egg/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
 <div class="dots"></div>
@@ -204,6 +204,7 @@ footer small{display:block;color:#e6dcc6;max-width:720px;margin:12px auto 0;font
 <div class="ticker"><div id="tick"></div></div>
 
 <header class="hero wrap">
+  <button class="pill" id="langSwitch" type="button" style="position:absolute;top:14px;right:0;cursor:pointer">EN</button>
   <span class="kicker">Veagle Perfect Egg · Επιστημονικά αποδεδειγμένο* · *από εμένα</span>
   <h1>Το τέλειο<br>αυγό</h1>
   <p class="sub">Ένα σοβαρό εργαλείο με τη σοβαρότητα ενός meme. Διάλεξε κρόκο, πάτα το κουμπί, και μην αφήσεις ποτέ ξανά ένα αυγό να σε προδώσει.</p>
@@ -326,12 +327,279 @@ footer small{display:block;color:#e6dcc6;max-width:720px;margin:12px auto 0;font
 
 <footer>
   Easter egg: γράψε <b>egg</b> ή <b>αυγό</b> οπουδήποτε στη σελίδα.
-  <div class="app-foot">Veagle Perfect Egg · <a href="https://ferelis.gr">ferelis.gr</a> · Έκδοση 2712 2015</div>
+  <div class="app-foot">Veagle Perfect Egg · <a href="https://ferelis.gr">ferelis.gr</a> · Έκδοση 2912 0230</div>
   <small>Οι χρόνοι είναι υπολογισμός, όχι εγγύηση. Δες το πλήρες disclaimer πιο πάνω.</small>
 </footer>
 
 <div class="toast" id="toast"></div>
 
+<script>
+/* Γλώσσα EL / EN. Τα κείμενα γράφονται στα ελληνικά και το EN$ έχει τη μετάφρασή τους: νέο κείμενο θέλει και γραμμή εδώ.
+   Στον κώδικα T$('κείμενο'). Τα σταθερά κείμενα της σελίδας αλλάζουν μόνα τους. Επιλογή: κουμπί, ή ?lang=en στη διεύθυνση. */
+var EN$={"Veagle Perfect Egg · Επιστημονικά αποδεδειγμένο* · *από εμένα":"Veagle Perfect Egg · Scientifically proven* · *by me",
+"Το τέλειο<br>αυγό":"The perfect<br>egg",
+"Ένα σοβαρό εργαλείο με τη σοβαρότητα ενός meme. Διάλεξε κρόκο, πάτα το κουμπί, και μην αφήσεις ποτέ ξανά ένα αυγό να σε προδώσει.":"A serious tool with the seriousness of a meme. Choose your yolk, press the button, and never let an egg betray you again.",
+"Αυγό":"Egg",
+"Πάτα το αυγό. Εντάξει, πάτα το πέντε φορές.":"Press the egg. Fine, press it five times.",
+"🧪 Το Εργαστήριο":"🧪 The Lab",
+"🍳 Ποιος κρόκος;":"🍳 Which yolk?",
+"📖 Οδηγός μαγειρέματος":"📖 Cooking guide",
+"🔮 Μύθοι":"🔮 Myths",
+"🥛 Τεστ φρεσκάδας":"🥛 Freshness test",
+"<em>Εργαστήριο<\/em> βρασμού":"Boiling <em>Lab<\/em>",
+"Ο χρόνος υπολογίζεται με τον φυσικό τύπο θερμικής διάχυσης (Williams), όχι με «πέντε λεπτά περίπου». Παίρνει υπόψη μέγεθος, αρχική θερμοκρασία και υψόμετρο.":"The time is calculated with the physics formula for heat diffusion (Williams), not with “five minutes or so”. It takes into account the size, the starting temperature and the altitude.",
+"<b>1<\/b> Πόσο ψημένος κρόκος;":"<b>1<\/b> How cooked is the yolk?",
+"<b>2<\/b> Μέγεθος αυγού":"<b>2<\/b> Egg size",
+"<b>3<\/b> Από πού το βγάζεις;":"<b>3<\/b> Where does it come from?",
+" Υψόμετρο: ":" Altitude: ",
+"Υψόμετρο":"Altitude",
+"Αθήνα, παραλία: το νερό βράζει στους 100°C.":"Athens, by the sea: water boils at 100°C.",
+"κρόκος στόχος":"target yolk",
+"νερό που βράζει":"boiling water",
+"μάζα αυγού":"egg weight",
+"Αυγό που μαγειρεύεται":"Egg being cooked",
+"Έτοιμο για δράση":"Ready for action",
+"Ρίξε το αυγό":"Drop the egg",
+"Επαναφορά":"Reset",
+"<em>Ο κρόκος<\/em> δεν ψεύδεται":"<em>The yolk<\/em> never lies",
+"Έτσι θα μοιάζει το αυγό σου μέσα. Πάτα μια κάρτα και το εργαστήριο ρυθμίζεται μόνο του.":"This is how your egg will look inside. Press a card and the lab sets itself up.",
+"<em>Πώς φτιάχνεις<\/em> το τέλειο αυγό":"<em>How to make<\/em> the perfect egg",
+"Πέντε τρόποι, ένα μοναδικό υλικό. Διάλεξε τον δικό σου.":"Five ways, one single ingredient. Choose yours.",
+"<em>Μύθοι<\/em> vs αλήθειες":"<em>Myths<\/em> vs truths",
+"Ό,τι σου είπε η γιαγιά, ο θείος και ένα βίντεο με 2 εκατομμύρια προβολές. Πάτα για να δεις την ετυμηγορία.":"Everything your grandma, your uncle and a video with 2 million views told you. Press to see the verdict.",
+"<em>Τεστ<\/em> φρεσκάδας":"Freshness <em>test<\/em>",
+"Βάλε το αυγό σε ποτήρι με κρύο νερό και δες πού καταλήγει. Διάλεξε τι έκανε το δικό σου.":"Put the egg in a glass of cold water and see where it ends up. Choose what yours did.",
+"Διάλεξε μια θέση για να δεις την ετυμηγορία.":"Choose a position to see the verdict.",
+"Για την κυρία Σπυριδούλα":"For Mrs Spyridoula",
+"Αυτή η σελίδα έγινε για τη μαμά του Αντώνη, την κυρία Σπυριδούλα.":"This page was made for Antonis's mum, Mrs Spyridoula.",
+"Σπυριδούλα, σου εύχομαι υγεία, χαμόγελο και αυγά πάντα στο σωστό σημείο ψησίματος. Ένα τέλειο αυγό ξεκινά πάντα από κάποιον που φροντίζει τους άλλους, και ευχαριστούμε που φροντίζεις.":"Spyridoula, I wish you health, smiles and eggs that are always cooked just right. A perfect egg always starts with someone who takes care of others, and we thank you for taking care.",
+"Σημαντικό: disclaimer":"Important: disclaimer",
+"Οι χρόνοι είναι <b>υπολογισμός<\/b> και όχι εγγύηση. Εξαρτώνται από το αυγό, την κατσαρόλα, την κουζίνα και το υψόμετρο. Δοκίμασε και προσάρμοσε.":"The times are a <b>calculation<\/b>, not a guarantee. They depend on the egg, the pot, the cooker and the altitude. Try and adjust.",
+"Τα ρευστά, μελάτα και μισοψημένα αυγά περιέχουν ωμό ή μερικώς ψημένο κρόκο, με μικρό κίνδυνο σαλμονέλλας. Για <b>μωρά, εγκύους, ηλικιωμένους και ανοσοκατεσταλμένους<\/b> προτίμησε καλά ψημένο αυγό (σφιχτός κρόκος) και αυγά από αξιόπιστη πηγή, ψυγμένα.":"Runny, soft and medium eggs contain raw or partly cooked yolk, with a small risk of salmonella. For <b>babies, pregnant women, elderly people and people with a weak immune system<\/b> choose a well-cooked egg (firm yolk) and eggs from a reliable source, kept in the fridge.",
+"Μην τρως αυγά με ραγισμένο κέλυφος που έμειναν εκτός ψυγείου, ή που μυρίζουν άσχημα. Τα βραστά αυγά κρατούν μέχρι 7 μέρες στο ψυγείο.":"Do not eat eggs with a cracked shell that were left out of the fridge, or that smell bad. Boiled eggs keep for up to 7 days in the fridge.",
+"Προσοχή στο καυτό νερό και στον ατμό. Μην αφήνεις παιδιά χωρίς επίβλεψη στην κουζίνα.":"Be careful with the hot water and the steam. Do not leave children alone in the kitchen.",
+"Η σελίδα είναι ψυχαγωγική και ενημερωτική, δεν αποτελεί διατροφική ή ιατρική συμβουλή. Αν έχεις αλλεργία στο αυγό ή ειδική διατροφική ανάγκη, ρώτα τον γιατρό ή τον διατροφολόγο σου.":"This page is for fun and information, it is not nutritional or medical advice. If you are allergic to eggs or have a special dietary need, ask your doctor or dietitian.",
+"Τα memes είναι αστεία και ο ήχος του χρονομέτρου ίσως ακούγεται δυνατά. Δεν συλλέγονται δεδομένα, δεν υπάρχει παρακολούθηση.":"The memes are jokes and the timer may sound loud. No data is collected, there is no tracking.",
+"\n  Easter egg: γράψε ":"\n  Easter egg: type ",
+" ή ":" or ",
+" οπουδήποτε στη σελίδα.\n  ":" anywhere on the page.\n  ",
+"αυγό":"yolk",
+"Veagle Perfect Egg · <a href=\"https://ferelis.gr\">ferelis.gr<\/a> · Έκδοση 2912 0230":"Veagle Perfect Egg · <a href=\"https://ferelis.gr\">ferelis.gr<\/a> · Version 2912 0230",
+"Οι χρόνοι είναι υπολογισμός, όχι εγγύηση. Δες το πλήρες disclaimer πιο πάνω.":"The times are a calculation, not a guarantee. See the full disclaimer above.",
+"Ρευστό":"Runny",
+"σαλτσάκι":"basically sauce",
+"ΜΑΜΑ, ΕΜΕΙΣ ΕΧΟΥΜΕ ΣΑΛΤΣΑ":"MUM, CAN WE HAVE SAUCE?",
+"ΣΑΛΤΣΑ ΕΧΟΥΜΕ ΣΤΟ ΣΠΙΤΙ: Ο ΚΡΟΚΟΣ":"WE HAVE SAUCE AT HOME: THE YOLK",
+"Κρόκος σαν σάλτσα, ασπράδι μόλις δεμένο. Για ψωμί και βούτηγμα.":"A yolk like sauce, a white that is only just set. For bread and butter.",
+"Μελάτο":"Soft",
+"σαν μαρμελάδα":"like jam",
+"ΤΟ ΜΕΛΑΤΟ ΤΟΥ INSTAGRAM":"THE INSTAGRAM EGG",
+"ΧΡΥΣΟ ΚΕΝΤΡΟ, ΧΡΥΣΗ ΚΑΡΔΙΑ":"GOLDEN CENTRE, GOLDEN HEART",
+"Κρόκος κρεμώδης και λαμπερός. Το αγαπημένο του ramen και της σαλάτας.":"A creamy, shiny yolk. The favourite of ramen and salads.",
+"Μέτριο":"Medium",
+"ισορροπία":"balance",
+"ΔΕΝ ΕΙΜΑΙ ΣΚΛΗΡΟ, ΔΕΝ ΕΙΜΑΙ ΜΑΛΑΚΟ":"I AM NOT HARD, I AM NOT SOFT",
+"ΕΙΜΑΙ ΙΣΟΡΡΟΠΗΜΕΝΟΣ ΟΠΩΣ ΤΟ ΖΩΔΙΟ ΜΟΥ":"I AM BALANCED, LIKE MY STAR SIGN",
+"Κρόκος ντεμί: δεμένος στην άκρη, μαλακός στο κέντρο.":"A halfway yolk: set at the edge, soft in the centre.",
+"Σφιχτό":"Firm",
+"κλασικό":"a classic",
+"ΑΠΟ ΕΞΩ ΣΚΛΗΡΟ":"HARD ON THE OUTSIDE",
+"ΑΠΟ ΜΕΣΑ ΣΑΛΑΤΑ ΜΕ ΜΑΓΙΟΝΕΖΑ":"EGG MAYO ON THE INSIDE",
+"Κρόκος δεμένος αλλά ακόμα υγρός και κίτρινος. Για αυγοσαλάτα και κουτί φαγητού.":"A yolk that is set but still moist and yellow. For egg salad and lunch boxes.",
+"Τούβλο":"Brick",
+"μην το κάνεις":"do not do it",
+"ΑΥΤΟ ΔΕΝ ΕΙΝΑΙ ΑΥΓΟ":"THIS IS NOT AN EGG",
+"ΕΙΝΑΙ ΥΛΙΚΟ ΟΙΚΟΔΟΜΗΣ":"THIS IS BUILDING MATERIAL",
+"Κρόκος ξερός, κιμωλιακός, με πρασινωπό δαχτυλίδι. Ο λόγος που μισείς τα βραστά.":"A dry, chalky yolk with a greenish ring. The reason you hate boiled eggs.",
+"Ψυγείο":"Fridge",
+"Δωματίου":"Room",
+"Το αυγό περιμένει. Έχει όλη τη μέρα.":"The egg is waiting. It has all day.",
+"Σκέψου θετικά: δεν θα είναι τούβλο.":"Think positive: it will not be a brick.",
+"Πάτα το κουμπί. Ή πάτα το αυγό. Ή και τα δύο.":"Press the button. Or press the egg. Or both.",
+"Μην φύγεις. Το αυγό σε βλέπει.":"Do not leave. The egg can see you.",
+"Μην ανοίξεις το καπάκι, η κατσαρόλα έχει τα δικαιώματά της.":"Do not lift the lid, the pot has a right to privacy.",
+"Κάθε δευτερόλεπτο μετράει. Κυριολεκτικά.":"Every second counts. Literally.",
+"Αυτή τη στιγμή το ασπράδι ετοιμάζει μια ομιλία.":"Right now the white is preparing a speech.",
+"Ο κρόκος: «ΠΙΟ ΣΙΓΑ ΜΕ ΤΟ ΝΕΡΟ ΡΕ ΦΙΛΕ».":"The yolk: “EASY WITH THE WATER, MATE”.",
+"Αν πας για Instagram τώρα, θα βγει τούβλο.":"Open Instagram now and you will get a brick.",
+"Θερμική διάχυση σε εξέλιξη. Μπορείς να πεις ότι το κάνεις για την επιστήμη.":"Heat diffusion in progress. You can say you are doing it for science.",
+"Σιγά μη χρειαζόταν ΚΑΙ Wi-Fi για ένα αυγό.":"As if we needed Wi-Fi to boil an egg.",
+"ΤΕΛΟΣ! Βγάλ’ το. Τώρα. ΤΩΡΑ.":"TIME! Take it out. Now. NOW.",
+"Παγόλουτρο, ΑΜΕΣΩΣ. Το αυγό ακόμη μαγειρεύεται από μέσα.":"Ice bath, RIGHT AWAY. The egg is still cooking inside.",
+"Το κρύο νερό σταματά το μαγείρεμα και ξεκολλά το κέλυφος.":"Cold water stops the cooking and loosens the shell.",
+"Λίγα παγάκια ακόμη. Το αυγό χαλαρώνει.":"A few more ice cubes. The egg is relaxing.",
+"Στο τέλος σπάσε το κέλυφος απαλά και ξεφλούδισε κάτω από νερό.":"At the end, crack the shell gently and peel it under water.",
+"Ξεφλούδισε με ευλάβεια. Έφτιαξες τέλειο αυγό.":"Peel it with respect. You made a perfect egg.",
+"Ευχαριστώ για τη συνεργασία, αυγέ.":"Thank you for your cooperation, egg.",
+"ΜΗΝ ΠΑΝΙΚΟΒΑΛΛΕΣΑΙ":"KEEP CALM",
+"ΑΠΛΑ ΜΑΓΕΙΡΕΥΩ":"AND COOK ON",
+"ΤΕΛΟΣ ΧΡΟΝΟΥ!":"TIME IS UP!",
+"ΒΓΑΛΤΟ ΠΡΙΝ ΓΙΝΕΙ ΤΟΥΒΛΟ":"GET IT OUT BEFORE IT IS A BRICK",
+"ΠΑΓΟΛΟΥΤΡΟ":"ICE BATH",
+"ΧΑΛΑΡΩΣΕ ΦΙΛΕ ΜΟΥ":"JUST CHILL, MY FRIEND",
+"ΤΕΛΕΙΟ ΑΥΓΟ":"PERFECT EGG",
+"ΑΧΙΕΒΜΕΝΤ ΑΝΛΟΚΤ":"ACHIEVEMENT UNLOCKED",
+"Αθήνα, παραλία: το νερό βράζει στους ":"Athens, by the sea: water boils at ",
+"Λίγο ψηλότερα: το νερό βράζει στους ":"A little higher: water boils at ",
+"Ψηλά βουνά: το νερό βράζει στους ":"High mountains: water boils at ",
+"°C, οπότε θέλει περισσότερο.":"°C, so it needs longer.",
+"Βράζει! Μην το αγγίξεις":"It is boiling! Do not touch it",
+"Παγόλουτρο σε εξέλιξη":"Ice bath in progress",
+"Παύση":"Pause",
+"ΒΓΑΛΤΟ ΤΩΡΑ!":"TAKE IT OUT NOW!",
+"Παγόλουτρο 5:00":"Ice bath 5:00",
+"Τέλος χρόνου! Στο παγόλουτρο, γρήγορα!":"Time is up! Into the ice bath, quickly!",
+"ΤΕΛΟΣ! · Veagle Perfect Egg":"TIME! · Veagle Perfect Egg",
+"Τέλειο αυγό ✔":"Perfect egg ✔",
+"Άλλο ένα αυγό":"One more egg",
+"Έτοιμο. Έφτιαξες το τέλειο αυγό!":"Ready. You made the perfect egg!",
+"Τέλεια αυγά που έφτιαξες εδώ: ":"Perfect eggs you made here: ",
+"Συνέχεια":"Continue",
+"Σε παύση":"Paused",
+"Βραστό":"Boiled",
+"⏱ 6–15 λεπτά":"⏱ 6–15 minutes",
+"🔥 Εύκολο":"🔥 Easy",
+"🧊 Θέλει παγόλουτρο":"🧊 Needs an ice bath",
+"<b>Βγάλε τα αυγά.<\/b> Από το ψυγείο ή 20 λεπτά πριν: το εργαστήριο παραπάνω ξέρει τη διαφορά.":"<b>Take the eggs out.<\/b> Straight from the fridge or 20 minutes before: the lab above knows the difference.",
+"<b>Βράσε άφθονο νερό<\/b> σε κατσαρόλα που να τα καλύπτει κατά 2–3 εκ. Έτοιμο όταν κάνει μεγάλες φουσκάλες.":"<b>Boil plenty of water<\/b> in a pot, enough to cover them by 2–3 cm. It is ready when it makes big bubbles.",
+"<b>Κατέβασέ τα με κουτάλι<\/b>, ένα ένα, απαλά. Όχι με ρίξιμο. Το κέλυφος δεν συγχωρεί.":"<b>Lower them in with a spoon<\/b>, one by one, gently. No dropping. The shell does not forgive.",
+"<b>Ρύθμισε σε ζωηρό σιγοβράσιμο<\/b> και πάτα «Ρίξε το αυγό» στο εργαστήριο.":"<b>Turn it down to a lively simmer<\/b> and press “Drop the egg” in the lab.",
+"<b>Έτοιμος ο χρόνος;<\/b> Βγάλ’ τα αμέσως με τρυπητό κουτάλι. Μην τα αφήσεις να «ξεκουραστούν» στο καυτό νερό.":"<b>Time is up?<\/b> Take them out at once with a slotted spoon. Do not let them “rest” in the hot water.",
+"<b>Παγόλουτρο 5 λεπτά<\/b> με πολλά παγάκια. Σταματά το μαγείρεμα και μαζεύει το πράσινο δαχτυλίδι.":"<b>Ice bath for 5 minutes<\/b> with plenty of ice. It stops the cooking and keeps the green ring small.",
+"<b>Σπάσε στο φαρδύ άκρο<\/b> (εκεί είναι ο αεροθάλαμος), και ξεφλούδισε κάτω από τρεχούμενο νερό.":"<b>Crack the wide end<\/b> (that is where the air pocket is), and peel under running water.",
+"Αυγά 7–10 ημερών ξεφλουδίζουν πιο εύκολα από τα πολύ φρέσκα.":"Eggs that are 7–10 days old peel more easily than very fresh ones.",
+"Ένα κουταλάκι σόδα στο νερό ανεβάζει το pH και βοηθά στο ξεφλούδισμα.":"A teaspoon of baking soda in the water raises the pH and helps with the peeling.",
+"Αν ραγίσει ένα αυγό, ρίξε λίγο ξίδι ή αλάτι: το ασπράδι δένει πιο γρήγορα και δεν φεύγει.":"If an egg cracks, add a little vinegar or salt: the white sets faster and does not escape.",
+"Τα βραστά αυγά αντέχουν στο ψυγείο μέχρι 7 μέρες, με το κέλυφος.":"Boiled eggs keep in the fridge for up to 7 days, in their shell.",
+"Ο ΧΡΟΝΟΣ ΕΙΝΑΙ ΧΡΗΜΑ.<br>ΤΟ ΝΕΡΟ ΕΙΝΑΙ ΘΕΡΜΟΚΡΑΣΙΑ.":"TIME IS MONEY.<br>WATER IS TEMPERATURE.",
+"Μάτι":"Fried",
+"⏱ 3–4 λεπτά":"⏱ 3–4 minutes",
+"🔥 Μέτρια φωτιά":"🔥 Medium heat",
+"🍞 Θέλει ψωμί":"🍞 Needs bread",
+"<b>Αντικολλητικό τηγάνι<\/b> σε <b>μέτρια<\/b> φωτιά με λίγο βούτυρο ή λάδι. Όχι στα κόκκινα: ασπράδι τηγανίτα με δαντέλα δεν είναι στόχος.":"<b>Non-stick pan<\/b> on <b>medium<\/b> heat with a little butter or oil. Not red hot: an egg white with lace edges is not the goal.",
+"<b>Σπάσε το αυγό σε μπολάκι<\/b> πρώτα, ώστε να μη χαλάσεις τον κρόκο και να βγάλεις κομματάκια κελύφους.":"<b>Crack the egg into a small bowl<\/b> first, so that you do not break the yolk and can pick out bits of shell.",
+"<b>Γλίστρα το αυγό<\/b> στο τηγάνι από κοντά. Άφησέ το ήσυχο.":"<b>Slide the egg<\/b> into the pan from close up. Leave it alone.",
+"<b>Σκέπασε με καπάκι για 1 λεπτό<\/b> ή ρίξε μια κουταλιά νερό δίπλα και κλείσε: ατμός για δεμένο ασπράδι και μελάτο κρόκο.":"<b>Cover with a lid for 1 minute<\/b>, or add a spoonful of water next to it and cover: steam for a set white and a soft yolk.",
+"<b>Αλάτισε στο τέλος.<\/b> Το αλάτι πάνω στον κρόκο αφήνει λευκές κηλίδες.":"<b>Salt it at the end.<\/b> Salt on the yolk leaves white spots.",
+"<b>Βγάλε με σπάτουλα<\/b> όταν το ασπράδι έχει δέσει και ο κρόκος κουνιέται ακόμα.":"<b>Take it out with a spatula<\/b> when the white is set and the yolk still wobbles.",
+"Κλασικό μάτι: 2–3 λεπτά. Αναποδογυρισμένο (over easy): γύρνα το για 10 δευτερόλεπτα.":"Classic sunny side up: 2–3 minutes. Over easy: flip it for 10 seconds.",
+"Για τραγανή άκρη ανέβασε ελαφρά τη φωτιά με περισσότερο λάδι.":"For a crispy edge, turn the heat up slightly and use more oil.",
+"Φρέσκα αυγά κρατούν το ασπράδι μαζεμένο, παλιά απλώνουν.":"Fresh eggs keep the white together, old ones spread out.",
+"ΜΕΤΡΙΑ ΦΩΤΙΑ.<br>ΜΕΓΑΛΗ ΥΠΟΜΟΝΗ.":"MEDIUM HEAT.<br>LARGE PATIENCE.",
+"⏱ 4–6 λεπτά":"⏱ 4–6 minutes",
+"🔥 Χαμηλή φωτιά":"🔥 Low heat",
+"🧈 Βούτυρο":"🧈 Butter",
+"<b>Σπάσε 2–3 αυγά ανά άτομο<\/b> σε μπολ. Χτύπα με πιρούνι μέχρι να ενωθούν ασπράδι και κρόκος.":"<b>Crack 2–3 eggs per person<\/b> into a bowl. Beat with a fork until white and yolk come together.",
+"<b>Αλάτι<\/b> είτε αμέσως είτε 15 λεπτά πριν. Το αλάτι μαλακώνει τις πρωτεΐνες και βγαίνει πιο τρυφερό.":"<b>Salt<\/b> either right away or 15 minutes before. Salt softens the proteins and the result is more tender.",
+"<b>Βούτυρο σε αντικολλητικό<\/b>, χαμηλή φωτιά. Αν σιγοτσιτσιρίζει δυνατά, είναι πολύ ζεστό.":"<b>Butter in a non-stick pan<\/b>, low heat. If it sizzles loudly, it is too hot.",
+"<b>Ρίξε τα αυγά και ανακάτευε αργά<\/b> με σπάτουλα, ξύνοντας τον πάτο, να σχηματιστούν μεγάλα κρεμώδη κομμάτια.":"<b>Pour in the eggs and stir slowly<\/b> with a spatula, scraping the bottom, so that big creamy pieces form.",
+"<b>Κατέβασε από τη φωτιά ΠΡΙΝ φανούν έτοιμα.<\/b> Θα συνεχίσουν να στεγνώνουν από τη ζέστη του τηγανιού.":"<b>Take them off the heat BEFORE they look ready.<\/b> They will go on drying from the heat of the pan.",
+"<b>Τελείωμα:<\/b> μια κουταλιά κρέμα γάλακτος ή ένα κομμάτι βούτυρο, φρεσκοτριμμένο πιπέρι.":"<b>To finish:<\/b> a spoonful of cream or a piece of butter, freshly ground pepper.",
+"Αν δεις υγρό να ξεχωρίζει στο πιάτο, τα έψησες παραπάνω.":"If you see liquid separating on the plate, you cooked them too long.",
+"Γαλλικό στιλ: ακόμα πιο χαμηλά και συνεχές ανακάτεμα, σαν κρέμα.":"French style: even lower heat and constant stirring, like a cream.",
+"Ζεστό πιάτο = ζεστά αυγά για περισσότερο.":"Warm plate = warm eggs for longer.",
+"ΑΝΑΚΑΤΕΨΕΣ;<br>ΑΝΑΚΑΤΕΨΕ ΑΚΟΜΑ.":"DID YOU STIR?<br>STIR AGAIN.",
+"Ποσέ":"Poached",
+"⏱ 3 λεπτά":"⏱ 3 minutes",
+"🌊 Σιγοβράσιμο":"🌊 Simmer",
+"😰 Δύσκολο":"😰 Hard",
+"<b>Πάρε τα πιο φρέσκα αυγά.<\/b> Εδώ η φρεσκάδα έχει σημασία, τα παλιά απλώνουν.":"<b>Take the freshest eggs.<\/b> Here freshness matters, old ones spread out.",
+"<b>Νερό 8–10 εκ. βάθος<\/b> να σιγοβράζει με μικρές φουσκάλες στον πάτο, γύρω στους 80–85°C. Όχι δυνατό βράσιμο.":"<b>Water 8–10 cm deep<\/b>, simmering with small bubbles at the bottom, around 80–85°C. Not a strong boil.",
+"<b>Σουρωτήρι:<\/b> σπάσε το αυγό σε μικρό σουρωτήρι ώστε να φύγει το υδαρές ασπράδι και να μη «φουντώσει».":"<b>Strainer:<\/b> crack the egg into a small strainer so that the watery white runs off and it does not turn into a cloud.",
+"<b>Δίνη (προαιρετικά):<\/b> ανακίνησε το νερό με κουτάλι και ρίξε το αυγό στο κέντρο.":"<b>Whirlpool (optional):<\/b> stir the water with a spoon and drop the egg in the centre.",
+"<b>3 λεπτά<\/b> για μελάτο κρόκο. Μην ακουμπάς.":"<b>3 minutes<\/b> for a soft yolk. Do not touch.",
+"<b>Βγάλε με τρυπητή κουτάλα<\/b>, στέγνωσε στο χαρτί κουζίνας και αλάτισε.":"<b>Take it out with a slotted spoon<\/b>, dry it on kitchen paper and add salt.",
+"Λίγο ξίδι (1 κ.σ. ανά λίτρο) βοηθά το ασπράδι να δέσει, αλλά δεν είναι απαραίτητο.":"A little vinegar (1 tbsp per litre) helps the white set, but it is not necessary.",
+"Μπορείς να τα κάνεις ποσέ από πριν: βάλ’ τα σε κρύο νερό και ξαναζέστανέ τα 30 δευτερόλεπτα.":"You can poach them ahead: put them in cold water and warm them again for 30 seconds.",
+"Ιδανικά πάνω σε τοστ με αβοκάντο ή σπανάκι.":"Ideal on toast with avocado or spinach.",
+"ΣΙΓΑ ΤΟ ΝΕΡΟ.<br>ΣΙΓΑ ΤΑ ΝΕΥΡΑ.":"CALM WATER.<br>CALM NERVES.",
+"Ομελέτα":"Omelette",
+"🔥 Μέτρια":"🔥 Medium",
+"🧀 Γέμιση":"🧀 Filling",
+"<b>Χτύπα 3 αυγά<\/b> με μια πρέζα αλάτι και λίγο πιπέρι. Χωρίς γάλα: δεν χρειάζεται.":"<b>Beat 3 eggs<\/b> with a pinch of salt and a little pepper. No milk: it does not need any.",
+"<b>Ζέστανε αντικολλητικό 24 εκ.<\/b> σε μέτρια φωτιά με βούτυρο. Όταν αφρίσει και ησυχάσει, είσαι έτοιμος.":"<b>Heat a 24 cm non-stick pan<\/b> on medium heat with butter. When it foams and then goes quiet, you are ready.",
+"<b>Ρίξε τα αυγά<\/b> και ανακίνησε το τηγάνι ενώ τραβάς τις άκρες προς το κέντρο με σπάτουλα.":"<b>Pour in the eggs<\/b> and shake the pan while you pull the edges towards the centre with a spatula.",
+"<b>Όταν το πάνω μέρος είναι ακόμα λίγο υγρό<\/b>, βάλε τη γέμιση στη μια πλευρά (τυρί, ζαμπόν, μανιτάρια).":"<b>When the top is still a little wet<\/b>, put the filling on one side (cheese, ham, mushrooms).",
+"<b>Δίπλωσε στη μέση<\/b> και γύρνα το στο πιάτο. Η ζέστη θα ολοκληρώσει τη δουλειά.":"<b>Fold it in half<\/b> and turn it onto the plate. The heat will finish the job.",
+"Η γέμιση να είναι ήδη μαγειρεμένη και ζεστή.":"The filling should already be cooked and warm.",
+"Αν σκίσει, πες ότι ήταν «ρουστίκ».":"If it tears, say it was “rustic”.",
+"Φρέσκα μυρωδικά στο τέλος, όχι στο τηγάνι.":"Fresh herbs at the end, not in the pan.",
+"ΕΙΝΑΙ ΟΜΕΛΕΤΑ.<br>ΑΝ ΣΚΙΣΕΙ, ΕΙΝΑΙ SCRAMBLED.":"IT IS AN OMELETTE.<br>IF IT TEARS, IT IS SCRAMBLED.",
+"<span class=\"chip\">Δυσκολία ":"<span class=\"chip\">Difficulty ",
+"<div><div class=\"tipbox\"><h4>Μυστικά του σεφ<\/h4><ul>":"<div><div class=\"tipbox\"><h4>Chef's secrets<\/h4><ul>",
+"Το αλάτι στο νερό κάνει το αυγό να ξεφλουδίζει εύκολα":"Salt in the water makes the egg easy to peel",
+"ΜΥΘΟΣ":"MYTH",
+"Δεν αλλάζει το ξεφλούδισμα. Βοηθά μόνο όταν ραγίσει το κέλυφος, γιατί δένει το ασπράδι που τρέχει.":"It does not change the peeling. It only helps when the shell cracks, because it sets the white that leaks out.",
+"Το πράσινο δαχτυλίδι γύρω από τον κρόκο είναι επικίνδυνο":"The green ring around the yolk is dangerous",
+"Είναι αβλαβές θειούχος σίδηρος, σημάδι ότι το αυγό έβρασε παραπάνω ή δεν ψύχθηκε. Μόνο λίγο λιγότερο νόστιμο.":"It is harmless iron sulphide, a sign that the egg boiled too long or was not cooled. Just a little less tasty.",
+"Το παγόλουτρο μετά το βράσιμο βοηθά":"The ice bath after boiling helps",
+"ΑΛΗΘΕΙΑ":"TRUE",
+"Σταματά το μαγείρεμα από τη θερμότητα που έχει μείνει, περιορίζει το πράσινο δαχτυλίδι και μαζεύει το ασπράδι από το κέλυφος.":"It stops the cooking from the heat that is left, limits the green ring and pulls the white away from the shell.",
+"Τα πιο φρέσκα αυγά είναι τα καλύτερα για βράσιμο":"The freshest eggs are the best for boiling",
+"Για βράσιμο τα πολύ φρέσκα κολλούν στο κέλυφος. Για ποσέ και μάτι όμως είναι ιδανικά.":"For boiling, very fresh eggs stick to the shell. For poaching and frying, though, they are ideal.",
+"Λίγη σόδα στο νερό βοηθά να ξεφλουδίζουν":"A little baking soda in the water helps them peel",
+"Το πιο αλκαλικό νερό χαλαρώνει τη μεμβράνη του κελύφους. Δουλεύει καλύτερα στα φρέσκα αυγά. Μισό κουταλάκι αρκεί.":"More alkaline water loosens the membrane of the shell. It works best with fresh eggs. Half a teaspoon is enough.",
+"Τρυπάς το αυγό για να μη σπάσει":"You pierce the egg so that it does not crack",
+"ΜΕΡΙΚΩΣ":"PARTLY",
+"Μια μικρή τρύπα στο φαρδύ άκρο αφήνει τον αέρα να βγει και σπάει λιγότερο. Όμως η ρωγμή συνήθως προκαλείται από το απότομο ρίξιμο στο νερό.":"A small hole in the wide end lets the air out and it cracks less often. But cracks usually come from dropping the egg into the water too hard.",
+"Τα καφέ αυγά είναι πιο υγιεινά από τα λευκά":"Brown eggs are healthier than white ones",
+"Το χρώμα του κελύφους εξαρτάται μόνο από τη φυλή της κότας. Η διατροφική αξία εξαρτάται από τη διατροφή της, όχι από το χρώμα.":"The colour of the shell depends only on the breed of the hen. The nutritional value depends on what she eats, not on the colour.",
+"Αν το αυγό επιπλέει, είναι χαλασμένο":"If the egg floats, it has gone bad",
+"Επιπλέει επειδή είναι παλιό και ο αεροθάλαμος μεγάλος. Σπάσ’ το σε ξεχωριστό μπολ και μύρισέ το: αν μυρίζει, πέταξέ το.":"It floats because it is old and its air pocket is large. Crack it into a separate bowl and smell it: if it smells, throw it away.",
+"<div class=\"in\"><div class=\"f\"><div>«":"<div class=\"in\"><div class=\"f\"><div>“",
+"»<small>πάτα για την αλήθεια<\/small><\/div><\/div><div class=\"b\"><b>":"”<small>press for the truth<\/small><\/div><\/div><div class=\"b\"><b>",
+"Ξαπλωμένο στον πάτο":"Lying on the bottom",
+"ΦΡΕΣΚΟ":"FRESH",
+"Ο αεροθάλαμος είναι μικρός: αυγό λίγων ημερών. Τέλειο για μάτι, ποσέ και ομελέτα. Για βράσιμο ίσως δυσκολέψει το ξεφλούδισμα.":"The air pocket is small: an egg a few days old. Perfect for frying, poaching and omelettes. If you boil it, it may be harder to peel.",
+"Όρθιο στον πάτο":"Standing on the bottom",
+"ΙΔΑΝΙΚΟ ΓΙΑ ΒΡΑΣΙΜΟ":"IDEAL FOR BOILING",
+"Κάποιων εβδομάδων: ο αεροθάλαμος μεγάλωσε. Εξαιρετικό για βραστό, γιατί ξεφλουδίζει πιο εύκολα.":"A few weeks old: the air pocket has grown. Excellent for boiling, because it peels more easily.",
+"Επιπλέει":"Floating",
+"ΠΑΛΙΟ":"OLD",
+"Μεγάλος αεροθάλαμος: πολύ παλιό αυγό. Σπάσ’ το σε ξεχωριστό μπολ και μύρισέ το πριν το χρησιμοποιήσεις. Αν μυρίζει, πέταξέ το.":"A large air pocket: a very old egg. Crack it into a separate bowl and smell it before you use it. If it smells, throw it away.",
+"Ένα! Το αυγό σε ξέρει.":"One! The egg knows you.",
+"Δύο! Τσαντίστηκε λίγο.":"Two! It is a little annoyed.",
+"Τρία! Μην το σπάσεις.":"Three! Do not break it.",
+"Τέσσερα! Ένα ακόμα.":"Four! One more.",
+"ΕΠΙΤΕΛΟΥΣ! Βρήκες το easter egg στο egg.":"AT LAST! You found the easter egg in the egg.",
+"Ο ΚΡΟΚΟΣ ΣΕ ΛΑΤΡΕΥΕΙ":"THE YOLK ADORES YOU",
+"ΕΚΤΑΚΤΟ: ΑΥΓΟ ΒΡΕΘΗΚΕ ΣΕ ΚΑΤΣΑΡΟΛΑ":"BREAKING: EGG FOUND IN POT",
+"Ο ΚΡΟΚΟΣ ΖΗΤΑ ΣΥΓΝΩΜΗ":"THE YOLK APOLOGISES",
+"ΕΡΕΥΝΑ: 9 ΣΤΑ 10 ΑΥΓΑ ΘΕΛΟΥΝ ΤΟΥΣ ΧΡΟΝΟΥΣ ΤΟΥΣ":"STUDY: 9 OUT OF 10 EGGS WANT THEIR OWN TIME",
+"ΤΟ ΠΑΓΟΛΟΥΤΡΟ ΔΕΝ ΕΙΝΑΙ ΠΡΟΑΙΡΕΤΙΚΟ":"THE ICE BATH IS NOT OPTIONAL",
+"ΜΗΝ ΤΟΥ ΛΕΣ ΤΟΥ ΑΥΓΟΥ ΟΤΙ ΕΙΝΑΙ ΜΟΝΟ ΑΥΓΟ":"NEVER TELL AN EGG IT IS JUST AN EGG",
+"ΠΡΩΤΑ ΤΟ ΑΥΓΟ: ΜΥΘΟΣ. ΔΕΝ ΞΕΡΕΙ ΚΑΝΕΙΣ.":"WHICH CAME FIRST, THE EGG? NOBODY KNOWS.",
+"ΜΕΛΑΤΟ ΕΙΝΑΙ ΤΡΟΠΟΣ ΖΩΗΣ":"SOFT-BOILED IS A WAY OF LIFE"};
+var LANG$=(function(){var q=/[?&]lang=(el|en)\b/.exec(location.search);if(q){try{localStorage.setItem('veagle.lang',q[1])}catch(e){}return q[1]}
+  try{var s=localStorage.getItem('veagle.lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en'})();
+function T$(s){return LANG$==='en'&&Object.prototype.hasOwnProperty.call(EN$,s)?EN$[s]:s}
+function LOC$(){return LANG$==='en'?'en-GB':'el-GR'}
+document.documentElement.lang=LANG$;
+</script>
+<script>
+(function(){const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+
+var en=LANG$==='en';
+if(en){collect().forEach(function(x){if(x.a)x.el.setAttribute(x.a,T$(x.o));else if(x.n)x.n.data=T$(x.o);else x.el.innerHTML=T$(x.o)});
+document.title="Veagle Perfect Egg";
+Array.prototype.forEach.call(document.querySelectorAll('a[href="https://ferelis.gr/el/ferelisapps.html"]'),function(a){a.href='https://ferelis.gr/ferelisapps.html'})}
+var b=document.getElementById('langSwitch');b.textContent=en?'EL':'EN';b.lang=en?'el':'en';b.title=en?'Ελληνικά':'English';b.setAttribute('aria-label',en?'Αλλαγή σε ελληνικά':'Switch to English');
+b.onclick=function(){if(/^\d/.test(document.title)&&!window.confirm(en?'The timer is running and will stop. Change language?':'Το χρονόμετρο τρέχει και θα σταματήσει. Αλλαγή γλώσσας;'))return;try{localStorage.setItem('veagle.lang',en?'el':'en')}catch(e){}var u=location.href.replace(/([?&])lang=(el|en)&?/,'$1').replace(/[?&](?=#|$)/,'');if(u!==location.href)location.replace(u);else location.reload()};
+})();
+</script>
 <script>
 (function(){
 'use strict';
@@ -340,27 +608,27 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 
 /* ------------------------------------------------------------- data */
 var DONE=[
-  {id:'runny', name:'Ρευστό', emo:'💦', T:62, sub:'σαλτσάκι', mood:'drool',
-   top:'ΜΑΜΑ, ΕΜΕΙΣ ΕΧΟΥΜΕ ΣΑΛΤΣΑ', bot:'ΣΑΛΤΣΑ ΕΧΟΥΜΕ ΣΤΟ ΣΠΙΤΙ: Ο ΚΡΟΚΟΣ', desc:'Κρόκος σαν σάλτσα, ασπράδι μόλις δεμένο. Για ψωμί και βούτηγμα.'},
-  {id:'jammy', name:'Μελάτο', emo:'🍯', T:68, sub:'σαν μαρμελάδα', mood:'wink',
-   top:'ΤΟ ΜΕΛΑΤΟ ΤΟΥ INSTAGRAM', bot:'ΧΡΥΣΟ ΚΕΝΤΡΟ, ΧΡΥΣΗ ΚΑΡΔΙΑ', desc:'Κρόκος κρεμώδης και λαμπερός. Το αγαπημένο του ramen και της σαλάτας.'},
-  {id:'medium', name:'Μέτριο', emo:'⚖️', T:74, sub:'ισορροπία', mood:'meh',
-   top:'ΔΕΝ ΕΙΜΑΙ ΣΚΛΗΡΟ, ΔΕΝ ΕΙΜΑΙ ΜΑΛΑΚΟ', bot:'ΕΙΜΑΙ ΙΣΟΡΡΟΠΗΜΕΝΟΣ ΟΠΩΣ ΤΟ ΖΩΔΙΟ ΜΟΥ', desc:'Κρόκος ντεμί: δεμένος στην άκρη, μαλακός στο κέντρο.'},
-  {id:'hard', name:'Σφιχτό', emo:'🥚', T:82, sub:'κλασικό', mood:'cool',
-   top:'ΑΠΟ ΕΞΩ ΣΚΛΗΡΟ', bot:'ΑΠΟ ΜΕΣΑ ΣΑΛΑΤΑ ΜΕ ΜΑΓΙΟΝΕΖΑ', desc:'Κρόκος δεμένος αλλά ακόμα υγρός και κίτρινος. Για αυγοσαλάτα και κουτί φαγητού.'},
-  {id:'brick', name:'Τούβλο', emo:'🧱', T:92, sub:'μην το κάνεις', mood:'dead',
-   top:'ΑΥΤΟ ΔΕΝ ΕΙΝΑΙ ΑΥΓΟ', bot:'ΕΙΝΑΙ ΥΛΙΚΟ ΟΙΚΟΔΟΜΗΣ', desc:'Κρόκος ξερός, κιμωλιακός, με πρασινωπό δαχτυλίδι. Ο λόγος που μισείς τα βραστά.'}
+  {id:'runny', name:T$('Ρευστό'), emo:'💦', T:62, sub:T$('σαλτσάκι'), mood:'drool',
+   top:T$('ΜΑΜΑ, ΕΜΕΙΣ ΕΧΟΥΜΕ ΣΑΛΤΣΑ'), bot:T$('ΣΑΛΤΣΑ ΕΧΟΥΜΕ ΣΤΟ ΣΠΙΤΙ: Ο ΚΡΟΚΟΣ'), desc:T$('Κρόκος σαν σάλτσα, ασπράδι μόλις δεμένο. Για ψωμί και βούτηγμα.')},
+  {id:'jammy', name:T$('Μελάτο'), emo:'🍯', T:68, sub:T$('σαν μαρμελάδα'), mood:'wink',
+   top:T$('ΤΟ ΜΕΛΑΤΟ ΤΟΥ INSTAGRAM'), bot:T$('ΧΡΥΣΟ ΚΕΝΤΡΟ, ΧΡΥΣΗ ΚΑΡΔΙΑ'), desc:T$('Κρόκος κρεμώδης και λαμπερός. Το αγαπημένο του ramen και της σαλάτας.')},
+  {id:'medium', name:T$('Μέτριο'), emo:'⚖️', T:74, sub:T$('ισορροπία'), mood:'meh',
+   top:T$('ΔΕΝ ΕΙΜΑΙ ΣΚΛΗΡΟ, ΔΕΝ ΕΙΜΑΙ ΜΑΛΑΚΟ'), bot:T$('ΕΙΜΑΙ ΙΣΟΡΡΟΠΗΜΕΝΟΣ ΟΠΩΣ ΤΟ ΖΩΔΙΟ ΜΟΥ'), desc:T$('Κρόκος ντεμί: δεμένος στην άκρη, μαλακός στο κέντρο.')},
+  {id:'hard', name:T$('Σφιχτό'), emo:'🥚', T:82, sub:T$('κλασικό'), mood:'cool',
+   top:T$('ΑΠΟ ΕΞΩ ΣΚΛΗΡΟ'), bot:T$('ΑΠΟ ΜΕΣΑ ΣΑΛΑΤΑ ΜΕ ΜΑΓΙΟΝΕΖΑ'), desc:T$('Κρόκος δεμένος αλλά ακόμα υγρός και κίτρινος. Για αυγοσαλάτα και κουτί φαγητού.')},
+  {id:'brick', name:T$('Τούβλο'), emo:'🧱', T:92, sub:T$('μην το κάνεις'), mood:'dead',
+   top:T$('ΑΥΤΟ ΔΕΝ ΕΙΝΑΙ ΑΥΓΟ'), bot:T$('ΕΙΝΑΙ ΥΛΙΚΟ ΟΙΚΟΔΟΜΗΣ'), desc:T$('Κρόκος ξερός, κιμωλιακός, με πρασινωπό δαχτυλίδι. Ο λόγος που μισείς τα βραστά.')}
 ];
 var SIZES=[{n:'S',g:48,s:'< 53 g'},{n:'M',g:58,s:'53–63 g'},{n:'L',g:68,s:'63–73 g'},{n:'XL',g:78,s:'> 73 g'}];
-var STARTS=[{n:'Ψυγείο',e:'🧊',t:4},{n:'Δωματίου',e:'🏠',t:20}];
+var STARTS=[{n:T$('Ψυγείο'),e:'🧊',t:4},{n:T$('Δωματίου'),e:'🏠',t:20}];
 var st={done:1,size:1,start:0,alt:0};
 
 var QUIPS={
-  idle:['Το αυγό περιμένει. Έχει όλη τη μέρα.','Σκέψου θετικά: δεν θα είναι τούβλο.','Πάτα το κουμπί. Ή πάτα το αυγό. Ή και τα δύο.'],
-  boil:['Μην φύγεις. Το αυγό σε βλέπει.','Μην ανοίξεις το καπάκι, η κατσαρόλα έχει τα δικαιώματά της.','Κάθε δευτερόλεπτο μετράει. Κυριολεκτικά.','Αυτή τη στιγμή το ασπράδι ετοιμάζει μια ομιλία.','Ο κρόκος: «ΠΙΟ ΣΙΓΑ ΜΕ ΤΟ ΝΕΡΟ ΡΕ ΦΙΛΕ».','Αν πας για Instagram τώρα, θα βγει τούβλο.','Θερμική διάχυση σε εξέλιξη. Μπορείς να πεις ότι το κάνεις για την επιστήμη.','Σιγά μη χρειαζόταν ΚΑΙ Wi-Fi για ένα αυγό.'],
-  done:['ΤΕΛΟΣ! Βγάλ’ το. Τώρα. ΤΩΡΑ.','Παγόλουτρο, ΑΜΕΣΩΣ. Το αυγό ακόμη μαγειρεύεται από μέσα.'],
-  ice:['Το κρύο νερό σταματά το μαγείρεμα και ξεκολλά το κέλυφος.','Λίγα παγάκια ακόμη. Το αυγό χαλαρώνει.','Στο τέλος σπάσε το κέλυφος απαλά και ξεφλούδισε κάτω από νερό.'],
-  fin:['Ξεφλούδισε με ευλάβεια. Έφτιαξες τέλειο αυγό.','Ευχαριστώ για τη συνεργασία, αυγέ.']
+  idle:[T$('Το αυγό περιμένει. Έχει όλη τη μέρα.'),T$('Σκέψου θετικά: δεν θα είναι τούβλο.'),T$('Πάτα το κουμπί. Ή πάτα το αυγό. Ή και τα δύο.')],
+  boil:[T$('Μην φύγεις. Το αυγό σε βλέπει.'),T$('Μην ανοίξεις το καπάκι, η κατσαρόλα έχει τα δικαιώματά της.'),T$('Κάθε δευτερόλεπτο μετράει. Κυριολεκτικά.'),T$('Αυτή τη στιγμή το ασπράδι ετοιμάζει μια ομιλία.'),T$('Ο κρόκος: «ΠΙΟ ΣΙΓΑ ΜΕ ΤΟ ΝΕΡΟ ΡΕ ΦΙΛΕ».'),T$('Αν πας για Instagram τώρα, θα βγει τούβλο.'),T$('Θερμική διάχυση σε εξέλιξη. Μπορείς να πεις ότι το κάνεις για την επιστήμη.'),T$('Σιγά μη χρειαζόταν ΚΑΙ Wi-Fi για ένα αυγό.')],
+  done:[T$('ΤΕΛΟΣ! Βγάλ’ το. Τώρα. ΤΩΡΑ.'),T$('Παγόλουτρο, ΑΜΕΣΩΣ. Το αυγό ακόμη μαγειρεύεται από μέσα.')],
+  ice:[T$('Το κρύο νερό σταματά το μαγείρεμα και ξεκολλά το κέλυφος.'),T$('Λίγα παγάκια ακόμη. Το αυγό χαλαρώνει.'),T$('Στο τέλος σπάσε το κέλυφος απαλά και ξεφλούδισε κάτω από νερό.')],
+  fin:[T$('Ξεφλούδισε με ευλάβεια. Έφτιαξες τέλειο αυγό.'),T$('Ευχαριστώ για τη συνεργασία, αυγέ.')]
 };
 
 /* ------------------------------------------------------------- egg svg */
@@ -479,10 +747,10 @@ function mood(){
 }
 function setMemeText(){
   var d=DONE[st.done];
-  if(T.phase==='boil'){$('#mTop').textContent='ΜΗΝ ΠΑΝΙΚΟΒΑΛΛΕΣΑΙ';$('#mBot').textContent='ΑΠΛΑ ΜΑΓΕΙΡΕΥΩ';}
-  else if(T.phase==='done'){$('#mTop').textContent='ΤΕΛΟΣ ΧΡΟΝΟΥ!';$('#mBot').textContent='ΒΓΑΛΤΟ ΠΡΙΝ ΓΙΝΕΙ ΤΟΥΒΛΟ';}
-  else if(T.phase==='ice'){$('#mTop').textContent='ΠΑΓΟΛΟΥΤΡΟ';$('#mBot').textContent='ΧΑΛΑΡΩΣΕ ΦΙΛΕ ΜΟΥ';}
-  else if(T.phase==='fin'){$('#mTop').textContent='ΤΕΛΕΙΟ ΑΥΓΟ';$('#mBot').textContent='ΑΧΙΕΒΜΕΝΤ ΑΝΛΟΚΤ';}
+  if(T.phase==='boil'){$('#mTop').textContent=T$('ΜΗΝ ΠΑΝΙΚΟΒΑΛΛΕΣΑΙ');$('#mBot').textContent=T$('ΑΠΛΑ ΜΑΓΕΙΡΕΥΩ');}
+  else if(T.phase==='done'){$('#mTop').textContent=T$('ΤΕΛΟΣ ΧΡΟΝΟΥ!');$('#mBot').textContent=T$('ΒΓΑΛΤΟ ΠΡΙΝ ΓΙΝΕΙ ΤΟΥΒΛΟ');}
+  else if(T.phase==='ice'){$('#mTop').textContent=T$('ΠΑΓΟΛΟΥΤΡΟ');$('#mBot').textContent=T$('ΧΑΛΑΡΩΣΕ ΦΙΛΕ ΜΟΥ');}
+  else if(T.phase==='fin'){$('#mTop').textContent=T$('ΤΕΛΕΙΟ ΑΥΓΟ');$('#mBot').textContent=T$('ΑΧΙΕΒΜΕΝΤ ΑΝΛΟΚΤ');}
   else {$('#mTop').textContent=d.top;$('#mBot').textContent=d.bot;}
 }
 function quip(kind){var a=QUIPS[kind];$('#quip').textContent=a[Math.floor(Math.random()*a.length)]}
@@ -491,14 +759,14 @@ function update(fromPick){
   $('#rT').textContent=r.Ty+'°C';$('#rW').textContent=r.Tw.toFixed(1).replace('.0','')+'°C';$('#rM').textContent=r.M+' g';
   var a=st.alt;
   $('#altV').textContent=a;
-  $('#altN').textContent=a<150?'Αθήνα, παραλία: το νερό βράζει στους '+r.Tw.toFixed(0)+'°C.':a<900?'Λίγο ψηλότερα: το νερό βράζει στους '+r.Tw.toFixed(1)+'°C.':'Ψηλά βουνά: το νερό βράζει στους '+r.Tw.toFixed(1)+'°C, οπότε θέλει περισσότερο.';
+  $('#altN').textContent=a<150?T$('Αθήνα, παραλία: το νερό βράζει στους ')+r.Tw.toFixed(0)+'°C.':a<900?T$('Λίγο ψηλότερα: το νερό βράζει στους ')+r.Tw.toFixed(1)+'°C.':T$('Ψηλά βουνά: το νερό βράζει στους ')+r.Tw.toFixed(1)+T$('°C, οπότε θέλει περισσότερο.');
   renderControls();
   if(T.phase==='idle'||T.phase==='fin'){
     if(T.phase==='fin')T.phase='idle';
     T.total=r.sec;T.left=r.sec;
     $('#clock').textContent=fmt(r.sec);$('#barI').style.width='0%';
-    $('#go').textContent='Ρίξε το αυγό';$('#go').className='big';
-    $('#phase').textContent='Έτοιμο για δράση';
+    $('#go').textContent=T$('Ρίξε το αυγό');$('#go').className='big';
+    $('#phase').textContent=T$('Έτοιμο για δράση');
     $('#meme').className='memebox';
     quip('idle');
   }
@@ -522,8 +790,8 @@ function start(kind,sec){
   clearInterval(iv);iv=setInterval(tick,200);tick();
   var m=$('#meme');m.className='memebox '+(kind==='boil'?'boil hot':kind==='ice'?'boil':'');
   if(kind==='ice'){m.className='memebox'}
-  $('#phase').textContent=kind==='boil'?'Βράζει! Μην το αγγίξεις':'Παγόλουτρο σε εξέλιξη';
-  $('#go').textContent='Παύση';$('#go').className='big alt';
+  $('#phase').textContent=kind==='boil'?T$('Βράζει! Μην το αγγίξεις'):T$('Παγόλουτρο σε εξέλιξη');
+  $('#go').textContent=T$('Παύση');$('#go').className='big alt';
   setEgg($('#mainEgg'),'m',mood());setMemeText();quip(kind);
 }
 function tick(){
@@ -542,17 +810,17 @@ function tick(){
 function finishBoil(){
   T.phase='done';beep(6);quip('done');
   var m=$('#meme');m.className='memebox done';m.classList.add('shake');setTimeout(function(){m.classList.remove('shake')},700);
-  $('#phase').textContent='ΒΓΑΛΤΟ ΤΩΡΑ!';$('#clock').textContent='00:00';$('#clock').classList.remove('warn');
-  $('#go').textContent='Παγόλουτρο 5:00';$('#go').className='big ice';
-  setEgg($('#mainEgg'),'m','cool');setMemeText();confetti(['🥚','🔥','⏰','✨'],34);toast('Τέλος χρόνου! Στο παγόλουτρο, γρήγορα!');
-  document.title='ΤΕΛΟΣ! · Veagle Perfect Egg';
+  $('#phase').textContent=T$('ΒΓΑΛΤΟ ΤΩΡΑ!');$('#clock').textContent='00:00';$('#clock').classList.remove('warn');
+  $('#go').textContent=T$('Παγόλουτρο 5:00');$('#go').className='big ice';
+  setEgg($('#mainEgg'),'m','cool');setMemeText();confetti(['🥚','🔥','⏰','✨'],34);toast(T$('Τέλος χρόνου! Στο παγόλουτρο, γρήγορα!'));
+  document.title=T$('ΤΕΛΟΣ! · Veagle Perfect Egg');
 }
 function finishIce(){
   T.phase='fin';beep(3);quip('fin');
-  $('#meme').className='memebox done';$('#phase').textContent='Τέλειο αυγό ✔';$('#clock').textContent='🥚';
-  $('#go').textContent='Άλλο ένα αυγό';$('#go').className='big';
-  setEgg($('#mainEgg'),'m','wink');setMemeText();confetti(['🥚','🎉','🏆','🍳','⭐'],60);toast('Έτοιμο. Έφτιαξες το τέλειο αυγό!');
-  try{var n=(+localStorage.getItem('egg.count')||0)+1;localStorage.setItem('egg.count',n);$('#clicks').textContent='Τέλεια αυγά που έφτιαξες εδώ: '+n}catch(e){}
+  $('#meme').className='memebox done';$('#phase').textContent=T$('Τέλειο αυγό ✔');$('#clock').textContent='🥚';
+  $('#go').textContent=T$('Άλλο ένα αυγό');$('#go').className='big';
+  setEgg($('#mainEgg'),'m','wink');setMemeText();confetti(['🥚','🎉','🏆','🍳','⭐'],60);toast(T$('Έτοιμο. Έφτιαξες το τέλειο αυγό!'));
+  try{var n=(+localStorage.getItem('egg.count')||0)+1;localStorage.setItem('egg.count',n);$('#clicks').textContent=T$('Τέλεια αυγά που έφτιαξες εδώ: ')+n}catch(e){}
   document.title='Veagle Perfect Egg';
 }
 $('#go').addEventListener('click',function(){
@@ -561,8 +829,8 @@ $('#go').addEventListener('click',function(){
     if(T.phase==='fin')T.phase='idle';
     var r=calc();start('boil',r.sec);
   } else if(T.phase==='boil'||T.phase==='ice'){
-    if(T.running){T.running=false;clearInterval(iv);T.left=(T.end-Date.now())/1000;$('#go').textContent='Συνέχεια';$('#phase').textContent='Σε παύση';$('#meme').classList.remove('boil')}
-    else{T.end=Date.now()+T.left*1000;T.running=true;iv=setInterval(tick,200);$('#go').textContent='Παύση';$('#phase').textContent=T.phase==='boil'?'Βράζει! Μην το αγγίξεις':'Παγόλουτρο σε εξέλιξη';if(T.phase==='boil')$('#meme').classList.add('boil')}
+    if(T.running){T.running=false;clearInterval(iv);T.left=(T.end-Date.now())/1000;$('#go').textContent=T$('Συνέχεια');$('#phase').textContent=T$('Σε παύση');$('#meme').classList.remove('boil')}
+    else{T.end=Date.now()+T.left*1000;T.running=true;iv=setInterval(tick,200);$('#go').textContent=T$('Παύση');$('#phase').textContent=T.phase==='boil'?T$('Βράζει! Μην το αγγίξεις'):T$('Παγόλουτρο σε εξέλιξη');if(T.phase==='boil')$('#meme').classList.add('boil')}
   } else if(T.phase==='done'){
     start('ice',300);
   }
@@ -577,33 +845,33 @@ $('#rst').addEventListener('click',function(){clearInterval(iv);T.running=false;
 
 /* ------------------------------------------------------------- guide */
 var GUIDE=[
- {k:'boil',n:'Βραστό',lvl:'🥚',chips:['⏱ 6–15 λεπτά','🔥 Εύκολο','🧊 Θέλει παγόλουτρο'],
-  steps:['<b>Βγάλε τα αυγά.</b> Από το ψυγείο ή 20 λεπτά πριν: το εργαστήριο παραπάνω ξέρει τη διαφορά.','<b>Βράσε άφθονο νερό</b> σε κατσαρόλα που να τα καλύπτει κατά 2–3 εκ. Έτοιμο όταν κάνει μεγάλες φουσκάλες.','<b>Κατέβασέ τα με κουτάλι</b>, ένα ένα, απαλά. Όχι με ρίξιμο. Το κέλυφος δεν συγχωρεί.','<b>Ρύθμισε σε ζωηρό σιγοβράσιμο</b> και πάτα «Ρίξε το αυγό» στο εργαστήριο.','<b>Έτοιμος ο χρόνος;</b> Βγάλ’ τα αμέσως με τρυπητό κουτάλι. Μην τα αφήσεις να «ξεκουραστούν» στο καυτό νερό.','<b>Παγόλουτρο 5 λεπτά</b> με πολλά παγάκια. Σταματά το μαγείρεμα και μαζεύει το πράσινο δαχτυλίδι.','<b>Σπάσε στο φαρδύ άκρο</b> (εκεί είναι ο αεροθάλαμος), και ξεφλούδισε κάτω από τρεχούμενο νερό.'],
-  tips:['Αυγά 7–10 ημερών ξεφλουδίζουν πιο εύκολα από τα πολύ φρέσκα.','Ένα κουταλάκι σόδα στο νερό ανεβάζει το pH και βοηθά στο ξεφλούδισμα.','Αν ραγίσει ένα αυγό, ρίξε λίγο ξίδι ή αλάτι: το ασπράδι δένει πιο γρήγορα και δεν φεύγει.','Τα βραστά αυγά αντέχουν στο ψυγείο μέχρι 7 μέρες, με το κέλυφος.'],
-  meme:'Ο ΧΡΟΝΟΣ ΕΙΝΑΙ ΧΡΗΜΑ.<br>ΤΟ ΝΕΡΟ ΕΙΝΑΙ ΘΕΡΜΟΚΡΑΣΙΑ.'},
- {k:'fry',n:'Μάτι',lvl:'🥚🥚',chips:['⏱ 3–4 λεπτά','🔥 Μέτρια φωτιά','🍞 Θέλει ψωμί'],
-  steps:['<b>Αντικολλητικό τηγάνι</b> σε <b>μέτρια</b> φωτιά με λίγο βούτυρο ή λάδι. Όχι στα κόκκινα: ασπράδι τηγανίτα με δαντέλα δεν είναι στόχος.','<b>Σπάσε το αυγό σε μπολάκι</b> πρώτα, ώστε να μη χαλάσεις τον κρόκο και να βγάλεις κομματάκια κελύφους.','<b>Γλίστρα το αυγό</b> στο τηγάνι από κοντά. Άφησέ το ήσυχο.','<b>Σκέπασε με καπάκι για 1 λεπτό</b> ή ρίξε μια κουταλιά νερό δίπλα και κλείσε: ατμός για δεμένο ασπράδι και μελάτο κρόκο.','<b>Αλάτισε στο τέλος.</b> Το αλάτι πάνω στον κρόκο αφήνει λευκές κηλίδες.','<b>Βγάλε με σπάτουλα</b> όταν το ασπράδι έχει δέσει και ο κρόκος κουνιέται ακόμα.'],
-  tips:['Κλασικό μάτι: 2–3 λεπτά. Αναποδογυρισμένο (over easy): γύρνα το για 10 δευτερόλεπτα.','Για τραγανή άκρη ανέβασε ελαφρά τη φωτιά με περισσότερο λάδι.','Φρέσκα αυγά κρατούν το ασπράδι μαζεμένο, παλιά απλώνουν.'],
-  meme:'ΜΕΤΡΙΑ ΦΩΤΙΑ.<br>ΜΕΓΑΛΗ ΥΠΟΜΟΝΗ.'},
- {k:'scr',n:'Scrambled',lvl:'🥚🥚',chips:['⏱ 4–6 λεπτά','🔥 Χαμηλή φωτιά','🧈 Βούτυρο'],
-  steps:['<b>Σπάσε 2–3 αυγά ανά άτομο</b> σε μπολ. Χτύπα με πιρούνι μέχρι να ενωθούν ασπράδι και κρόκος.','<b>Αλάτι</b> είτε αμέσως είτε 15 λεπτά πριν. Το αλάτι μαλακώνει τις πρωτεΐνες και βγαίνει πιο τρυφερό.','<b>Βούτυρο σε αντικολλητικό</b>, χαμηλή φωτιά. Αν σιγοτσιτσιρίζει δυνατά, είναι πολύ ζεστό.','<b>Ρίξε τα αυγά και ανακάτευε αργά</b> με σπάτουλα, ξύνοντας τον πάτο, να σχηματιστούν μεγάλα κρεμώδη κομμάτια.','<b>Κατέβασε από τη φωτιά ΠΡΙΝ φανούν έτοιμα.</b> Θα συνεχίσουν να στεγνώνουν από τη ζέστη του τηγανιού.','<b>Τελείωμα:</b> μια κουταλιά κρέμα γάλακτος ή ένα κομμάτι βούτυρο, φρεσκοτριμμένο πιπέρι.'],
-  tips:['Αν δεις υγρό να ξεχωρίζει στο πιάτο, τα έψησες παραπάνω.','Γαλλικό στιλ: ακόμα πιο χαμηλά και συνεχές ανακάτεμα, σαν κρέμα.','Ζεστό πιάτο = ζεστά αυγά για περισσότερο.'],
-  meme:'ΑΝΑΚΑΤΕΨΕΣ;<br>ΑΝΑΚΑΤΕΨΕ ΑΚΟΜΑ.'},
- {k:'poach',n:'Ποσέ',lvl:'🥚🥚🥚',chips:['⏱ 3 λεπτά','🌊 Σιγοβράσιμο','😰 Δύσκολο'],
-  steps:['<b>Πάρε τα πιο φρέσκα αυγά.</b> Εδώ η φρεσκάδα έχει σημασία, τα παλιά απλώνουν.','<b>Νερό 8–10 εκ. βάθος</b> να σιγοβράζει με μικρές φουσκάλες στον πάτο, γύρω στους 80–85°C. Όχι δυνατό βράσιμο.','<b>Σουρωτήρι:</b> σπάσε το αυγό σε μικρό σουρωτήρι ώστε να φύγει το υδαρές ασπράδι και να μη «φουντώσει».','<b>Δίνη (προαιρετικά):</b> ανακίνησε το νερό με κουτάλι και ρίξε το αυγό στο κέντρο.','<b>3 λεπτά</b> για μελάτο κρόκο. Μην ακουμπάς.','<b>Βγάλε με τρυπητή κουτάλα</b>, στέγνωσε στο χαρτί κουζίνας και αλάτισε.'],
-  tips:['Λίγο ξίδι (1 κ.σ. ανά λίτρο) βοηθά το ασπράδι να δέσει, αλλά δεν είναι απαραίτητο.','Μπορείς να τα κάνεις ποσέ από πριν: βάλ’ τα σε κρύο νερό και ξαναζέστανέ τα 30 δευτερόλεπτα.','Ιδανικά πάνω σε τοστ με αβοκάντο ή σπανάκι.'],
-  meme:'ΣΙΓΑ ΤΟ ΝΕΡΟ.<br>ΣΙΓΑ ΤΑ ΝΕΥΡΑ.'},
- {k:'omel',n:'Ομελέτα',lvl:'🥚🥚🥚',chips:['⏱ 3 λεπτά','🔥 Μέτρια','🧀 Γέμιση'],
-  steps:['<b>Χτύπα 3 αυγά</b> με μια πρέζα αλάτι και λίγο πιπέρι. Χωρίς γάλα: δεν χρειάζεται.','<b>Ζέστανε αντικολλητικό 24 εκ.</b> σε μέτρια φωτιά με βούτυρο. Όταν αφρίσει και ησυχάσει, είσαι έτοιμος.','<b>Ρίξε τα αυγά</b> και ανακίνησε το τηγάνι ενώ τραβάς τις άκρες προς το κέντρο με σπάτουλα.','<b>Όταν το πάνω μέρος είναι ακόμα λίγο υγρό</b>, βάλε τη γέμιση στη μια πλευρά (τυρί, ζαμπόν, μανιτάρια).','<b>Δίπλωσε στη μέση</b> και γύρνα το στο πιάτο. Η ζέστη θα ολοκληρώσει τη δουλειά.'],
-  tips:['Η γέμιση να είναι ήδη μαγειρεμένη και ζεστή.','Αν σκίσει, πες ότι ήταν «ρουστίκ».','Φρέσκα μυρωδικά στο τέλος, όχι στο τηγάνι.'],
-  meme:'ΕΙΝΑΙ ΟΜΕΛΕΤΑ.<br>ΑΝ ΣΚΙΣΕΙ, ΕΙΝΑΙ SCRAMBLED.'}
+ {k:'boil',n:T$('Βραστό'),lvl:'🥚',chips:[T$('⏱ 6–15 λεπτά'),T$('🔥 Εύκολο'),T$('🧊 Θέλει παγόλουτρο')],
+  steps:[T$('<b>Βγάλε τα αυγά.</b> Από το ψυγείο ή 20 λεπτά πριν: το εργαστήριο παραπάνω ξέρει τη διαφορά.'),T$('<b>Βράσε άφθονο νερό</b> σε κατσαρόλα που να τα καλύπτει κατά 2–3 εκ. Έτοιμο όταν κάνει μεγάλες φουσκάλες.'),T$('<b>Κατέβασέ τα με κουτάλι</b>, ένα ένα, απαλά. Όχι με ρίξιμο. Το κέλυφος δεν συγχωρεί.'),T$('<b>Ρύθμισε σε ζωηρό σιγοβράσιμο</b> και πάτα «Ρίξε το αυγό» στο εργαστήριο.'),T$('<b>Έτοιμος ο χρόνος;</b> Βγάλ’ τα αμέσως με τρυπητό κουτάλι. Μην τα αφήσεις να «ξεκουραστούν» στο καυτό νερό.'),T$('<b>Παγόλουτρο 5 λεπτά</b> με πολλά παγάκια. Σταματά το μαγείρεμα και μαζεύει το πράσινο δαχτυλίδι.'),T$('<b>Σπάσε στο φαρδύ άκρο</b> (εκεί είναι ο αεροθάλαμος), και ξεφλούδισε κάτω από τρεχούμενο νερό.')],
+  tips:[T$('Αυγά 7–10 ημερών ξεφλουδίζουν πιο εύκολα από τα πολύ φρέσκα.'),T$('Ένα κουταλάκι σόδα στο νερό ανεβάζει το pH και βοηθά στο ξεφλούδισμα.'),T$('Αν ραγίσει ένα αυγό, ρίξε λίγο ξίδι ή αλάτι: το ασπράδι δένει πιο γρήγορα και δεν φεύγει.'),T$('Τα βραστά αυγά αντέχουν στο ψυγείο μέχρι 7 μέρες, με το κέλυφος.')],
+  meme:T$('Ο ΧΡΟΝΟΣ ΕΙΝΑΙ ΧΡΗΜΑ.<br>ΤΟ ΝΕΡΟ ΕΙΝΑΙ ΘΕΡΜΟΚΡΑΣΙΑ.')},
+ {k:'fry',n:T$('Μάτι'),lvl:'🥚🥚',chips:[T$('⏱ 3–4 λεπτά'),T$('🔥 Μέτρια φωτιά'),T$('🍞 Θέλει ψωμί')],
+  steps:[T$('<b>Αντικολλητικό τηγάνι</b> σε <b>μέτρια</b> φωτιά με λίγο βούτυρο ή λάδι. Όχι στα κόκκινα: ασπράδι τηγανίτα με δαντέλα δεν είναι στόχος.'),T$('<b>Σπάσε το αυγό σε μπολάκι</b> πρώτα, ώστε να μη χαλάσεις τον κρόκο και να βγάλεις κομματάκια κελύφους.'),T$('<b>Γλίστρα το αυγό</b> στο τηγάνι από κοντά. Άφησέ το ήσυχο.'),T$('<b>Σκέπασε με καπάκι για 1 λεπτό</b> ή ρίξε μια κουταλιά νερό δίπλα και κλείσε: ατμός για δεμένο ασπράδι και μελάτο κρόκο.'),T$('<b>Αλάτισε στο τέλος.</b> Το αλάτι πάνω στον κρόκο αφήνει λευκές κηλίδες.'),T$('<b>Βγάλε με σπάτουλα</b> όταν το ασπράδι έχει δέσει και ο κρόκος κουνιέται ακόμα.')],
+  tips:[T$('Κλασικό μάτι: 2–3 λεπτά. Αναποδογυρισμένο (over easy): γύρνα το για 10 δευτερόλεπτα.'),T$('Για τραγανή άκρη ανέβασε ελαφρά τη φωτιά με περισσότερο λάδι.'),T$('Φρέσκα αυγά κρατούν το ασπράδι μαζεμένο, παλιά απλώνουν.')],
+  meme:T$('ΜΕΤΡΙΑ ΦΩΤΙΑ.<br>ΜΕΓΑΛΗ ΥΠΟΜΟΝΗ.')},
+ {k:'scr',n:'Scrambled',lvl:'🥚🥚',chips:[T$('⏱ 4–6 λεπτά'),T$('🔥 Χαμηλή φωτιά'),T$('🧈 Βούτυρο')],
+  steps:[T$('<b>Σπάσε 2–3 αυγά ανά άτομο</b> σε μπολ. Χτύπα με πιρούνι μέχρι να ενωθούν ασπράδι και κρόκος.'),T$('<b>Αλάτι</b> είτε αμέσως είτε 15 λεπτά πριν. Το αλάτι μαλακώνει τις πρωτεΐνες και βγαίνει πιο τρυφερό.'),T$('<b>Βούτυρο σε αντικολλητικό</b>, χαμηλή φωτιά. Αν σιγοτσιτσιρίζει δυνατά, είναι πολύ ζεστό.'),T$('<b>Ρίξε τα αυγά και ανακάτευε αργά</b> με σπάτουλα, ξύνοντας τον πάτο, να σχηματιστούν μεγάλα κρεμώδη κομμάτια.'),T$('<b>Κατέβασε από τη φωτιά ΠΡΙΝ φανούν έτοιμα.</b> Θα συνεχίσουν να στεγνώνουν από τη ζέστη του τηγανιού.'),T$('<b>Τελείωμα:</b> μια κουταλιά κρέμα γάλακτος ή ένα κομμάτι βούτυρο, φρεσκοτριμμένο πιπέρι.')],
+  tips:[T$('Αν δεις υγρό να ξεχωρίζει στο πιάτο, τα έψησες παραπάνω.'),T$('Γαλλικό στιλ: ακόμα πιο χαμηλά και συνεχές ανακάτεμα, σαν κρέμα.'),T$('Ζεστό πιάτο = ζεστά αυγά για περισσότερο.')],
+  meme:T$('ΑΝΑΚΑΤΕΨΕΣ;<br>ΑΝΑΚΑΤΕΨΕ ΑΚΟΜΑ.')},
+ {k:'poach',n:T$('Ποσέ'),lvl:'🥚🥚🥚',chips:[T$('⏱ 3 λεπτά'),T$('🌊 Σιγοβράσιμο'),T$('😰 Δύσκολο')],
+  steps:[T$('<b>Πάρε τα πιο φρέσκα αυγά.</b> Εδώ η φρεσκάδα έχει σημασία, τα παλιά απλώνουν.'),T$('<b>Νερό 8–10 εκ. βάθος</b> να σιγοβράζει με μικρές φουσκάλες στον πάτο, γύρω στους 80–85°C. Όχι δυνατό βράσιμο.'),T$('<b>Σουρωτήρι:</b> σπάσε το αυγό σε μικρό σουρωτήρι ώστε να φύγει το υδαρές ασπράδι και να μη «φουντώσει».'),T$('<b>Δίνη (προαιρετικά):</b> ανακίνησε το νερό με κουτάλι και ρίξε το αυγό στο κέντρο.'),T$('<b>3 λεπτά</b> για μελάτο κρόκο. Μην ακουμπάς.'),T$('<b>Βγάλε με τρυπητή κουτάλα</b>, στέγνωσε στο χαρτί κουζίνας και αλάτισε.')],
+  tips:[T$('Λίγο ξίδι (1 κ.σ. ανά λίτρο) βοηθά το ασπράδι να δέσει, αλλά δεν είναι απαραίτητο.'),T$('Μπορείς να τα κάνεις ποσέ από πριν: βάλ’ τα σε κρύο νερό και ξαναζέστανέ τα 30 δευτερόλεπτα.'),T$('Ιδανικά πάνω σε τοστ με αβοκάντο ή σπανάκι.')],
+  meme:T$('ΣΙΓΑ ΤΟ ΝΕΡΟ.<br>ΣΙΓΑ ΤΑ ΝΕΥΡΑ.')},
+ {k:'omel',n:T$('Ομελέτα'),lvl:'🥚🥚🥚',chips:[T$('⏱ 3 λεπτά'),T$('🔥 Μέτρια'),T$('🧀 Γέμιση')],
+  steps:[T$('<b>Χτύπα 3 αυγά</b> με μια πρέζα αλάτι και λίγο πιπέρι. Χωρίς γάλα: δεν χρειάζεται.'),T$('<b>Ζέστανε αντικολλητικό 24 εκ.</b> σε μέτρια φωτιά με βούτυρο. Όταν αφρίσει και ησυχάσει, είσαι έτοιμος.'),T$('<b>Ρίξε τα αυγά</b> και ανακίνησε το τηγάνι ενώ τραβάς τις άκρες προς το κέντρο με σπάτουλα.'),T$('<b>Όταν το πάνω μέρος είναι ακόμα λίγο υγρό</b>, βάλε τη γέμιση στη μια πλευρά (τυρί, ζαμπόν, μανιτάρια).'),T$('<b>Δίπλωσε στη μέση</b> και γύρνα το στο πιάτο. Η ζέστη θα ολοκληρώσει τη δουλειά.')],
+  tips:[T$('Η γέμιση να είναι ήδη μαγειρεμένη και ζεστή.'),T$('Αν σκίσει, πες ότι ήταν «ρουστίκ».'),T$('Φρέσκα μυρωδικά στο τέλος, όχι στο τηγάνι.')],
+  meme:T$('ΕΙΝΑΙ ΟΜΕΛΕΤΑ.<br>ΑΝ ΣΚΙΣΕΙ, ΕΙΝΑΙ SCRAMBLED.')}
 ];
 function renderGuide(i){
   var g=GUIDE[i];
   $$('#tabs button').forEach(function(b,k){b.classList.toggle('on',k===i)});
   $('#recipe').innerHTML=
-    '<div><div class="chips">'+g.chips.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'<span class="chip">Δυσκολία '+g.lvl+'</span></div><ol class="steps">'+g.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'+
-    '<div><div class="tipbox"><h4>Μυστικά του σεφ</h4><ul>'+g.tips.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div><div class="rmeme">'+g.meme+'</div></div>';
+    '<div><div class="chips">'+g.chips.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+T$('<span class="chip">Δυσκολία ')+g.lvl+'</span></div><ol class="steps">'+g.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'+
+    T$('<div><div class="tipbox"><h4>Μυστικά του σεφ</h4><ul>')+g.tips.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div><div class="rmeme">'+g.meme+'</div></div>';
 }
 (function(){
   var t=$('#tabs');
@@ -613,20 +881,20 @@ function renderGuide(i){
 
 /* ------------------------------------------------------------- myths */
 var MYTHS=[
- {q:'Το αλάτι στο νερό κάνει το αυγό να ξεφλουδίζει εύκολα',v:'m',a:'ΜΥΘΟΣ',t:'Δεν αλλάζει το ξεφλούδισμα. Βοηθά μόνο όταν ραγίσει το κέλυφος, γιατί δένει το ασπράδι που τρέχει.'},
- {q:'Το πράσινο δαχτυλίδι γύρω από τον κρόκο είναι επικίνδυνο',v:'m',a:'ΜΥΘΟΣ',t:'Είναι αβλαβές θειούχος σίδηρος, σημάδι ότι το αυγό έβρασε παραπάνω ή δεν ψύχθηκε. Μόνο λίγο λιγότερο νόστιμο.'},
- {q:'Το παγόλουτρο μετά το βράσιμο βοηθά',v:'t',a:'ΑΛΗΘΕΙΑ',t:'Σταματά το μαγείρεμα από τη θερμότητα που έχει μείνει, περιορίζει το πράσινο δαχτυλίδι και μαζεύει το ασπράδι από το κέλυφος.'},
- {q:'Τα πιο φρέσκα αυγά είναι τα καλύτερα για βράσιμο',v:'m',a:'ΜΥΘΟΣ',t:'Για βράσιμο τα πολύ φρέσκα κολλούν στο κέλυφος. Για ποσέ και μάτι όμως είναι ιδανικά.'},
- {q:'Λίγη σόδα στο νερό βοηθά να ξεφλουδίζουν',v:'t',a:'ΑΛΗΘΕΙΑ',t:'Το πιο αλκαλικό νερό χαλαρώνει τη μεμβράνη του κελύφους. Δουλεύει καλύτερα στα φρέσκα αυγά. Μισό κουταλάκι αρκεί.'},
- {q:'Τρυπάς το αυγό για να μη σπάσει',v:'h',a:'ΜΕΡΙΚΩΣ',t:'Μια μικρή τρύπα στο φαρδύ άκρο αφήνει τον αέρα να βγει και σπάει λιγότερο. Όμως η ρωγμή συνήθως προκαλείται από το απότομο ρίξιμο στο νερό.'},
- {q:'Τα καφέ αυγά είναι πιο υγιεινά από τα λευκά',v:'m',a:'ΜΥΘΟΣ',t:'Το χρώμα του κελύφους εξαρτάται μόνο από τη φυλή της κότας. Η διατροφική αξία εξαρτάται από τη διατροφή της, όχι από το χρώμα.'},
- {q:'Αν το αυγό επιπλέει, είναι χαλασμένο',v:'h',a:'ΜΕΡΙΚΩΣ',t:'Επιπλέει επειδή είναι παλιό και ο αεροθάλαμος μεγάλος. Σπάσ’ το σε ξεχωριστό μπολ και μύρισέ το: αν μυρίζει, πέταξέ το.'}
+ {q:T$('Το αλάτι στο νερό κάνει το αυγό να ξεφλουδίζει εύκολα'),v:'m',a:T$('ΜΥΘΟΣ'),t:T$('Δεν αλλάζει το ξεφλούδισμα. Βοηθά μόνο όταν ραγίσει το κέλυφος, γιατί δένει το ασπράδι που τρέχει.')},
+ {q:T$('Το πράσινο δαχτυλίδι γύρω από τον κρόκο είναι επικίνδυνο'),v:'m',a:T$('ΜΥΘΟΣ'),t:T$('Είναι αβλαβές θειούχος σίδηρος, σημάδι ότι το αυγό έβρασε παραπάνω ή δεν ψύχθηκε. Μόνο λίγο λιγότερο νόστιμο.')},
+ {q:T$('Το παγόλουτρο μετά το βράσιμο βοηθά'),v:'t',a:T$('ΑΛΗΘΕΙΑ'),t:T$('Σταματά το μαγείρεμα από τη θερμότητα που έχει μείνει, περιορίζει το πράσινο δαχτυλίδι και μαζεύει το ασπράδι από το κέλυφος.')},
+ {q:T$('Τα πιο φρέσκα αυγά είναι τα καλύτερα για βράσιμο'),v:'m',a:T$('ΜΥΘΟΣ'),t:T$('Για βράσιμο τα πολύ φρέσκα κολλούν στο κέλυφος. Για ποσέ και μάτι όμως είναι ιδανικά.')},
+ {q:T$('Λίγη σόδα στο νερό βοηθά να ξεφλουδίζουν'),v:'t',a:T$('ΑΛΗΘΕΙΑ'),t:T$('Το πιο αλκαλικό νερό χαλαρώνει τη μεμβράνη του κελύφους. Δουλεύει καλύτερα στα φρέσκα αυγά. Μισό κουταλάκι αρκεί.')},
+ {q:T$('Τρυπάς το αυγό για να μη σπάσει'),v:'h',a:T$('ΜΕΡΙΚΩΣ'),t:T$('Μια μικρή τρύπα στο φαρδύ άκρο αφήνει τον αέρα να βγει και σπάει λιγότερο. Όμως η ρωγμή συνήθως προκαλείται από το απότομο ρίξιμο στο νερό.')},
+ {q:T$('Τα καφέ αυγά είναι πιο υγιεινά από τα λευκά'),v:'m',a:T$('ΜΥΘΟΣ'),t:T$('Το χρώμα του κελύφους εξαρτάται μόνο από τη φυλή της κότας. Η διατροφική αξία εξαρτάται από τη διατροφή της, όχι από το χρώμα.')},
+ {q:T$('Αν το αυγό επιπλέει, είναι χαλασμένο'),v:'h',a:T$('ΜΕΡΙΚΩΣ'),t:T$('Επιπλέει επειδή είναι παλιό και ο αεροθάλαμος μεγάλος. Σπάσ’ το σε ξεχωριστό μπολ και μύρισέ το: αν μυρίζει, πέταξέ το.')}
 ];
 (function(){
   var h=$('#myths');
   MYTHS.forEach(function(m){
     var d=document.createElement('div');d.className='myth '+m.v;d.tabIndex=0;
-    d.innerHTML='<div class="in"><div class="f"><div>«'+m.q+'»<small>πάτα για την αλήθεια</small></div></div><div class="b"><b>'+m.a+'</b>'+m.t+'</div></div>';
+    d.innerHTML=T$('<div class="in"><div class="f"><div>«')+m.q+T$('»<small>πάτα για την αλήθεια</small></div></div><div class="b"><b>')+m.a+'</b>'+m.t+'</div></div>';
     function flip(){d.classList.toggle('flip')}
     d.addEventListener('click',flip);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
     h.appendChild(d);
@@ -635,9 +903,9 @@ var MYTHS=[
 
 /* ------------------------------------------------------------- float test */
 var FRESH=[
- {n:'Ξαπλωμένο στον πάτο',y:196,rot:90,b:'ΦΡΕΣΚΟ',t:'Ο αεροθάλαμος είναι μικρός: αυγό λίγων ημερών. Τέλειο για μάτι, ποσέ και ομελέτα. Για βράσιμο ίσως δυσκολέψει το ξεφλούδισμα.'},
- {n:'Όρθιο στον πάτο',y:178,rot:0,b:'ΙΔΑΝΙΚΟ ΓΙΑ ΒΡΑΣΙΜΟ',t:'Κάποιων εβδομάδων: ο αεροθάλαμος μεγάλωσε. Εξαιρετικό για βραστό, γιατί ξεφλουδίζει πιο εύκολα.'},
- {n:'Επιπλέει',y:8,rot:0,b:'ΠΑΛΙΟ',t:'Μεγάλος αεροθάλαμος: πολύ παλιό αυγό. Σπάσ’ το σε ξεχωριστό μπολ και μύρισέ το πριν το χρησιμοποιήσεις. Αν μυρίζει, πέταξέ το.'}
+ {n:T$('Ξαπλωμένο στον πάτο'),y:196,rot:90,b:T$('ΦΡΕΣΚΟ'),t:T$('Ο αεροθάλαμος είναι μικρός: αυγό λίγων ημερών. Τέλειο για μάτι, ποσέ και ομελέτα. Για βράσιμο ίσως δυσκολέψει το ξεφλούδισμα.')},
+ {n:T$('Όρθιο στον πάτο'),y:178,rot:0,b:T$('ΙΔΑΝΙΚΟ ΓΙΑ ΒΡΑΣΙΜΟ'),t:T$('Κάποιων εβδομάδων: ο αεροθάλαμος μεγάλωσε. Εξαιρετικό για βραστό, γιατί ξεφλουδίζει πιο εύκολα.')},
+ {n:T$('Επιπλέει'),y:8,rot:0,b:T$('ΠΑΛΙΟ'),t:T$('Μεγάλος αεροθάλαμος: πολύ παλιό αυγό. Σπάσ’ το σε ξεχωριστό μπολ και μύρισέ το πριν το χρησιμοποιήσεις. Αν μυρίζει, πέταξέ το.')}
 ];
 (function(){
   var h=$('#segFresh');
@@ -669,7 +937,7 @@ function confetti(list,n){
   }
 }
 /* hero egg */
-var clicks=0,msgs=['Πάτα το αυγό. Εντάξει, πάτα το πέντε φορές.','Ένα! Το αυγό σε ξέρει.','Δύο! Τσαντίστηκε λίγο.','Τρία! Μην το σπάσεις.','Τέσσερα! Ένα ακόμα.','ΕΠΙΤΕΛΟΥΣ! Βρήκες το easter egg στο egg.'];
+var clicks=0,msgs=[T$('Πάτα το αυγό. Εντάξει, πάτα το πέντε φορές.'),T$('Ένα! Το αυγό σε ξέρει.'),T$('Δύο! Τσαντίστηκε λίγο.'),T$('Τρία! Μην το σπάσεις.'),T$('Τέσσερα! Ένα ακόμα.'),T$('ΕΠΙΤΕΛΟΥΣ! Βρήκες το easter egg στο egg.')];
 setEgg($('#heroEgg'),'h','idle');
 $('#heroEgg').addEventListener('click',function(){
   clicks++;var e=$('#heroEgg');
@@ -681,11 +949,11 @@ var typed='';
 document.addEventListener('keydown',function(e){
   if(e.target&&/input|textarea/i.test(e.target.tagName))return;
   typed=(typed+e.key.toLowerCase()).slice(-6);
-  if(/egg$|αυγο$|αυγό$/.test(typed)){typed='';confetti(['🥚','🥚','🐣','🍳'],110);toast('Ο ΚΡΟΚΟΣ ΣΕ ΛΑΤΡΕΥΕΙ');document.body.classList.add('shake');setTimeout(function(){document.body.classList.remove('shake')},700)}
+  if(/egg$|yolk$|αυγο$|αυγό$/.test(typed)){typed='';confetti(['🥚','🥚','🐣','🍳'],110);toast(T$('Ο ΚΡΟΚΟΣ ΣΕ ΛΑΤΡΕΥΕΙ'));document.body.classList.add('shake');setTimeout(function(){document.body.classList.remove('shake')},700)}
 });
 /* ticker */
 (function(){
-  var h=['ΕΚΤΑΚΤΟ: ΑΥΓΟ ΒΡΕΘΗΚΕ ΣΕ ΚΑΤΣΑΡΟΛΑ','Ο ΚΡΟΚΟΣ ΖΗΤΑ ΣΥΓΝΩΜΗ','ΕΡΕΥΝΑ: 9 ΣΤΑ 10 ΑΥΓΑ ΘΕΛΟΥΝ ΤΟΥΣ ΧΡΟΝΟΥΣ ΤΟΥΣ','ΤΟ ΠΑΓΟΛΟΥΤΡΟ ΔΕΝ ΕΙΝΑΙ ΠΡΟΑΙΡΕΤΙΚΟ','ΜΗΝ ΤΟΥ ΛΕΣ ΤΟΥ ΑΥΓΟΥ ΟΤΙ ΕΙΝΑΙ ΜΟΝΟ ΑΥΓΟ','ΠΡΩΤΑ ΤΟ ΑΥΓΟ: ΜΥΘΟΣ. ΔΕΝ ΞΕΡΕΙ ΚΑΝΕΙΣ.','ΜΕΛΑΤΟ ΕΙΝΑΙ ΤΡΟΠΟΣ ΖΩΗΣ'];
+  var h=[T$('ΕΚΤΑΚΤΟ: ΑΥΓΟ ΒΡΕΘΗΚΕ ΣΕ ΚΑΤΣΑΡΟΛΑ'),T$('Ο ΚΡΟΚΟΣ ΖΗΤΑ ΣΥΓΝΩΜΗ'),T$('ΕΡΕΥΝΑ: 9 ΣΤΑ 10 ΑΥΓΑ ΘΕΛΟΥΝ ΤΟΥΣ ΧΡΟΝΟΥΣ ΤΟΥΣ'),T$('ΤΟ ΠΑΓΟΛΟΥΤΡΟ ΔΕΝ ΕΙΝΑΙ ΠΡΟΑΙΡΕΤΙΚΟ'),T$('ΜΗΝ ΤΟΥ ΛΕΣ ΤΟΥ ΑΥΓΟΥ ΟΤΙ ΕΙΝΑΙ ΜΟΝΟ ΑΥΓΟ'),T$('ΠΡΩΤΑ ΤΟ ΑΥΓΟ: ΜΥΘΟΣ. ΔΕΝ ΞΕΡΕΙ ΚΑΝΕΙΣ.'),T$('ΜΕΛΑΤΟ ΕΙΝΑΙ ΤΡΟΠΟΣ ΖΩΗΣ')];
   var s=h.map(function(x){return '<span>'+x+' ✦</span>'}).join('');$('#tick').innerHTML=s+s;
 })();
 /* reveal on scroll */
@@ -694,7 +962,7 @@ if('IntersectionObserver' in window){
   $$('.reveal').forEach(function(r){io.observe(r)});
 }else{$$('.reveal').forEach(function(r){r.classList.add('in')})}
 /* counter */
-try{var c=+localStorage.getItem('egg.count')||0;if(c)$('#clicks').textContent='Τέλεια αυγά που έφτιαξες εδώ: '+c}catch(e){}
+try{var c=+localStorage.getItem('egg.count')||0;if(c)$('#clicks').textContent=T$('Τέλεια αυγά που έφτιαξες εδώ: ')+c}catch(e){}
 
 $('#alt').addEventListener('input',function(){st.alt=+this.value;update()});
 renderYolk();update();

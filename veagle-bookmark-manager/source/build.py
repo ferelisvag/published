@@ -5,7 +5,7 @@ rd = lambda n: (S / n).read_text('utf-8')
 js = rd('app.js')
 for k in ('DISCLAIMER', 'BROWSERS', 'GUIDE'):
     js = js.replace(f'@@{k}@@', rd(f'text-{k.lower()}.js').rstrip('\n'))
-h = rd('shell.html')
+h = rd('shell.html').replace('@@EN@@', rd('text-en.js'))
 for k, v in {'ICONLINK': rd('icon.txt').strip(), 'CSS': rd('app.css'), 'JS': js, 'VER': ver}.items():
     h = h.replace(f'@@{k}@@', v)
 assert '@@' not in h.replace('data:image', '')

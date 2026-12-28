@@ -19,7 +19,7 @@ const say=t=>{clearTimeout(sayT);$("#msg").textContent=t;$("#msgbar").classList.
 function ask(text,extra,o={}){
   return new Promise(res=>{
     const d=$("#dlg"); $("#dlgText").textContent=text; $("#dlgExtra").replaceChildren(...[].concat(extra||[])); $("#dlgErr").textContent="";
-    $("#dlgOk").textContent=o.ok||"Ναι, συνέχισε"; let open=true;
+    $("#dlgOk").textContent=o.ok||T$("Ναι, συνέχισε"); let open=true;
     const end=v=>{if(!open)return;open=false;if(d.open)d.close();res(v)};
     $("#dlgForm").onsubmit=e=>{e.preventDefault();const err=o.check?o.check():"";if(err){$("#dlgErr").textContent=err;return}end(true)};
     $("#dlgNo").onclick=()=>end(false); d.onclose=()=>{if(!d.open)end(false)};
@@ -44,8 +44,8 @@ function save(){
   chain=chain.then(async()=>{
     try{
       if(await writeLib()){warn("");channel?.postMessage(rev)}
-      else{await load();say("Η βιβλιοθήκη είχε αλλάξει σε άλλη καρτέλα. Φόρτωσα εκείνη την εκδοχή. Η τελευταία σου αλλαγή εδώ δεν κρατήθηκε, κάν' την ξανά.");render()}
-    }catch(e){warn("⚠ Ο browser δεν με αφήνει να αποθηκεύσω. Οι αλλαγές θα χαθούν αν κλείσεις τη σελίδα. Πήγαινε στο «Αρχείο και αντίγραφα» και κατέβασε το αρχείο σου τώρα.")}
+      else{await load();say(T$("Η βιβλιοθήκη είχε αλλάξει σε άλλη καρτέλα. Φόρτωσα εκείνη την εκδοχή. Η τελευταία σου αλλαγή εδώ δεν κρατήθηκε, κάν' την ξανά."));render()}
+    }catch(e){warn(T$("⚠ Ο browser δεν με αφήνει να αποθηκεύσω. Οι αλλαγές θα χαθούν αν κλείσεις τη σελίδα. Πήγαινε στο «Αρχείο και αντίγραφα» και κατέβασε το αρχείο σου τώρα."))}
     finally{pending--}
   });
   return chain;
@@ -60,7 +60,7 @@ async function load(){
 }
 async function refresh(){ // άλλαξε κάτι σε άλλη καρτέλα;
   if(pending||failed||$("#dlg").open)return;
-  try{const s=await readLib();if((s?.rev||0)!==rev&&!pending&&!$("#dlg").open){await load();say("Ενημερώθηκε από άλλη καρτέλα.");render()}}catch(e){}
+  try{const s=await readLib();if((s?.rev||0)!==rev&&!pending&&!$("#dlg").open){await load();say(T$("Ενημερώθηκε από άλλη καρτέλα."));render()}}catch(e){}
 }
 
 /* ---------- ανάγνωση αρχείου ---------- */
@@ -88,7 +88,7 @@ function bookmarks(){const out=[];walk(root,[],(n,path,parent)=>{if(n.url!=null)
 function folders(){const out=[];walk(root,[],(n,path,parent)=>{if(isFolder(n))out.push({n,path:path.concat(n.name),parent})});return out}
 function index(){const m=new Map([[0,{n:root,path:[],parent:null}]]);walk(root,[],(n,path,parent)=>m.set(n.id,{n,path,parent}));return m}
 const countIn=f=>f.kids.reduce((s,k)=>s+(isFolder(k)?countIn(k):k.sep?0:1),0);
-const pathText=p=>p.length?p.join(" › "):"(χωρίς φάκελο)";
+const pathText=p=>p.length?p.join(" › "):T$("(χωρίς φάκελο)");
 const isBar=n=>n.attrs?.personal_toolbar_folder==="true";
 const now=()=>String(Math.floor(Date.now()/1000));
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ς/g,"σ");
@@ -98,7 +98,7 @@ function setTags(n,list){
   if(out.length)n.attrs.tags=out.join(","); else delete n.attrs.tags;
 }
 const hasTag=(n,t)=>tagsOf(n).some(x=>norm(x)===norm(t));
-function allTags(){const m=new Map();for(const b of bookmarks())for(const t of tagsOf(b.n)){const k=norm(t);const e=m.get(k)||{name:t,c:0};e.c++;m.set(k,e)}return [...m.values()].sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name,"el"))}
+function allTags(){const m=new Map();for(const b of bookmarks())for(const t of tagsOf(b.n)){const k=norm(t);const e=m.get(k)||{name:t,c:0};e.c++;m.set(k,e)}return [...m.values()].sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name,LANG$))}
 function key(url,l=loose){
   if(!l||!/^https?:/i.test(url))return url;
   try{const u=new URL(url);return u.host.replace(/^www\./,"")+u.pathname.replace(/\/+$/,"")+u.search+u.hash}catch(e){return url}
@@ -117,7 +117,7 @@ function undo(){
   const h=undoStack.pop(); if(!h)return;
   root=h.root; removed=h.removed; dupSel.clear(); linkSel.clear(); sel.clear(); undoState();
   if(view.type==="folder"&&!(root&&index().has(view.id)))view={type:"all"};
-  done("Η τελευταία αλλαγή αναιρέθηκε.");
+  done(T$("Η τελευταία αλλαγή αναιρέθηκε."));
 }
 function trash(n,path,reason){removed.push({id:nextId++,reason,path:path.slice(),node:n,at:Date.now()})}
 function removeIds(ids,reason){
@@ -135,13 +135,13 @@ function detach(ids){ // βγάζει τα στοιχεία από τη θέση
   const out=[];(function go(node){node.kids=node.kids.filter(k=>{if(ids.has(k.id)){out.push(k);return false}if(isFolder(k))go(k);return true})})(root);return out;
 }
 function moveTo(ids,targetId,beforeId){
-  const m=index(), t=m.get(targetId); if(!t||!isFolder(t.n))return say("Ο φάκελος δεν υπάρχει πια.");
+  const m=index(), t=m.get(targetId); if(!t||!isFolder(t.n))return say(T$("Ο φάκελος δεν υπάρχει πια."));
   ids=new Set([...ids].filter(i=>m.has(i)&&i!==0)); if(!ids.size||ids.has(beforeId))return;
-  for(const i of ids){const n=m.get(i).n;if(isFolder(n)){let bad=n===t.n;walk(n,[],k=>{if(k===t.n)bad=true});if(bad)return say("Ένας φάκελος δεν μπαίνει μέσα στον εαυτό του.")}}
+  for(const i of ids){const n=m.get(i).n;if(isFolder(n)){let bad=n===t.n;walk(n,[],k=>{if(k===t.n)bad=true});if(bad)return say(T$("Ένας φάκελος δεν μπαίνει μέσα στον εαυτό του."))}}
   snapshot(); const items=detach(ids);
   const at=beforeId?t.n.kids.findIndex(k=>k.id===beforeId):-1;
   t.n.kids.splice(at<0?t.n.kids.length:at,0,...items);
-  sel.clear(); done((items.length===1?"Μετακινήθηκε":"Μετακινήθηκαν "+items.length)+" στο «"+(targetId?t.n.name:"(χωρίς φάκελο)")+"».");
+  sel.clear(); done((items.length===1?T$("Μετακινήθηκε"):T$("Μετακινήθηκαν ")+items.length)+T$(" στο «")+(targetId?t.n.name:T$("(χωρίς φάκελο)"))+T$("»."));
 }
 function shift(ids,dir){ // ένα βήμα πάνω ή κάτω, ανάμεσα σε όμοια στοιχεία
   const m=index(), first=m.get([...ids][0]); if(!first)return;
@@ -149,13 +149,13 @@ function shift(ids,dir){ // ένα βήμα πάνω ή κάτω, ανάμεσα
   const order=line.slice(); const idx=order.map((k,i)=>ids.has(k.id)?i:-1).filter(i=>i>=0); if(dir>0)idx.reverse();
   let moved=false;
   for(const i of idx){const j=i+dir;if(j<0||j>=order.length||ids.has(order[j].id))continue;[order[i],order[j]]=[order[j],order[i]];moved=true}
-  if(!moved)return say("Είναι ήδη στην άκρη.");
+  if(!moved)return say(T$("Είναι ήδη στην άκρη."));
   snapshot(); let i=0; for(let p=0;p<kids.length;p++)if(kind(kids[p]))kids[p]=order[i++];
-  done("Η σειρά άλλαξε.");
+  done(T$("Η σειρά άλλαξε."));
 }
 
 /* ---------- καρτέλες ---------- */
-const TABS=[["lib","Βιβλιοθήκη"],["dups","Διπλότυπα"],["folders","Φάκελοι"],["links","Νεκρά links"],["trash","Κάδος"],["file","Αρχείο και αντίγραφα"],["guide","Οδηγίες"]];
+const TABS=[["lib",T$("Βιβλιοθήκη")],["dups",T$("Διπλότυπα")],["folders",T$("Φάκελοι")],["links",T$("Νεκρά links")],["trash",T$("Κάδος")],["file",T$("Αρχείο και αντίγραφα")],["guide",T$("Οδηγίες")]];
 function go(t){tab=t;page=0;query="";limit=200;say("");render();scrollTo(0,0)}
 function render(){
   $("#nav").replaceChildren(...TABS.map(([id,name])=>{const b=btn(id==="trash"&&removed.length?name+" ("+removed.length+")":name,()=>go(id));b.disabled=!root&&!["lib","guide","file"].includes(id);if(id===tab)b.setAttribute("aria-current","page");return b}));
@@ -178,13 +178,13 @@ function viewItems(){
   else if(view.type==="untagged")list=all.filter(b=>!tagsOf(b.n).length);
   else if(view.type==="loose")list=all.filter(b=>b.parent===root);
   else list=all;
-  const by={title:(a,b)=>a.n.title.localeCompare(b.n.title,"el"),new:(a,b)=>(+b.n.attrs.add_date||0)-(+a.n.attrs.add_date||0),old:(a,b)=>(+a.n.attrs.add_date||0)-(+b.n.attrs.add_date||0),site:(a,b)=>hostOf(a.n.url).localeCompare(hostOf(b.n.url))};
+  const by={title:(a,b)=>a.n.title.localeCompare(b.n.title,LANG$),new:(a,b)=>(+b.n.attrs.add_date||0)-(+a.n.attrs.add_date||0),old:(a,b)=>(+a.n.attrs.add_date||0)-(+b.n.attrs.add_date||0),site:(a,b)=>hostOf(a.n.url).localeCompare(hostOf(b.n.url))};
   return by[sort]?list.sort(by[sort]):list;
 }
 function viewName(){
-  if(query.trim())return "Αναζήτηση σε όλη τη βιβλιοθήκη";
-  if(view.type==="folder")return index().get(view.id).n.name||"(χωρίς όνομα)";
-  return {all:"Όλοι οι σελιδοδείκτες",star:"★ Αγαπημένα",untagged:"Χωρίς ετικέτα",loose:"Χωρίς φάκελο",tag:"Ετικέτα: "+view.tag}[view.type];
+  if(query.trim())return T$("Αναζήτηση σε όλη τη βιβλιοθήκη");
+  if(view.type==="folder")return index().get(view.id).n.name||T$("(χωρίς όνομα)");
+  return {all:T$("Όλοι οι σελιδοδείκτες"),star:T$("★ Αγαπημένα"),untagged:T$("Χωρίς ετικέτα"),loose:T$("Χωρίς φάκελο"),tag:T$("Ετικέτα: ")+view.tag}[view.type];
 }
 function show(v){view=v;query="";limit=200;sel.clear();lastClick=null;if(v.type==="folder"){const m=index();let p=m.get(v.id)?.parent;while(p&&p.id){openIds.add(p.id);p=m.get(p.id)?.parent}}render()}
 function dropZone(e,fn){
@@ -197,28 +197,28 @@ function sideLink(name,count,on,fn){return el("div",{className:"node"},el("butto
 function treeOf(node){
   return el("ul",{},node.kids.filter(isFolder).map(f=>{
     const subs=f.kids.some(isFolder), open=openIds.has(f.id);
-    const g=el("button",{type:"button",className:"go",title:f.name,draggable:true,onclick:()=>show({type:"folder",id:f.id}),ondragstart:ev=>dragStart(ev,[f.id]),"aria-current":view.type==="folder"&&view.id===f.id&&!query?"true":null},el("span",{},f.name||"(χωρίς όνομα)"),el("span",{className:"c"},String(countIn(f))));
+    const g=el("button",{type:"button",className:"go",title:f.name,draggable:true,onclick:()=>show({type:"folder",id:f.id}),ondragstart:ev=>dragStart(ev,[f.id]),"aria-current":view.type==="folder"&&view.id===f.id&&!query?"true":null},el("span",{},f.name||T$("(χωρίς όνομα)")),el("span",{className:"c"},String(countIn(f))));
     dropZone(g,ids=>moveTo(ids,f.id));
-    return el("li",{},el("div",{className:"node"},subs?el("button",{type:"button",className:"tw","aria-expanded":String(open),"aria-label":(open?"Κλείσε ":"Άνοιξε ")+f.name,"data-tw":f.id,onclick:()=>{open?openIds.delete(f.id):openIds.add(f.id);drawSide();$('[data-tw="'+f.id+'"]')?.focus()}},open?"▾":"▸"):el("span",{className:"tw"}),g),subs&&open?treeOf(f):null);
+    return el("li",{},el("div",{className:"node"},subs?el("button",{type:"button",className:"tw","aria-expanded":String(open),"aria-label":(open?T$("Κλείσε "):T$("Άνοιξε "))+f.name,"data-tw":f.id,onclick:()=>{open?openIds.delete(f.id):openIds.add(f.id);drawSide();$('[data-tw="'+f.id+'"]')?.focus()}},open?"▾":"▸"):el("span",{className:"tw"}),g),subs&&open?treeOf(f):null);
   }));
 }
 let sideOpen=innerWidth>820;
 function drawSide(){
   const s=$("#side"), y=s.scrollTop, all=bookmarks(), tags=allTags().filter(t=>norm(t.name)!==norm(STAR)), is=t=>view.type===t&&!query;
   const looseN=all.filter(b=>b.parent===root).length;
-  s.replaceChildren(el("summary",{},"Φάκελοι και ετικέτες"),
-    sideLink("Όλοι",all.length,is("all"),()=>show({type:"all"})),
-    sideLink("★ Αγαπημένα",all.filter(b=>hasTag(b.n,STAR)).length,is("star"),()=>show({type:"star"})),
-    sideLink("Χωρίς ετικέτα",all.filter(b=>!tagsOf(b.n).length).length,is("untagged"),()=>show({type:"untagged"})),
-    looseN?sideLink("Χωρίς φάκελο",looseN,is("loose"),()=>show({type:"loose"})):"",
-    el("h3",{},"Φάκελοι"),treeOf(root),el("div",{className:"row"},btn("+ Νέος φάκελος",()=>newFolder(0),"tag")),
-    tags.length?el("h3",{},"Ετικέτες"):"",
+  s.replaceChildren(el("summary",{},T$("Φάκελοι και ετικέτες")),
+    sideLink(T$("Όλοι"),all.length,is("all"),()=>show({type:"all"})),
+    sideLink(T$("★ Αγαπημένα"),all.filter(b=>hasTag(b.n,STAR)).length,is("star"),()=>show({type:"star"})),
+    sideLink(T$("Χωρίς ετικέτα"),all.filter(b=>!tagsOf(b.n).length).length,is("untagged"),()=>show({type:"untagged"})),
+    looseN?sideLink(T$("Χωρίς φάκελο"),looseN,is("loose"),()=>show({type:"loose"})):"",
+    el("h3",{},T$("Φάκελοι")),treeOf(root),el("div",{className:"row"},btn(T$("+ Νέος φάκελος"),()=>newFolder(0),"tag")),
+    tags.length?el("h3",{},T$("Ετικέτες")):"",
     el("div",{className:"tags"},tags.slice(0,60).map(t=>el("button",{type:"button",className:"tag","aria-pressed":String(is("tag")&&norm(view.tag)===norm(t.name)),onclick:()=>show({type:"tag",tag:t.name})},t.name+" "+t.c))));
   s.scrollTop=y;
 }
 function rowOf(b,list,i){
   const n=b.n, ordered=view.type==="folder"&&!query.trim()&&sort==="manual", icon=n.attrs.icon||"";
-  const box=el("input",{type:"checkbox",checked:sel.has(n.id),"aria-label":"Επιλογή: "+(n.title||n.url),onclick:ev=>{
+  const box=el("input",{type:"checkbox",checked:sel.has(n.id),"aria-label":T$("Επιλογή: ")+(n.title||n.url),onclick:ev=>{
     const on=box.checked, a=ev.shiftKey&&lastClick!=null?list.findIndex(x=>x.n.id===lastClick):-1;
     for(const x of a<0?[b]:list.slice(Math.min(a,i),Math.max(a,i)+1))on?sel.add(x.n.id):sel.delete(x.n.id);
     lastClick=n.id; drawList(); $('[data-box="'+n.id+'"]')?.focus();
@@ -227,69 +227,69 @@ function rowOf(b,list,i){
   const r=el("div",{className:"bm"+(sel.has(n.id)?" sel":""),draggable:true,ondragstart:ev=>dragStart(ev,sel.has(n.id)?sel:[n.id])},box,
     icon.startsWith("data:image/")?el("img",{className:"ic",src:icon,alt:"",loading:"lazy"}):el("span",{className:"ic","aria-hidden":"true"},(hostOf(n.url)[0]||"?").toUpperCase()),
     el("div",{},canOpen(n.url)?el("a",{className:"t",href:n.url,target:"_blank",rel:"noopener noreferrer",draggable:false},n.title||n.url):el("span",{className:"t"},n.title||n.url),
-      el("div",{className:"u"},(canOpen(n.url)?hostOf(n.url):short(n.url)+" (δεν ανοίγει από εδώ)")+(ordered?"":" · "+pathText(b.path))),
+      el("div",{className:"u"},(canOpen(n.url)?hostOf(n.url):short(n.url)+T$(" (δεν ανοίγει από εδώ)"))+(ordered?"":" · "+pathText(b.path))),
       n.desc?el("div",{className:"note"},n.desc):null,
       tagsOf(n).some(t=>norm(t)!==norm(STAR))?el("div",{className:"tags"},tagsOf(n).filter(t=>norm(t)!==norm(STAR)).map(t=>btn(t,()=>show({type:"tag",tag:t}),"tag"))):null),
-    el("div",{},el("button",{type:"button",className:"icon","aria-pressed":String(starred),"aria-label":(starred?"Βγάλε από τα αγαπημένα: ":"Βάλε στα αγαπημένα: ")+(n.title||n.url),title:"Αγαπημένο",onclick:()=>{
-        snapshot();const x=index().get(n.id).n;setTags(x,starred?tagsOf(x).filter(t=>norm(t)!==norm(STAR)):[...tagsOf(x),STAR]);done(starred?"Βγήκε από τα αγαπημένα.":"Μπήκε στα αγαπημένα.")}},starred?"★":"☆"),
-      el("button",{type:"button",className:"icon","aria-label":"Επεξεργασία: "+(n.title||n.url),title:"Επεξεργασία",onclick:()=>edit(n.id)},"✎")));
+    el("div",{},el("button",{type:"button",className:"icon","aria-pressed":String(starred),"aria-label":(starred?T$("Βγάλε από τα αγαπημένα: "):T$("Βάλε στα αγαπημένα: "))+(n.title||n.url),title:T$("Αγαπημένο"),onclick:()=>{
+        snapshot();const x=index().get(n.id).n;setTags(x,starred?tagsOf(x).filter(t=>norm(t)!==norm(STAR)):[...tagsOf(x),STAR]);done(starred?T$("Βγήκε από τα αγαπημένα."):T$("Μπήκε στα αγαπημένα."))}},starred?"★":"☆"),
+      el("button",{type:"button",className:"icon","aria-label":T$("Επεξεργασία: ")+(n.title||n.url),title:T$("Επεξεργασία"),onclick:()=>edit(n.id)},"✎")));
   if(ordered)dropZone(r,ids=>{const x=index().get(n.id);if(x)moveTo(ids,x.parent.id,n.id)});
   return r;
 }
 function drawList(){
   const list=viewItems(), inFolder=view.type==="folder"&&!query.trim(), f=inFolder?index().get(view.id):null, box=$("#list"), out=[];
   out.push(el("div",{className:"head"},el("h2",{},viewName()+" ",el("span",{className:"mute small"},"("+list.length+")")),
-    f?[btn("+ Υποφάκελος",()=>newFolder(view.id)),btn("Μετονομασία",()=>rename(view.id)),btn("Μετακίνηση",()=>moveDialog(new Set([view.id]))),btn("Συγχώνευση",()=>merge(view.id)),
-      el("button",{type:"button","aria-label":"Ο φάκελος πιο πάνω",onclick:()=>shift(new Set([view.id]),-1)},"↑"),el("button",{type:"button","aria-label":"Ο φάκελος πιο κάτω",onclick:()=>shift(new Set([view.id]),1)},"↓"),btn("Διαγραφή",()=>delFolder(view.id),"danger")]:null));
-  if(f&&f.path.length)out.push(el("div",{className:"u"},"Μέσα στο: "+pathText(f.path)));
-  if(f&&f.n.kids.some(isFolder))out.push(el("div",{className:"subs"},f.n.kids.filter(isFolder).map(k=>{const b=btn("📁 "+(k.name||"(χωρίς όνομα)")+" ("+countIn(k)+")",()=>show({type:"folder",id:k.id}));dropZone(b,ids=>moveTo(ids,k.id));return b})));
-  if(sel.size)out.push(el("div",{className:"row bulk"},el("b",{},plural(sel.size,"επιλεγμένος","επιλεγμένοι")),
-    btn("Μετακίνηση",()=>moveDialog(new Set(sel))),btn("Ετικέτες",()=>tagDialog()),
-    inFolder&&sort==="manual"?[el("button",{type:"button","aria-label":"Πιο πάνω",onclick:()=>shift(new Set(sel),-1)},"↑"),el("button",{type:"button","aria-label":"Πιο κάτω",onclick:()=>shift(new Set(sel),1)},"↓")]:null,
-    btn("Στον κάδο",()=>binSelected(),"danger"),btn("Ακύρωση επιλογής",()=>{sel.clear();drawList()})));
+    f?[btn(T$("+ Υποφάκελος"),()=>newFolder(view.id)),btn(T$("Μετονομασία"),()=>rename(view.id)),btn(T$("Μετακίνηση"),()=>moveDialog(new Set([view.id]))),btn(T$("Συγχώνευση"),()=>merge(view.id)),
+      el("button",{type:"button","aria-label":T$("Ο φάκελος πιο πάνω"),onclick:()=>shift(new Set([view.id]),-1)},"↑"),el("button",{type:"button","aria-label":T$("Ο φάκελος πιο κάτω"),onclick:()=>shift(new Set([view.id]),1)},"↓"),btn(T$("Διαγραφή"),()=>delFolder(view.id),"danger")]:null));
+  if(f&&f.path.length)out.push(el("div",{className:"u"},T$("Μέσα στο: ")+pathText(f.path)));
+  if(f&&f.n.kids.some(isFolder))out.push(el("div",{className:"subs"},f.n.kids.filter(isFolder).map(k=>{const b=btn("📁 "+(k.name||T$("(χωρίς όνομα)"))+" ("+countIn(k)+")",()=>show({type:"folder",id:k.id}));dropZone(b,ids=>moveTo(ids,k.id));return b})));
+  if(sel.size)out.push(el("div",{className:"row bulk"},el("b",{},plural(sel.size,T$("επιλεγμένος"),T$("επιλεγμένοι"))),
+    btn(T$("Μετακίνηση"),()=>moveDialog(new Set(sel))),btn(T$("Ετικέτες"),()=>tagDialog()),
+    inFolder&&sort==="manual"?[el("button",{type:"button","aria-label":T$("Πιο πάνω"),onclick:()=>shift(new Set(sel),-1)},"↑"),el("button",{type:"button","aria-label":T$("Πιο κάτω"),onclick:()=>shift(new Set(sel),1)},"↓")]:null,
+    btn(T$("Στον κάδο"),()=>binSelected(),"danger"),btn(T$("Ακύρωση επιλογής"),()=>{sel.clear();drawList()})));
   if(list.length){
     const allOn=list.every(b=>sel.has(b.n.id));
-    out.push(el("label",{className:"opt small"},el("input",{type:"checkbox",checked:allOn,onchange:()=>{for(const b of list)allOn?sel.delete(b.n.id):sel.add(b.n.id);drawList()}}),"Επιλογή όλων ("+list.length+")"));
+    out.push(el("label",{className:"opt small"},el("input",{type:"checkbox",checked:allOn,onchange:()=>{for(const b of list)allOn?sel.delete(b.n.id):sel.add(b.n.id);drawList()}}),T$("Επιλογή όλων (")+list.length+")"));
     out.push(...list.slice(0,limit).map((b,i)=>rowOf(b,list,i)));
-    if(list.length>limit)out.push(el("div",{className:"row"},btn("Δείξε περισσότερους ("+(list.length-limit)+" ακόμα)",()=>{limit+=200;drawList()})));
-  }else out.push(el("p",{className:"mute"},query.trim()?"Δεν βρέθηκε κάτι. Δοκίμασε λιγότερα γράμματα.":view.type==="folder"?"Δεν υπάρχει σελιδοδείκτης κατευθείαν σε αυτόν τον φάκελο.":view.type==="star"?"Πάτησε το ☆ δίπλα σε έναν σελιδοδείκτη για να τον βάλεις εδώ.":"Δεν υπάρχει κάτι εδώ ακόμα. Πάτησε «+ Νέος σελιδοδείκτης»."));
+    if(list.length>limit)out.push(el("div",{className:"row"},btn(T$("Δείξε περισσότερους (")+(list.length-limit)+T$(" ακόμα)"),()=>{limit+=200;drawList()})));
+  }else out.push(el("p",{className:"mute"},query.trim()?T$("Δεν βρέθηκε κάτι. Δοκίμασε λιγότερα γράμματα."):view.type==="folder"?T$("Δεν υπάρχει σελιδοδείκτης κατευθείαν σε αυτόν τον φάκελο."):view.type==="star"?T$("Πάτησε το ☆ δίπλα σε έναν σελιδοδείκτη για να τον βάλεις εδώ."):T$("Δεν υπάρχει κάτι εδώ ακόμα. Πάτησε «+ Νέος σελιδοδείκτης».")));
   box.replaceChildren(...out);
 }
-function binSelected(){if(!sel.size)return;const c=removeIds(sel,"διαγραφή");sel.clear();done((c===1?"Ο σελιδοδείκτης πήγε":c+" σελιδοδείκτες πήγαν")+" στον Κάδο. Μπορείς να πατήσεις Αναίρεση.")}
+function binSelected(){if(!sel.size)return;const c=removeIds(sel,T$("διαγραφή"));sel.clear();done((c===1?T$("Ο σελιδοδείκτης πήγε"):c+T$(" σελιδοδείκτες πήγαν"))+T$(" στον Κάδο. Μπορείς να πατήσεις Αναίρεση."))}
 function folderSelect(chosen,banned){
-  return el("select",{},el("option",{value:"0",selected:!chosen},"(χωρίς φάκελο)"),folders().filter(f=>!banned||!banned.has(f.n.id)).map(f=>el("option",{value:String(f.n.id),selected:f.n.id===chosen,"data-path":pathText(f.path)},"\u00a0\u00a0".repeat(f.path.length-1)+(f.n.name||"(χωρίς όνομα)"))));
+  return el("select",{},el("option",{value:"0",selected:!chosen},T$("(χωρίς φάκελο)")),folders().filter(f=>!banned||!banned.has(f.n.id)).map(f=>el("option",{value:String(f.n.id),selected:f.n.id===chosen,"data-path":pathText(f.path)},"\u00a0\u00a0".repeat(f.path.length-1)+(f.n.name||T$("(χωρίς όνομα)")))));
 }
 /* λίστα φακέλων με πεδίο: γράφεις λίγα γράμματα και μένουν όσοι ταιριάζουν */
 function folderField(label,s,first){
   const all=[...s.options], out=el("span",{className:"small mute",role:"status"});
-  const q=el("input",{type:"text",autocomplete:"off",placeholder:"Γράψε λίγα γράμματα για να βρεις φάκελο","aria-label":label+": αναζήτηση",oninput:()=>{
+  const q=el("input",{type:"text",autocomplete:"off",placeholder:T$("Γράψε λίγα γράμματα για να βρεις φάκελο"),"aria-label":label+T$(": αναζήτηση"),oninput:()=>{
     const w=norm(q.value).split(/\s+/).filter(Boolean), was=s.value;
     const hit=w.length?all.filter(o=>{const p=norm(o.dataset.path||o.textContent);return w.every(x=>p.includes(x))}):all;
     s.replaceChildren(...hit.map(o=>{o.dataset.label??=o.textContent;o.textContent=w.length?o.dataset.path||o.dataset.label:o.dataset.label;return o}));
     s.size=w.length?Math.min(8,Math.max(2,hit.length)):1; s.style.height=w.length?"auto":"";
     if(hit.length)s.value=hit.some(o=>o.value===was)?was:hit[0].value;
-    out.textContent=w.length?(hit.length?plural(hit.length,"φάκελος ταιριάζει","φάκελοι ταιριάζουν"):"Δεν βρέθηκε φάκελος"):"";
+    out.textContent=w.length?(hit.length?plural(hit.length,T$("φάκελος ταιριάζει"),T$("φάκελοι ταιριάζουν")):T$("Δεν βρέθηκε φάκελος")):"";
   }});
   if(first)q.setAttribute("data-first",""); s.setAttribute("aria-label",label);
   return el("div",{className:"field"},el("span",{},label),q,el("div",{style:"height:6px"}),s,out);
 }
-const noFolder=s=>s.value===""?"Διάλεξε έναν φάκελο.":"";
+const noFolder=s=>s.value===""?T$("Διάλεξε έναν φάκελο."):"";
 const field=(label,input)=>el("label",{className:"field"},el("span",{},label),input);
 function banOf(ids){const b=new Set(),m=index();for(const i of ids){const x=m.get(i)?.n;if(x&&isFolder(x)){b.add(i);walk(x,[],k=>b.add(k.id))}}return b}
 async function moveDialog(ids){
   const s=folderSelect(view.type==="folder"&&!ids.has(view.id)?view.id:0,banOf(ids));
-  if(await ask("Πού να μετακινηθεί;",folderField("Φάκελος",s,true),{ok:"Μετακίνηση",check:()=>noFolder(s)}))moveTo(ids,Number(s.value));
+  if(await ask(T$("Πού να μετακινηθεί;"),folderField(T$("Φάκελος"),s,true),{ok:T$("Μετακίνηση"),check:()=>noFolder(s)}))moveTo(ids,Number(s.value));
 }
 function tagPicker(input){
   const top=allTags().filter(t=>norm(t.name)!==norm(STAR)).slice(0,14);
   return top.length?el("div",{className:"tags",style:"margin:-6px 0 12px"},top.map(t=>btn("+ "+t.name,()=>{const cur=input.value.split(",").map(x=>x.trim()).filter(Boolean);if(!cur.some(x=>norm(x)===norm(t.name)))cur.push(t.name);input.value=cur.join(", ")},"tag"))):"";
 }
 async function tagDialog(){
-  const ids=new Set(sel), add=el("input",{type:"text","data-first":"",placeholder:"π.χ. δουλειά, συνταγές"}), rem=el("input",{type:"text"});
-  if(!await ask("Ετικέτες για "+plural(ids.size,"σελιδοδείκτη","σελιδοδείκτες"),[field("Πρόσθεσε (χώρισέ τες με κόμμα)",add),tagPicker(add),field("Αφαίρεσε (χώρισέ τες με κόμμα)",rem)],{ok:"Αποθήκευση",check:()=>add.value.trim()||rem.value.trim()?"":"Γράψε μια ετικέτα."}))return;
+  const ids=new Set(sel), add=el("input",{type:"text","data-first":"",placeholder:T$("π.χ. δουλειά, συνταγές")}), rem=el("input",{type:"text"});
+  if(!await ask(T$("Ετικέτες για ")+plural(ids.size,T$("σελιδοδείκτη"),T$("σελιδοδείκτες")),[field(T$("Πρόσθεσε (χώρισέ τες με κόμμα)"),add),tagPicker(add),field(T$("Αφαίρεσε (χώρισέ τες με κόμμα)"),rem)],{ok:T$("Αποθήκευση"),check:()=>add.value.trim()||rem.value.trim()?"":T$("Γράψε μια ετικέτα.")}))return;
   const out=new Set(rem.value.split(",").map(norm).map(x=>x.trim()).filter(Boolean)), m=index();
   snapshot(); for(const i of ids){const n=m.get(i)?.n;if(n)setTags(n,[...tagsOf(n),...add.value.split(",")].filter(t=>!out.has(norm(t).trim())))}
-  done("Οι ετικέτες άλλαξαν.");
+  done(T$("Οι ετικέτες άλλαξαν."));
 }
 function fixUrl(v){
   v=v.trim(); if(!v)return "";
@@ -299,16 +299,16 @@ function fixUrl(v){
 }
 async function edit(id,pre){
   if(!root){root={id:0,name:"",attrs:{},kids:[]}}
-  const cur=id?index().get(id):null; if(id&&!cur)return say("Ο σελιδοδείκτης δεν υπάρχει πια.");
+  const cur=id?index().get(id):null; if(id&&!cur)return say(T$("Ο σελιδοδείκτης δεν υπάρχει πια."));
   const n=cur?.n, url=el("input",{type:"text",inputMode:"url",autocomplete:"off",spellcheck:false,placeholder:"https://…",value:n?n.url:pre?.url||""}), title=el("input",{type:"text",value:n?n.title:pre?.title||""}),
-    tags=el("input",{type:"text",value:n?tagsOf(n).filter(t=>norm(t)!==norm(STAR)).join(", "):"",placeholder:"π.χ. δουλειά, συνταγές"}), note=el("textarea",{rows:3,value:n?.desc||""}),
+    tags=el("input",{type:"text",value:n?tagsOf(n).filter(t=>norm(t)!==norm(STAR)).join(", "):"",placeholder:T$("π.χ. δουλειά, συνταγές")}), note=el("textarea",{rows:3,value:n?.desc||""}),
     fol=folderSelect(n?cur.parent.id:view.type==="folder"?view.id:0), dup=el("p",{className:"small mute",role:"status"});
-  const checkDup=()=>{const u=fixUrl(url.value),k=u&&key(u,true),hit=k&&bookmarks().filter(b=>b.n.id!==id&&key(b.n.url,true)===k);dup.textContent=hit&&hit.length?"Υπάρχει ήδη στο: "+hit.slice(0,3).map(b=>pathText(b.path)).join(", ")+". Μπορείς να τον βάλεις ξανά αν θέλεις.":""};
+  const checkDup=()=>{const u=fixUrl(url.value),k=u&&key(u,true),hit=k&&bookmarks().filter(b=>b.n.id!==id&&key(b.n.url,true)===k);dup.textContent=hit&&hit.length?T$("Υπάρχει ήδη στο: ")+hit.slice(0,3).map(b=>pathText(b.path)).join(", ")+T$(". Μπορείς να τον βάλεις ξανά αν θέλεις."):""};
   url.oninput=checkDup; checkDup(); (n||pre?title:url).setAttribute("data-first","");
-  const ok=await ask(n?"Επεξεργασία σελιδοδείκτη":"Νέος σελιδοδείκτης",[field("Διεύθυνση",url),dup,field("Τίτλος",title),folderField("Φάκελος",fol),field("Ετικέτες (χώρισέ τες με κόμμα)",tags),tagPicker(tags),field("Σημείωση",note)],
-    {ok:"Αποθήκευση",check:()=>(n&&url.value===n.url)||fixUrl(url.value)?noFolder(fol):"Η διεύθυνση δεν είναι σωστή. Γράψε κάτι σαν www.ferelis.gr"});
+  const ok=await ask(n?T$("Επεξεργασία σελιδοδείκτη"):T$("Νέος σελιδοδείκτης"),[field(T$("Διεύθυνση"),url),dup,field(T$("Τίτλος"),title),folderField(T$("Φάκελος"),fol),field(T$("Ετικέτες (χώρισέ τες με κόμμα)"),tags),tagPicker(tags),field(T$("Σημείωση"),note)],
+    {ok:T$("Αποθήκευση"),check:()=>(n&&url.value===n.url)||fixUrl(url.value)?noFolder(fol):T$("Η διεύθυνση δεν είναι σωστή. Γράψε κάτι σαν www.ferelis.gr")});
   if(!ok){render();return}
-  const m=index(), target=(m.get(Number(fol.value))||m.get(0)).n, x=id?m.get(id):null; if(id&&!x)return say("Ο σελιδοδείκτης δεν υπάρχει πια.");
+  const m=index(), target=(m.get(Number(fol.value))||m.get(0)).n, x=id?m.get(id):null; if(id&&!x)return say(T$("Ο σελιδοδείκτης δεν υπάρχει πια."));
   snapshot();
   const b=x?x.n:{id:nextId++,title:"",url:"",attrs:{add_date:now()}}, u=n&&url.value===n.url?n.url:fixUrl(url.value), star=x&&hasTag(b,STAR);
   if(x&&hostOf(u)!==hostOf(b.url)){delete b.attrs.icon;delete b.attrs.icon_uri}
@@ -316,85 +316,85 @@ async function edit(id,pre){
   setTags(b,[...tags.value.split(","),...(star?[STAR]:[])]);
   if(!x)target.kids.push(b); else if(x.parent!==target){x.parent.kids.splice(x.parent.kids.indexOf(b),1);target.kids.push(b)}
   if(!x&&tab!=="lib")tab="lib";
-  done(x?"Αποθηκεύτηκε.":"Ο σελιδοδείκτης μπήκε στο «"+(target.id?target.name:"(χωρίς φάκελο)")+"».");
+  done(x?T$("Αποθηκεύτηκε."):T$("Ο σελιδοδείκτης μπήκε στο «")+(target.id?target.name:T$("(χωρίς φάκελο)"))+T$("»."));
 }
 async function newFolder(parentId){
   const name=el("input",{type:"text","data-first":""}), s=folderSelect(parentId);
-  if(!await ask("Νέος φάκελος",[field("Όνομα",name),folderField("Μέσα στον φάκελο",s)],{ok:"Δημιουργία",check:()=>name.value.trim()?noFolder(s):"Γράψε ένα όνομα."}))return;
-  const p=index().get(Number(s.value)); if(!p)return say("Ο φάκελος δεν υπάρχει πια.");
+  if(!await ask(T$("Νέος φάκελος"),[field(T$("Όνομα"),name),folderField(T$("Μέσα στον φάκελο"),s)],{ok:T$("Δημιουργία"),check:()=>name.value.trim()?noFolder(s):T$("Γράψε ένα όνομα.")}))return;
+  const p=index().get(Number(s.value)); if(!p)return say(T$("Ο φάκελος δεν υπάρχει πια."));
   snapshot(); const f={id:nextId++,name:name.value.trim(),attrs:{add_date:now(),last_modified:now()},kids:[]}; p.n.kids.push(f); if(p.n.id)openIds.add(p.n.id);
-  done("Ο φάκελος «"+f.name+"» δημιουργήθηκε.");
+  done(T$("Ο φάκελος «")+f.name+T$("» δημιουργήθηκε."));
 }
 
 const VIEWS={
 guide(){return guideView()},
 lib(){
   if(!root)return welcome();
-  const search=el("input",{id:"q",type:"search",placeholder:"Αναζήτηση σε τίτλο, διεύθυνση, ετικέτες, σημειώσεις",value:query,"aria-label":"Αναζήτηση",oninput:e=>{query=e.target.value;limit=200;sel.clear();drawList();drawSide()}});
-  const s=el("select",{"aria-label":"Ταξινόμηση",onchange:e=>{sort=e.target.value;drawList()}},[["manual","Δική μου σειρά"],["title","Αλφαβητικά"],["new","Νεότεροι πρώτα"],["old","Παλιότεροι πρώτα"],["site","Ανά ιστότοπο"]].map(([v,t])=>el("option",{value:v,selected:sort===v},t)));
+  const search=el("input",{id:"q",type:"search",placeholder:T$("Αναζήτηση σε τίτλο, διεύθυνση, ετικέτες, σημειώσεις"),value:query,"aria-label":T$("Αναζήτηση"),oninput:e=>{query=e.target.value;limit=200;sel.clear();drawList();drawSide()}});
+  const s=el("select",{"aria-label":T$("Ταξινόμηση"),onchange:e=>{sort=e.target.value;drawList()}},[["manual",T$("Δική μου σειρά")],["title",T$("Αλφαβητικά")],["new",T$("Νεότεροι πρώτα")],["old",T$("Παλιότεροι πρώτα")],["site",T$("Ανά ιστότοπο")]].map(([v,t])=>el("option",{value:v,selected:sort===v},t)));
   const side=el("details",{id:"side",className:"card side",open:sideOpen,ontoggle:()=>{sideOpen=side.open}});
   queueMicrotask(()=>{if($("#side")===side){drawSide();drawList()}});
   return el("div",{className:"lib"},side,el("div",{},el("div",{className:"bar"},search,s),el("section",{className:"card",id:"list"})));
 },
 file(){
   const ok=agreed.backup&&agreed.terms, out=[];
-  if(root)out.push(card("Κατέβασε τη βιβλιοθήκη σου",
-    el("div",{className:"stats"},stat(bookmarks().length,"σελιδοδείκτες"),stat(folders().length,"φάκελοι"),stat(allTags().length,"ετικέτες"),stat(meta.changes||0,"αλλαγές από το τελευταίο κατέβασμα")),
-    el("p",{},"Το αρχείο ανοίγει σε κάθε browser και είναι και το αντίγραφο ασφαλείας σου. "+(meta.exported?"Τελευταίο κατέβασμα: "+when(meta.exported)+".":"Δεν το έχεις κατεβάσει ακόμα.")),
-    el("div",{className:"row"},btn("Κατέβασε το αρχείο",()=>{download("veagle-bookmarks-"+stamp()+".html",exportHtml(),"text/html");meta.changes=0;meta.exported=Date.now();save();render()},true),btn("Πώς το βάζω στον browser μου;",()=>go("guide"))),
+  if(root)out.push(card(T$("Κατέβασε τη βιβλιοθήκη σου"),
+    el("div",{className:"stats"},stat(bookmarks().length,T$("σελιδοδείκτες")),stat(folders().length,T$("φάκελοι")),stat(allTags().length,T$("ετικέτες")),stat(meta.changes||0,T$("αλλαγές από το τελευταίο κατέβασμα"))),
+    el("p",{},T$("Το αρχείο ανοίγει σε κάθε browser και είναι και το αντίγραφο ασφαλείας σου. ")+(meta.exported?T$("Τελευταίο κατέβασμα: ")+when(meta.exported)+".":T$("Δεν το έχεις κατεβάσει ακόμα."))),
+    el("div",{className:"row"},btn(T$("Κατέβασε το αρχείο"),()=>{download("veagle-bookmarks-"+stamp()+".html",exportHtml(),"text/html");meta.changes=0;meta.exported=Date.now();save();render()},true),btn(T$("Πώς το βάζω στον browser μου;"),()=>go("guide"))),
     help("s5",false,STEP.save)));
-  else out.push(card("Δεν υπάρχει βιβλιοθήκη ακόμα",el("p",{},"Φόρτωσε αρχείο από κάτω ή πάτησε «+ Νέος σελιδοδείκτης».")));
+  else out.push(card(T$("Δεν υπάρχει βιβλιοθήκη ακόμα"),el("p",{},T$("Φόρτωσε αρχείο από κάτω ή πάτησε «+ Νέος σελιδοδείκτης»."))));
   if(!ok)out.push(disclaimer());
   const input=el("input",{type:"file",accept:".html,.htm",disabled:!ok,onchange:async e=>{const f=e.target.files[0];e.target.value="";if(f)await importFile(f)}});
-  out.push(card(root?"Πρόσθεσε ή αντικατάστησε από αρχείο":"Φόρτωσε το αρχείο του browser σου",help("s1",!root,STEP.file),
-    ok?null:el("p",{},el("b",{},"Το κουμπί ανοίγει μόλις τσεκάρεις και τα δύο κουτάκια στο κόκκινο πλαίσιο.")),
-    el("div",{className:"row"},el("label",{className:"filebtn"+(ok?"":" off")},"Διάλεξε αρχείο…",input),btn("Δεν ξέρω πώς βγάζω το αρχείο",()=>go("guide"))),
-    el("p",{className:"small mute"},"Το αρχικό σου αρχείο δεν αλλάζει ποτέ.")));
-  if(ok)out.push(el("details",{className:"help"},el("summary",{},"Αντίγραφο ασφαλείας και αποποίηση ευθύνης (τα έχεις αποδεχτεί)"),disclaimer()));
+  out.push(card(root?T$("Πρόσθεσε ή αντικατάστησε από αρχείο"):T$("Φόρτωσε το αρχείο του browser σου"),help("s1",!root,STEP.file),
+    ok?null:el("p",{},el("b",{},T$("Το κουμπί ανοίγει μόλις τσεκάρεις και τα δύο κουτάκια στο κόκκινο πλαίσιο."))),
+    el("div",{className:"row"},el("label",{className:"filebtn"+(ok?"":" off")},T$("Διάλεξε αρχείο…"),input),btn(T$("Δεν ξέρω πώς βγάζω το αρχείο"),()=>go("guide"))),
+    el("p",{className:"small mute"},T$("Το αρχικό σου αρχείο δεν αλλάζει ποτέ."))));
+  if(ok)out.push(el("details",{className:"help"},el("summary",{},T$("Αντίγραφο ασφαλείας και αποποίηση ευθύνης (τα έχεις αποδεχτεί)")),disclaimer()));
   if(/^https?:$/.test(location.protocol)){
-    const a=el("a",{className:"mark",onclick:e=>{e.preventDefault();say("Μην το πατάς εδώ: σύρε το με το ποντίκι στη γραμμή σελιδοδεικτών.")}},"+ Στο Veagle");
+    const a=el("a",{className:"mark",onclick:e=>{e.preventDefault();say(T$("Μην το πατάς εδώ: σύρε το με το ποντίκι στη γραμμή σελιδοδεικτών."))}},T$("+ Στο Veagle"));
     a.setAttribute("href","javascript:(()=>{window.open("+JSON.stringify(location.origin+location.pathname+"#add=")+"+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'_blank','noopener')})()");
-    out.push(card("Κουμπί για γρήγορη προσθήκη (προαιρετικό)",el("p",{},"Σύρε το κουμπί στη γραμμή σελιδοδεικτών του browser σου. Μετά, όταν βλέπεις μια σελίδα που σου αρέσει, πάτησέ το: ανοίγει η βιβλιοθήκη με τη διεύθυνση έτοιμη και εσύ πατάς Αποθήκευση."),el("p",{},a),
-      el("p",{className:"small mute"},"Η διεύθυνση μένει στον υπολογιστή σου, δεν στέλνεται σε server. Σε λίγες σελίδες με αυστηρή ασφάλεια το κουμπί δεν δουλεύει.")));
+    out.push(card(T$("Κουμπί για γρήγορη προσθήκη (προαιρετικό)"),el("p",{},T$("Σύρε το κουμπί στη γραμμή σελιδοδεικτών του browser σου. Μετά, όταν βλέπεις μια σελίδα που σου αρέσει, πάτησέ το: ανοίγει η βιβλιοθήκη με τη διεύθυνση έτοιμη και εσύ πατάς Αποθήκευση.")),el("p",{},a),
+      el("p",{className:"small mute"},T$("Η διεύθυνση μένει στον υπολογιστή σου, δεν στέλνεται σε server. Σε λίγες σελίδες με αυστηρή ασφάλεια το κουμπί δεν δουλεύει."))));
   }
-  out.push(card("Πού βρίσκεται η βιβλιοθήκη μου;",el("ul",{className:"ul"},[
-    "Μέσα **σε αυτόν τον browser, σε αυτόν τον υπολογιστή**. Αποθηκεύεται μετά από κάθε αλλαγή που κάνεις και δεν ανεβαίνει πουθενά.",
-    "Όποιος χρησιμοποιεί τον ίδιο λογαριασμό υπολογιστή και browser μπορεί να τη δει.",
-    "**Χάνεται** αν καθαρίσεις τα δεδομένα ιστότοπων του browser ή αν δουλεύεις σε ανώνυμο παράθυρο. Το Safari μπορεί να τη σβήσει αν δεν ανοίξεις τη σελίδα για μέρες. Γι' αυτό κατέβαζε αντίγραφο.",
-    "Οι σελιδοδείκτες του ίδιου του browser **δεν αλλάζουν μόνοι τους**. Για να περάσουν εκεί, κατεβάζεις το αρχείο και κάνεις εισαγωγή."].map(li)),
-    el("div",{className:"row"},navigator.storage?.persist?btn("Ζήτα από τον browser να μην τη σβήσει μόνος του",async()=>say(await navigator.storage.persist()?"Ο browser δέχτηκε να κρατά τη βιβλιοθήκη.":"Ο browser δεν το δέχτηκε. Κατέβαζε αντίγραφο τακτικά.")):null,
-      root?btn("Σβήσε τη βιβλιοθήκη από αυτόν τον browser",wipe,"danger"):null)));
+  out.push(card(T$("Πού βρίσκεται η βιβλιοθήκη μου;"),el("ul",{className:"ul"},[
+    T$("Μέσα **σε αυτόν τον browser, σε αυτόν τον υπολογιστή**. Αποθηκεύεται μετά από κάθε αλλαγή που κάνεις και δεν ανεβαίνει πουθενά."),
+    T$("Όποιος χρησιμοποιεί τον ίδιο λογαριασμό υπολογιστή και browser μπορεί να τη δει."),
+    T$("**Χάνεται** αν καθαρίσεις τα δεδομένα ιστότοπων του browser ή αν δουλεύεις σε ανώνυμο παράθυρο. Το Safari μπορεί να τη σβήσει αν δεν ανοίξεις τη σελίδα για μέρες. Γι' αυτό κατέβαζε αντίγραφο."),
+    T$("Οι σελιδοδείκτες του ίδιου του browser **δεν αλλάζουν μόνοι τους**. Για να περάσουν εκεί, κατεβάζεις το αρχείο και κάνεις εισαγωγή.")].map(li)),
+    el("div",{className:"row"},navigator.storage?.persist?btn(T$("Ζήτα από τον browser να μην τη σβήσει μόνος του"),async()=>say(await navigator.storage.persist()?T$("Ο browser δέχτηκε να κρατά τη βιβλιοθήκη."):T$("Ο browser δεν το δέχτηκε. Κατέβαζε αντίγραφο τακτικά."))):null,
+      root?btn(T$("Σβήσε τη βιβλιοθήκη από αυτόν τον browser"),wipe,"danger"):null)));
   return out;
 },
 dups(){
   const groups=dupGroups();
-  const pref=el("select",{"aria-label":"Φάκελος που προτιμάς",onchange:e=>{prefer=e.target.value}},el("option",{value:""},"Δεν έχω προτίμηση (κράτα το πρώτο)"),
+  const pref=el("select",{"aria-label":T$("Φάκελος που προτιμάς"),onchange:e=>{prefer=e.target.value}},el("option",{value:""},T$("Δεν έχω προτίμηση (κράτα το πρώτο)")),
     folders().filter(f=>f.path.length<=2).map(f=>el("option",{value:String(f.n.id),selected:prefer===String(f.n.id)},pathText(f.path)+" ("+countIn(f.n)+")")));
   const suggest=()=>{
     const f=folders().find(x=>String(x.n.id)===prefer);
     const inside=new Set(); if(f)walk(f.n,[],n=>inside.add(n.id));
     dupSel.clear();
     for(const g of groups){const keep=g.find(b=>inside.has(b.n.id))||g[0];for(const b of g)if(b!==keep)dupSel.add(b.n.id)}
-    say("Τσεκάρισα "+dupSel.size+" αντίγραφα. Δεν σβήστηκε ακόμα τίποτα, έλεγξέ τα πρώτα."); render();
+    say(T$("Τσεκάρισα ")+dupSel.size+T$(" αντίγραφα. Δεν σβήστηκε ακόμα τίποτα, έλεγξέ τα πρώτα.")); render();
   };
   const q=norm(query);
   const shown=groups.filter(g=>!q||g.some(b=>norm(b.n.title+" "+b.n.url+" "+pathText(b.path)).includes(q)));
-  const del=btn("Στον κάδο τα τσεκαρισμένα ("+dupSel.size+")",async()=>{
+  const del=btn(T$("Στον κάδο τα τσεκαρισμένα (")+dupSel.size+")",async()=>{
     const full=groups.filter(g=>g.every(b=>dupSel.has(b.n.id))).length;
-    if(!await ask("Στον Κάδο: "+plural(dupSel.size,"σελιδοδείκτης","σελιδοδείκτες")+"."+(full?" Προσοχή: σε "+plural(full,"διεύθυνση","διευθύνσεις")+" έχεις τσεκάρει ΟΛΑ τα αντίγραφα.":" Από κάθε διεύθυνση μένει τουλάχιστον ένα αντίγραφο.")+" Μπορείς να το αναιρέσεις."))return;
-    const n=removeIds(dupSel,"διπλότυπο"); dupSel.clear(); done("Στον Κάδο: "+plural(n,"αντίγραφο","αντίγραφα")+".");
+    if(!await ask(T$("Στον Κάδο: ")+plural(dupSel.size,T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+"."+(full?T$(" Προσοχή: σε ")+plural(full,T$("διεύθυνση"),T$("διευθύνσεις"))+T$(" έχεις τσεκάρει ΟΛΑ τα αντίγραφα."):T$(" Από κάθε διεύθυνση μένει τουλάχιστον ένα αντίγραφο."))+T$(" Μπορείς να το αναιρέσεις.")))return;
+    const n=removeIds(dupSel,T$("διπλότυπο")); dupSel.clear(); done(T$("Στον Κάδο: ")+plural(n,T$("αντίγραφο"),T$("αντίγραφα"))+".");
   },true);
   del.disabled=!dupSel.size;
-  return [card("Διπλότυπα",
+  return [card(T$("Διπλότυπα"),
     help("s2",false,STEP.dups),
-    el("p",{},"Βρήκα "+plural(groups.length,"διεύθυνση που υπάρχει","διευθύνσεις που υπάρχουν")+" πάνω από μία φορά. Όποιο τσεκάρεις πάει στον Κάδο, τα άλλα μένουν."),
+    el("p",{},T$("Βρήκα ")+plural(groups.length,T$("διεύθυνση που υπάρχει"),T$("διευθύνσεις που υπάρχουν"))+T$(" πάνω από μία φορά. Όποιο τσεκάρεις πάει στον Κάδο, τα άλλα μένουν.")),
     el("label",{className:"copy"},el("input",{type:"checkbox",checked:loose,onchange:e=>{loose=e.target.checked;dupSel.clear();page=0;render()}}),
-      el("span",{},"Θεώρησε ίδια και όσα διαφέρουν μόνο σε http/https, www ή τελική κάθετο /. Συνήθως είναι η ίδια σελίδα, όχι όμως πάντα.")),
-    el("p",{},"Θέλεις να σου προτείνω; Διάλεξε από ποιον φάκελο προτιμάς να κρατηθούν τα αντίγραφα:"),
-    el("div",{className:"row"},pref,btn("Πρότεινε τι να σβηστεί",suggest),btn("Ξετσεκάρισμα όλων",()=>{dupSel.clear();render()})),
+      el("span",{},T$("Θεώρησε ίδια και όσα διαφέρουν μόνο σε http/https, www ή τελική κάθετο /. Συνήθως είναι η ίδια σελίδα, όχι όμως πάντα."))),
+    el("p",{},T$("Θέλεις να σου προτείνω; Διάλεξε από ποιον φάκελο προτιμάς να κρατηθούν τα αντίγραφα:")),
+    el("div",{className:"row"},pref,btn(T$("Πρότεινε τι να σβηστεί"),suggest),btn(T$("Ξετσεκάρισμα όλων"),()=>{dupSel.clear();render()})),
     el("div",{className:"row"},del)),
-    card("Λίστα",...pagedList(shown,g=>el("div",{className:"group"},
-      el("div",{className:"t"},g[0].n.title||"(χωρίς τίτλο)"),el("div",{className:"u"},short(g[0].n.url)),
+    card(T$("Λίστα"),...pagedList(shown,g=>el("div",{className:"group"},
+      el("div",{className:"t"},g[0].n.title||T$("(χωρίς τίτλο)")),el("div",{className:"u"},short(g[0].n.url)),
       g.map(b=>check(dupSel,b,loose?short(b.n.url):"")))))];
 },
 folders(){
@@ -402,48 +402,48 @@ folders(){
   const empty=all.filter(f=>!countIn(f.n)&&!isBar(f.n));
   const names=new Map(); for(const f of all){const k=norm(f.n.name.trim());names.set(k,(names.get(k)||0)+1)}
   const q=norm(query);
-  const shown=all.filter(f=>!q||norm(pathText(f.path)).includes(q)||(q==="ιδια"&&names.get(norm(f.n.name.trim()))>1));
-  const drop=btn("Σβήσε τους άδειους φακέλους ("+empty.length+")",async()=>{
-    if(!await ask("Άδειοι φάκελοι που θα σβηστούν: "+empty.length+". Δεν περιέχουν κανέναν σελιδοδείκτη."))return;
+  const shown=all.filter(f=>!q||norm(pathText(f.path)).includes(q)||(q===norm(T$("ιδια"))&&names.get(norm(f.n.name.trim()))>1));
+  const drop=btn(T$("Σβήσε τους άδειους φακέλους (")+empty.length+")",async()=>{
+    if(!await ask(T$("Άδειοι φάκελοι που θα σβηστούν: ")+empty.length+T$(". Δεν περιέχουν κανέναν σελιδοδείκτη.")))return;
     snapshot(); (function rec(n){n.kids=n.kids.filter(k=>{if(!isFolder(k))return true;rec(k);return countIn(k)>0||isBar(k)||k.kids.some(isFolder)})})(root);
     if(view.type==="folder"&&!index().has(view.id))view={type:"all"};
-    done("Οι άδειοι φάκελοι σβήστηκαν.");
+    done(T$("Οι άδειοι φάκελοι σβήστηκαν."));
   }); drop.disabled=!empty.length;
-  return [card("Τακτοποίηση φακέλων",
+  return [card(T$("Τακτοποίηση φακέλων"),
     help("s3",false,STEP.folders),
-    el("p",{},"«Συγχώνευση» μεταφέρει όλο το περιεχόμενο σε άλλο φάκελο. «Διαγραφή» σβήνει τον φάκελο και στέλνει στον Κάδο όσα έχει μέσα."),
-    el("p",{className:"small mute"},"Γράψε «ίδια» στην αναζήτηση για να δεις φακέλους με το ίδιο όνομα. Μετά από συγχώνευση, ξαναδές τα Διπλότυπα."),
+    el("p",{},T$("«Συγχώνευση» μεταφέρει όλο το περιεχόμενο σε άλλο φάκελο. «Διαγραφή» σβήνει τον φάκελο και στέλνει στον Κάδο όσα έχει μέσα.")),
+    el("p",{className:"small mute"},T$("Γράψε «ίδια» στην αναζήτηση για να δεις φακέλους με το ίδιο όνομα. Μετά από συγχώνευση, ξαναδές τα Διπλότυπα.")),
     el("div",{className:"row"},drop)),
-    card("Λίστα",...pagedList(shown,f=>el("div",{className:"folder"},
+    card(T$("Λίστα"),...pagedList(shown,f=>el("div",{className:"folder"},
       el("span",{className:"n"},pathText(f.path)+" ",el("span",{className:"mute"},"("+countIn(f.n)+")")),
-      btn("Άνοιγμα",()=>{tab="lib";show({type:"folder",id:f.n.id})}),btn("Μετονομασία",()=>rename(f.n.id)),btn("Συγχώνευση",()=>merge(f.n.id)),btn("Διαγραφή",()=>delFolder(f.n.id),"danger"))))];
+      btn(T$("Άνοιγμα"),()=>{tab="lib";show({type:"folder",id:f.n.id})}),btn(T$("Μετονομασία"),()=>rename(f.n.id)),btn(T$("Συγχώνευση"),()=>merge(f.n.id)),btn(T$("Διαγραφή"),()=>delFolder(f.n.id),"danger"))))];
 },
 links(){
   const input=el("input",{type:"file",accept:".json",onchange:async e=>{
     const f=e.target.files[0]; if(!f)return;
     try{const d=JSON.parse((await f.text()).replace(/^\ufeff/,""));
       if(!Array.isArray(d.results))throw 0;
-      links=new Map(d.results.map(r=>[r.url,r])); linkSel.clear(); say("Φορτώθηκαν αποτελέσματα για "+links.size+" διευθύνσεις."); render();
-    }catch(err){say("Αυτό δεν είναι αρχείο αποτελεσμάτων. Διάλεξε το link-results.json.")}
+      links=new Map(d.results.map(r=>[r.url,r])); linkSel.clear(); say(T$("Φορτώθηκαν αποτελέσματα για ")+links.size+T$(" διευθύνσεις.")); render();
+    }catch(err){say(T$("Αυτό δεν είναι αρχείο αποτελεσμάτων. Διάλεξε το link-results.json."))}
   }});
-  const out=[card("Νεκρά links (προαιρετικό)",
+  const out=[card(T$("Νεκρά links (προαιρετικό)"),
     help("s4",!links,STEP.links),
-    el("label",{className:"filebtn"},"Φόρτωσε αποτελέσματα…",input))];
+    el("label",{className:"filebtn"},T$("Φόρτωσε αποτελέσματα…"),input))];
   if(links){
     const all=bookmarks(), hit=s=>all.filter(b=>links.get(b.n.url)?.status===s);
     const dead=hit("dead"), unsure=hit("unsure");
-    const del=btn("Στον κάδο τα τσεκαρισμένα ("+linkSel.size+")",async()=>{
-      if(!await ask("Στον Κάδο: "+plural(linkSel.size,"σελιδοδείκτης","σελιδοδείκτες")+". Μπορείς να το αναιρέσεις."))return;
-      const n=removeIds(linkSel,"link που δεν ανοίγει"); linkSel.clear(); done("Στον Κάδο: "+n+".");
+    const del=btn(T$("Στον κάδο τα τσεκαρισμένα (")+linkSel.size+")",async()=>{
+      if(!await ask(T$("Στον Κάδο: ")+plural(linkSel.size,T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+T$(". Μπορείς να το αναιρέσεις.")))return;
+      const n=removeIds(linkSel,T$("link που δεν ανοίγει")); linkSel.clear(); done(T$("Στον Κάδο: ")+n+".");
     },true); del.disabled=!linkSel.size;
     const q=norm(query);
     const shown=dead.concat(unsure).filter(b=>!q||norm(b.n.title+" "+b.n.url).includes(q));
-    out.push(card("Αποτελέσματα",
-      el("div",{className:"stats"},stat(hit("ok").length,"ανοίγουν"),stat(dead.length,"δεν ανοίγουν"),stat(unsure.length,"αβέβαια")),
-      el("p",{},"«Αβέβαιο» σημαίνει ότι ο ιστότοπος αρνήθηκε ή άργησε. Συχνά δουλεύει κανονικά, γι' αυτό άνοιξέ το πριν το σβήσεις."),
-      el("div",{className:"row"},btn("Τσέκαρε όσα δεν ανοίγουν",()=>{for(const b of dead)linkSel.add(b.n.id);render()}),btn("Ξετσεκάρισμα όλων",()=>{linkSel.clear();render()}),del)),
-      card("Λίστα",...pagedList(shown,b=>{const r=links.get(b.n.url);return el("div",{className:"group"},
-        el("div",{className:"t"},(r.status==="dead"?"✖ ":"? ")+(b.n.title||"(χωρίς τίτλο)")),
+    out.push(card(T$("Αποτελέσματα"),
+      el("div",{className:"stats"},stat(hit("ok").length,T$("ανοίγουν")),stat(dead.length,T$("δεν ανοίγουν")),stat(unsure.length,T$("αβέβαια"))),
+      el("p",{},T$("«Αβέβαιο» σημαίνει ότι ο ιστότοπος αρνήθηκε ή άργησε. Συχνά δουλεύει κανονικά, γι' αυτό άνοιξέ το πριν το σβήσεις.")),
+      el("div",{className:"row"},btn(T$("Τσέκαρε όσα δεν ανοίγουν"),()=>{for(const b of dead)linkSel.add(b.n.id);render()}),btn(T$("Ξετσεκάρισμα όλων"),()=>{linkSel.clear();render()}),del)),
+      card(T$("Λίστα"),...pagedList(shown,b=>{const r=links.get(b.n.url);return el("div",{className:"group"},
+        el("div",{className:"t"},(r.status==="dead"?"✖ ":"? ")+(b.n.title||T$("(χωρίς τίτλο)"))),
         /^https?:/i.test(b.n.url)?el("a",{className:"u",href:b.n.url,target:"_blank",rel:"noopener noreferrer"},short(b.n.url)):el("div",{className:"u"},short(b.n.url)),
         el("div",{className:"small mute"},String(r.reason||"")),check(linkSel,b,""))})));
   }
@@ -451,52 +451,52 @@ links(){
 },
 trash(){
   const q=norm(query), shown=removed.slice().reverse().filter(r=>!q||norm(r.node.title+" "+r.node.url+" "+r.path.join(" ")).includes(q));
-  const all=btn("Επαναφορά όλων",()=>restore(removed.map(r=>r.id)),true), empty=btn("Άδειασμα κάδου",async()=>{
-    if(!await ask("Οριστική διαγραφή από τον Κάδο: "+plural(removed.length,"σελιδοδείκτης","σελιδοδείκτες")+".\nΜετά το κλείσιμο της σελίδας δεν γίνεται αναίρεση.",null,{ok:"Άδειασμα"}))return;
-    snapshot(); removed=[]; done("Ο Κάδος άδειασε.")},"danger"), list=btn("Κατέβασε λίστα",()=>download("kados-"+stamp()+".txt","\ufeff"+removed.map(r=>[r.reason,pathText(r.path),r.node.title,r.node.url].join("\t")).join("\r\n")+"\r\nΔημιουργήθηκε με Veagle Bookmark Manager · ferelis.gr\r\n","text/plain"));
+  const all=btn(T$("Επαναφορά όλων"),()=>restore(removed.map(r=>r.id)),true), empty=btn(T$("Άδειασμα κάδου"),async()=>{
+    if(!await ask(T$("Οριστική διαγραφή από τον Κάδο: ")+plural(removed.length,T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+T$(".\nΜετά το κλείσιμο της σελίδας δεν γίνεται αναίρεση."),null,{ok:T$("Άδειασμα")}))return;
+    snapshot(); removed=[]; done(T$("Ο Κάδος άδειασε."))},"danger"), list=btn(T$("Κατέβασε λίστα"),()=>download("kados-"+stamp()+".txt","\ufeff"+removed.map(r=>[r.reason,pathText(r.path),r.node.title,r.node.url].join("\t")).join("\r\n")+T$("\r\nΔημιουργήθηκε με Veagle Bookmark Manager · ferelis.gr\r\n"),"text/plain"));
   all.disabled=empty.disabled=list.disabled=!removed.length;
-  return card("Κάδος",el("p",{},"Ό,τι σβήνεις έρχεται εδώ και μένει μέχρι να αδειάσεις εσύ τον Κάδο. Η επαναφορά το γυρίζει στον φάκελό του."),el("div",{className:"row"},all,list,empty),
-    ...pagedList(shown,r=>el("div",{className:"folder"},el("div",{className:"n"},el("div",{},el("b",{},r.node.title||"(χωρίς τίτλο)")),el("div",{className:"u"},short(r.node.url)),el("div",{className:"u"},pathText(r.path)+" · "+r.reason+" · "+when(r.at))),btn("Επαναφορά",()=>restore([r.id])))));
+  return card(T$("Κάδος"),el("p",{},T$("Ό,τι σβήνεις έρχεται εδώ και μένει μέχρι να αδειάσεις εσύ τον Κάδο. Η επαναφορά το γυρίζει στον φάκελό του.")),el("div",{className:"row"},all,list,empty),
+    ...pagedList(shown,r=>el("div",{className:"folder"},el("div",{className:"n"},el("div",{},el("b",{},r.node.title||T$("(χωρίς τίτλο)"))),el("div",{className:"u"},short(r.node.url)),el("div",{className:"u"},pathText(r.path)+" · "+r.reason+" · "+when(r.at))),btn(T$("Επαναφορά"),()=>restore([r.id])))));
 }
 };
 function restore(ids){
   const want=new Set(ids), back=removed.filter(r=>want.has(r.id)); if(!back.length)return;
   snapshot();
   for(const r of back){let f=root;for(const name of r.path){let k=f.kids.find(x=>isFolder(x)&&x.name===name);if(!k){k={id:nextId++,name,attrs:{add_date:now()},kids:[]};f.kids.push(k)}f=k}f.kids.push(structuredClone(r.node))}
-  removed=removed.filter(r=>!want.has(r.id)); done(back.length===1?"Ο σελιδοδείκτης γύρισε στο «"+pathText(back[0].path)+"».":"Γύρισαν "+back.length+" σελιδοδείκτες.");
+  removed=removed.filter(r=>!want.has(r.id)); done(back.length===1?T$("Ο σελιδοδείκτης γύρισε στο «")+pathText(back[0].path)+T$("»."):T$("Γύρισαν ")+back.length+T$(" σελιδοδείκτες."));
 }
 function welcome(){
-  return [card("Όλοι οι σελιδοδείκτες σου σε ένα μέρος",
-    el("p",{},"Οργάνωσέ τους σε φακέλους, βάλε ετικέτες και σημειώσεις, βρες αμέσως ό,τι ψάχνεις και καθάρισε διπλότυπα και νεκρά links. Όλα μένουν σε αυτόν τον browser."),
-    el("div",{className:"row"},btn("Φέρε τους σελιδοδείκτες μου",()=>go("file"),true),btn("Ξεκίνα με άδεια βιβλιοθήκη",()=>{root={id:0,name:"",attrs:{},kids:[]};save();say("Η βιβλιοθήκη σου είναι έτοιμη.");render()}),btn("Οδηγίες",()=>go("guide"))))];
+  return [card(T$("Όλοι οι σελιδοδείκτες σου σε ένα μέρος"),
+    el("p",{},T$("Οργάνωσέ τους σε φακέλους, βάλε ετικέτες και σημειώσεις, βρες αμέσως ό,τι ψάχνεις και καθάρισε διπλότυπα και νεκρά links. Όλα μένουν σε αυτόν τον browser.")),
+    el("div",{className:"row"},btn(T$("Φέρε τους σελιδοδείκτες μου"),()=>go("file"),true),btn(T$("Ξεκίνα με άδεια βιβλιοθήκη"),()=>{root={id:0,name:"",attrs:{},kids:[]};save();say(T$("Η βιβλιοθήκη σου είναι έτοιμη."));render()}),btn(T$("Οδηγίες"),()=>go("guide"))))];
 }
 async function importFile(f){
   const t=parse(await f.text()); let count=0; walk(t,[],n=>{if(n.url!=null)count++});
-  if(!count)return say("Δεν βρήκα σελιδοδείκτες. Διάλεξε το αρχείο HTML που έβγαλες από τον browser.");
+  if(!count)return say(T$("Δεν βρήκα σελιδοδείκτες. Διάλεξε το αρχείο HTML που έβγαλες από τον browser."));
   if(root&&bookmarks().length){
     const add=el("input",{type:"radio",name:"how",checked:true}), rep=el("input",{type:"radio",name:"how"}), skip=el("input",{type:"checkbox",checked:true});
-    if(!await ask("Το αρχείο «"+f.name+"» έχει "+plural(count,"σελιδοδείκτη","σελιδοδείκτες")+". Τι να κάνω;",[
-      el("label",{className:"opt"},add,"Πρόσθεσέ τους σε νέο φάκελο, δίπλα σε όσους έχω"),
-      el("label",{className:"opt",style:"margin-left:28px"},skip,"Μην προσθέσεις διευθύνσεις που έχω ήδη"),
-      el("label",{className:"opt"},rep,"Αντικατάστησε τη βιβλιοθήκη μου με το αρχείο")],{ok:"Συνέχισε"}))return;
+    if(!await ask(T$("Το αρχείο «")+f.name+T$("» έχει ")+plural(count,T$("σελιδοδείκτη"),T$("σελιδοδείκτες"))+T$(". Τι να κάνω;"),[
+      el("label",{className:"opt"},add,T$("Πρόσθεσέ τους σε νέο φάκελο, δίπλα σε όσους έχω")),
+      el("label",{className:"opt",style:"margin-left:28px"},skip,T$("Μην προσθέσεις διευθύνσεις που έχω ήδη")),
+      el("label",{className:"opt"},rep,T$("Αντικατάστησε τη βιβλιοθήκη μου με το αρχείο"))],{ok:T$("Συνέχισε")}))return;
     if(rep.checked){
-      if(!await ask("Η βιβλιοθήκη που έχεις τώρα ("+plural(bookmarks().length,"σελιδοδείκτης","σελιδοδείκτες")+") θα αντικατασταθεί από το αρχείο ("+count+").\nΑναιρείται μόνο μέχρι να κλείσεις τη σελίδα.",null,{ok:"Αντικατάσταση"}))return;
+      if(!await ask(T$("Η βιβλιοθήκη που έχεις τώρα (")+plural(bookmarks().length,T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+T$(") θα αντικατασταθεί από το αρχείο (")+count+T$(").\nΑναιρείται μόνο μέχρι να κλείσεις τη σελίδα."),null,{ok:T$("Αντικατάσταση")}))return;
       snapshot(); root=t; view={type:"all"};
     }else{
       const have=new Set(bookmarks().map(b=>b.n.url)); let skipped=0;
       (function rec(n){delete n.attrs.personal_toolbar_folder;n.kids=n.kids.filter(k=>{if(isFolder(k)){const was=countIn(k);rec(k);return !was||countIn(k)>0}if(skip.checked&&k.url!=null&&have.has(k.url)){skipped++;return false}return true})})(t);
-      if(skipped===count)return say("Τους έχεις ήδη όλους. Δεν προστέθηκε τίποτα.");
-      snapshot(); const box={id:nextId++,name:"Εισαγωγή "+new Date().toLocaleDateString("el-GR"),attrs:{add_date:now()},kids:t.kids}; root.kids.push(box); view={type:"folder",id:box.id}; openIds.add(box.id);
-      tab="lib"; return done("Προστέθηκαν "+(count-skipped)+"."+(skipped?" Παραλείφθηκαν "+skipped+" που είχες ήδη.":""));
+      if(skipped===count)return say(T$("Τους έχεις ήδη όλους. Δεν προστέθηκε τίποτα."));
+      snapshot(); const box={id:nextId++,name:T$("Εισαγωγή ")+new Date().toLocaleDateString(LOC$()),attrs:{add_date:now()},kids:t.kids}; root.kids.push(box); view={type:"folder",id:box.id}; openIds.add(box.id);
+      tab="lib"; return done(T$("Προστέθηκαν ")+(count-skipped)+"."+(skipped?T$(" Παραλείφθηκαν ")+skipped+T$(" που είχες ήδη."):""));
     }
   }else{const had=!!root;if(had)snapshot();root=t;view={type:"all"};if(!had){undoStack=[];undoState()}}
   sel.clear();dupSel.clear();linkSel.clear();links=null;sort="manual";query="";tab="lib";
   for(const k of root.kids)if(isFolder(k)&&root.kids.length<4)openIds.add(k.id);
-  done("Στη βιβλιοθήκη: "+plural(count,"σελιδοδείκτης","σελιδοδείκτες")+".");
+  done(T$("Στη βιβλιοθήκη: ")+plural(count,T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+".");
 }
 async function wipe(){
-  if(!await ask("Θα σβηστούν οριστικά από αυτόν τον browser η βιβλιοθήκη ("+plural(bookmarks().length,"σελιδοδείκτης","σελιδοδείκτες")+") και ο Κάδος.\nΔεν γίνεται αναίρεση. Οι σελιδοδείκτες του browser σου και τα αρχεία που κατέβασες δεν πειράζονται.",null,{ok:"Σβήσε τα όλα"}))return;
-  root=null;removed=[];meta={backup:agreed.backup,terms:agreed.terms};undoStack=[];sel.clear();view={type:"all"};links=null;undoState();await save();go("lib");say("Η βιβλιοθήκη σβήστηκε από αυτόν τον browser.");
+  if(!await ask(T$("Θα σβηστούν οριστικά από αυτόν τον browser η βιβλιοθήκη (")+plural(bookmarks().length,T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+T$(") και ο Κάδος.\nΔεν γίνεται αναίρεση. Οι σελιδοδείκτες του browser σου και τα αρχεία που κατέβασες δεν πειράζονται."),null,{ok:T$("Σβήσε τα όλα")}))return;
+  root=null;removed=[];meta={backup:agreed.backup,terms:agreed.terms};undoStack=[];sel.clear();view={type:"all"};links=null;undoState();await save();go("lib");say(T$("Η βιβλιοθήκη σβήστηκε από αυτόν τον browser."));
 }
 
 /* ---------- αποποίηση και οδηγίες ---------- */
@@ -504,7 +504,7 @@ const agreed={get backup(){return !!meta.backup},get terms(){return !!meta.terms
 const li=t=>{const e=el("li",{});t.split("**").forEach((x,i)=>e.append(i%2?el("b",{},x):x));return e};
 const steps=a=>el("ol",{},a.map(li));
 function help(key,start,items){
-  const d=el("details",{className:"help"},el("summary",{},"Αναλυτικές οδηγίες, βήμα προς βήμα"),steps(items));
+  const d=el("details",{className:"help"},el("summary",{},T$("Αναλυτικές οδηγίες, βήμα προς βήμα")),steps(items));
   d.open=opened.has(key)?opened.get(key):start; d.ontoggle=()=>opened.set(key,d.open); return d;
 }
 function disclaimer(){
@@ -512,83 +512,83 @@ function disclaimer(){
 @@DISCLAIMER@@
 }
 const STEP={
-file:["Βεβαιώσου ότι έχεις το αντίγραφο ασφαλείας από το κόκκινο πλαίσιο.",
-  "Τσεκάρισε **και τα δύο** κουτάκια του πλαισίου (κλικ πάνω στο μικρό τετράγωνο). Χρειάζεται μόνο την πρώτη φορά.",
-  "Πάτησε **Διάλεξε αρχείο…**. Θα ανοίξει ένα παράθυρο με τα αρχεία σου.",
-  "Πήγαινε στον φάκελο **Λήψεις** (Downloads) και κάνε διπλό κλικ στο αρχείο των σελιδοδεικτών. Το όνομά του τελειώνει σε **.html** και συνήθως περιέχει τη λέξη bookmarks ή favorites.",
-  "Αν έχεις ήδη βιβλιοθήκη, θα σε ρωτήσει αν θέλεις **προσθήκη** ή **αντικατάσταση**. Αν δεν είσαι σίγουρος, διάλεξε προσθήκη.",
-  "Θα δεις τους σελιδοδείκτες σου στη **Βιβλιοθήκη**. Μένουν εκεί και όταν κλείσεις τη σελίδα."],
-lib:["**Προσθήκη:** πάτησε πάνω δεξιά **+ Νέος σελιδοδείκτης**, επικόλλησε τη διεύθυνση και πάτησε Αποθήκευση.",
-  "**Άνοιγμα:** κλικ στον τίτλο. Ανοίγει σε νέα καρτέλα.",
-  "**Επεξεργασία:** πάτησε το μολύβι ✎ για να αλλάξεις τίτλο, διεύθυνση, φάκελο, ετικέτες ή σημείωση.",
-  "**Αγαπημένα:** πάτησε το ☆. Θα τα βρίσκεις όλα μαζί αριστερά, στο ★ Αγαπημένα.",
-  "**Ετικέτες:** λέξεις που βάζεις εσύ, π.χ. «συνταγές». Ένας σελιδοδείκτης είναι σε έναν φάκελο, αλλά μπορεί να έχει πολλές ετικέτες.",
-  "**Αναζήτηση:** ψάχνει παντού, και στις σημειώσεις. Δεν πειράζει αν ξεχάσεις τους τόνους.",
-  "**Πολλοί μαζί:** τσέκαρε όσους θέλεις (με Shift πιάνεις ολόκληρη σειρά). Εμφανίζονται κουμπιά για μετακίνηση, ετικέτες και κάδο. Στη μετακίνηση γράφεις λίγα γράμματα και βρίσκεις αμέσως τον φάκελο.",
-  "**Σύρσιμο:** πιάσε έναν σελιδοδείκτη με το ποντίκι και άφησέ τον πάνω σε φάκελο. Μέσα σε φάκελο, με «Δική μου σειρά», άφησέ τον πάνω σε άλλον για να μπει πριν από αυτόν. Το ίδιο κάνουν τα κουμπιά ↑ και ↓.",
-  "**Πλήκτρα:** / πάει στην αναζήτηση, N φτιάχνει νέο σελιδοδείκτη, Delete στέλνει τους επιλεγμένους στον Κάδο, Ctrl+Z κάνει αναίρεση.",
-  "**Λάθος;** Πάτησε **Αναίρεση**. Θυμάται τις τελευταίες 15 αλλαγές, μέχρι να κλείσεις τη σελίδα. Ό,τι έσβησες μένει στον **Κάδο** και μετά."],
-dups:["**Διπλότυπο** είναι η ίδια διεύθυνση αποθηκευμένη δύο ή περισσότερες φορές.",
-  "Στη λίστα, κάθε γραμμή με κουτάκι είναι ένα αντίγραφο και δείχνει σε ποιον φάκελο βρίσκεται.",
-  "**Τσεκαρισμένο σημαίνει: θα σβηστεί.** Ατσέκαριστο σημαίνει: θα μείνει.",
-  "Ο εύκολος τρόπος: στο αναπτυσσόμενο κουτί διάλεξε τον φάκελο που θεωρείς «σωστό» και πάτησε **Πρότεινε τι να σβηστεί**. Ακόμα δεν σβήνεται τίποτα.",
-  "Κοίτα τη λίστα. Με **Επόμενα** αλλάζεις σελίδα και με την αναζήτηση βρίσκεις κάτι συγκεκριμένο. Ξετσεκάρισε ό,τι θέλεις να κρατήσεις.",
-  "Πάτησε **Στον κάδο τα τσεκαρισμένα**, διάβασε το μήνυμα και πάτησε **Ναι, συνέχισε**. Αν διστάζεις, πάτησε **Άκυρο**.",
-  "Μετάνιωσες; Πάτησε **Αναίρεση** ή βρες τα στον **Κάδο**."],
-folders:["Αυτό το βήμα δεν είναι υποχρεωτικό.",
-  "Ο αριθμός σε παρένθεση δείχνει πόσους σελιδοδείκτες έχει μέσα ο φάκελος, μαζί με τους υποφακέλους του.",
-  "**Μετονομασία:** γράψε το νέο όνομα και πάτησε Αποθήκευση.",
-  "**Συγχώνευση:** διάλεξε σε ποιον φάκελο θα πάνε τα περιεχόμενα. Ο παλιός φάκελος εξαφανίζεται, τα περιεχόμενά του όχι. Υποφάκελοι με ίδιο όνομα ενώνονται.",
-  "**Διαγραφή:** σβήνεται ο φάκελος **και όλα όσα έχει μέσα** πηγαίνουν στον Κάδο.",
-  "Τον φάκελο της γραμμής σελιδοδεικτών του browser (Bookmarks bar, Αγαπημένα) καλύτερα **μην τον σβήσεις και μην τον συγχωνεύσεις** σε άλλον.",
-  "Αν έκανες συγχωνεύσεις, ξαναδές τα **Διπλότυπα**: μπορεί να δημιουργήθηκαν νέα."],
-links:["Ο βοηθός δουλεύει **μόνο σε Windows**. Σε Mac, Linux ή κινητό προσπέρασε αυτό το βήμα.",
-  "Κατέβασε πρώτα το ZIP της εφαρμογής από τη σελίδα της στο ferelis.gr, αν δεν το έχεις. Κάνε αποσυμπίεση: δεξί κλικ στο zip, **Εξαγωγή όλων** (Extract All), **Εξαγωγή**.",
-  "Από την καρτέλα **Αρχείο και αντίγραφα** κατέβασε το αρχείο της βιβλιοθήκης σου. Αυτό θα ελεγχθεί.",
-  "Βεβαιώσου ότι είσαι στο δίκτυο του σπιτιού σου και **όχι** σε δίκτυο δουλειάς.",
-  "Στον φάκελο **VeagleBookmarkManager** κάνε διπλό κλικ στο **Check-Links** (ή Check-Links.bat). Θα ανοίξει ένα μαύρο παράθυρο.",
-  "Αν τα Windows βγάλουν προειδοποίηση ασφαλείας, σταμάτα και σκέψου: συνέχισε **μόνο** αν ξέρεις από πού πήρες το αρχείο και το εμπιστεύεσαι. Αν δεν είσαι σίγουρος, κλείσε το. Σε υπολογιστή εταιρείας μπορεί να είναι κλειδωμένο: μην προσπαθήσεις να το παρακάμψεις.",
-  "Διάλεξε το αρχείο σελιδοδεικτών, διάβασε τις προειδοποιήσεις, γράψε **NAI** και πάτησε Enter.",
-  "Περίμενε. Με πολλούς σελιδοδείκτες μπορεί να χρειαστούν αρκετά λεπτά. Μην κλείσεις το παράθυρο.",
-  "Όταν γράψει «Έτοιμο», γύρνα εδώ, πάτησε **Φόρτωσε αποτελέσματα…** και διάλεξε το **link-results.json** από τον φάκελο VeagleBookmarkManager.",
-  "**✖** σημαίνει ότι δεν ανοίγει. **?** σημαίνει αβέβαιο: κάνε κλικ στη διεύθυνση για να τη δεις πριν αποφασίσεις. Μην ανοίγεις διευθύνσεις που δεν εμπιστεύεσαι."],
-save:["Πάτησε **Κατέβασε το αρχείο**. Θα αποθηκευτεί στις **Λήψεις** με όνομα **veagle-bookmarks** και τη σημερινή ημερομηνία.",
-  "Κράτησέ το σαν αντίγραφο ασφαλείας, καλύτερα και σε USB. Με το ίδιο αρχείο μεταφέρεις τη βιβλιοθήκη σε άλλον υπολογιστή: το φορτώνεις εκεί από αυτή την καρτέλα.",
-  "**Ο browser σου δεν αλλάζει μόνος του.** Για να περάσεις το αρχείο μέσα του, ακολούθησε την καρτέλα **Οδηγίες**.",
-  "Οι ετικέτες και οι σημειώσεις γράφονται στο αρχείο και διαβάζονται ξανά εδώ. Ο Chrome και άλλοι browsers μπορεί να τις **αγνοήσουν** στη δική τους εισαγωγή. Οι διευθύνσεις και οι φάκελοι περνούν.",
-  "Ο Κάδος δεν μπαίνει στο αρχείο."]
+file:[T$("Βεβαιώσου ότι έχεις το αντίγραφο ασφαλείας από το κόκκινο πλαίσιο."),
+  T$("Τσεκάρισε **και τα δύο** κουτάκια του πλαισίου (κλικ πάνω στο μικρό τετράγωνο). Χρειάζεται μόνο την πρώτη φορά."),
+  T$("Πάτησε **Διάλεξε αρχείο…**. Θα ανοίξει ένα παράθυρο με τα αρχεία σου."),
+  T$("Πήγαινε στον φάκελο **Λήψεις** (Downloads) και κάνε διπλό κλικ στο αρχείο των σελιδοδεικτών. Το όνομά του τελειώνει σε **.html** και συνήθως περιέχει τη λέξη bookmarks ή favorites."),
+  T$("Αν έχεις ήδη βιβλιοθήκη, θα σε ρωτήσει αν θέλεις **προσθήκη** ή **αντικατάσταση**. Αν δεν είσαι σίγουρος, διάλεξε προσθήκη."),
+  T$("Θα δεις τους σελιδοδείκτες σου στη **Βιβλιοθήκη**. Μένουν εκεί και όταν κλείσεις τη σελίδα.")],
+lib:[T$("**Προσθήκη:** πάτησε πάνω δεξιά **+ Νέος σελιδοδείκτης**, επικόλλησε τη διεύθυνση και πάτησε Αποθήκευση."),
+  T$("**Άνοιγμα:** κλικ στον τίτλο. Ανοίγει σε νέα καρτέλα."),
+  T$("**Επεξεργασία:** πάτησε το μολύβι ✎ για να αλλάξεις τίτλο, διεύθυνση, φάκελο, ετικέτες ή σημείωση."),
+  T$("**Αγαπημένα:** πάτησε το ☆. Θα τα βρίσκεις όλα μαζί αριστερά, στο ★ Αγαπημένα."),
+  T$("**Ετικέτες:** λέξεις που βάζεις εσύ, π.χ. «συνταγές». Ένας σελιδοδείκτης είναι σε έναν φάκελο, αλλά μπορεί να έχει πολλές ετικέτες."),
+  T$("**Αναζήτηση:** ψάχνει παντού, και στις σημειώσεις. Δεν πειράζει αν ξεχάσεις τους τόνους."),
+  T$("**Πολλοί μαζί:** τσέκαρε όσους θέλεις (με Shift πιάνεις ολόκληρη σειρά). Εμφανίζονται κουμπιά για μετακίνηση, ετικέτες και κάδο. Στη μετακίνηση γράφεις λίγα γράμματα και βρίσκεις αμέσως τον φάκελο."),
+  T$("**Σύρσιμο:** πιάσε έναν σελιδοδείκτη με το ποντίκι και άφησέ τον πάνω σε φάκελο. Μέσα σε φάκελο, με «Δική μου σειρά», άφησέ τον πάνω σε άλλον για να μπει πριν από αυτόν. Το ίδιο κάνουν τα κουμπιά ↑ και ↓."),
+  T$("**Πλήκτρα:** / πάει στην αναζήτηση, N φτιάχνει νέο σελιδοδείκτη, Delete στέλνει τους επιλεγμένους στον Κάδο, Ctrl+Z κάνει αναίρεση."),
+  T$("**Λάθος;** Πάτησε **Αναίρεση**. Θυμάται τις τελευταίες 15 αλλαγές, μέχρι να κλείσεις τη σελίδα. Ό,τι έσβησες μένει στον **Κάδο** και μετά.")],
+dups:[T$("**Διπλότυπο** είναι η ίδια διεύθυνση αποθηκευμένη δύο ή περισσότερες φορές."),
+  T$("Στη λίστα, κάθε γραμμή με κουτάκι είναι ένα αντίγραφο και δείχνει σε ποιον φάκελο βρίσκεται."),
+  T$("**Τσεκαρισμένο σημαίνει: θα σβηστεί.** Ατσέκαριστο σημαίνει: θα μείνει."),
+  T$("Ο εύκολος τρόπος: στο αναπτυσσόμενο κουτί διάλεξε τον φάκελο που θεωρείς «σωστό» και πάτησε **Πρότεινε τι να σβηστεί**. Ακόμα δεν σβήνεται τίποτα."),
+  T$("Κοίτα τη λίστα. Με **Επόμενα** αλλάζεις σελίδα και με την αναζήτηση βρίσκεις κάτι συγκεκριμένο. Ξετσεκάρισε ό,τι θέλεις να κρατήσεις."),
+  T$("Πάτησε **Στον κάδο τα τσεκαρισμένα**, διάβασε το μήνυμα και πάτησε **Ναι, συνέχισε**. Αν διστάζεις, πάτησε **Άκυρο**."),
+  T$("Μετάνιωσες; Πάτησε **Αναίρεση** ή βρες τα στον **Κάδο**.")],
+folders:[T$("Αυτό το βήμα δεν είναι υποχρεωτικό."),
+  T$("Ο αριθμός σε παρένθεση δείχνει πόσους σελιδοδείκτες έχει μέσα ο φάκελος, μαζί με τους υποφακέλους του."),
+  T$("**Μετονομασία:** γράψε το νέο όνομα και πάτησε Αποθήκευση."),
+  T$("**Συγχώνευση:** διάλεξε σε ποιον φάκελο θα πάνε τα περιεχόμενα. Ο παλιός φάκελος εξαφανίζεται, τα περιεχόμενά του όχι. Υποφάκελοι με ίδιο όνομα ενώνονται."),
+  T$("**Διαγραφή:** σβήνεται ο φάκελος **και όλα όσα έχει μέσα** πηγαίνουν στον Κάδο."),
+  T$("Τον φάκελο της γραμμής σελιδοδεικτών του browser (Bookmarks bar, Αγαπημένα) καλύτερα **μην τον σβήσεις και μην τον συγχωνεύσεις** σε άλλον."),
+  T$("Αν έκανες συγχωνεύσεις, ξαναδές τα **Διπλότυπα**: μπορεί να δημιουργήθηκαν νέα.")],
+links:[T$("Ο βοηθός δουλεύει **μόνο σε Windows**. Σε Mac, Linux ή κινητό προσπέρασε αυτό το βήμα."),
+  T$("Κατέβασε πρώτα το ZIP της εφαρμογής από τη σελίδα της στο ferelis.gr, αν δεν το έχεις. Κάνε αποσυμπίεση: δεξί κλικ στο zip, **Εξαγωγή όλων** (Extract All), **Εξαγωγή**."),
+  T$("Από την καρτέλα **Αρχείο και αντίγραφα** κατέβασε το αρχείο της βιβλιοθήκης σου. Αυτό θα ελεγχθεί."),
+  T$("Βεβαιώσου ότι είσαι στο δίκτυο του σπιτιού σου και **όχι** σε δίκτυο δουλειάς."),
+  T$("Στον φάκελο **VeagleBookmarkManager** κάνε διπλό κλικ στο **Check-Links** (ή Check-Links.bat). Θα ανοίξει ένα μαύρο παράθυρο."),
+  T$("Αν τα Windows βγάλουν προειδοποίηση ασφαλείας, σταμάτα και σκέψου: συνέχισε **μόνο** αν ξέρεις από πού πήρες το αρχείο και το εμπιστεύεσαι. Αν δεν είσαι σίγουρος, κλείσε το. Σε υπολογιστή εταιρείας μπορεί να είναι κλειδωμένο: μην προσπαθήσεις να το παρακάμψεις."),
+  T$("Διάλεξε το αρχείο σελιδοδεικτών, διάβασε τις προειδοποιήσεις, γράψε **NAI** και πάτησε Enter."),
+  T$("Περίμενε. Με πολλούς σελιδοδείκτες μπορεί να χρειαστούν αρκετά λεπτά. Μην κλείσεις το παράθυρο."),
+  T$("Όταν γράψει «Έτοιμο», γύρνα εδώ, πάτησε **Φόρτωσε αποτελέσματα…** και διάλεξε το **link-results.json** από τον φάκελο VeagleBookmarkManager."),
+  T$("**✖** σημαίνει ότι δεν ανοίγει. **?** σημαίνει αβέβαιο: κάνε κλικ στη διεύθυνση για να τη δεις πριν αποφασίσεις. Μην ανοίγεις διευθύνσεις που δεν εμπιστεύεσαι.")],
+save:[T$("Πάτησε **Κατέβασε το αρχείο**. Θα αποθηκευτεί στις **Λήψεις** με όνομα **veagle-bookmarks** και τη σημερινή ημερομηνία."),
+  T$("Κράτησέ το σαν αντίγραφο ασφαλείας, καλύτερα και σε USB. Με το ίδιο αρχείο μεταφέρεις τη βιβλιοθήκη σε άλλον υπολογιστή: το φορτώνεις εκεί από αυτή την καρτέλα."),
+  T$("**Ο browser σου δεν αλλάζει μόνος του.** Για να περάσεις το αρχείο μέσα του, ακολούθησε την καρτέλα **Οδηγίες**."),
+  T$("Οι ετικέτες και οι σημειώσεις γράφονται στο αρχείο και διαβάζονται ξανά εδώ. Ο Chrome και άλλοι browsers μπορεί να τις **αγνοήσουν** στη δική τους εισαγωγή. Οι διευθύνσεις και οι φάκελοι περνούν."),
+  T$("Ο Κάδος δεν μπαίνει στο αρχείο.")]
 };
 @@BROWSERS@@
 function guideView(){
-  return [card("Πώς δουλεύει η Βιβλιοθήκη",steps(STEP.lib)),
+  return [card(T$("Πώς δουλεύει η Βιβλιοθήκη"),steps(STEP.lib)),
 @@GUIDE@@
 }
 
 /* ---------- βοηθητικά ---------- */
 const stat=(n,t)=>el("div",{},el("b",{},String(n)),el("span",{className:"mute"},t));
 const short=u=>u.length>160?u.slice(0,157)+"…":u;
-const when=t=>new Date(t).toLocaleString("el-GR",{dateStyle:"short",timeStyle:"short"});
+const when=t=>new Date(t).toLocaleString(LOC$(),{dateStyle:"short",timeStyle:"short"});
 const stamp=()=>{const d=new Date(),p=x=>String(x).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 function check(set,b,extra){
   const lab=el("label",{className:"copy"+(set.has(b.n.id)?" on":"")});
   const box=el("input",{type:"checkbox","data-ck":b.n.id,checked:set.has(b.n.id),onchange:()=>{box.checked?set.add(b.n.id):set.delete(b.n.id);const y=scrollY;render();scrollTo(0,y);$('[data-ck="'+b.n.id+'"]')?.focus({preventScroll:true})}});
-  lab.append(box,el("span",{},el("span",{className:"path"},"Σβήσε: "+pathText(b.path)),extra?el("div",{className:"u"},extra):""));
+  lab.append(box,el("span",{},el("span",{className:"path"},T$("Σβήσε: ")+pathText(b.path)),extra?el("div",{className:"u"},extra):""));
   return lab;
 }
 function pagedList(items,draw){
   const size=40, pages=Math.max(1,Math.ceil(items.length/size)); page=Math.min(page,pages-1);
-  const search=el("input",{type:"search",placeholder:"Αναζήτηση και Enter","aria-label":"Αναζήτηση στη λίστα",value:query,onchange:e=>{query=e.target.value;page=0;render()}});
-  const prev=btn("← Προηγούμενα",()=>{page--;render()}), next=btn("Επόμενα →",()=>{page++;render()});
+  const search=el("input",{type:"search",placeholder:T$("Αναζήτηση και Enter"),"aria-label":T$("Αναζήτηση στη λίστα"),value:query,onchange:e=>{query=e.target.value;page=0;render()}});
+  const prev=btn(T$("← Προηγούμενα"),()=>{page--;render()}), next=btn(T$("Επόμενα →"),()=>{page++;render()});
   prev.disabled=!page; next.disabled=page>=pages-1;
-  return [el("div",{className:"row"},search),...(items.length?items.slice(page*size,(page+1)*size).map(draw):[el("p",{className:"mute"},"Δεν υπάρχει κάτι εδώ.")]),
-    pages>1?el("div",{className:"row"},prev,el("span",{},"Σελίδα "+(page+1)+" από "+pages),next):""];
+  return [el("div",{className:"row"},search),...(items.length?items.slice(page*size,(page+1)*size).map(draw):[el("p",{className:"mute"},T$("Δεν υπάρχει κάτι εδώ."))]),
+    pages>1?el("div",{className:"row"},prev,el("span",{},T$("Σελίδα ")+(page+1)+T$(" από ")+pages),next):""];
 }
 async function rename(id){
   const f=index().get(id); if(!f)return;
   const input=el("input",{type:"text",value:f.n.name,"data-first":""});
-  if(!await ask("Μετονομασία φακέλου",field("Νέο όνομα",input),{ok:"Αποθήκευση",check:()=>input.value.trim()?"":"Γράψε ένα όνομα."}))return;
-  const x=index().get(id); if(!x)return say("Ο φάκελος δεν υπάρχει πια.");
-  snapshot(); x.n.name=input.value.trim(); done("Ο φάκελος μετονομάστηκε.");
+  if(!await ask(T$("Μετονομασία φακέλου"),field(T$("Νέο όνομα"),input),{ok:T$("Αποθήκευση"),check:()=>input.value.trim()?"":T$("Γράψε ένα όνομα.")}))return;
+  const x=index().get(id); if(!x)return say(T$("Ο φάκελος δεν υπάρχει πια."));
+  snapshot(); x.n.name=input.value.trim(); done(T$("Ο φάκελος μετονομάστηκε."));
 }
 function mergeInto(src,dst){
   for(const k of src.kids){
@@ -600,22 +600,22 @@ function mergeInto(src,dst){
 async function merge(id){
   const f=index().get(id); if(!f)return;
   const ban=banOf([id]), targets=folders().filter(x=>!ban.has(x.n.id));
-  if(!targets.length)return say("Δεν υπάρχει άλλος φάκελος.");
+  if(!targets.length)return say(T$("Δεν υπάρχει άλλος φάκελος."));
   const s=el("select",{},targets.map(x=>el("option",{value:String(x.n.id),"data-path":pathText(x.path)},pathText(x.path))));
-  if(!await ask("Μεταφορά όλου του περιεχομένου του «"+f.n.name+"» σε άλλο φάκελο. Ο «"+f.n.name+"» μετά φεύγει.",folderField("Στον φάκελο",s,true),{ok:"Συγχώνευση",check:()=>noFolder(s)}))return;
-  const m=index(), a=m.get(id), b=m.get(Number(s.value)); if(!a||!b)return say("Ο φάκελος δεν υπάρχει πια.");
+  if(!await ask(T$("Μεταφορά όλου του περιεχομένου του «")+f.n.name+T$("» σε άλλο φάκελο. Ο «")+f.n.name+T$("» μετά φεύγει."),folderField(T$("Στον φάκελο"),s,true),{ok:T$("Συγχώνευση"),check:()=>noFolder(s)}))return;
+  const m=index(), a=m.get(id), b=m.get(Number(s.value)); if(!a||!b)return say(T$("Ο φάκελος δεν υπάρχει πια."));
   snapshot(); a.parent.kids.splice(a.parent.kids.indexOf(a.n),1); mergeInto(a.n,b.n);
   if(view.type==="folder"&&!index().has(view.id))view={type:"folder",id:b.n.id};
-  done("Η συγχώνευση έγινε.");
+  done(T$("Η συγχώνευση έγινε."));
 }
 async function delFolder(id){
   const f=index().get(id); if(!f)return;
-  if(!await ask("Θα σβηστεί ο φάκελος «"+f.n.name+"». Στον Κάδο: "+plural(countIn(f.n),"σελιδοδείκτης","σελιδοδείκτες")+"."+(isBar(f.n)?"\nΠροσοχή: είναι η γραμμή σελιδοδεικτών του browser σου.":"")+"\nΜπορείς να το αναιρέσεις."))return;
+  if(!await ask(T$("Θα σβηστεί ο φάκελος «")+f.n.name+T$("». Στον Κάδο: ")+plural(countIn(f.n),T$("σελιδοδείκτης"),T$("σελιδοδείκτες"))+"."+(isBar(f.n)?T$("\nΠροσοχή: είναι η γραμμή σελιδοδεικτών του browser σου."):"")+T$("\nΜπορείς να το αναιρέσεις.")))return;
   const s=index().get(id); if(!s)return;
-  snapshot(); walk(s.n,s.path.concat(s.n.name),(n,path)=>{if(n.url!=null)trash(n,path,"διαγραφή φακέλου")});
+  snapshot(); walk(s.n,s.path.concat(s.n.name),(n,path)=>{if(n.url!=null)trash(n,path,T$("διαγραφή φακέλου"))});
   s.parent.kids.splice(s.parent.kids.indexOf(s.n),1);
   if(view.type==="folder"&&!index().has(view.id))view=s.parent.id?{type:"folder",id:s.parent.id}:{type:"all"};
-  done("Ο φάκελος σβήστηκε.");
+  done(T$("Ο φάκελος σβήστηκε."));
 }
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function exportHtml(){
@@ -624,11 +624,11 @@ function exportHtml(){
   function rec(n,ind){return n.kids.map(k=>k.sep?ind+"<HR>\n":isFolder(k)
     ?ind+"<DT><H3"+at(k.attrs)+">"+esc(k.name)+"</H3>\n"+dd(k,ind)+ind+"<DL><p>\n"+rec(k,ind+"    ")+ind+"</DL><p>\n"
     :ind+'<DT><A HREF="'+esc(k.url)+'"'+at(k.attrs)+">"+esc(k.title)+"</A>\n"+dd(k,ind)).join("")}
-  return '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<!-- Δημιουργήθηκε με Veagle Bookmark Manager · ferelis.gr -->\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n'+rec(root,"    ")+"</DL><p>\n";
+  return T$('<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<!-- Δημιουργήθηκε με Veagle Bookmark Manager · ferelis.gr -->\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n')+rec(root,"    ")+"</DL><p>\n";
 }
 function download(name,text,type){
   const a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"})),download:name});
-  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); say("Κατέβηκε το αρχείο "+name+".");
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); say(T$("Κατέβηκε το αρχείο ")+name+".");
 }
 
 /* ---------- εκκίνηση ---------- */
@@ -652,6 +652,6 @@ function fromHash(){ // από το κουμπί «+ Στο Veagle»: το # δ�
 }
 addEventListener("hashchange",fromHash);
 (async()=>{
-  try{await load()}catch(e){warn("⚠ Ο browser δεν επιτρέπει αποθήκευση σε αυτή τη σελίδα (π.χ. ανώνυμο παράθυρο). Μπορείς να δουλέψεις, αλλά κατέβασε το αρχείο σου πριν κλείσεις.")}
+  try{await load()}catch(e){warn(T$("⚠ Ο browser δεν επιτρέπει αποθήκευση σε αυτή τη σελίδα (π.χ. ανώνυμο παράθυρο). Μπορείς να δουλέψεις, αλλά κατέβασε το αρχείο σου πριν κλείσεις."))}
   render(); fromHash();
 })();

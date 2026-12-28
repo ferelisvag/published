@@ -91,7 +91,7 @@
    "status": "beta",
    "color": "#ff4d5e",
    "ink": "#2a0508",
-   "desc": {"en": "51 small network and system tools for Windows, in the browser of your own PC. Free and local. Needs PowerShell 7; the program interface is in Greek.", "el": "51 μικρά εργαλεία δικτύου και συστήματος για Windows, στον browser του δικού σας υπολογιστή. Δωρεάν και τοπικά. Χρειάζεται PowerShell 7."},
+   "desc": {"en": "51 small network and system tools for Windows, in the browser of your own PC. Free and local. Needs PowerShell 7; the program is in English and Greek.", "el": "51 μικρά εργαλεία δικτύου και συστήματος για Windows, στον browser του δικού σας υπολογιστή. Δωρεάν και τοπικά. Χρειάζεται PowerShell 7."},
    "tags": {
     "en": ["Network", "Windows", "PowerShell 7"],
     "el": ["Δίκτυο", "Windows", "PowerShell 7"]
@@ -143,7 +143,7 @@
    "status": "beta",
    "color": "#19c3a6",
    "ink": "#03221c",
-   "desc": {"en": "All your bookmarks in one library: folders, tags, notes and fast search. Finds duplicates and checks for dead links. Free, in your browser, with step-by-step guides. The app is in Greek.", "el": "Όλοι οι σελιδοδείκτες σας σε μία βιβλιοθήκη: φάκελοι, ετικέτες, σημειώσεις και γρήγορη αναζήτηση. Βρίσκει διπλότυπα και νεκρά links. Δωρεάν, στον browser σας, με αναλυτικές οδηγίες για αρχάριους."},
+   "desc": {"en": "All your bookmarks in one library: folders, tags, notes and fast search. Finds duplicates and checks for dead links. Free, in your browser, with step-by-step guides. In English and Greek.", "el": "Όλοι οι σελιδοδείκτες σας σε μία βιβλιοθήκη: φάκελοι, ετικέτες, σημειώσεις και γρήγορη αναζήτηση. Βρίσκει διπλότυπα και νεκρά links. Δωρεάν, στον browser σας, με αναλυτικές οδηγίες για αρχάριους."},
    "tags": {
     "en": ["Bookmarks", "Windows"],
     "el": ["Σελιδοδείκτες", "Windows"]

@@ -9,14 +9,14 @@ BASE='https://ferelisvag.github.io/published/'
 APPS={
  'veagle-ping':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
  'veagle-core':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
- 'veagle-brokeometer':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veagle-salary-calculator':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veagle-perfect-egg':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veagle-stops':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veagle-quakes':('ReferenceApplication','Any (web browser)','el_GR','en_US',['el']),
- 'veagle-notes':('ProductivityApplication','Chrome, Edge (desktop)','el_GR','en_US',['el']),
+ 'veagle-brokeometer':('FinanceApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-salary-calculator':('FinanceApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-perfect-egg':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-stops':('TravelApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-quakes':('ReferenceApplication','Any (web browser)','el_GR','en_US',['el','en']),
+ 'veagle-notes':('ProductivityApplication','Chrome, Edge (desktop)','el_GR','en_US',['el','en']),
  'veagle-pc-check':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
- 'veagle-investment-calculator':('FinanceApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-investment-calculator':('FinanceApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-pc-pulse':('UtilitiesApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
  'veagle-toolkit':('UtilitiesApplication','Windows 10, Windows 11','el_GR','en_US',['el','en']),
  'veagle-bookmark-manager':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
@@ -24,13 +24,13 @@ APPS={
  'veagle-argos/pro':('MultimediaApplication','Windows 10, Windows 11','en_US','el_GR',['en','el']),
  'veagle-size-matters':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-os':('UtilitiesApplication','Any (web browser)','el_GR','en_US',['el','en']),
- 'veagle-on-the-road':('TravelApplication','Any (web browser)','el_GR','en_US',['el']),
+ 'veagle-on-the-road':('TravelApplication','Any (web browser)','el_GR','en_US',['el','en']),
  'veagle-survival-book':('LifestyleApplication','Any (web browser)','el_GR','en_US',['el']),
  'veagle-timeline':None,   # έχει δικά του tags από το build.py
 }
 # Δευτερεύουσες σελίδες που μπορεί να μοιραστεί κάποιος: παίρνουν την εικόνα της εφαρμογής τους.
 EXTRA=['veagle-os/%s.html'%n for n in ('city','cyber','galaxy','mindmap','ocean','orbit','reactor','wall')]+[
- 'veagle-notes/readme_instructions.html','veagle-notes/veaglenotes.html','veagle-pc-check/demo.html']
+ 'veagle-notes/readme_instructions.html','veagle-notes/instructions_en.html','veagle-notes/veaglenotes.html','veagle-pc-check/demo.html']
 def image_url(slug):
     for n in ('og-image.png','icon-512.png','icon-192.png'):
         if os.path.exists(os.path.join(R,slug,n)):return BASE+slug+'/'+n

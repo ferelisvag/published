@@ -43,7 +43,7 @@ body.noPage #toolbar button:not(#btnBackup):not(#btnHelp):not(#btnSettings){opac
 #title:focus{outline:none;border-color:var(--accent)}
 #scroller{position:relative;flex:1;overflow:auto;background:var(--panel);padding:10px 28px 80px}
 #editor{outline:none;min-height:60vh;line-height:1.55;font-size:16px;max-width:960px}
-#editor:empty:before{content:"Γράψε εδώ… ή πάτα Ctrl+V για να επικολλήσεις εικόνα / στιγμιότυπο οθόνης.";color:var(--mute)}
+#editor:empty:before{content:attr(data-ph);color:var(--mute)}
 #editor img{max-width:100%;height:auto;border-radius:4px;cursor:pointer;vertical-align:middle}
 #editor img.sel{outline:3px solid var(--accent)}
 #editor table{border-collapse:collapse;margin:8px 0}
@@ -228,6 +228,7 @@ dialog{border-radius:18px}
         <button class="primary" id="btnPick">📁 Επιλογή φακέλου</button>
         <button id="btnImport0">📥 Εισαγωγή από ZIP</button>
         <button id="btnHelp0">Οδηγίες</button>
+    <button type="button" id="btnLang0" class="lang"></button>
       </div>
       <p style="margin-top:14px;color:var(--mute);font-size:13px">Συμβουλή: φτιάξε στον υπολογιστή σου έναν <b>καινούργιο φάκελο</b> (π.χ. «Σημειώσεις» μέσα στα Έγγραφα) και διάλεξε αυτόν. Ο Chrome συχνά δεν αφήνει να διαλέξεις απευθείας τα «Έγγραφα», την «Επιφάνεια εργασίας» ή τα «Λήψεις».</p>
       <p style="color:var(--mute);font-size:13px">Τίποτα δεν αλλάζει από μόνο του: ό,τι γράφεις αποθηκεύεται όταν πατήσεις «Αποθήκευση».</p>
@@ -282,14 +283,15 @@ dialog{border-radius:18px}
       <button id="btnBackup" title="Αντίγραφα ασφαλείας, μεταφορά σε άλλον υπολογιστή, εισαγωγή από Word/OneNote">📦 Αντίγραφα &amp; Εισαγωγή</button>
       <button id="btnSettings" title="Χρώματα και εμφάνιση">🎨 Ρυθμίσεις</button>
       <button id="btnHelp">Οδηγίες</button>
+      <button type="button" id="btnLang" class="lang"></button>
     </div>
     <div id="titleRow"><input id="title" placeholder="Τίτλος σελίδας" disabled></div>
-    <div id="scroller"><div id="empty">Διάλεξε μια σελίδα από αριστερά<br>ή πάτα «+ Νέα σελίδα».</div><div id="editor" contenteditable="false" spellcheck="true"></div></div>
+    <div id="scroller"><div id="empty">Διάλεξε μια σελίδα από αριστερά<br>ή πάτα «+ Νέα σελίδα».</div><div id="editor" data-ph="Γράψε εδώ… ή πάτα Ctrl+V για να επικολλήσεις εικόνα / στιγμιότυπο οθόνης." contenteditable="false" spellcheck="true"></div></div>
     <div id="status">
       <span><span id="st">—</span> &nbsp;·&nbsp; <span id="lastExp"></span></span>
       <span>
         <label title="Αν το ενεργοποιήσεις, η σελίδα αποθηκεύεται μόνη της λίγα δευτερόλεπτα αφού σταματήσεις να γράφεις. Αν είναι κλειστό, αποθηκεύεις εσύ με το κουμπί."><input type="checkbox" id="auto"> Αυτόματη αποθήκευση</label>
-        &nbsp;·&nbsp; Φάκελος: <b id="folderName">—</b> &nbsp;·&nbsp; <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">Veagle Notes · ferelis.gr</a> &nbsp;·&nbsp; Έκδοση 2712 2015
+        &nbsp;·&nbsp; <span>Φάκελος:</span> <b id="folderName">—</b> &nbsp;·&nbsp; <a href="https://ferelis.gr" target="_blank" rel="noopener" style="color:inherit">Veagle Notes · ferelis.gr</a> &nbsp;·&nbsp; <span>Έκδοση</span> 2912 0130
       </span>
     </div>
   </div>
@@ -385,16 +387,16 @@ dialog{border-radius:18px}
   <div class="blk"><h4>4. Εισαγωγή από Word / OneNote (.docx)</h4>
     <p>Στο OneNote: Αρχείο → Εξαγωγή → διάλεξε σελίδα ή ενότητα → Έγγραφο του Word (.docx). Μετά διάλεξε εδώ το αρχείο. Κείμενο, τίτλοι, λίστες, πίνακες και εικόνες περνούν στις σημειώσεις.</p>
     <div class="row2">
-      <label>Χώρισμα σε σελίδες:
+      <label><span>Χώρισμα σε σελίδες:</span>
         <select id="docxSplit"><option value="break">Στις αλλαγές σελίδας (OneNote)</option><option value="h1">Στους μεγάλους τίτλους</option><option value="none">Μία σελίδα ανά αρχείο</option></select></label>
-      <label>Πού:
+      <label><span>Πού:</span>
         <select id="docxDest"><option value="new">Νέα ενότητα με το όνομα του αρχείου</option><option value="current">Στην τρέχουσα ενότητα</option></select></label>
       <button type="button" id="bkDocx">📄 Επιλογή αρχείων .docx…</button>
     </div></div>
   <div class="blk"><h4>5. Εισαγωγή από OneNote (.mht)</h4>
     <p>Στο OneNote: Αρχείο → Εξαγωγή → Σημειωματάριο, Ενότητα ή Σελίδα → «Single File Web Page (*.mht)». Μετά διάλεξε εδώ ένα ή περισσότερα αρχεία .mht. Το αρχείο κάθε ενότητας γίνεται ενότητα με το όνομά του.</p>
     <div class="row2">
-      <label>Πού:
+      <label><span>Πού:</span>
         <select id="mhtDest"><option value="new">Νέα ενότητα με το όνομα του αρχείου</option><option value="current">Στην τρέχουσα ενότητα</option></select></label>
       <button type="button" id="bkMht">🌐 Επιλογή αρχείων .mht…</button>
     </div></div>
@@ -442,6 +444,469 @@ dialog{border-radius:18px}
 (function(){
 'use strict';
 const $=s=>document.querySelector(s);
+/* ================= Γλώσσα (EL / EN) =================
+   Τα κείμενα γράφονται στα ελληνικά. Το EN έχει την αγγλική μετάφραση για καθένα: νέο κείμενο θέλει και γραμμή εδώ.
+   Οι σημειώσεις του χρήστη δεν μεταφράζονται ποτέ. Επιλογή γλώσσας: κουμπί, ή ?lang=en στη διεύθυνση. */
+const EN={"Οι σημειώσεις σου, στα δικά σου αρχεία":"Your notes, in your own files",
+"Μια απλή εφαρμογή σημειώσεων. Μπορείς να γράφεις και να <b>επικολλάς εικόνες<\/b>, ακόμα και στιγμιότυπα οθόνης (Print Screen).":"A simple notes app. Write, and <b>paste images<\/b>, even screenshots (Print Screen).",
+"Οι σημειώσεις σου αποθηκεύονται ως <b>κανονικά αρχεία σε έναν φάκελο που διαλέγεις εσύ<\/b>, και μπορείς να τις μεταφέρεις σε άλλον υπολογιστή με ένα αρχείο ZIP.":"Your notes are saved as <b>ordinary files in a folder you choose<\/b>, and you can move them to another computer with one ZIP file.",
+"⚠ Ο browser σου δεν υποστηρίζει αυτή τη λειτουργία. Άνοιξε το αρχείο με <b>Google Chrome<\/b> ή <b>Microsoft Edge<\/b>.":"⚠ Your browser does not support this feature. Open the file with <b>Google Chrome<\/b> or <b>Microsoft Edge<\/b>.",
+"📁 Επιλογή φακέλου":"📁 Choose a folder",
+"📥 Εισαγωγή από ZIP":"📥 Import from ZIP",
+"Οδηγίες":"Help",
+"Συμβουλή: φτιάξε στον υπολογιστή σου έναν <b>καινούργιο φάκελο<\/b> (π.χ. «Σημειώσεις» μέσα στα Έγγραφα) και διάλεξε αυτόν. Ο Chrome συχνά δεν αφήνει να διαλέξεις απευθείας τα «Έγγραφα», την «Επιφάνεια εργασίας» ή τα «Λήψεις».":"Tip: make a <b>new folder<\/b> on your computer (for example “Notes” inside Documents) and choose that one. Chrome often does not let you choose “Documents”, “Desktop” or “Downloads” directly.",
+"Τίποτα δεν αλλάζει από μόνο του: ό,τι γράφεις αποθηκεύεται όταν πατήσεις «Αποθήκευση».":"Nothing changes by itself: what you write is saved when you press “Save”.",
+"Ιδέα και σχεδιασμός: <b>Vagelis Ferelis<\/b> · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\">ferelis.gr<\/a>":"Idea and design: <b>Vagelis Ferelis<\/b> · <a href=\"https://ferelis.gr\" target=\"_blank\" rel=\"noopener\">ferelis.gr<\/a>",
+"Ενότητες":"Sections",
+"+ Νέα ενότητα":"+ New section",
+"Αλλαγή ονόματος της ενότητας που είναι επιλεγμένη":"Change the name of the selected section",
+"✎ Μετονομασία":"✎ Rename",
+"Σελίδες":"Pages",
+"🔍 Αναζήτηση (πάτα Enter)":"🔍 Search (press Enter)",
+"Σειρά σελίδων":"Order of pages",
+"Πιο πρόσφατες πρώτα":"Newest first",
+"Α → Ω":"A → Z",
+"+ Νέα σελίδα":"+ New page",
+"Αποθήκευση (Ctrl+S)":"Save (Ctrl+S)",
+"💾 Αποθήκευση":"💾 Save",
+"Έντονα (Ctrl+B)":"Bold (Ctrl+B)",
+"Πλάγια (Ctrl+I)":"Italic (Ctrl+I)",
+"Υπογράμμιση (Ctrl+U)":"Underline (Ctrl+U)",
+"Διαγραμμένο":"Strikethrough",
+"Μαρκαδόρος (κίτρινο)":"Highlighter (yellow)",
+"Μεγάλος τίτλος":"Large heading",
+"Τίτλος":"Heading",
+"Μικρός τίτλος":"Small heading",
+"Υπότιτλος":"Subheading",
+"Κανονικό κείμενο":"Normal text",
+"Κείμενο":"Text",
+"Λίστα με κουκκίδες":"Bulleted list",
+"• Λίστα":"• List",
+"Αριθμημένη λίστα":"Numbered list",
+"1. Λίστα":"1. List",
+"Κουτάκι για τικάρισμα":"A box you can tick",
+"☑ Εκκρεμότητα":"☑ To-do",
+"Σύνδεσμος":"Link",
+"Πίνακας 3×3":"3×3 table",
+"▦ Πίνακας":"▦ Table",
+"Εισαγωγή εικόνας από αρχείο":"Insert an image from a file",
+"🖼 Εικόνα από αρχείο":"🖼 Image from file",
+"Εκτύπωση ή αποθήκευση σε PDF":"Print or save as PDF",
+"🖨 Εκτύπωση":"🖨 Print",
+"Πλαίσιο κώδικα με κουμπί αντιγραφής":"Code box with a copy button",
+"&lt;/&gt; Κώδικας":"&lt;/&gt; Code",
+"Επισύναψη αρχείου (PDF, Excel κ.λπ.)":"Attach a file (PDF, Excel and so on)",
+"📎 Συνημμένο":"📎 Attachment",
+"Βγάλε φωτογραφία της οθόνης ή ενός παραθύρου":"Take a picture of the screen or of one window",
+"📷 Λήψη οθόνης":"📷 Screenshot",
+"Ετικέτες, κλείδωμα, εκδόσεις, Word, email…":"Tags, lock, versions, Word, email…",
+"🧰 Σελίδα…":"🧰 Page…",
+"Διαγραφή σελίδας":"Delete page",
+"Αντίγραφα ασφαλείας, μεταφορά σε άλλον υπολογιστή, εισαγωγή από Word/OneNote":"Backups, moving to another computer, import from Word/OneNote",
+"📦 Αντίγραφα &amp; Εισαγωγή":"📦 Backup &amp; Import",
+"Χρώματα και εμφάνιση":"Colours and appearance",
+"🎨 Ρυθμίσεις":"🎨 Settings",
+"Τίτλος σελίδας":"Page title",
+"Διάλεξε μια σελίδα από αριστερά<br>ή πάτα «+ Νέα σελίδα».":"Choose a page on the left<br>or press “+ New page”.",
+"Αν το ενεργοποιήσεις, η σελίδα αποθηκεύεται μόνη της λίγα δευτερόλεπτα αφού σταματήσεις να γράφεις. Αν είναι κλειστό, αποθηκεύεις εσύ με το κουμπί.":"If you turn this on, the page saves itself a few seconds after you stop writing. If it is off, you save with the button.",
+" Αυτόματη αποθήκευση":" Auto-save",
+"🧰 Μενού σελίδας":"🧰 Page menu",
+"Αποθήκευσε πρώτα τη σελίδα (💾) για να δουλεύουν όλες οι επιλογές.":"Save the page first (💾) so that all options work.",
+"Ετικέτες (λέξεις-κλειδιά, χωρισμένες με κόμμα)":"Tags (keywords, separated by commas)",
+"π.χ. δουλειά, επείγον, πελάτης":"e.g. work, urgent, customer",
+"Αποθήκευση ετικετών":"Save tags",
+"📌 Καρφίτσωμα στην κορυφή":"📌 Pin to the top",
+"Οργάνωση":"Organise",
+"↳ Νέα υποσελίδα μέσα σε αυτή":"↳ New subpage inside this one",
+"⧉ Δημιουργία αντιγράφου":"⧉ Make a copy",
+"⭐ Αποθήκευση ως πρότυπο":"⭐ Save as a template",
+"Μεταφορά στην ενότητα":"Move to the section",
+"Ασφάλεια και εκδόσεις":"Safety and versions",
+"🔒 Κλείδωμα με κωδικό…":"🔒 Lock with a password…",
+"🕘 Παλιές εκδόσεις…":"🕘 Older versions…",
+" Να κρατώ παλιές εκδόσεις κάθε φορά που αποθηκεύω (δεν σβήνονται ποτέ μόνες τους)":" Keep older versions every time I save (they are never deleted by themselves)",
+"Να την στείλω ή να την τυπώσω":"Send it or print it",
+"📄 Λήψη για Word (.doc)":"📄 Download for Word (.doc)",
+"✉ Αντιγραφή για email":"✉ Copy for email",
+"🖨 Εκτύπωση / PDF":"🖨 Print / PDF",
+"Κλείσιμο":"Close",
+"Νέα σελίδα":"New page",
+"Διάλεξε από τι θα ξεκινήσει. Μπορείς να αλλάξεις ό,τι θες μετά.":"Choose what to start from. You can change anything later.",
+"Άκυρο":"Cancel",
+"🕘 Παλιές εκδόσεις της σελίδας":"🕘 Older versions of the page",
+"➜ Βέλος":"➜ Arrow",
+"▭ Ορθογώνιο":"▭ Rectangle",
+"◯ Οβάλ":"◯ Oval",
+"✏ Στυλό":"✏ Pen",
+"🖍 Μαρκαδόρος":"🖍 Highlighter",
+"𝐓 Κείμενο":"𝐓 Text",
+"▒ Θόλωμα":"▒ Blur",
+"✂ Περικοπή":"✂ Crop",
+"Κόκκινο":"Red",
+"Κίτρινο":"Yellow",
+"Πράσινο":"Green",
+"Μπλε":"Blue",
+"Μαύρο":"Black",
+"Λευκό":"White",
+"Λεπτό":"Thin",
+"Μεσαίο":"Medium",
+"Χοντρό":"Thick",
+"Πολύ χοντρό":"Very thick",
+"↶ Αναίρεση":"↶ Undo",
+"✓ Εφαρμογή στη σελίδα":"✓ Apply to the page",
+"🎨 Ρυθμίσεις εμφάνισης":"🎨 Appearance settings",
+"Εδώ διαλέγεις μόνος σου πώς θέλεις να μοιάζει η εφαρμογή. Η αλλαγή φαίνεται αμέσως. <b>Οι σημειώσεις σου δεν αλλάζουν καθόλου.<\/b> Η επιλογή σου θυμάται μόνο σε αυτόν τον υπολογιστή και μόνο όταν την ορίσεις εσύ.":"Here you choose how the app looks. The change shows at once. <b>Your notes do not change at all.<\/b> Your choice is remembered only on this computer, and only after you set it.",
+"1. Χρώμα εφαρμογής":"1. App colour",
+"Διάλεξε ένα χρώμα για το πλαίσιο και τα κουμπιά.":"Choose a colour for the frame and the buttons.",
+"2. Χρώμα σελίδας γραφής":"2. Writing page colour",
+"Ανοιχτό σαν χαρτί (προτείνεται για εκτύπωση) ή σκούρο για πιο ήρεμα μάτια.":"Light like paper (recommended for printing), or dark and easier on the eyes.",
+"Επαναφορά αρχικών χρωμάτων":"Back to the original colours",
+"📦 Αντίγραφα ασφαλείας &amp; Εισαγωγή":"📦 Backup &amp; Import",
+"1. Αντίγραφο ασφαλείας (Export)":"1. Backup (Export)",
+"Φτιάχνει <b>ένα αρχείο ZIP<\/b> με όλες τις σελίδες και τις εικόνες. Κρατάς το ZIP σε USB, OneDrive ή Google Drive.":"Makes <b>one ZIP file<\/b> with all pages and images. Keep the ZIP on a USB stick, OneDrive or Google Drive.",
+"📦 Όλες οι σημειώσεις":"📦 All notes",
+"📦 Μόνο η τρέχουσα ενότητα":"📦 Only the current section",
+"2. Εισαγωγή από ZIP (Import)":"2. Import from ZIP",
+"Για να φέρεις σημειώσεις από άλλον υπολογιστή. <b>Τίποτα δεν διαγράφεται και τίποτα δεν γράφεται πάνω σε υπάρχον.<\/b> Αν υπάρχει ήδη κάτι με το ίδιο όνομα, κρατιούνται και τα δύο.":"To bring in notes from another computer. <b>Nothing is deleted and nothing is overwritten.<\/b> If something with the same name already exists, both are kept.",
+"📥 Επιλογή αρχείου ZIP…":"📥 Choose a ZIP file…",
+"3. Έλεγχος αντιγράφου":"3. Check a backup",
+"Ελέγχει ότι ένα ZIP είναι σωστό και δεν έχει χαλάσει, χωρίς να αλλάξει τίποτα.":"Checks that a ZIP is correct and not damaged, without changing anything.",
+"🔎 Έλεγχος αρχείου ZIP…":"🔎 Check a ZIP file…",
+"4. Εισαγωγή από Word / OneNote (.docx)":"4. Import from Word / OneNote (.docx)",
+"Στο OneNote: Αρχείο → Εξαγωγή → διάλεξε σελίδα ή ενότητα → Έγγραφο του Word (.docx). Μετά διάλεξε εδώ το αρχείο. Κείμενο, τίτλοι, λίστες, πίνακες και εικόνες περνούν στις σημειώσεις.":"In OneNote: File → Export → choose a page or section → Word Document (.docx). Then choose the file here. Text, headings, lists, tables and images come into your notes.",
+"Στις αλλαγές σελίδας (OneNote)":"At page breaks (OneNote)",
+"Στους μεγάλους τίτλους":"At large headings",
+"Μία σελίδα ανά αρχείο":"One page per file",
+"Νέα ενότητα με το όνομα του αρχείου":"New section named after the file",
+"Στην τρέχουσα ενότητα":"In the current section",
+"📄 Επιλογή αρχείων .docx…":"📄 Choose .docx files…",
+"5. Εισαγωγή από OneNote (.mht)":"5. Import from OneNote (.mht)",
+"Στο OneNote: Αρχείο → Εξαγωγή → Σημειωματάριο, Ενότητα ή Σελίδα → «Single File Web Page (*.mht)». Μετά διάλεξε εδώ ένα ή περισσότερα αρχεία .mht. Το αρχείο κάθε ενότητας γίνεται ενότητα με το όνομά του.":"In OneNote: File → Export → Notebook, Section or Page → “Single File Web Page (*.mht)”. Then choose one or more .mht files here. Each file becomes a section with the same name.",
+"🌐 Επιλογή αρχείων .mht…":"🌐 Choose .mht files…",
+"📖 Άνοιγμα του αναλυτικού εγχειριδίου (readme_instructions) σε νέα καρτέλα":"📖 Open the full guide in a new tab",
+"<b>Φάκελος:<\/b> την πρώτη φορά διάλεξε έναν φάκελο στον υπολογιστή σου (π.χ. «Σημειώσεις» στα Έγγραφα). Εκεί θα μπαίνουν όλα.":"<b>Folder:<\/b> the first time, choose a folder on your computer (for example “Notes” in Documents). Everything goes in there.",
+"<b>Ενότητα:<\/b> είναι σαν ένα ντοσιέ (π.χ. «Δουλειά», «Προσωπικά»). Πάτα «+ Νέα ενότητα».":"<b>Section:<\/b> think of it as a binder (for example “Work”, “Personal”). Press “+ New section”.",
+"<b>Σελίδα:<\/b> πάτα «+ Νέα σελίδα», γράψε τίτλο και κείμενο.":"<b>Page:<\/b> press “+ New page”, then write a title and your text.",
+"<b>Εικόνα / Print Screen:<\/b> πάτα το πλήκτρο <b>Print Screen<\/b> (ή <b>Win + Shift + S<\/b> για να διαλέξεις περιοχή). Μετά πήγαινε στη σελίδα και πάτα <b>Ctrl + V<\/b>. Η εικόνα μπαίνει εκεί που βρίσκεται ο κέρσορας. Μπορείς να επικολλάς και εικόνες που αντιγράφεις από άλλα προγράμματα ή να τις σέρνεις μέσα στη σελίδα.":"<b>Image / Print Screen:<\/b> press the <b>Print Screen<\/b> key (or <b>Win + Shift + S<\/b> to choose an area). Then go to the page and press <b>Ctrl + V<\/b>. The image goes where the cursor is. You can also paste images copied from other programs, or drag them into the page.",
+"<b>Μέγεθος εικόνας:<\/b> κάνε κλικ πάνω στην εικόνα και θα εμφανιστούν κουμπιά (Μικρή, Μεσαία, Μεγάλη…). Διπλό κλικ την ανοίγει μεγάλη.":"<b>Image size:<\/b> click the image and buttons appear (Small, Medium, Large…). Double-click to see it large.",
+"<b>Αποθήκευση:<\/b> πάτα «💾 Αποθήκευση» (ή Ctrl + S). Αν δεις πορτοκαλί «Μη αποθηκευμένες αλλαγές», δεν έχει αποθηκευτεί ακόμα. Αν θέλεις, μπορείς να ενεργοποιήσεις την «Αυτόματη αποθήκευση» κάτω δεξιά.":"<b>Saving:<\/b> press “💾 Save” (or Ctrl + S). If you see “Unsaved changes” in orange, it is not saved yet. If you like, you can turn on “Auto-save” at the bottom right.",
+"<b>Αναζήτηση:<\/b> γράψε μια λέξη στο πλαίσιο «Αναζήτηση» και πάτα Enter. Ψάχνει σε όλες τις ενότητες.":"<b>Search:<\/b> type a word in the “Search” box and press Enter. It looks in all sections.",
+"<b>Νέα εργαλεία:<\/b> πάτα <b>🧰 Σελίδα…<\/b> για ετικέτες, καρφίτσωμα, υποσελίδες, κλείδωμα με κωδικό, παλιές εκδόσεις, Word και email. Πάτα πάνω σε εικόνα και «✏ Επεξεργασία» για βέλη και θόλωμα. Το κουμπί «📷 Λήψη οθόνης» βγάζει φωτογραφία οθόνης. Όλα εξηγούνται βήμα βήμα στο <a href=\"https://ferelisvag.github.io/published/veagle-notes/readme_instructions.html\" target=\"_blank\" rel=\"noopener\">αναλυτικό εγχειρίδιο (readme_instructions)<\/a>.":"<b>More tools:<\/b> press <b>🧰 Page…<\/b> for tags, pinning, subpages, password lock, older versions, Word and email. Click an image and then “✏ Edit” for arrows and blur. The “📷 Screenshot” button takes a picture of the screen. Everything is explained step by step in the <a href=\"https://ferelisvag.github.io/published/veagle-notes/instructions_en.html\" target=\"_blank\" rel=\"noopener\">full guide<\/a>.",
+"Πού είναι τα δεδομένα μου;":"Where is my data?",
+"Κάθε <b>ενότητα<\/b> είναι ένας υποφάκελος μέσα στον φάκελό σου.":"Each <b>section<\/b> is a subfolder inside your folder.",
+"Κάθε <b>σελίδα<\/b> είναι ένα αρχείο <code>.html<\/code> (ανοίγει με οποιονδήποτε browser, ακόμα και χωρίς αυτή την εφαρμογή).":"Each <b>page<\/b> is an <code>.html<\/code> file (it opens in any browser, even without this app).",
+"Οι <b>εικόνες<\/b> είναι κανονικά αρχεία μέσα στον υποφάκελο <code>_images<\/code> της κάθε ενότητας.":"The <b>images<\/b> are ordinary files in the <code>_images<\/code> subfolder of each section.",
+"Μπορείς να αντιγράψεις τον φάκελο για αντίγραφο ασφαλείας, να τον βάλεις σε OneDrive/Google Drive/USB, ή να μετονομάσεις ενότητες από τον Εξερευνητή αρχείων.":"You can copy the folder as a backup, put it on OneDrive/Google Drive/USB, or rename sections in File Explorer.",
+"<b>Μεταφορά σελίδας σε άλλη ενότητα:<\/b> πάτησε και κράτησε μια σελίδα στη λίστα, σύρε την με το ποντίκι πάνω σε μια ενότητα αριστερά και άφησέ την. Η εφαρμογή θα σε ρωτήσει πρώτα. Η σελίδα και οι εικόνες της αντιγράφονται στη νέα ενότητα και η σελίδα αφαιρείται από την παλιά.":"<b>Moving a page to another section:<\/b> press and hold a page in the list, drag it onto a section on the left and let go. The app asks you first. The page and its images are copied to the new section, and the page is removed from the old one.",
+"Όταν «διαγράφεις» σελίδα, το αρχείο της μπαίνει στον υποφάκελο <code>_trash<\/code> και δεν χάνεται οριστικά. Οι εικόνες δεν σβήνονται ποτέ από την εφαρμογή.":"When you “delete” a page, its file goes to the <code>_trash<\/code> subfolder and is not lost for good. The app never deletes images when you delete a page.",
+"Κατάλαβα":"Got it",
+"● Μη αποθηκευμένες αλλαγές":"● Unsaved changes",
+"<div class=\"muted\">Δεν υπάρχει ακόμα ενότητα. Πάτα «+ Νέα ενότητα».<\/div>":"<div class=\"muted\">There is no section yet. Press “+ New section”.<\/div>",
+"Αποτελέσματα αναζήτησης":"Search results",
+"Βρέθηκαν ":"Found ",
+"Δεν βρέθηκε τίποτα. ":"Nothing found. ",
+"✕ Κλείσιμο αναζήτησης":"✕ Close search",
+"Σελίδες · ":"Pages · ",
+"<div class=\"muted\">Δεν υπάρχουν σελίδες. Πάτα «+ Νέα σελίδα».<\/div>":"<div class=\"muted\">There are no pages. Press “+ New page”.<\/div>",
+"Σύρε με το ποντίκι πάνω σε άλλη ενότητα για να μεταφερθεί":"Drag it onto another section to move it",
+"Έτοιμο":"Ready",
+"Η σελίδα έχει αλλαγές που δεν έχουν αποθηκευτεί.":"The page has changes that are not saved.",
+"Αποθήκευση και συνέχεια":"Save and continue",
+"Συνέχεια χωρίς αποθήκευση":"Continue without saving",
+"Μένω εδώ":"Stay here",
+"Όνομα νέας ενότητας:":"Name of the new section:",
+"Δημιουργία":"Create",
+"Διάλεξε άλλο όνομα (να μην ξεκινά με _ ή .)":"Choose another name (it must not start with _ or .)",
+"Φτιάξε πρώτα μια ενότητα.":"Make a section first.",
+"Νέα σελίδα · δεν έχει αποθηκευτεί ακόμα":"New page · not saved yet",
+"(λείπει η εικόνα ":"(missing image ",
+"✓ Ανοίχτηκε":"✓ Opened",
+"Γράψε πρώτα έναν τίτλο για τη σελίδα.":"Write a title for the page first.",
+"Σελίδα":"Page",
+"Υπάρχει ήδη σελίδα με τον τίτλο «":"A page titled “",
+"» σε αυτή την ενότητα. Άλλαξε λίγο τον τίτλο.":"” already exists in this section. Change the title a little.",
+"Εντάξει":"OK",
+"✗ Σφάλμα αποθήκευσης: ":"✗ Could not save: ",
+"Η αποθήκευση απέτυχε: ":"Saving failed: ",
+"✓ Αποθηκεύτηκε ":"✓ Saved ",
+"Η σελίδα δεν έχει αποθηκευτεί. Να απορριφθεί;":"The page has not been saved. Discard it?",
+"Απόρριψη":"Discard",
+"Να διαγραφεί η σελίδα «":"Delete the page “",
+"»;\nΤο αρχείο της θα μπει στον υποφάκελο «_trash» της ενότητας, δεν χάνεται οριστικά.":"”?\nIts file goes to the “_trash” subfolder of the section. It is not lost for good.",
+"Διαγραφή":"Delete",
+"Η σελίδα μπήκε στο _trash.":"The page was moved to _trash.",
+"Να μεταφερθεί η σελίδα «":"Move the page “",
+"» από την ενότητα «":"” from the section “",
+"» στην ενότητα «":"” to the section “",
+"»;\nΤο αρχείο και οι εικόνες της θα αντιγραφούν στη νέα ενότητα και η σελίδα θα αφαιρεθεί από την παλιά. Οι εικόνες μένουν και στην παλιά ενότητα, για να μη χαθεί τίποτα.":"”?\nThe file and its images are copied to the new section, and the page is removed from the old one. The images also stay in the old section, so that nothing is lost.",
+"Μεταφορά":"Move",
+" (μεταφορά).html":" (moved).html",
+" (μεταφορά ":" (moved ",
+"Το αρχείο στη νέα ενότητα βγήκε κενό. Δεν έγινε καμία διαγραφή.":"The file in the new section came out empty. Nothing was deleted.",
+"Η σελίδα μεταφέρθηκε στην ενότητα «":"The page was moved to the section “",
+"».":"”.",
+"Η μεταφορά απέτυχε: ":"The move failed: ",
+" (η αρχική σελίδα δεν διαγράφηκε)":" (the original page was not deleted)",
+"Αναζήτηση…":"Searching…",
+" αποτελέσματα":" results",
+"Μικρή":"Small",
+"Μεσαία":"Medium",
+"Μεγάλη":"Large",
+"Πλήρης":"Full",
+"Αρχικό μέγεθος":"Original size",
+"🗑 Αφαίρεση":"🗑 Remove",
+"Γράψε τη διεύθυνση του συνδέσμου (π.χ. https://www.google.com).\nΠρώτα επίλεξε το κείμενο που θα γίνει σύνδεσμος.":"Type the address of the link (e.g. https://www.google.com).\nFirst select the text that will become the link.",
+"Με την αυτόματη αποθήκευση, η σελίδα αποθηκεύεται μόνη της 3 δευτερόλεπτα αφού σταματήσεις να γράφεις (αν έχει τίτλο).\nΘέλεις να την ενεργοποιήσεις;":"With auto-save, the page saves itself 3 seconds after you stop writing (if it has a title).\nDo you want to turn it on?",
+"Ναι, ενεργοποίηση":"Yes, turn it on",
+"Όχι":"No",
+"Το αντίγραφο είναι πολύ μεγάλο για ένα ZIP (πάνω από 4 GB ή 65.000 αρχεία). Κάνε export ανά ενότητα.":"The backup is too big for one ZIP (over 4 GB or 65,000 files). Export one section at a time.",
+"Το αρχείο δεν είναι έγκυρο ZIP (ή είναι κατεστραμμένο).":"The file is not a valid ZIP (or it is damaged).",
+"Αυτό το ZIP είναι τύπου ZIP64 (πολύ μεγάλο) και δεν υποστηρίζεται.":"This is a ZIP64 file (very large) and is not supported.",
+"Το ZIP είναι κατεστραμμένο.":"The ZIP is damaged.",
+"Το ZIP έχει κωδικό (κρυπτογράφηση) και δεν υποστηρίζεται.":"The ZIP has a password (encryption) and is not supported.",
+"Κατεστραμμένη εγγραφή στο ZIP: ":"Damaged entry in the ZIP: ",
+"Μη υποστηριζόμενος τρόπος συμπίεσης στο ":"Unsupported compression method in ",
+"Το αρχείο «":"The file “",
+"» είναι κατεστραμμένο (απέτυχε ο έλεγχος CRC).":"” is damaged (the CRC check failed).",
+"Αρχείο ZIP":"ZIP file",
+"Άνοιξε πρώτα έναν φάκελο.":"Open a folder first.",
+"Διάλεξε πρώτα μια ενότητα.":"Choose a section first.",
+"Δεν άνοιξε το παράθυρο αποθήκευσης: ":"The save window did not open: ",
+"Διαβάζω τον φάκελο…":"Reading the folder…",
+"Σημειώσεις":"Notes",
+"Αντίγραφο ασφαλείας. Κάθε ενότητα είναι φάκελος, κάθε σελίδα ένα αρχείο .html και οι εικόνες είναι στον υποφάκελο _images. Μπορεί να εισαχθεί ξανά από την εφαρμογή (Αντίγραφα & Εισαγωγή → Εισαγωγή από ZIP).":"Backup. Each section is a folder, each page is an .html file, and the images are in the _images subfolder. It can be imported again from the app (Backup & Import → Import from ZIP).",
+"Αντιγράφω ":"Copying ",
+" από ":" of ",
+"✓ Το αντίγραφο αποθηκεύτηκε.\n\n":"✓ The backup was saved.\n\n",
+" ενότητες · ":" sections · ",
+" σελίδες · ":" pages · ",
+" εικόνες · ":" images · ",
+"\n\nΣυμβουλή: χρησιμοποίησε το «Έλεγχος αρχείου ZIP» για να βεβαιωθείς ότι το αρχείο είναι σωστό, και κράτα ένα αντίγραφο και σε δεύτερο μέρος (USB ή cloud).":"\n\nTip: use “Check a ZIP file” to make sure the file is correct, and keep a copy in a second place (USB or cloud).",
+"✗ Το αντίγραφο δεν ολοκληρώθηκε: ":"✗ The backup was not completed: ",
+"\n\nΔεν άλλαξε τίποτα στις σημειώσεις σου.":"\n\nNothing changed in your notes.",
+"Δεν άνοιξε το αρχείο: ":"The file did not open: ",
+"Διαβάζω το ZIP…":"Reading the ZIP…",
+"Έλεγχος ":"Checking ",
+"✗ Βρέθηκαν προβλήματα (":"✗ Problems found (",
+"✓ Το ZIP είναι σωστό.\n\n":"✓ The ZIP is correct.\n\n",
+" αρχεία · ":" files · ",
+". Όλοι οι έλεγχοι πέρασαν.":". All checks passed.",
+"Το ZIP δεν περιέχει σημειώσεις.":"The ZIP does not contain notes.",
+"\nΔημιουργήθηκε: ":"\nCreated: ",
+"Το ZIP περιέχει:\n":"The ZIP contains:\n",
+" ενότητες (":" sections (",
+"\n(Αγνοήθηκαν ":"\n(Skipped ",
+" αρχεία με μη ασφαλές όνομα.)":" files with an unsafe name.)",
+"\n\nΤίποτα δεν θα διαγραφεί ή αντικατασταθεί. Πού να εισαχθούν;":"\n\nNothing will be deleted or replaced. Where should they go?",
+"Στον τρέχοντα φάκελο «":"Into the current folder “",
+"»":"”",
+"Επιλογή φακέλου…":"Choose a folder…",
+"Σε άλλον φάκελο…":"Into another folder…",
+"Δεν άνοιξε ο φάκελος: ":"The folder did not open: ",
+"✓ Η εισαγωγή τελείωσε στον φάκελο «":"✓ The import finished in the folder “",
+"».\n\nΝέα αρχεία: ":"”.\n\nNew files: ",
+"\nΉδη υπήρχαν (ίδια, παραλείφθηκαν): ":"\nAlready there (identical, skipped): ",
+"\nΥπήρχε αρχείο με ίδιο όνομα αλλά διαφορετικό περιεχόμενο, οπότε κρατήθηκαν και τα δύο (":"\nA file with the same name but different content already existed, so both were kept (",
+"\n\n✗ Προβλήματα (":"\n\n✗ Problems (",
+"✗ Η εισαγωγή δεν ολοκληρώθηκε: ":"✗ The import was not completed: ",
+"Εισαγωγή ":"Importing ",
+" (εισαγωγή":" (imported",
+"Δεν μοιάζει με αρχείο Word (.docx).":"This does not look like a Word file (.docx).",
+"Άδειο ή μη αναγνώσιμο έγγραφο.":"Empty or unreadable document.",
+"εικόνα τύπου .":"image of type .",
+" (δεν εμφανίζεται σε browser)":" (browsers cannot show it)",
+"<em>[εικόνα .":"<em>[image .",
+" που δεν υποστηρίζεται]<\/em>":" is not supported]<\/em>",
+"λείπει εικόνα ":"missing image ",
+"Διάλεξε πρώτα μια ενότητα (ή φτιάξε μία).":"Choose a section first (or make one).",
+"Μετατροπή: ":"Converting: ",
+": δεν βρέθηκε περιεχόμενο":": no content found",
+"Εισαγωγή":"Import",
+"✓ Εισήχθησαν ":"✓ Imported ",
+" σελίδες και ":" pages and ",
+" εικόνες.":" images.",
+"Δεν εισήχθη τίποτα.":"Nothing was imported.",
+"\n\nΠροσοχή:\n  ":"\n\nPlease note:\n  ",
+"\n\n✗ Προβλήματα:\n  ":"\n\n✗ Problems:\n  ",
+"\n\nΕλέγξε τις σελίδες. Η μετατροπή από Word δεν είναι πάντα τέλεια (π.χ. χειρόγραφα και σχέδια OneNote δεν περνούν).":"\n\nCheck the pages. Converting from Word is not always perfect (for example, OneNote handwriting and drawings do not come through).",
+"Τελευταίο αντίγραφο: ":"Last backup: ",
+"Δεν έχεις κάνει ακόμα αντίγραφο ασφαλείας":"You have not made a backup yet",
+"Άνοιγμα των αντιγράφων ασφαλείας":"Open the backups window",
+"Άνοιξε πρώτα μια σελίδα.":"Open a page first.",
+"Δεν βρέθηκε σελίδα HTML μέσα στο αρχείο (δεν μοιάζει με .mht).":"No HTML page was found in the file (it does not look like .mht).",
+"εικόνα τύπου ":"image of type ",
+" δεν υποστηρίζεται":" is not supported",
+"Σελίδα ":"Page ",
+": δεν βρέθηκαν σελίδες με περιεχόμενο":": no pages with content found",
+"\nΑγνοήθηκαν ":"\nSkipped ",
+" κενές σελίδες.":" empty pages.",
+"\n\nΕλέγξε τις σελίδες. Το OneNote δεν περνά στο .mht τα χειρόγραφα, τον ήχο και τις επισυναπτόμενες αρχεία.":"\n\nCheck the pages. OneNote does not put handwriting, audio and attached files into the .mht file.",
+"Χρυσό":"Gold",
+"Πορτοκαλί":"Orange",
+"Μωβ":"Purple",
+"Ανοιχτή":"Light",
+"Σκούρη":"Dark",
+"Όλες":"All",
+"Η κλειδωμένη σελίδα είναι κατεστραμμένη.":"The locked page is damaged.",
+"Η σελίδα «":"The page “",
+"» είναι κλειδωμένη. Γράψε τον κωδικό της:":"” is locked. Type its password:",
+"\n(Ο κωδικός δεν ήταν σωστός, δοκίμασε ξανά.)":"\n(The password was wrong, try again.)",
+"Ξεκλείδωμα":"Unlock",
+"Λάθος κωδικός. Η σελίδα έμεινε κλειστή.":"Wrong password. The page stayed closed.",
+"● Επαναφέρθηκε παλιά έκδοση. Πάτα «Αποθήκευση» για να την κρατήσεις.":"● An older version was restored. Press “Save” to keep it.",
+"Κενή σελίδα":"Blank page",
+"Άδεια, για να γράψεις ό,τι θέλεις.":"Empty, write anything you like.",
+"Σημειώσεις σύσκεψης":"Meeting notes",
+"Ημερομηνία, συμμετέχοντες, θέματα, αποφάσεις, ενέργειες.":"Date, participants, topics, decisions, actions.",
+"Σύσκεψη":"Meeting",
+"<p><b>Ημερομηνία:<\/b> ":"<p><b>Date:<\/b> ",
+"<\/p><p><b>Συμμετέχοντες:<\/b> <\/p><h2>Θέματα<\/h2><ul><li><br><\/li><\/ul><h2>Αποφάσεις<\/h2><ul><li><br><\/li><\/ul><h2>Ενέργειες (ποιος, τι, μέχρι πότε)<\/h2><p><input type=\"checkbox\"> <\/p><p><input type=\"checkbox\"> <\/p>":"<\/p><p><b>Participants:<\/b> <\/p><h2>Topics<\/h2><ul><li><br><\/li><\/ul><h2>Decisions<\/h2><ul><li><br><\/li><\/ul><h2>Actions (who, what, by when)<\/h2><p><input type=\"checkbox\"> <\/p><p><input type=\"checkbox\"> <\/p>",
+"Λίστα εκκρεμοτήτων":"To-do list",
+"Κουτάκια για τικάρισμα.":"Boxes you can tick.",
+"Εκκρεμότητες":"To-do",
+"<h2>Να γίνουν<\/h2><p><input type=\"checkbox\"> <\/p><p><input type=\"checkbox\"> <\/p><p><input type=\"checkbox\"> <\/p><h2>Αργότερα<\/h2><p><input type=\"checkbox\"> <\/p>":"<h2>To do<\/h2><p><input type=\"checkbox\"> <\/p><p><input type=\"checkbox\"> <\/p><p><input type=\"checkbox\"> <\/p><h2>Later<\/h2><p><input type=\"checkbox\"> <\/p>",
+"Ημερολόγιο ημέρας":"Daily journal",
+"Τι έγινε σήμερα, τι έμαθα, τι μένει για αύριο.":"What happened today, what I learned, what is left for tomorrow.",
+"Ημέρα ":"Day ",
+"<h2>Τι έγινε σήμερα<\/h2><p><br><\/p><h2>Τι έμαθα<\/h2><p><br><\/p><h2>Για αύριο<\/h2><p><input type=\"checkbox\"> <\/p>":"<h2>What happened today<\/h2><p><br><\/p><h2>What I learned<\/h2><p><br><\/p><h2>For tomorrow<\/h2><p><input type=\"checkbox\"> <\/p>",
+"Πρόβλημα και λύση":"Problem and solution",
+"Για τεχνικά θέματα: περιγραφή, τι δοκίμασα, λύση, εικόνες.":"For technical matters: description, what I tried, solution, images.",
+"Πρόβλημα - ":"Problem - ",
+"<h2>Περιγραφή προβλήματος<\/h2><p><br><\/p><h2>Τι δοκίμασα<\/h2><ul><li><br><\/li><\/ul><h2>Λύση<\/h2><p><br><\/p><h2>Στιγμιότυπα οθόνης<\/h2><p>(Πάτα Ctrl+V για να επικολλήσεις εικόνα)<\/p>":"<h2>Description of the problem<\/h2><p><br><\/p><h2>What I tried<\/h2><ul><li><br><\/li><\/ul><h2>Solution<\/h2><p><br><\/p><h2>Screenshots<\/h2><p>(Press Ctrl+V to paste an image)<\/p>",
+"Πίνακας καταγραφής":"Log table",
+"Ένας πίνακας με στήλες για να τον συμπληρώνεις.":"A table with columns for you to fill in.",
+"Καταγραφή":"Log",
+"<table><tbody><tr><th>Θέμα<\/th><th>Λεπτομέρειες<\/th><th>Κατάσταση<\/th><\/tr><tr><td>&nbsp;<\/td><td>&nbsp;<\/td><td>&nbsp;<\/td><\/tr><tr><td>&nbsp;<\/td><td>&nbsp;<\/td><td>&nbsp;<\/td><\/tr><\/tbody><\/table><p><br><\/p>":"<table><tbody><tr><th>Subject<\/th><th>Details<\/th><th>Status<\/th><\/tr><tr><td>&nbsp;<\/td><td>&nbsp;<\/td><td>&nbsp;<\/td><\/tr><tr><td>&nbsp;<\/td><td>&nbsp;<\/td><td>&nbsp;<\/td><\/tr><\/tbody><\/table><p><br><\/p>",
+"Δικό σου πρότυπο":"Your own template",
+"<p>🔒 Αυτή η σελίδα είναι κλειδωμένη με κωδικό. Άνοιξέ την από το Veagle Notes.<\/p>\n<div id=\"vm-locked\" data-iter=\"":"<p>🔒 This page is locked with a password. Open it in Veagle Notes.<\/p>\n<div id=\"vm-locked\" data-iter=\"",
+"Η σελίδα είναι κλειδωμένη αλλά λείπει ο κωδικός. Ξανάνοιξέ την.":"The page is locked but its password is missing. Open it again.",
+"Νέο όνομα για την ενότητα «":"New name for the section “",
+"»:":"”:",
+"Μετονομασία":"Rename",
+"Γράψε διαφορετικό όνομα από το τωρινό.":"Type a different name from the current one.",
+"Υπάρχει ήδη ενότητα με αυτό το όνομα.":"A section with this name already exists.",
+"Θα αντιγραφούν όλες οι σελίδες και οι εικόνες της ενότητας «":"All pages and images of the section “",
+"» στη νέα «":"” will be copied to the new one, “",
+"». Αν όλα αντιγραφούν σωστά, η παλιά ενότητα θα αφαιρεθεί.":"”. If everything is copied correctly, the old section is removed.",
+"Συνέχεια":"Continue",
+"Δεν αντιγράφηκαν όλα τα αρχεία. Δεν έγινε καμία διαγραφή.":"Not all files were copied. Nothing was deleted.",
+"Η ενότητα μετονομάστηκε σε «":"The section was renamed to “",
+"Η μετονομασία απέτυχε: ":"Renaming failed: ",
+"Δεν υπάρχει κάτι να αναιρεθεί.":"There is nothing to undo.",
+"Δεν μπόρεσα να ανοίξω την εικόνα.":"I could not open the image.",
+"Γράψε το κείμενο που θα μπει στην εικόνα:":"Type the text to put on the image:",
+"Προσθήκη":"Add",
+"Δεν μπόρεσα να αποθηκεύσω την εικόνα.":"I could not save the image.",
+"Η εικόνα άλλαξε. Πάτα «Αποθήκευση» για να αποθηκευτεί. Η αρχική εικόνα μένει στο φάκελο.":"The image was changed. Press “Save” to keep the change. The original image stays in the folder.",
+"Αυτός ο browser δεν υποστηρίζει λήψη οθόνης.":"This browser does not support screenshots.",
+"Μπήκε στη σελίδα. Πάτα πάνω στην εικόνα και «✏ Επεξεργασία» για βέλη, κύκλους ή θόλωμα.":"It is in the page. Click the image and then “✏ Edit” for arrows, circles or blur.",
+"Ακυρώθηκε η λήψη οθόνης.":"The screenshot was cancelled.",
+"Η λήψη οθόνης απέτυχε: ":"The screenshot failed: ",
+"✏ Επεξεργασία":"✏ Edit",
+"＋ Γραμμή":"＋ Row",
+"＋ Στήλη":"＋ Column",
+"－ Γραμμή":"－ Row",
+"－ Στήλη":"－ Column",
+"Χωρίς χρώμα":"No colour",
+"🗑 Πίνακας":"🗑 Table",
+"📋 Αντιγραφή κώδικα":"📋 Copy code",
+"Ο κώδικας αντιγράφηκε.":"The code was copied.",
+"Δεν μπόρεσα να αντιγράψω.":"I could not copy it.",
+"γράψε ή επικόλλησε εδώ τον κώδικα":"type or paste your code here",
+"» είναι ":"” is ",
+". Τα μεγάλα αρχεία φορτώνουν στη μνήμη μέχρι να πατήσεις Αποθήκευση. Να το προσθέσω;":". Large files stay in memory until you press Save. Add it anyway?",
+"Ναι, πρόσθεσέ το":"Yes, add it",
+"αρχείο":"file",
+"Δεν βρέθηκε το συνημμένο αρχείο στο φάκελο.":"The attached file was not found in the folder.",
+" (θα αποθηκευτεί με τη σελίδα)":" (it will be saved with the page)",
+"📌 Ξεκαρφίτσωμα":"📌 Unpin",
+"🔒 Κωδικός… (αλλαγή / αφαίρεση)":"🔒 Password… (change / remove)",
+"Οι ετικέτες ενημερώθηκαν.":"The tags were updated.",
+"Η σελίδα καρφιτσώθηκε στην κορυφή.":"The page was pinned to the top.",
+"Η σελίδα ξεκαρφιτσώθηκε.":"The page was unpinned.",
+"Αποθήκευσε πρώτα τη σελίδα.":"Save the page first.",
+"»;":"”?",
+" (αντίγραφο).html":" (copy).html",
+" (αντίγραφο ":" (copy ",
+"Έγινε αντίγραφο: «":"A copy was made: “",
+"». Οι εικόνες μοιράζονται το ίδιο αρχείο.":"”. Both pages share the same image files.",
+"Το αντίγραφο απέτυχε: ":"The copy failed: ",
+"Μια κλειδωμένη σελίδα δεν γίνεται πρότυπο.":"A locked page cannot become a template.",
+"Όνομα για το πρότυπο. Θα κρατήσει το κείμενο και τη μορφή της σελίδας, ΧΩΡΙΣ εικόνες και συνημμένα:":"Name for the template. It keeps the text and layout of the page, WITHOUT images and attachments:",
+"Αποθήκευση προτύπου":"Save template",
+"Το πρότυπο «":"The template “",
+"» αποθηκεύτηκε. Θα το βρεις στο «+ Νέα σελίδα».":"” was saved. You will find it under “+ New page”.",
+"Δεν αποθηκεύτηκε: ":"Not saved: ",
+"Από τώρα, κάθε αποθήκευση κρατά και την προηγούμενη έκδοση.":"From now on, every save also keeps the previous version.",
+"Οι παλιές εκδόσεις δεν θα κρατιούνται πια. Όσες υπάρχουν μένουν στο φάκελο.":"Older versions will no longer be kept. The existing ones stay in the folder.",
+"<p class=\"muted\">Δεν υπάρχουν παλιές εκδόσεις. ":"<p class=\"muted\">There are no older versions. ",
+"Θα δημιουργηθούν από την επόμενη αποθήκευση.":"They will be created from the next save.",
+"Άνοιξε το «Μενού σελίδας» και τσέκαρε «Να κρατώ παλιές εκδόσεις» για να αρχίσουν να κρατιούνται.":"Open the “Page menu” and tick “Keep older versions” to start keeping them.",
+"<b><\/b><small>Πάτα για να ανοίξει στο παράθυρο επεξεργασίας (δεν αποθηκεύεται αν δεν το ζητήσεις)<\/small>":"<b><\/b><small>Press to open it in the writing window (it is not saved unless you ask)<\/small>",
+"Δεν άνοιξε η έκδοση: ":"The version did not open: ",
+"Αυτός ο browser δεν υποστηρίζει κρυπτογράφηση σε αυτή τη μορφή.":"This browser does not support encryption here.",
+"Η σελίδα είναι κλειδωμένη. Τι θέλεις να κάνεις;":"The page is locked. What do you want to do?",
+"Αφαίρεση κλειδώματος":"Remove the lock",
+"Αλλαγή κωδικού":"Change password",
+"Το κλείδωμα αφαιρέθηκε. Η σελίδα αποθηκεύτηκε χωρίς κωδικό.":"The lock was removed. The page was saved without a password.",
+"Γράψε τον ΝΕΟ κωδικό:":"Type the NEW password:",
+"Επόμενο":"Next",
+"Γράψε τον ξανά για επιβεβαίωση:":"Type it again to confirm:",
+"Οι δύο κωδικοί δεν ταιριάζουν. Δεν άλλαξε τίποτα.":"The two passwords do not match. Nothing changed.",
+"Ο κωδικός άλλαξε.":"The password was changed.",
+"ΠΡΙΝ ΚΛΕΙΔΩΣΕΙΣ, ΔΙΑΒΑΣΕ:\n• Ο κωδικός ΔΕΝ μπορεί να βρεθεί αν τον ξεχάσεις. Δεν υπάρχει «ξέχασα τον κωδικό». Η σελίδα θα χαθεί.\n• Κλειδώνεται μόνο αυτή η σελίδα, με τις εικόνες που έχει μέσα.\n• Παλιά αντίγραφα (στα _trash και _history, παλιά ZIP που έφτιαξες) ΔΕΝ είναι κλειδωμένα.\n• Οι εικόνες της σελίδας μπαίνουν μέσα στο κλειδωμένο αρχείο.":"READ THIS BEFORE YOU LOCK:\n• If you forget the password, it CANNOT be recovered. There is no “forgot password”. The page will be lost.\n• Only this page is locked, together with the images in it.\n• Older copies (in _trash and _history, ZIP files you made earlier) are NOT locked.\n• The images of the page are stored inside the locked file.",
+"Κατάλαβα, συνέχεια":"I understand, continue",
+"Διάλεξε κωδικό για τη σελίδα:":"Choose a password for the page:",
+"Διάλεξε κωδικό με τουλάχιστον 6 χαρακτήρες.":"Choose a password with at least 6 characters.",
+"Κλείδωμα":"Lock",
+"Οι δύο κωδικοί δεν ταιριάζουν. Δεν κλειδώθηκε τίποτα.":"The two passwords do not match. Nothing was locked.",
+"Η σελίδα κλειδώθηκε.":"The page was locked.",
+"Οι εικόνες/αρχεία της σελίδας (":"The images/files of the page (",
+") υπάρχουν ακόμα και ξεκλείδωτα στον υποφάκελο «_images». Να τα σβήσω από εκεί; (Μένουν μέσα στην κλειδωμένη σελίδα.)":") also still exist unlocked in the “_images” subfolder. Delete them from there? (They stay inside the locked page.)",
+"Ναι, σβήσε τα":"Yes, delete them",
+"Όχι, άφησέ τα":"No, keep them",
+"Σβήστηκαν ":"Deleted ",
+" αρχεία από το «_images».":" files from “_images”.",
+"συνημμένο":"attachment",
+" (το αρχείο δεν περνά εδώ)":" (the file does not come along here)",
+"Έγινε λήψη του «":"Downloaded “",
+".doc». Άνοιξέ το με το Word.":".doc”. Open it with Word.",
+"Αντιγράφηκε. Άνοιξε νέο email και πάτα Ctrl+V.":"Copied. Open a new email and press Ctrl+V.",
+"Δεν μπόρεσα να αντιγράψω: ":"I could not copy it: ",
+"▶ Συνέχεια με τον φάκελο «":"▶ Continue with the folder “",
+"Χρειάζεται άδεια για να ανοίξει ο φάκελος.":"Permission is needed to open the folder.",
+"Φάκελος:":"Folder:",
+"Έκδοση":"Version",
+"Χώρισμα σε σελίδες:":"Split into pages:",
+"Πού:":"Where:",
+"Γράψε εδώ… ή πάτα Ctrl+V για να επικολλήσεις εικόνα / στιγμιότυπο οθόνης.":"Write here… or press Ctrl+V to paste an image / screenshot."};
+let LANG=(()=>{const q=/[?&]lang=(el|en)\b/.exec(location.search);if(q)return q[1];
+  try{const s=localStorage.getItem('vm-lang');if(s==='el'||s==='en')return s}catch(e){}
+  return String(navigator.language||'el').toLowerCase().startsWith('el')?'el':'en'})();
+const T=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
+const LOC=()=>LANG==='en'?'en-GB':'el-GR';
+const one=s=>LANG==='en'?s.replace(/(^|[^\d.,])1 (section|page|image|file|result)s\b/g,'$11 $2'):s;
+const GR=/[Α-Ωα-ωΆ-ώ]/;
+function collect(){
+  const out=[],INLINE=/^(B|I|U|S|EM|STRONG|CODE|BR|A|KBD|SMALL|SPAN)$/;
+  (function walk(el){
+    for(const a of ['title','placeholder','aria-label','alt','data-ph'])if(el.hasAttribute&&el.hasAttribute(a)&&GR.test(el.getAttribute(a)))out.push({el,a,o:el.getAttribute(a)});
+    if(el.id==='editor'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    const own=[...el.childNodes].filter(n=>n.nodeType===3&&GR.test(n.data));
+    if(own.length&&[...el.querySelectorAll('*')].every(x=>INLINE.test(x.tagName)&&!x.id)){out.push({el,o:el.innerHTML});return}
+    own.forEach(n=>out.push({n,o:n.data}));
+    [...el.children].forEach(walk);
+  })(document.body);
+  return out;
+}
+const STATIC=collect();
+function applyLang(){
+  document.documentElement.lang=LANG;
+  STATIC.forEach(x=>{if(x.a)x.el.setAttribute(x.a,T(x.o));else if(x.n)x.n.data=x.o.replace(/^(\s*)([\s\S]*?)(\s*)$/,(m,a,b,c)=>EN[x.o]&&LANG==='en'?EN[x.o]:a+T(b)+c);else x.el.innerHTML=T(x.o)});
+  document.querySelectorAll('.lang').forEach(b=>{b.textContent=LANG==='en'?'Ελληνικά':'English';b.lang=LANG==='en'?'el':'en';b.title=LANG==='en'?'Αλλαγή σε ελληνικά':'Switch to English'});
+}
+applyLang();
+
 const S={root:null,sections:[],section:null,secDir:null,pages:[],cur:null,open:false,dirty:false,pending:new Map(),urls:[],counter:0,timer:null,searchMode:false,results:[],drag:null};
 const SUPPORTED='showDirectoryPicker' in window;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -450,13 +915,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let toastT;
 function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3500)}
 
-function ask({text,input=false,value='',ok='OK',cancel='Άκυρο',alt=null,danger=false}){
+function ask({text,input=false,value='',ok='OK',cancel=T('Άκυρο'),alt=null,danger=false}){
   return new Promise(res=>{
     const d=$('#dlg'),i=$('#dlgInput');
-    $('#dlgText').textContent=text;
+    $('#dlgText').textContent=input?text:one(text);
     i.hidden=!input;i.value=value;
     $('#dlgOk').textContent=ok;$('#dlgOk').className=danger?'danger':'primary';
-    $('#dlgCancel').textContent=cancel||'Άκυρο';$('#dlgCancel').hidden=!cancel;
+    $('#dlgCancel').textContent=cancel||T('Άκυρο');$('#dlgCancel').hidden=!cancel;
     $('#dlgAlt').hidden=!alt;if(alt)$('#dlgAlt').textContent=alt;
     d.onclose=()=>res({v:d.returnValue||'cancel',input:i.value.trim()});
     d.returnValue='';d.showModal();
@@ -489,10 +954,10 @@ function sanitize(root,stripStyle){
 }
 
 /* ---------- κατάσταση / εμφάνιση ---------- */
-function setStatus(txt,cls){const s=$('#st');s.textContent=txt;s.className=cls||''}
+function setStatus(txt,cls){const s=$('#st');s.textContent=one(txt);s.className=cls||''}
 function markDirty(){
   if(!S.open)return;
-  S.dirty=true;setStatus('● Μη αποθηκευμένες αλλαγές','dirty');
+  S.dirty=true;setStatus(T('● Μη αποθηκευμένες αλλαγές'),'dirty');
   clearTimeout(S.timer);
   if($('#auto').checked&&$('#title').value.trim()){S.timer=setTimeout(()=>{if(S.dirty)save()},3000)}
 }
@@ -504,7 +969,7 @@ function revokeUrls(){S.urls.forEach(u=>URL.revokeObjectURL(u));S.urls=[];S.pend
 
 function renderSections(){
   const l=$('#secList');l.innerHTML='';
-  if(!S.sections.length){l.innerHTML='<div class="muted">Δεν υπάρχει ακόμα ενότητα. Πάτα «+ Νέα ενότητα».</div>'}
+  if(!S.sections.length){l.innerHTML=T('<div class="muted">Δεν υπάρχει ακόμα ενότητα. Πάτα «+ Νέα ενότητα».</div>')}
   S.sections.forEach(n=>{const d=document.createElement('div');d.className='item'+(n===S.section?' on':'');const t=document.createElement('div');t.className='t';t.textContent='📁 '+n;d.appendChild(t);d.onclick=()=>selectSection(n);
     d.ondragover=e=>{if(S.drag&&S.drag.sec!==n){e.preventDefault();e.dataTransfer.dropEffect='move';d.classList.add('drop')}};
     d.ondragleave=()=>d.classList.remove('drop');
@@ -514,17 +979,17 @@ function renderSections(){
 function renderPagesOrig(){
   const l=$('#pageList');l.innerHTML='';
   if(S.searchMode){
-    $('#pagesH').textContent='Αποτελέσματα αναζήτησης';
+    $('#pagesH').textContent=T('Αποτελέσματα αναζήτησης');
     const c=document.createElement('div');c.className='muted';
-    c.innerHTML=S.results.length?`Βρέθηκαν ${S.results.length}. `:'Δεν βρέθηκε τίποτα. ';
-    const b=document.createElement('button');b.textContent='✕ Κλείσιμο αναζήτησης';b.onclick=closeSearch;c.appendChild(b);l.appendChild(c);
+    c.innerHTML=S.results.length?T('Βρέθηκαν ')+S.results.length+'. ':T('Δεν βρέθηκε τίποτα. ');
+    const b=document.createElement('button');b.textContent=T('✕ Κλείσιμο αναζήτησης');b.onclick=closeSearch;c.appendChild(b);l.appendChild(c);
     S.results.forEach(r=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="t"></div><small></small><small></small>`;const [a,s1,s2]=d.children;a.textContent=r.title;s1.textContent=r.section;s2.textContent=r.snippet;d.onclick=()=>openFromSearch(r);l.appendChild(d)});
     return;
   }
-  $('#pagesH').textContent=S.section?'Σελίδες · '+S.section:'Σελίδες';
-  if(S.section&&!S.pages.length)l.innerHTML='<div class="muted">Δεν υπάρχουν σελίδες. Πάτα «+ Νέα σελίδα».</div>';
-  S.pages.forEach(p=>{const d=document.createElement('div');d.className='item'+(S.cur&&S.cur.file===p.file?' on':'');d.innerHTML='<div class="t"></div><small></small>';d.firstChild.textContent=p.title;d.lastChild.textContent=new Date(p.mod).toLocaleString('el-GR',{dateStyle:'short',timeStyle:'short'});d.onclick=()=>openPage(p.file);
-    d.draggable=true;d.title='Σύρε με το ποντίκι πάνω σε άλλη ενότητα για να μεταφερθεί';
+  $('#pagesH').textContent=S.section?T('Σελίδες · ')+S.section:T('Σελίδες');
+  if(S.section&&!S.pages.length)l.innerHTML=T('<div class="muted">Δεν υπάρχουν σελίδες. Πάτα «+ Νέα σελίδα».</div>');
+  S.pages.forEach(p=>{const d=document.createElement('div');d.className='item'+(S.cur&&S.cur.file===p.file?' on':'');d.innerHTML='<div class="t"></div><small></small>';d.firstChild.textContent=p.title;d.lastChild.textContent=new Date(p.mod).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'});d.onclick=()=>openPage(p.file);
+    d.draggable=true;d.title=T('Σύρε με το ποντίκι πάνω σε άλλη ενότητα για να μεταφερθεί');
     d.ondragstart=e=>{S.drag={file:p.file,sec:S.section};e.dataTransfer.setData('text/plain',p.title);e.dataTransfer.effectAllowed='move'};
     d.ondragend=()=>{S.drag=null;document.querySelectorAll('#secList .drop').forEach(x=>x.classList.remove('drop'))};
     l.appendChild(d)});
@@ -536,7 +1001,7 @@ async function start(handle){
   $('#folderName').textContent=handle.name;$('#welcome').hidden=true;
   await loadSections();
   if(S.sections.length)await selectSection(S.sections[0],true);
-  setStatus('Έτοιμο');
+  setStatus(T('Έτοιμο'));
 }
 async function loadSections(){
   S.sections=[];
@@ -545,7 +1010,7 @@ async function loadSections(){
 }
 async function guard(){
   if(!S.dirty)return true;
-  const r=await ask({text:'Η σελίδα έχει αλλαγές που δεν έχουν αποθηκευτεί.',ok:'Αποθήκευση και συνέχεια',alt:'Συνέχεια χωρίς αποθήκευση',cancel:'Μένω εδώ'});
+  const r=await ask({text:T('Η σελίδα έχει αλλαγές που δεν έχουν αποθηκευτεί.'),ok:T('Αποθήκευση και συνέχεια'),alt:T('Συνέχεια χωρίς αποθήκευση'),cancel:T('Μένω εδώ')});
   if(r.v==='ok')return await save();
   if(r.v==='alt'){S.dirty=false;return true}
   return false;
@@ -567,19 +1032,19 @@ function closePage(){
   $('#editor').innerHTML='';$('#title').value='';setOpen(false);setStatus('—');renderPages();
 }
 async function newSection(){
-  const r=await ask({text:'Όνομα νέας ενότητας:',input:true,ok:'Δημιουργία'});
+  const r=await ask({text:T('Όνομα νέας ενότητας:'),input:true,ok:T('Δημιουργία')});
   if(r.v!=='ok'||!r.input)return;
-  const n=safeName(r.input);if(!n||n.startsWith('_')||n.startsWith('.')){toast('Διάλεξε άλλο όνομα (να μην ξεκινά με _ ή .)');return}
+  const n=safeName(r.input);if(!n||n.startsWith('_')||n.startsWith('.')){toast(T('Διάλεξε άλλο όνομα (να μην ξεκινά με _ ή .)'));return}
   if(!await guard())return;
   await S.root.getDirectoryHandle(n,{create:true});
   await loadSections();await selectSection(n,true);
 }
 async function newPage(){
-  if(!S.section){toast('Φτιάξε πρώτα μια ενότητα.');return}
+  if(!S.section){toast(T('Φτιάξε πρώτα μια ενότητα.'));return}
   if(!await guard())return;
   revokeUrls();S.cur={file:null};$('#editor').innerHTML='';$('#title').value='';
   S.dirty=false;S.searchMode=false;setOpen(true);renderPages();
-  setStatus('Νέα σελίδα · δεν έχει αποθηκευτεί ακόμα');$('#title').focus();
+  setStatus(T('Νέα σελίδα · δεν έχει αποθηκευτεί ακόμα'));$('#title').focus();
 }
 async function openPage(file){
   if(S.cur&&S.cur.file===file&&S.open)return;
@@ -595,15 +1060,15 @@ async function openPage(file){
   S.cur={file};S.dirty=false;S.searchMode=false;setOpen(true);
   for(const img of $('#editor').querySelectorAll('img[data-src]')){
     try{const f=await fileByPath(S.secDir,img.dataset.src);const u=URL.createObjectURL(f);S.urls.push(u);img.src=u}
-    catch(e){img.alt='(λείπει η εικόνα '+img.dataset.src+')';img.style.border='2px dashed #b91c1c';img.style.padding='20px'}
+    catch(e){img.alt=T('(λείπει η εικόνα ')+img.dataset.src+')';img.style.border='2px dashed #b91c1c';img.style.padding='20px'}
   }
-  renderPages();setStatus('✓ Ανοίχτηκε','ok');
+  renderPages();setStatus(T('✓ Ανοίχτηκε'),'ok');
 }
 
 /* ---------- αποθήκευση ---------- */
 function pageHtml(title,bodyHtml){
   const css='body{font-family:system-ui,"Segoe UI",sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.55}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:5px 9px}';
-  return '<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8"><title>'+esc(title)+'</title><meta name="generator" content="Veagle Notes 1.2 · ferelis.gr"><style>'+css+'</style></head><body>\n'+bodyHtml+'\n</body></html>\n';
+  return '<!DOCTYPE html>\n<html lang="'+LANG+'"><head><meta charset="utf-8"><title>'+esc(title)+'</title><meta name="generator" content="Veagle Notes 1.2 · ferelis.gr"><style>'+css+'</style></head><body>\n'+bodyHtml+'\n</body></html>\n';
 }
 function serialize(title){
   const ed=$('#editor');
@@ -616,10 +1081,10 @@ async function save(){
   if(!S.open||!S.secDir)return false;
   clearTimeout(S.timer);
   const title=$('#title').value.trim();
-  if(!title){toast('Γράψε πρώτα έναν τίτλο για τη σελίδα.');$('#title').focus();return false}
-  const base=safeName(title)||'Σελίδα';let file=base+'.html';const old=S.cur.file;
+  if(!title){toast(T('Γράψε πρώτα έναν τίτλο για τη σελίδα.'));$('#title').focus();return false}
+  const base=safeName(title)||T('Σελίδα');let file=base+'.html';const old=S.cur.file;
   if(old&&file.toLowerCase()===old.toLowerCase())file=old;
-  else if(await exists(S.secDir,file)){await ask({text:'Υπάρχει ήδη σελίδα με τον τίτλο «'+title+'» σε αυτή την ενότητα. Άλλαξε λίγο τον τίτλο.',ok:'Εντάξει',cancel:null});return false}
+  else if(await exists(S.secDir,file)){await ask({text:T('Υπάρχει ήδη σελίδα με τον τίτλο «')+title+T('» σε αυτή την ενότητα. Άλλαξε λίγο τον τίτλο.'),ok:T('Εντάξει'),cancel:null});return false}
   try{
     const used=new Set([...$('#editor').querySelectorAll('img[data-src]')].map(i=>i.dataset.src));
     for(const [name,blob] of [...S.pending]){
@@ -627,22 +1092,22 @@ async function save(){
     }
     await writeFile(S.secDir,file,serialize(title));
     if(old&&old!==file){try{await S.secDir.removeEntry(old)}catch(e){}}
-  }catch(e){setStatus('✗ Σφάλμα αποθήκευσης: '+e.message,'dirty');toast('Η αποθήκευση απέτυχε: '+e.message);return false}
+  }catch(e){setStatus(T('✗ Σφάλμα αποθήκευσης: ')+e.message,'dirty');toast(T('Η αποθήκευση απέτυχε: ')+e.message);return false}
   S.cur.file=file;S.dirty=false;
   await loadPages();
-  setStatus('✓ Αποθηκεύτηκε '+new Date().toLocaleTimeString('el-GR'),'ok');
+  setStatus(T('✓ Αποθηκεύτηκε ')+new Date().toLocaleTimeString(LOC()),'ok');
   return true;
 }
 async function deletePage(){
   if(!S.open)return;
-  if(!S.cur.file){const r=await ask({text:'Η σελίδα δεν έχει αποθηκευτεί. Να απορριφθεί;',ok:'Απόρριψη',danger:true});if(r.v==='ok')closePage();return}
-  const r=await ask({text:'Να διαγραφεί η σελίδα «'+$('#title').value+'»;\nΤο αρχείο της θα μπει στον υποφάκελο «_trash» της ενότητας, δεν χάνεται οριστικά.',ok:'Διαγραφή',danger:true});
+  if(!S.cur.file){const r=await ask({text:T('Η σελίδα δεν έχει αποθηκευτεί. Να απορριφθεί;'),ok:T('Απόρριψη'),danger:true});if(r.v==='ok')closePage();return}
+  const r=await ask({text:T('Να διαγραφεί η σελίδα «')+$('#title').value+T('»;\nΤο αρχείο της θα μπει στον υποφάκελο «_trash» της ενότητας, δεν χάνεται οριστικά.'),ok:T('Διαγραφή'),danger:true});
   if(r.v!=='ok')return;
   const file=S.cur.file;
   const txt=await (await (await S.secDir.getFileHandle(file)).getFile()).text();
   const td=await S.secDir.getDirectoryHandle('_trash',{create:true});
   await writeFile(td,file,txt);await S.secDir.removeEntry(file);
-  closePage();await loadPages();toast('Η σελίδα μπήκε στο _trash.');
+  closePage();await loadPages();toast(T('Η σελίδα μπήκε στο _trash.'));
 }
 
 
@@ -650,7 +1115,7 @@ async function deletePage(){
 async function movePage(file,destName,skip){
   try{
     const title=file.replace(/\.html$/i,'');
-    let r={v:'ok'};if(!skip)r=await ask({text:'Να μεταφερθεί η σελίδα «'+title+'» από την ενότητα «'+S.section+'» στην ενότητα «'+destName+'»;\nΤο αρχείο και οι εικόνες της θα αντιγραφούν στη νέα ενότητα και η σελίδα θα αφαιρεθεί από την παλιά. Οι εικόνες μένουν και στην παλιά ενότητα, για να μη χαθεί τίποτα.',ok:'Μεταφορά'});
+    let r={v:'ok'};if(!skip)r=await ask({text:T('Να μεταφερθεί η σελίδα «')+title+T('» από την ενότητα «')+S.section+T('» στην ενότητα «')+destName+T('»;\nΤο αρχείο και οι εικόνες της θα αντιγραφούν στη νέα ενότητα και η σελίδα θα αφαιρεθεί από την παλιά. Οι εικόνες μένουν και στην παλιά ενότητα, για να μη χαθεί τίποτα.'),ok:T('Μεταφορά')});
     if(r.v!=='ok')return;
     if(S.cur&&S.cur.file===file&&S.open){if(!await guard())return}
     const src=S.secDir,dest=await S.root.getDirectoryHandle(destName);
@@ -672,22 +1137,22 @@ async function movePage(file,destName,skip){
       for(const [o,nw] of map)txt=txt.split('_images/'+o).join('_images/'+nw);
     }
     let out=file;
-    if(await exists(dest,out)){const b0=title;let k=1,c=b0+' (μεταφορά).html';while(await exists(dest,c)){k++;c=b0+' (μεταφορά '+k+').html'}out=c}
+    if(await exists(dest,out)){const b0=title;let k=1,c=b0+T(' (μεταφορά).html');while(await exists(dest,c)){k++;c=b0+T(' (μεταφορά ')+k+').html'}out=c}
     await writeFile(dest,out,txt);
     const chk=await (await dest.getFileHandle(out)).getFile();
-    if(chk.size===0)throw new Error('Το αρχείο στη νέα ενότητα βγήκε κενό. Δεν έγινε καμία διαγραφή.');
+    if(chk.size===0)throw new Error(T('Το αρχείο στη νέα ενότητα βγήκε κενό. Δεν έγινε καμία διαγραφή.'));
     await src.removeEntry(file);
     if(S.cur&&S.cur.file===file)closePage();
     await loadPages();
-    toast('Η σελίδα μεταφέρθηκε στην ενότητα «'+destName+'».');
-  }catch(e){toast('Η μεταφορά απέτυχε: '+e.message+' (η αρχική σελίδα δεν διαγράφηκε)')}
+    toast(T('Η σελίδα μεταφέρθηκε στην ενότητα «')+destName+T('».'));
+  }catch(e){toast(T('Η μεταφορά απέτυχε: ')+e.message+T(' (η αρχική σελίδα δεν διαγράφηκε)'))}
   finally{S.drag=null}
 }
 
 /* ---------- αναζήτηση ---------- */
 async function search(q){
   q=q.trim().toLowerCase();if(!q)return closeSearch();
-  setStatus('Αναζήτηση…');S.results=[];S.searchMode=true;
+  setStatus(T('Αναζήτηση…'));S.results=[];S.searchMode=true;
   for(const sec of S.sections){
     const dir=await S.root.getDirectoryHandle(sec);
     for await(const [n,h] of dir.entries()){
@@ -698,7 +1163,7 @@ async function search(q){
       if(i>=0||title.toLowerCase().includes(q)){const s=Math.max(0,i-30);S.results.push({section:sec,file:n,title,snippet:i>=0?(s>0?'…':'')+text.slice(s,i+70)+'…':''})}
     }
   }
-  renderPages();setStatus('Βρέθηκαν '+S.results.length+' αποτελέσματα');
+  renderPages();setStatus(T('Βρέθηκαν ')+S.results.length+T(' αποτελέσματα'));
 }
 function closeSearch(){S.searchMode=false;$('#q').value='';renderPages()}
 async function openFromSearch(r){
@@ -762,9 +1227,9 @@ function hideImgBar(){$('#imgbar').hidden=true;if(selImg)selImg.classList.remove
 function showImgBarOrig(img){
   hideImgBar();selImg=img;img.classList.add('sel');
   const bar=$('#imgbar');bar.innerHTML='';
-  [['Μικρή',25],['Μεσαία',50],['Μεγάλη',75],['Πλήρης',100]].forEach(([t,p])=>{const b=document.createElement('button');b.textContent=t;b.onclick=ev=>{ev.stopPropagation();img.style.width=p+'%';markDirty();place()};bar.appendChild(b)});
-  const o=document.createElement('button');o.textContent='Αρχικό μέγεθος';o.onclick=ev=>{ev.stopPropagation();img.style.width='';img.style.maxWidth='100%';markDirty();place()};bar.appendChild(o);
-  const d=document.createElement('button');d.textContent='🗑 Αφαίρεση';d.className='danger';d.onclick=ev=>{ev.stopPropagation();img.remove();hideImgBar();markDirty()};bar.appendChild(d);
+  [[T('Μικρή'),25],[T('Μεσαία'),50],[T('Μεγάλη'),75],[T('Πλήρης'),100]].forEach(([t,p])=>{const b=document.createElement('button');b.textContent=t;b.onclick=ev=>{ev.stopPropagation();img.style.width=p+'%';markDirty();place()};bar.appendChild(b)});
+  const o=document.createElement('button');o.textContent=T('Αρχικό μέγεθος');o.onclick=ev=>{ev.stopPropagation();img.style.width='';img.style.maxWidth='100%';markDirty();place()};bar.appendChild(o);
+  const d=document.createElement('button');d.textContent=T('🗑 Αφαίρεση');d.className='danger';d.onclick=ev=>{ev.stopPropagation();img.remove();hideImgBar();markDirty()};bar.appendChild(d);
   bar.hidden=false;
   function place(){const r=img.getBoundingClientRect();bar.style.left=Math.max(8,Math.min(r.left,innerWidth-bar.offsetWidth-8))+'px';bar.style.top=(r.top>50?r.top-42:r.top+6)+'px'}
   place();
@@ -794,7 +1259,7 @@ $('#btnTable').onclick=()=>{if(!S.open)return;$('#editor').focus();const row='<t
 $('#btnLink').onclick=async()=>{
   if(!S.open)return;
   const sel=getSelection(),saved=sel.rangeCount?sel.getRangeAt(0).cloneRange():null;
-  const r=await ask({text:'Γράψε τη διεύθυνση του συνδέσμου (π.χ. https://www.google.com).\nΠρώτα επίλεξε το κείμενο που θα γίνει σύνδεσμος.',input:true,ok:'Εντάξει'});
+  const r=await ask({text:T('Γράψε τη διεύθυνση του συνδέσμου (π.χ. https://www.google.com).\nΠρώτα επίλεξε το κείμενο που θα γίνει σύνδεσμος.'),input:true,ok:T('Εντάξει')});
   if(r.v!=='ok'||!r.input)return;
   $('#editor').focus();if(saved){sel.removeAllRanges();sel.addRange(saved)}
   document.execCommand('createLink',false,/^[a-z]+:/i.test(r.input)?r.input:'https://'+r.input);markDirty();
@@ -813,7 +1278,7 @@ $('#btnHelp').onclick=showHelp;$('#btnHelp0').onclick=showHelp;
 $('#auto').checked=localStorage.getItem('notes-auto')==='1';
 $('#auto').onchange=async e=>{
   if(e.target.checked){
-    const r=await ask({text:'Με την αυτόματη αποθήκευση, η σελίδα αποθηκεύεται μόνη της 3 δευτερόλεπτα αφού σταματήσεις να γράφεις (αν έχει τίτλο).\nΘέλεις να την ενεργοποιήσεις;',ok:'Ναι, ενεργοποίηση',cancel:'Όχι'});
+    const r=await ask({text:T('Με την αυτόματη αποθήκευση, η σελίδα αποθηκεύεται μόνη της 3 δευτερόλεπτα αφού σταματήσεις να γράφεις (αν έχει τίτλο).\nΘέλεις να την ενεργοποιήσεις;'),ok:T('Ναι, ενεργοποίηση'),cancel:T('Όχι')});
     if(r.v!=='ok'){e.target.checked=false;return}
   }
   try{localStorage.setItem('notes-auto',e.target.checked?'1':'0')}catch(_){}
@@ -836,7 +1301,7 @@ class ZipWriter{
   async add(name,u8,mtime,compress){
     const nameB=ENC.encode(name);const crc=crc32(u8);let data=u8,method=0;
     if(compress&&u8.length>64){const c=await deflate(u8);if(c.length<u8.length){data=c;method=8}}
-    if(this.ents.length>=65000||this.off+30+nameB.length+data.length>0xFFFFFFF0)throw new Error('Το αντίγραφο είναι πολύ μεγάλο για ένα ZIP (πάνω από 4 GB ή 65.000 αρχεία). Κάνε export ανά ενότητα.');
+    if(this.ents.length>=65000||this.off+30+nameB.length+data.length>0xFFFFFFF0)throw new Error(T('Το αντίγραφο είναι πολύ μεγάλο για ένα ZIP (πάνω από 4 GB ή 65.000 αρχεία). Κάνε export ανά ενότητα.'));
     const [t,d]=dosDT(mtime);const h=new DataView(new ArrayBuffer(30));
     h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,method,true);h.setUint16(10,t,true);h.setUint16(12,d,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,u8.length,true);h.setUint16(26,nameB.length,true);h.setUint16(28,0,true);
     await this.w.write(h.buffer);await this.w.write(nameB);await this.w.write(data);
@@ -857,12 +1322,12 @@ class ZipWriter{
 async function zipRead(blob){
   const tl=Math.min(blob.size,65557);const tail=new DataView(await blob.slice(blob.size-tl).arrayBuffer());
   let p=-1;for(let i=tl-22;i>=0;i--){if(tail.getUint32(i,true)===0x06054b50){p=i;break}}
-  if(p<0)throw new Error('Το αρχείο δεν είναι έγκυρο ZIP (ή είναι κατεστραμμένο).');
+  if(p<0)throw new Error(T('Το αρχείο δεν είναι έγκυρο ZIP (ή είναι κατεστραμμένο).'));
   const n=tail.getUint16(p+10,true),cdSize=tail.getUint32(p+12,true),cdOff=tail.getUint32(p+16,true);
-  if(n===0xFFFF||cdOff===0xFFFFFFFF)throw new Error('Αυτό το ZIP είναι τύπου ZIP64 (πολύ μεγάλο) και δεν υποστηρίζεται.');
+  if(n===0xFFFF||cdOff===0xFFFFFFFF)throw new Error(T('Αυτό το ZIP είναι τύπου ZIP64 (πολύ μεγάλο) και δεν υποστηρίζεται.'));
   const cd=new DataView(await blob.slice(cdOff,cdOff+cdSize).arrayBuffer());const ents=[];let o=0;
   for(let k=0;k<n;k++){
-    if(cd.getUint32(o,true)!==0x02014b50)throw new Error('Το ZIP είναι κατεστραμμένο.');
+    if(cd.getUint32(o,true)!==0x02014b50)throw new Error(T('Το ZIP είναι κατεστραμμένο.'));
     const fl=cd.getUint16(o+8,true),nl=cd.getUint16(o+28,true),el=cd.getUint16(o+30,true),cl=cd.getUint16(o+32,true);
     ents.push({name:DEC.decode(new Uint8Array(cd.buffer,o+46,nl)),method:cd.getUint16(o+10,true),crc:cd.getUint32(o+16,true),csize:cd.getUint32(o+20,true),usize:cd.getUint32(o+24,true),off:cd.getUint32(o+42,true),mtime:dosToMs(cd.getUint16(o+14,true),cd.getUint16(o+12,true)),enc:!!(fl&1)});
     o+=46+nl+el+cl;
@@ -870,13 +1335,13 @@ async function zipRead(blob){
   return ents;
 }
 async function zipData(blob,e){
-  if(e.enc)throw new Error('Το ZIP έχει κωδικό (κρυπτογράφηση) και δεν υποστηρίζεται.');
+  if(e.enc)throw new Error(T('Το ZIP έχει κωδικό (κρυπτογράφηση) και δεν υποστηρίζεται.'));
   const lh=new DataView(await blob.slice(e.off,e.off+30).arrayBuffer());
-  if(lh.getUint32(0,true)!==0x04034b50)throw new Error('Κατεστραμμένη εγγραφή στο ZIP: '+e.name);
+  if(lh.getUint32(0,true)!==0x04034b50)throw new Error(T('Κατεστραμμένη εγγραφή στο ZIP: ')+e.name);
   const st=e.off+30+lh.getUint16(26,true)+lh.getUint16(28,true);
   let u8=new Uint8Array(await blob.slice(st,st+e.csize).arrayBuffer());
-  if(e.method===8)u8=await inflate(u8);else if(e.method!==0)throw new Error('Μη υποστηριζόμενος τρόπος συμπίεσης στο '+e.name);
-  if(u8.length!==e.usize||crc32(u8)!==e.crc)throw new Error('Το αρχείο «'+e.name+'» είναι κατεστραμμένο (απέτυχε ο έλεγχος CRC).');
+  if(e.method===8)u8=await inflate(u8);else if(e.method!==0)throw new Error(T('Μη υποστηριζόμενος τρόπος συμπίεσης στο ')+e.name);
+  if(u8.length!==e.usize||crc32(u8)!==e.crc)throw new Error(T('Το αρχείο «')+e.name+T('» είναι κατεστραμμένο (απέτυχε ο έλεγχος CRC).'));
   return u8;
 }
 /* ασφαλής διαδρομή: απορρίπτει .. , απόλυτες διαδρομές, κενά τμήματα */
@@ -893,66 +1358,66 @@ const JUNK=/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|desktop\.ini)(\/|$)/i;
 function showProgress(t,f){$('#progress').hidden=false;$('#pgText').textContent=t;$('#pgBar').style.width=Math.round((f||0)*100)+'%'}
 function hideProgress(){$('#progress').hidden=true}
 const tick=()=>new Promise(r=>setTimeout(r,0));
-const ZIP_TYPES=[{description:'Αρχείο ZIP',accept:{'application/zip':['.zip']}}];
+const ZIP_TYPES=[{get description(){return T('Αρχείο ZIP')},accept:{'application/zip':['.zip']}}];
 const pad2=n=>String(n).padStart(2,'0');
 function stampHuman(){const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'-'+pad2(d.getHours())+pad2(d.getMinutes())}
-const info=(text,ok='Εντάξει')=>ask({text,ok,cancel:null});
+const info=(text,ok=T('Εντάξει'))=>ask({text,ok,cancel:null});
 
 /* ---------- Export ---------- */
 async function walkDir(dir,prefix,out){for await(const [n,h] of dir.entries()){if(h.kind==='directory')await walkDir(h,prefix+n+'/',out);else out.push({path:prefix+n,handle:h})}}
 async function exportZip(scope){
-  if(!S.root){toast('Άνοιξε πρώτα έναν φάκελο.');return}
-  if(scope==='section'&&!S.secDir){toast('Διάλεξε πρώτα μια ενότητα.');return}
+  if(!S.root){toast(T('Άνοιξε πρώτα έναν φάκελο.'));return}
+  if(scope==='section'&&!S.secDir){toast(T('Διάλεξε πρώτα μια ενότητα.'));return}
   if(!await guard())return;
   let fh;
   try{
     fh=await window.showSaveFilePicker({suggestedName:'notes-backup-'+(scope==='section'?safeName(S.section).replace(/[^\w\-]+/g,'_')+'-':'')+stampHuman()+'.zip',types:ZIP_TYPES});
-  }catch(e){if(e.name!=='AbortError')toast('Δεν άνοιξε το παράθυρο αποθήκευσης: '+e.message);return}
+  }catch(e){if(e.name!=='AbortError')toast(T('Δεν άνοιξε το παράθυρο αποθήκευσης: ')+e.message);return}
   const list=[];let w;
   try{
-    showProgress('Διαβάζω τον φάκελο…',0);
+    showProgress(T('Διαβάζω τον φάκελο…'),0);
     await walkDir(scope==='section'?S.secDir:S.root,scope==='section'?S.section+'/':'',list);
     const secs=new Set(list.map(x=>x.path.split('/')[0]).filter((_,i)=>list[i].path.includes('/')));
     const pages=list.filter(x=>/^[^/]+\/[^/]+\.html$/i.test(x.path)).length;
     const images=list.filter(x=>/\/_images\//.test(x.path)).length;
     w=await fh.createWritable();const zw=new ZipWriter(w);
     const manifest={app:'Σημειώσεις',creator:'Vagelis Ferelis · ferelis.gr',format:1,exportedAt:new Date().toISOString(),scope,section:scope==='section'?S.section:null,counts:{sections:secs.size,pages,images,files:list.length},
-      note:'Αντίγραφο ασφαλείας. Κάθε ενότητα είναι φάκελος, κάθε σελίδα ένα αρχείο .html και οι εικόνες είναι στον υποφάκελο _images. Μπορεί να εισαχθεί ξανά από την εφαρμογή (Αντίγραφα & Εισαγωγή → Εισαγωγή από ZIP).'};
+      note:T('Αντίγραφο ασφαλείας. Κάθε ενότητα είναι φάκελος, κάθε σελίδα ένα αρχείο .html και οι εικόνες είναι στον υποφάκελο _images. Μπορεί να εισαχθεί ξανά από την εφαρμογή (Αντίγραφα & Εισαγωγή → Εισαγωγή από ZIP).')};
     await zw.add('notes-manifest.json',ENC.encode(JSON.stringify(manifest,null,2)),Date.now(),true);
     let bytes=0;
     for(let i=0;i<list.length;i++){
-      showProgress('Αντιγράφω '+(i+1)+' από '+list.length+'…',(i+1)/list.length);await tick();
+      showProgress(T('Αντιγράφω ')+(i+1)+T(' από ')+list.length+'…',(i+1)/list.length);await tick();
       const f=await list[i].handle.getFile();const u8=new Uint8Array(await f.arrayBuffer());bytes+=u8.length;
       await zw.add(list[i].path,u8,f.lastModified,/\.(html?|json|txt|md|svg|css|js|xml)$/i.test(list[i].path));
     }
     await zw.finish();w=null;
     try{localStorage.setItem('notes-last-export',new Date().toISOString())}catch(_){}
     renderLast();hideProgress();
-    await info('✓ Το αντίγραφο αποθηκεύτηκε.\n\n'+secs.size+' ενότητες · '+pages+' σελίδες · '+images+' εικόνες · '+fmtBytes(bytes)+'\n\nΣυμβουλή: χρησιμοποίησε το «Έλεγχος αρχείου ZIP» για να βεβαιωθείς ότι το αρχείο είναι σωστό, και κράτα ένα αντίγραφο και σε δεύτερο μέρος (USB ή cloud).');
+    await info(T('✓ Το αντίγραφο αποθηκεύτηκε.\n\n')+secs.size+T(' ενότητες · ')+pages+T(' σελίδες · ')+images+T(' εικόνες · ')+fmtBytes(bytes)+T('\n\nΣυμβουλή: χρησιμοποίησε το «Έλεγχος αρχείου ZIP» για να βεβαιωθείς ότι το αρχείο είναι σωστό, και κράτα ένα αντίγραφο και σε δεύτερο μέρος (USB ή cloud).'));
   }catch(e){
     hideProgress();if(w){try{await w.abort()}catch(_){}}
-    await info('✗ Το αντίγραφο δεν ολοκληρώθηκε: '+e.message+'\n\nΔεν άλλαξε τίποτα στις σημειώσεις σου.');
+    await info(T('✗ Το αντίγραφο δεν ολοκληρώθηκε: ')+e.message+T('\n\nΔεν άλλαξε τίποτα στις σημειώσεις σου.'));
   }
 }
 
 /* ---------- Έλεγχος ZIP ---------- */
 async function verifyZip(){
-  let file;try{const [fh]=await window.showOpenFilePicker({types:ZIP_TYPES});file=await fh.getFile()}catch(e){if(e.name!=='AbortError')toast('Δεν άνοιξε το αρχείο: '+e.message);return}
+  let file;try{const [fh]=await window.showOpenFilePicker({types:ZIP_TYPES});file=await fh.getFile()}catch(e){if(e.name!=='AbortError')toast(T('Δεν άνοιξε το αρχείο: ')+e.message);return}
   try{
-    showProgress('Διαβάζω το ZIP…',0);const ents=(await zipRead(file)).filter(e=>!e.name.endsWith('/'));const bad=[];let bytes=0;
-    for(let i=0;i<ents.length;i++){showProgress('Έλεγχος '+(i+1)+' από '+ents.length+'…',(i+1)/ents.length);await tick();try{bytes+=(await zipData(file,ents[i])).length}catch(e){bad.push(e.message)}}
+    showProgress(T('Διαβάζω το ZIP…'),0);const ents=(await zipRead(file)).filter(e=>!e.name.endsWith('/'));const bad=[];let bytes=0;
+    for(let i=0;i<ents.length;i++){showProgress(T('Έλεγχος ')+(i+1)+T(' από ')+ents.length+'…',(i+1)/ents.length);await tick();try{bytes+=(await zipData(file,ents[i])).length}catch(e){bad.push(e.message)}}
     hideProgress();
-    await info(bad.length?'✗ Βρέθηκαν προβλήματα ('+bad.length+'):\n\n'+bad.slice(0,8).join('\n')+(bad.length>8?'\n…':''):'✓ Το ZIP είναι σωστό.\n\n'+ents.length+' αρχεία · '+fmtBytes(bytes)+'. Όλοι οι έλεγχοι πέρασαν.');
+    await info(bad.length?T('✗ Βρέθηκαν προβλήματα (')+bad.length+'):\n\n'+bad.slice(0,8).join('\n')+(bad.length>8?'\n…':''):T('✓ Το ZIP είναι σωστό.\n\n')+ents.length+T(' αρχεία · ')+fmtBytes(bytes)+T('. Όλοι οι έλεγχοι πέρασαν.'));
   }catch(e){hideProgress();await info('✗ '+e.message)}
 }
 
 /* ---------- Import ZIP ---------- */
 async function importZip(){
   if(S.root&&!await guard())return;
-  let file;try{const [fh]=await window.showOpenFilePicker({types:ZIP_TYPES});file=await fh.getFile()}catch(e){if(e.name!=='AbortError')toast('Δεν άνοιξε το αρχείο: '+e.message);return}
+  let file;try{const [fh]=await window.showOpenFilePicker({types:ZIP_TYPES});file=await fh.getFile()}catch(e){if(e.name!=='AbortError')toast(T('Δεν άνοιξε το αρχείο: ')+e.message);return}
   let ents,manifest=null;
   try{
-    showProgress('Διαβάζω το ZIP…',0);
+    showProgress(T('Διαβάζω το ZIP…'),0);
     const all=await zipRead(file);
     const m=all.find(e=>e.name==='notes-manifest.json');if(m){try{manifest=JSON.parse(DEC.decode(await zipData(file,m)))}catch(_){}}
     ents=[];let skipped=0;
@@ -963,28 +1428,28 @@ async function importZip(){
       ents.push({...e,parts});
     }
     hideProgress();
-    if(!ents.length){await info('Το ZIP δεν περιέχει σημειώσεις.');return}
+    if(!ents.length){await info(T('Το ZIP δεν περιέχει σημειώσεις.'));return}
     const secs=new Set(ents.filter(e=>e.parts.length>1).map(e=>e.parts[0]));
     const pages=ents.filter(e=>e.parts.length===2&&/\.html?$/i.test(e.parts[1])).length;
     const images=ents.filter(e=>e.parts.includes('_images')).length;
     const bytes=ents.reduce((a,e)=>a+e.usize,0);
     const names=[...secs].slice(0,8).join(', ')+(secs.size>8?'…':'');
-    const when=manifest&&manifest.exportedAt?'\nΔημιουργήθηκε: '+new Date(manifest.exportedAt).toLocaleString('el-GR',{dateStyle:'short',timeStyle:'short'}):'';
-    const r=await ask({text:'Το ZIP περιέχει:\n'+secs.size+' ενότητες ('+names+') · '+pages+' σελίδες · '+images+' εικόνες · '+fmtBytes(bytes)+when+(skipped?'\n(Αγνοήθηκαν '+skipped+' αρχεία με μη ασφαλές όνομα.)':'')+'\n\nΤίποτα δεν θα διαγραφεί ή αντικατασταθεί. Πού να εισαχθούν;',
-      ok:S.root?'Στον τρέχοντα φάκελο «'+S.root.name+'»':'Επιλογή φακέλου…',alt:S.root?'Σε άλλον φάκελο…':null,cancel:'Άκυρο'});
+    const when=manifest&&manifest.exportedAt?T('\nΔημιουργήθηκε: ')+new Date(manifest.exportedAt).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'}):'';
+    const r=await ask({text:T('Το ZIP περιέχει:\n')+secs.size+T(' ενότητες (')+names+') · '+pages+T(' σελίδες · ')+images+T(' εικόνες · ')+fmtBytes(bytes)+when+(skipped?T('\n(Αγνοήθηκαν ')+skipped+T(' αρχεία με μη ασφαλές όνομα.)'):'')+T('\n\nΤίποτα δεν θα διαγραφεί ή αντικατασταθεί. Πού να εισαχθούν;'),
+      ok:S.root?T('Στον τρέχοντα φάκελο «')+S.root.name+T('»'):T('Επιλογή φακέλου…'),alt:S.root?T('Σε άλλον φάκελο…'):null,cancel:T('Άκυρο')});
     if(r.v==='cancel')return;
     let dest=S.root;
     if(!S.root||r.v==='alt'){
-      try{dest=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){if(e.name!=='AbortError')toast('Δεν άνοιξε ο φάκελος: '+e.message);return}
+      try{dest=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){if(e.name!=='AbortError')toast(T('Δεν άνοιξε ο φάκελος: ')+e.message);return}
     }
     const rep=await runImport(file,ents,dest);
     hideProgress();
-    let txt='✓ Η εισαγωγή τελείωσε στον φάκελο «'+dest.name+'».\n\nΝέα αρχεία: '+rep.written+'\nΉδη υπήρχαν (ίδια, παραλείφθηκαν): '+rep.skipped;
-    if(rep.renamed.length)txt+='\nΥπήρχε αρχείο με ίδιο όνομα αλλά διαφορετικό περιεχόμενο, οπότε κρατήθηκαν και τα δύο ('+rep.renamed.length+'):\n  '+rep.renamed.slice(0,6).join('\n  ')+(rep.renamed.length>6?'\n  …':'');
-    if(rep.failed.length)txt+='\n\n✗ Προβλήματα ('+rep.failed.length+'):\n  '+rep.failed.slice(0,6).join('\n  ');
+    let txt=T('✓ Η εισαγωγή τελείωσε στον φάκελο «')+dest.name+T('».\n\nΝέα αρχεία: ')+rep.written+T('\nΉδη υπήρχαν (ίδια, παραλείφθηκαν): ')+rep.skipped;
+    if(rep.renamed.length)txt+=T('\nΥπήρχε αρχείο με ίδιο όνομα αλλά διαφορετικό περιεχόμενο, οπότε κρατήθηκαν και τα δύο (')+rep.renamed.length+'):\n  '+rep.renamed.slice(0,6).join('\n  ')+(rep.renamed.length>6?'\n  …':'');
+    if(rep.failed.length)txt+=T('\n\n✗ Προβλήματα (')+rep.failed.length+'):\n  '+rep.failed.slice(0,6).join('\n  ');
     await info(txt);
     if(dest!==S.root||!S.root){await start(dest)}else{await loadSections();if(S.section)await loadPages()}
-  }catch(e){hideProgress();await info('✗ Η εισαγωγή δεν ολοκληρώθηκε: '+e.message)}
+  }catch(e){hideProgress();await info(T('✗ Η εισαγωγή δεν ολοκληρώθηκε: ')+e.message)}
 }
 async function runImport(file,ents,dest){
   const rep={written:0,skipped:0,renamed:[],failed:[]};
@@ -992,7 +1457,7 @@ async function runImport(file,ents,dest){
   const order=[...ents].sort((a,b)=>(isH(a)-isH(b))||(a.mtime-b.mtime));   /* εικόνες πρώτα, σελίδες με την αρχική σειρά */
   const imgMap=new Map();   /* φάκελος ενότητας -> Map(παλιό όνομα εικόνας -> νέο) */
   for(let i=0;i<order.length;i++){
-    const e=order[i];showProgress('Εισαγωγή '+(i+1)+' από '+order.length+'…',(i+1)/order.length);if(i%5===0)await tick();
+    const e=order[i];showProgress(T('Εισαγωγή ')+(i+1)+T(' από ')+order.length+'…',(i+1)/order.length);if(i%5===0)await tick();
     try{
       const parts=e.parts.slice(),fname=parts.pop();let dir=dest;
       for(const p of parts)dir=await dir.getDirectoryHandle(p,{create:true});
@@ -1004,7 +1469,7 @@ async function runImport(file,ents,dest){
       while(await exists(dir,name)){
         const old=await (await dir.getFileHandle(name)).getFile();
         if(old.size===u8.length&&crc32(new Uint8Array(await old.arrayBuffer()))===crc){rep.skipped++;write=false;break}
-        n++;name=isH(e)?base+' (εισαγωγή'+(n>1?' '+n:'')+')'+ext:base+'-imp'+n+ext;
+        n++;name=isH(e)?base+T(' (εισαγωγή')+(n>1?' '+n:'')+')'+ext:base+'-imp'+n+ext;
       }
       if(!write)continue;
       if(n>0){rep.renamed.push(e.parts.join('/')+'  →  '+name);if(parts[parts.length-1]==='_images'){const k=parts.slice(0,-1).join('/');if(!imgMap.has(k))imgMap.set(k,new Map());imgMap.get(k).set(fname,name)}}
@@ -1029,8 +1494,8 @@ async function docxConvert(file,mode,baseTitle){
   const ents=await zipRead(file);
   const get=async n=>{const e=ents.find(x=>x.name===n);return e?await zipData(file,e):null};
   const parse=u8=>new DOMParser().parseFromString(DEC.decode(u8),'application/xml');
-  const dx=await get('word/document.xml');if(!dx)throw new Error('Δεν μοιάζει με αρχείο Word (.docx).');
-  const doc=parse(dx);const body=doc.getElementsByTagNameNS(NS_W,'body')[0];if(!body)throw new Error('Άδειο ή μη αναγνώσιμο έγγραφο.');
+  const dx=await get('word/document.xml');if(!dx)throw new Error(T('Δεν μοιάζει με αρχείο Word (.docx).'));
+  const doc=parse(dx);const body=doc.getElementsByTagNameNS(NS_W,'body')[0];if(!body)throw new Error(T('Άδειο ή μη αναγνώσιμο έγγραφο.'));
   const rels=new Map();const rx=await get('word/_rels/document.xml.rels');
   if(rx)for(const r of parse(rx).getElementsByTagName('Relationship'))rels.set(r.getAttribute('Id'),r.getAttribute('Target'));
   const absFmt=new Map(),numAbs=new Map();const nx=await get('word/numbering.xml');
@@ -1042,11 +1507,11 @@ async function docxConvert(file,mode,baseTitle){
   async function imageFor(rid,widthPx){
     const target=rels.get(rid);if(!target)return '';
     const ext=(target.split('.').pop()||'').toLowerCase();
-    if(!MIME[ext]){warnings.push('εικόνα τύπου .'+ext+' (δεν εμφανίζεται σε browser)');return '<em>[εικόνα .'+esc(ext)+' που δεν υποστηρίζεται]</em>'}
+    if(!MIME[ext]){warnings.push(T('εικόνα τύπου .')+ext+T(' (δεν εμφανίζεται σε browser)'));return T('<em>[εικόνα .')+esc(ext)+T(' που δεν υποστηρίζεται]</em>')}
     let name=imgCache.get(rid);
     if(!name){
       const path=target.startsWith('/')?target.slice(1):'word/'+target.replace(/^\.\//,'');
-      const u8=await get(path);if(!u8){warnings.push('λείπει εικόνα '+target);return ''}
+      const u8=await get(path);if(!u8){warnings.push(T('λείπει εικόνα ')+target);return ''}
       name='img-imp-'+stamp()+'-'+(++imgN)+'.'+(ext==='jpeg'?'jpg':ext);imgCache.set(rid,name);images.push({name,blob:new Blob([u8],{type:MIME[ext]})});
     }
     return '<img src="_images/'+name+'"'+(widthPx?' style="width:'+Math.min(900,Math.round(widthPx))+'px"':'')+'>';
@@ -1131,22 +1596,22 @@ async function docxConvert(file,mode,baseTitle){
   return {pages:real,images,warnings:[...new Set(warnings)]};
 }
 async function importDocx(files,mode,dest){
-  if(!S.root){toast('Άνοιξε πρώτα έναν φάκελο.');return}
-  if(dest==='current'&&!S.section){toast('Διάλεξε πρώτα μια ενότητα (ή φτιάξε μία).');return}
+  if(!S.root){toast(T('Άνοιξε πρώτα έναν φάκελο.'));return}
+  if(dest==='current'&&!S.section){toast(T('Διάλεξε πρώτα μια ενότητα (ή φτιάξε μία).'));return}
   if(!await guard())return;
   const rep={pages:0,images:0,warn:[],failed:[]};let lastSec=null;
   try{
     for(let fi=0;fi<files.length;fi++){
       const f=files[fi];const base=f.name.replace(/\.docx$/i,'');
-      showProgress('Μετατροπή: '+f.name+' ('+(fi+1)+'/'+files.length+')',fi/files.length);await tick();
+      showProgress(T('Μετατροπή: ')+f.name+' ('+(fi+1)+'/'+files.length+')',fi/files.length);await tick();
       try{
         const r=await docxConvert(f,mode,base);
-        if(!r.pages.length){rep.failed.push(f.name+': δεν βρέθηκε περιεχόμενο');continue}
-        const secName=dest==='current'?S.section:(safeName(base)||'Εισαγωγή');
+        if(!r.pages.length){rep.failed.push(f.name+T(': δεν βρέθηκε περιεχόμενο'));continue}
+        const secName=dest==='current'?S.section:(safeName(base)||T('Εισαγωγή'));
         const sdir=await S.root.getDirectoryHandle(secName,{create:true});lastSec=secName;
         if(r.images.length){const idir=await sdir.getDirectoryHandle('_images',{create:true});for(const im of r.images){await writeFile(idir,im.name,im.blob)}}
         const used=new Set();for await(const [n] of sdir.entries())used.add(n.toLowerCase());
-        const names=r.pages.map(p=>{let b=safeName(p.title)||'Σελίδα',n=b,k=1;while(used.has((n+'.html').toLowerCase()))n=b+' ('+(++k)+')';used.add((n+'.html').toLowerCase());return n});
+        const names=r.pages.map(p=>{let b=safeName(p.title)||T('Σελίδα'),n=b,k=1;while(used.has((n+'.html').toLowerCase()))n=b+' ('+(++k)+')';used.add((n+'.html').toLowerCase());return n});
         for(let i=r.pages.length-1;i>=0;i--){await writeFile(sdir,names[i]+'.html',pageHtml(r.pages[i].title,r.pages[i].html));await tick()}  /* αντίστροφα, ώστε η πρώτη σελίδα να εμφανίζεται πρώτη */
         rep.pages+=r.pages.length;rep.images+=r.images.length;r.warnings.forEach(w=>rep.warn.push(f.name+': '+w));
       }catch(e){rep.failed.push(f.name+': '+e.message)}
@@ -1154,15 +1619,15 @@ async function importDocx(files,mode,dest){
   }finally{hideProgress()}
   await loadSections();
   if(lastSec){S.dirty=false;await selectSection(lastSec,true)}
-  await info((rep.pages?'✓ Εισήχθησαν '+rep.pages+' σελίδες και '+rep.images+' εικόνες.':'Δεν εισήχθη τίποτα.')+(rep.warn.length?'\n\nΠροσοχή:\n  '+rep.warn.slice(0,5).join('\n  '):'')+(rep.failed.length?'\n\n✗ Προβλήματα:\n  '+rep.failed.slice(0,5).join('\n  '):'')+(rep.pages?'\n\nΕλέγξε τις σελίδες. Η μετατροπή από Word δεν είναι πάντα τέλεια (π.χ. χειρόγραφα και σχέδια OneNote δεν περνούν).':''));
+  await info((rep.pages?T('✓ Εισήχθησαν ')+rep.pages+T(' σελίδες και ')+rep.images+T(' εικόνες.'):T('Δεν εισήχθη τίποτα.'))+(rep.warn.length?T('\n\nΠροσοχή:\n  ')+rep.warn.slice(0,5).join('\n  '):'')+(rep.failed.length?T('\n\n✗ Προβλήματα:\n  ')+rep.failed.slice(0,5).join('\n  '):'')+(rep.pages?T('\n\nΕλέγξε τις σελίδες. Η μετατροπή από Word δεν είναι πάντα τέλεια (π.χ. χειρόγραφα και σχέδια OneNote δεν περνούν).'):''));
 }
 
 /* ---------- σύνδεση κουμπιών ---------- */
 function renderLast(){
   let v=null;try{v=localStorage.getItem('notes-last-export')}catch(_){}
   const el=$('#lastExp');
-  el.textContent=v?'Τελευταίο αντίγραφο: '+new Date(v).toLocaleString('el-GR',{dateStyle:'short',timeStyle:'short'}):'Δεν έχεις κάνει ακόμα αντίγραφο ασφαλείας';
-  el.className=v?'':'nobk';el.title='Άνοιγμα των αντιγράφων ασφαλείας';
+  el.textContent=v?T('Τελευταίο αντίγραφο: ')+new Date(v).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'}):T('Δεν έχεις κάνει ακόμα αντίγραφο ασφαλείας');
+  el.className=v?'':'nobk';el.title=T('Άνοιγμα των αντιγράφων ασφαλείας');
 }
 renderLast();
 $('#lastExp').onclick=()=>{if(S.root)$('#backup').showModal()};
@@ -1175,7 +1640,7 @@ $('#bkVerify').onclick=closeBk(verifyZip);
 $('#bkDocx').onclick=()=>{$('#docxIn').click()};
 $('#docxIn').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const m=$('#docxSplit').value,d=$('#docxDest').value;$('#backup').close();importDocx(fs,m,d)};
 $('#btnImport0').onclick=importZip;
-$('#btnPrint').onclick=()=>{if(S.open)window.print();else toast('Άνοιξε πρώτα μια σελίδα.')};
+$('#btnPrint').onclick=()=>{if(S.open)window.print();else toast(T('Άνοιξε πρώτα μια σελίδα.'))};
 
 /* =====================================================================
    Εισαγωγή από OneNote μέσω .mht (Single File Web Page)
@@ -1217,16 +1682,16 @@ const isBlank=s=>!s||!s.replace(/[\s ]+/g,'');
 async function mhtConvert(file,fallbackName){
   const parts=mimeParts(bytesToStr(new Uint8Array(await file.arrayBuffer())));
   const hp=parts.find(p=>/^text\/html/i.test(p.ct));
-  if(!hp)throw new Error('Δεν βρέθηκε σελίδα HTML μέσα στο αρχείο (δεν μοιάζει με .mht).');
+  if(!hp)throw new Error(T('Δεν βρέθηκε σελίδα HTML μέσα στο αρχείο (δεν μοιάζει με .mht).'));
   const doc=new DOMParser().parseFromString(partText(hp),'text/html');
   const imgParts=new Map();
   for(const p of parts){if(/^image\//i.test(p.ct)){const loc=p.h['content-location']||p.h['content-id']||'';imgParts.set(baseName(loc.replace(/^cid:|[<>]/g,'')),p)}}
   const images=[],used=new Map(),warn=new Set();let n=0;
   function imgName(src){
     const key=baseName(src);if(used.has(key))return used.get(key);
-    const p=imgParts.get(key);if(!p){warn.add('λείπει εικόνα '+key);return null}
+    const p=imgParts.get(key);if(!p){warn.add(T('λείπει εικόνα ')+key);return null}
     const ext=({'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/bmp':'bmp','image/svg+xml':'svg'})[p.ct.split(';')[0].trim().toLowerCase()];
-    if(!ext){warn.add('εικόνα τύπου '+p.ct+' δεν υποστηρίζεται');return null}
+    if(!ext){warn.add(T('εικόνα τύπου ')+p.ct+T(' δεν υποστηρίζεται'));return null}
     const name='img-imp-'+stamp()+'-'+(++n)+'.'+ext;images.push({name,blob:new Blob([partBytes(p)],{type:p.ct.split(';')[0]})});used.set(key,name);return name;
   }
   const BLOCK=new Set(['P','UL','OL','TABLE','DIV','LI']);
@@ -1280,7 +1745,7 @@ async function mhtConvert(file,fallbackName){
     let html=blocks.slice(2).map(clean).join('').replace(/(<p><br><\/p>\s*){2,}/g,'<p><br></p>').replace(/^(<p><br><\/p>\s*)+|(<p><br><\/p>\s*)+$/g,'');
     const hasContent=/<img|<table|[^\s<>]/.test(html.replace(/<[^>]*>/g,x=>x.startsWith('<img')||x.startsWith('<table')?x:''));
     if(!hasContent||isBlank(html.replace(/<[^>]*>/g,''))&&!html.includes('<img')&&!html.includes('<table')){skipped++;continue}
-    pages.push({title:title||('Σελίδα '+(date||pages.length+1)),html:(date?'<p style="color:#667085;font-size:.9em">'+esc(date)+'</p>':'')+html});
+    pages.push({title:title||(T('Σελίδα ')+(date||pages.length+1)),html:(date?'<p style="color:#667085;font-size:.9em">'+esc(date)+'</p>':'')+html});
   }
   return {pages,images,skipped,warnings:[...warn]};
 }
@@ -1288,22 +1753,22 @@ async function writeImported(secName,pages,images){
   const sdir=await S.root.getDirectoryHandle(secName,{create:true});
   if(images.length){const idir=await sdir.getDirectoryHandle('_images',{create:true});for(const im of images)await writeFile(idir,im.name,im.blob)}
   const used=new Set();for await(const [nm] of sdir.entries())used.add(nm.toLowerCase());
-  const names=pages.map(p=>{const b=safeName(p.title)||'Σελίδα';let nm=b,k=1;while(used.has((nm+'.html').toLowerCase()))nm=b+' ('+(++k)+')';used.add((nm+'.html').toLowerCase());return nm});
+  const names=pages.map(p=>{const b=safeName(p.title)||T('Σελίδα');let nm=b,k=1;while(used.has((nm+'.html').toLowerCase()))nm=b+' ('+(++k)+')';used.add((nm+'.html').toLowerCase());return nm});
   for(let i=pages.length-1;i>=0;i--){await writeFile(sdir,names[i]+'.html',pageHtml(pages[i].title,pages[i].html));await tick()}
 }
 async function importMht(files,dest){
-  if(!S.root){toast('Άνοιξε πρώτα έναν φάκελο.');return}
-  if(dest==='current'&&!S.section){toast('Διάλεξε πρώτα μια ενότητα (ή φτιάξε μία).');return}
+  if(!S.root){toast(T('Άνοιξε πρώτα έναν φάκελο.'));return}
+  if(dest==='current'&&!S.section){toast(T('Διάλεξε πρώτα μια ενότητα (ή φτιάξε μία).'));return}
   if(!await guard())return;
   const rep={pages:0,images:0,skipped:0,warn:[],failed:[]};let lastSec=null;
   try{
     for(let fi=0;fi<files.length;fi++){
-      const f=files[fi];showProgress('Μετατροπή: '+f.name+' ('+(fi+1)+'/'+files.length+')',fi/files.length);await tick();
+      const f=files[fi];showProgress(T('Μετατροπή: ')+f.name+' ('+(fi+1)+'/'+files.length+')',fi/files.length);await tick();
       try{
         const base=f.name.replace(/\.mht(ml)?$/i,'').replace(/_/g,' ').trim();
         const r=await mhtConvert(f,base);
-        if(!r.pages.length){rep.failed.push(f.name+': δεν βρέθηκαν σελίδες με περιεχόμενο');continue}
-        const sec=dest==='current'?S.section:(safeName(base)||'Εισαγωγή');
+        if(!r.pages.length){rep.failed.push(f.name+T(': δεν βρέθηκαν σελίδες με περιεχόμενο'));continue}
+        const sec=dest==='current'?S.section:(safeName(base)||T('Εισαγωγή'));
         await writeImported(sec,r.pages,r.images);lastSec=sec;
         rep.pages+=r.pages.length;rep.images+=r.images.length;rep.skipped+=r.skipped;r.warnings.forEach(w=>rep.warn.push(f.name+': '+w));
       }catch(e){rep.failed.push(f.name+': '+e.message)}
@@ -1311,7 +1776,7 @@ async function importMht(files,dest){
   }finally{hideProgress()}
   await loadSections();
   if(lastSec){S.dirty=false;await selectSection(lastSec,true)}
-  await info((rep.pages?'✓ Εισήχθησαν '+rep.pages+' σελίδες και '+rep.images+' εικόνες.':'Δεν εισήχθη τίποτα.')+(rep.skipped?'\nΑγνοήθηκαν '+rep.skipped+' κενές σελίδες.':'')+(rep.warn.length?'\n\nΠροσοχή:\n  '+rep.warn.slice(0,5).join('\n  '):'')+(rep.failed.length?'\n\n✗ Προβλήματα:\n  '+rep.failed.slice(0,5).join('\n  '):'')+(rep.pages?'\n\nΕλέγξε τις σελίδες. Το OneNote δεν περνά στο .mht τα χειρόγραφα, τον ήχο και τις επισυναπτόμενες αρχεία.':''));
+  await info((rep.pages?T('✓ Εισήχθησαν ')+rep.pages+T(' σελίδες και ')+rep.images+T(' εικόνες.'):T('Δεν εισήχθη τίποτα.'))+(rep.skipped?T('\nΑγνοήθηκαν ')+rep.skipped+T(' κενές σελίδες.'):'')+(rep.warn.length?T('\n\nΠροσοχή:\n  ')+rep.warn.slice(0,5).join('\n  '):'')+(rep.failed.length?T('\n\n✗ Προβλήματα:\n  ')+rep.failed.slice(0,5).join('\n  '):'')+(rep.pages?T('\n\nΕλέγξε τις σελίδες. Το OneNote δεν περνά στο .mht τα χειρόγραφα, τον ήχο και τις επισυναπτόμενες αρχεία.'):''));
 }
 $('#bkMht').onclick=()=>{$('#mhtIn').click()};
 $('#mhtIn').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const d=$('#mhtDest').value;$('#backup').close();importMht(fs,d)};
@@ -1341,7 +1806,7 @@ $('#mhtIn').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.l
     const t=load();
     const mk=(host,list,key,cur)=>{host.innerHTML='';list.forEach(x=>{
       const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(cur===x.id));
-      b.innerHTML='<i style="background:'+(x.a||x.c)+'"></i>'+x.n;
+      b.innerHTML='<i style="background:'+(x.a||x.c)+'"></i>'+T(x.n);
       b.onclick=()=>{const t2=load();t2[key]=x.id;save(t2);apply(t2);draw()};host.appendChild(b)})};
     mk($('#swAccent'),PAL,'accent',t.accent||'gold');
     mk($('#swPage'),PAGES,'page',t.page||'light');
@@ -1422,16 +1887,16 @@ function renderTagChips(){
   box.innerHTML='';
   if(!all.length||S.searchMode){return}
   const mk=(t,on,fn)=>{const b=document.createElement('button');b.className='chip'+(on?' on':'');b.textContent=t;b.onclick=fn;box.appendChild(b)};
-  mk('Όλες',!S.tagF,()=>{S.tagF=null;renderPages()});
+  mk(T('Όλες'),!S.tagF,()=>{S.tagF=null;renderPages()});
   all.forEach(t=>mk('#'+t,S.tagF===t,()=>{S.tagF=S.tagF===t?null:t;renderPages()}));
 }
 function renderPages(){
   if(S.searchMode){renderPagesOrig();renderTagChips();return}
   const l=$('#pageList');l.innerHTML='';
-  $('#pagesH').textContent=S.section?'Σελίδες · '+S.section:'Σελίδες';
+  $('#pagesH').textContent=S.section?T('Σελίδες · ')+S.section:T('Σελίδες');
   if(S.tagF&&!S.pages.some(p=>(p.tags||[]).includes(S.tagF)))S.tagF=null;
   renderTagChips();
-  if(S.section&&!S.pages.length){l.innerHTML='<div class="muted">Δεν υπάρχουν σελίδες. Πάτα «+ Νέα σελίδα».</div>';return}
+  if(S.section&&!S.pages.length){l.innerHTML=T('<div class="muted">Δεν υπάρχουν σελίδες. Πάτα «+ Νέα σελίδα».</div>');return}
   const cmpT=(a,b)=>S.sort==='az'?a.title.localeCompare(b.title,'el'):b.mod-a.mod;
   const order=(a,b)=>((b.pin?1:0)-(a.pin?1:0))||cmpT(a,b);
   const byFile=new Map(S.pages.map(p=>[p.file,p]));
@@ -1449,10 +1914,10 @@ function renderPages(){
     d.style.marginLeft=(depth*14)+'px';
     d.innerHTML='<div class="t"></div><small></small><small class="tg"></small>';
     d.children[0].textContent=(p.pin?'📌 ':'')+(p.locked?'🔒 ':'')+(depth?'↳ ':'')+p.title;
-    d.children[1].textContent=new Date(p.mod).toLocaleString('el-GR',{dateStyle:'short',timeStyle:'short'});
+    d.children[1].textContent=new Date(p.mod).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'});
     if(p.tags&&p.tags.length)d.children[2].textContent=p.tags.map(t=>'#'+t).join('  ');else d.children[2].remove();
     d.onclick=()=>openPage(p.file);
-    d.draggable=true;d.title='Σύρε με το ποντίκι πάνω σε άλλη ενότητα για να μεταφερθεί';
+    d.draggable=true;d.title=T('Σύρε με το ποντίκι πάνω σε άλλη ενότητα για να μεταφερθεί');
     d.ondragstart=e=>{S.drag={file:p.file,sec:S.section};e.dataTransfer.setData('text/plain',p.title);e.dataTransfer.effectAllowed='move'};
     d.ondragend=()=>{S.drag=null;document.querySelectorAll('#secList .drop').forEach(x=>x.classList.remove('drop'))};
     l.appendChild(d);
@@ -1468,13 +1933,13 @@ async function loadText(txt,file,restore){
   const meta=readMeta(txt);let inner=doc.body;
   if(meta.locked){
     const box=doc.querySelector('#vm-locked');let plain=null,pw=null;
-    if(!box){toast('Η κλειδωμένη σελίδα είναι κατεστραμμένη.');return false}
+    if(!box){toast(T('Η κλειδωμένη σελίδα είναι κατεστραμμένη.'));return false}
     for(let k=0;k<3&&plain===null;k++){
-      const r=await askPw('Η σελίδα «'+file.replace(/\.html$/i,'')+'» είναι κλειδωμένη. Γράψε τον κωδικό της:'+(k?'\n(Ο κωδικός δεν ήταν σωστός, δοκίμασε ξανά.)':''),'Ξεκλείδωμα');
+      const r=await askPw(T('Η σελίδα «')+file.replace(/\.html$/i,'')+T('» είναι κλειδωμένη. Γράψε τον κωδικό της:')+(k?T('\n(Ο κωδικός δεν ήταν σωστός, δοκίμασε ξανά.)'):''),T('Ξεκλείδωμα'));
       if(r.v!=='ok')return false;
       pw=r.input;plain=await decryptBox(box,pw);
     }
-    if(plain===null){toast('Λάθος κωδικός. Η σελίδα έμεινε κλειστή.');return false}
+    if(plain===null){toast(T('Λάθος κωδικός. Η σελίδα έμεινε κλειστή.'));return false}
     inner=new DOMParser().parseFromString('<body>'+plain+'</body>','text/html').body;meta.pw=pw;
   }
   sanitize(inner,false);
@@ -1486,10 +1951,10 @@ async function loadText(txt,file,restore){
   S.cur={file,meta};S.dirty=!!restore;S.searchMode=false;setOpen(true);
   for(const img of $('#editor').querySelectorAll('img[data-src]')){
     try{const f=await fileByPath(S.secDir,img.dataset.src);const u=URL.createObjectURL(f);S.urls.push(u);img.src=u}
-    catch(e){img.alt='(λείπει η εικόνα '+img.dataset.src+')';img.style.border='2px dashed #b91c1c';img.style.padding='20px'}
+    catch(e){img.alt=T('(λείπει η εικόνα ')+img.dataset.src+')';img.style.border='2px dashed #b91c1c';img.style.padding='20px'}
   }
   renderPages();
-  if(restore)setStatus('● Επαναφέρθηκε παλιά έκδοση. Πάτα «Αποθήκευση» για να την κρατήσεις.','dirty');else setStatus('✓ Ανοίχτηκε','ok');
+  if(restore)setStatus(T('● Επαναφέρθηκε παλιά έκδοση. Πάτα «Αποθήκευση» για να την κρατήσεις.'),'dirty');else setStatus(T('✓ Ανοίχτηκε'),'ok');
   return true;
 }
 async function openPage(file){
@@ -1500,9 +1965,9 @@ async function openPage(file){
 }
 const BUILTIN_TPL=[
  {n:'Κενή σελίδα',d:'Άδεια, για να γράψεις ό,τι θέλεις.',t:'',h:''},
- {n:'Σημειώσεις σύσκεψης',d:'Ημερομηνία, συμμετέχοντες, θέματα, αποφάσεις, ενέργειες.',t:'Σύσκεψη',h:()=>'<p><b>Ημερομηνία:</b> '+new Date().toLocaleDateString('el-GR')+'</p><p><b>Συμμετέχοντες:</b> </p><h2>Θέματα</h2><ul><li><br></li></ul><h2>Αποφάσεις</h2><ul><li><br></li></ul><h2>Ενέργειες (ποιος, τι, μέχρι πότε)</h2><p><input type="checkbox"> </p><p><input type="checkbox"> </p>'},
+ {n:'Σημειώσεις σύσκεψης',d:'Ημερομηνία, συμμετέχοντες, θέματα, αποφάσεις, ενέργειες.',t:'Σύσκεψη',h:()=>T('<p><b>Ημερομηνία:</b> ')+new Date().toLocaleDateString(LOC())+T('</p><p><b>Συμμετέχοντες:</b> </p><h2>Θέματα</h2><ul><li><br></li></ul><h2>Αποφάσεις</h2><ul><li><br></li></ul><h2>Ενέργειες (ποιος, τι, μέχρι πότε)</h2><p><input type="checkbox"> </p><p><input type="checkbox"> </p>')},
  {n:'Λίστα εκκρεμοτήτων',d:'Κουτάκια για τικάρισμα.',t:'Εκκρεμότητες',h:'<h2>Να γίνουν</h2><p><input type="checkbox"> </p><p><input type="checkbox"> </p><p><input type="checkbox"> </p><h2>Αργότερα</h2><p><input type="checkbox"> </p>'},
- {n:'Ημερολόγιο ημέρας',d:'Τι έγινε σήμερα, τι έμαθα, τι μένει για αύριο.',t:()=>'Ημέρα '+new Date().toLocaleDateString('el-GR').replace(/\//g,'-'),h:'<h2>Τι έγινε σήμερα</h2><p><br></p><h2>Τι έμαθα</h2><p><br></p><h2>Για αύριο</h2><p><input type="checkbox"> </p>'},
+ {n:'Ημερολόγιο ημέρας',d:'Τι έγινε σήμερα, τι έμαθα, τι μένει για αύριο.',t:()=>T('Ημέρα ')+new Date().toLocaleDateString(LOC()).replace(/\//g,'-'),h:'<h2>Τι έγινε σήμερα</h2><p><br></p><h2>Τι έμαθα</h2><p><br></p><h2>Για αύριο</h2><p><input type="checkbox"> </p>'},
  {n:'Πρόβλημα και λύση',d:'Για τεχνικά θέματα: περιγραφή, τι δοκίμασα, λύση, εικόνες.',t:'Πρόβλημα - ',h:'<h2>Περιγραφή προβλήματος</h2><p><br></p><h2>Τι δοκίμασα</h2><ul><li><br></li></ul><h2>Λύση</h2><p><br></p><h2>Στιγμιότυπα οθόνης</h2><p>(Πάτα Ctrl+V για να επικολλήσεις εικόνα)</p>'},
  {n:'Πίνακας καταγραφής',d:'Ένας πίνακας με στήλες για να τον συμπληρώνεις.',t:'Καταγραφή',h:'<table><tbody><tr><th>Θέμα</th><th>Λεπτομέρειες</th><th>Κατάσταση</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table><p><br></p>'}
 ];
@@ -1513,7 +1978,7 @@ async function userTemplates(){
     for await(const [n,h] of d.entries()){
       if(h.kind==='file'&&/\.html$/i.test(n)){
         const doc=new DOMParser().parseFromString(await (await h.getFile()).text(),'text/html');sanitize(doc.body,false);
-        out.push({n:n.replace(/\.html$/i,''),d:'Δικό σου πρότυπο',t:doc.title||'',h:doc.body.innerHTML,user:true});
+        out.push({n:n.replace(/\.html$/i,''),d:T('Δικό σου πρότυπο'),t:doc.title||'',h:doc.body.innerHTML,user:true});
       }
     }
   }catch(e){}
@@ -1526,8 +1991,8 @@ function chooseTemplate(){
     const dlg=$('#tpldlg');
     list.forEach(t=>{
       const b=document.createElement('button');b.className='tplbtn';b.innerHTML='<b></b><small></small>';
-      b.children[0].textContent=(t.user?'⭐ ':'')+t.n;b.children[1].textContent=t.d;
-      b.onclick=()=>{done=true;dlg.close();res({title:typeof t.t==='function'?t.t():t.t,html:typeof t.h==='function'?t.h():t.h})};
+      b.children[0].textContent=t.user?'⭐ '+t.n:T(t.n);b.children[1].textContent=t.user?t.d:T(t.d);
+      b.onclick=()=>{done=true;dlg.close();res({title:typeof t.t==='function'?t.t():t.user?t.t:T(t.t),html:typeof t.h==='function'?t.h():t.user?t.h:T(t.h)})};
       box.appendChild(b);
     });
     $('#tplCancel').onclick=()=>dlg.close();
@@ -1536,7 +2001,7 @@ function chooseTemplate(){
   });
 }
 async function newPage(parent){
-  if(!S.section){toast('Φτιάξε πρώτα μια ενότητα.');return}
+  if(!S.section){toast(T('Φτιάξε πρώτα μια ενότητα.'));return}
   const t=await chooseTemplate();if(!t)return;
   if(!await guard())return;
   revokeUrls();
@@ -1544,7 +2009,7 @@ async function newPage(parent){
   S.cur={file:null,meta:m};
   $('#editor').innerHTML=t.html;$('#title').value=t.title||'';
   S.dirty=false;S.searchMode=false;setOpen(true);renderPages();
-  setStatus('Νέα σελίδα · δεν έχει αποθηκευτεί ακόμα');$('#title').focus();
+  setStatus(T('Νέα σελίδα · δεν έχει αποθηκευτεί ακόμα'));$('#title').focus();
   if(t.html)markDirty();
 }
 
@@ -1560,7 +2025,7 @@ function cleanClone(){
   return c;
 }
 function pageHtml(title,m,bodyHtml){
-  return '<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+metaHtml(m)+'<style>'+PAGE_CSS+'</style></head><body>\n'+bodyHtml+'\n</body></html>\n';
+  return '<!DOCTYPE html>\n<html lang="'+LANG+'"><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+metaHtml(m)+'<style>'+PAGE_CSS+'</style></head><body>\n'+bodyHtml+'\n</body></html>\n';
 }
 function serialize(title){return pageHtml(title,curMeta(),cleanClone().innerHTML)}
 async function serializeLocked(title,m){
@@ -1577,8 +2042,8 @@ async function serializeLocked(title,m){
     if(ds){try{cAtt[k].setAttribute('href',await blobToDataUrl(await blobFor(ds)))}catch(e){}}
   }
   const enc=await encryptText(m.pw,c.innerHTML);
-  const body='<p>🔒 Αυτή η σελίδα είναι κλειδωμένη με κωδικό. Άνοιξέ την από το Veagle Notes.</p>\n<div id="vm-locked" data-iter="'+enc.iter+'" data-salt="'+enc.salt+'" data-iv="'+enc.iv+'" data-ct="'+enc.ct+'"></div>';
-  return '<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+metaHtml(m)+'</head><body>\n'+body+'\n</body></html>\n';
+  const body=T('<p>🔒 Αυτή η σελίδα είναι κλειδωμένη με κωδικό. Άνοιξέ την από το Veagle Notes.</p>\n<div id="vm-locked" data-iter="')+enc.iter+'" data-salt="'+enc.salt+'" data-iv="'+enc.iv+'" data-ct="'+enc.ct+'"></div>';
+  return '<!DOCTYPE html>\n<html lang="'+LANG+'"><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+metaHtml(m)+'</head><body>\n'+body+'\n</body></html>\n';
 }
 async function archiveVersion(oldFile){
   try{
@@ -1593,12 +2058,12 @@ async function save(){
   if(!S.open||!S.secDir)return false;
   clearTimeout(S.timer);
   const title=$('#title').value.trim();
-  if(!title){toast('Γράψε πρώτα έναν τίτλο για τη σελίδα.');$('#title').focus();return false}
+  if(!title){toast(T('Γράψε πρώτα έναν τίτλο για τη σελίδα.'));$('#title').focus();return false}
   const m=curMeta();
-  if(m.locked&&!m.pw){toast('Η σελίδα είναι κλειδωμένη αλλά λείπει ο κωδικός. Ξανάνοιξέ την.');return false}
-  const base=safeName(title)||'Σελίδα';let file=base+'.html';const old=S.cur.file;
+  if(m.locked&&!m.pw){toast(T('Η σελίδα είναι κλειδωμένη αλλά λείπει ο κωδικός. Ξανάνοιξέ την.'));return false}
+  const base=safeName(title)||T('Σελίδα');let file=base+'.html';const old=S.cur.file;
   if(old&&file.toLowerCase()===old.toLowerCase())file=old;
-  else if(await exists(S.secDir,file)){await ask({text:'Υπάρχει ήδη σελίδα με τον τίτλο «'+title+'» σε αυτή την ενότητα. Άλλαξε λίγο τον τίτλο.',ok:'Εντάξει',cancel:null});return false}
+  else if(await exists(S.secDir,file)){await ask({text:T('Υπάρχει ήδη σελίδα με τον τίτλο «')+title+T('» σε αυτή την ενότητα. Άλλαξε λίγο τον τίτλο.'),ok:T('Εντάξει'),cancel:null});return false}
   try{
     if(!m.locked)await dataImgsToFiles();
     const used=new Set([...$('#editor').querySelectorAll('[data-src]')].map(i=>i.dataset.src));
@@ -1619,10 +2084,10 @@ async function save(){
         }
       }
     }
-  }catch(e){setStatus('✗ Σφάλμα αποθήκευσης: '+e.message,'dirty');toast('Η αποθήκευση απέτυχε: '+e.message);return false}
+  }catch(e){setStatus(T('✗ Σφάλμα αποθήκευσης: ')+e.message,'dirty');toast(T('Η αποθήκευση απέτυχε: ')+e.message);return false}
   S.cur.file=file;S.dirty=false;
   await loadPages();
-  setStatus('✓ Αποθηκεύτηκε '+new Date().toLocaleTimeString('el-GR'),'ok');
+  setStatus(T('✓ Αποθηκεύτηκε ')+new Date().toLocaleTimeString(LOC()),'ok');
   return true;
 }
 function closePage(){
@@ -1640,25 +2105,25 @@ function closePage(){
 async function copyDir(src,dst){for await(const [n,h] of src.entries()){if(h.kind==='file')await writeFile(dst,n,await h.getFile());else await copyDir(h,await dst.getDirectoryHandle(n,{create:true}))}}
 async function countFiles(d){let c=0;for await(const [n,h] of d.entries())c+=h.kind==='file'?1:await countFiles(h);return c}
 async function renameSection(){
-  if(!S.section){toast('Διάλεξε πρώτα μια ενότητα.');return}
+  if(!S.section){toast(T('Διάλεξε πρώτα μια ενότητα.'));return}
   if(!await guard())return;
-  const r=await ask({text:'Νέο όνομα για την ενότητα «'+S.section+'»:',input:true,value:S.section,ok:'Μετονομασία'});
+  const r=await ask({text:T('Νέο όνομα για την ενότητα «')+S.section+T('»:'),input:true,value:S.section,ok:T('Μετονομασία')});
   if(r.v!=='ok'||!r.input)return;
   const n=safeName(r.input);
-  if(!n||n.startsWith('_')||n.startsWith('.')){toast('Διάλεξε άλλο όνομα (να μην ξεκινά με _ ή .)');return}
-  if(n.toLowerCase()===S.section.toLowerCase()){toast('Γράψε διαφορετικό όνομα από το τωρινό.');return}
-  if(S.sections.some(x=>x.toLowerCase()===n.toLowerCase())){toast('Υπάρχει ήδη ενότητα με αυτό το όνομα.');return}
-  const c=await ask({text:'Θα αντιγραφούν όλες οι σελίδες και οι εικόνες της ενότητας «'+S.section+'» στη νέα «'+n+'». Αν όλα αντιγραφούν σωστά, η παλιά ενότητα θα αφαιρεθεί.',ok:'Συνέχεια'});
+  if(!n||n.startsWith('_')||n.startsWith('.')){toast(T('Διάλεξε άλλο όνομα (να μην ξεκινά με _ ή .)'));return}
+  if(n.toLowerCase()===S.section.toLowerCase()){toast(T('Γράψε διαφορετικό όνομα από το τωρινό.'));return}
+  if(S.sections.some(x=>x.toLowerCase()===n.toLowerCase())){toast(T('Υπάρχει ήδη ενότητα με αυτό το όνομα.'));return}
+  const c=await ask({text:T('Θα αντιγραφούν όλες οι σελίδες και οι εικόνες της ενότητας «')+S.section+T('» στη νέα «')+n+T('». Αν όλα αντιγραφούν σωστά, η παλιά ενότητα θα αφαιρεθεί.'),ok:T('Συνέχεια')});
   if(c.v!=='ok')return;
   try{
     const old=S.section,src=S.secDir;
     const dst=await S.root.getDirectoryHandle(n,{create:true});
     await copyDir(src,dst);
-    if(await countFiles(src)!==await countFiles(dst))throw new Error('Δεν αντιγράφηκαν όλα τα αρχεία. Δεν έγινε καμία διαγραφή.');
+    if(await countFiles(src)!==await countFiles(dst))throw new Error(T('Δεν αντιγράφηκαν όλα τα αρχεία. Δεν έγινε καμία διαγραφή.'));
     await S.root.removeEntry(old,{recursive:true});
     closePage();await loadSections();await selectSection(n,true);
-    toast('Η ενότητα μετονομάστηκε σε «'+n+'».');
-  }catch(e){toast('Η μετονομασία απέτυχε: '+e.message);await loadSections()}
+    toast(T('Η ενότητα μετονομάστηκε σε «')+n+T('».'));
+  }catch(e){toast(T('Η μετονομασία απέτυχε: ')+e.message);await loadSections()}
 }
 $('#btnRenSec').onclick=renameSection;
 
@@ -1669,13 +2134,13 @@ function ieSc(){return Math.max(1,IE.cv.width/1000)}
 function iePt(e){const r=IE.cv.getBoundingClientRect();return {x:(e.clientX-r.left)*IE.cv.width/r.width,y:(e.clientY-r.top)*IE.cv.height/r.height}}
 function iePush(){IE.stack.push(IE.ctx.getImageData(0,0,IE.cv.width,IE.cv.height));if(IE.stack.length>12)IE.stack.shift()}
 function ieUndo(){
-  const s=IE.stack.pop();if(!s){toast('Δεν υπάρχει κάτι να αναιρεθεί.');return}
+  const s=IE.stack.pop();if(!s){toast(T('Δεν υπάρχει κάτι να αναιρεθεί.'));return}
   IE.cv.width=s.width;IE.cv.height=s.height;IE.ctx.putImageData(s,0,0);
 }
 async function openImgEditor(img){
   hideImgBar();IE.img=img;
   const im=new Image();im.src=img.src;
-  try{await im.decode()}catch(e){toast('Δεν μπόρεσα να ανοίξω την εικόνα.');return}
+  try{await im.decode()}catch(e){toast(T('Δεν μπόρεσα να ανοίξω την εικόνα.'));return}
   let w=im.naturalWidth,h=im.naturalHeight;const mx=3000;
   if(w>mx||h>mx){const k=mx/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
   IE.cv=$('#iedCv');IE.ctx=IE.cv.getContext('2d',{willReadFrequently:true});
@@ -1708,7 +2173,7 @@ function ieInit(){
     if(!IE.ctx)return;e.preventDefault();
     const p=iePt(e);
     if(IE.tool==='text'){
-      const r=await ask({text:'Γράψε το κείμενο που θα μπει στην εικόνα:',input:true,ok:'Προσθήκη'});
+      const r=await ask({text:T('Γράψε το κείμενο που θα μπει στην εικόνα:'),input:true,ok:T('Προσθήκη')});
       if(r.v!=='ok'||!r.input)return;
       iePush();const c=IE.ctx;ieStyle();c.font='bold '+Math.round(IE_F[IE.wi]*ieSc())+'px system-ui,Segoe UI,sans-serif';c.textBaseline='top';
       c.lineWidth=Math.max(2,IE_F[IE.wi]*ieSc()/8);c.strokeStyle=(IE.color==='#ffffff'||IE.color==='#fde047')?'#000':'#fff';c.strokeText(r.input,p.x,p.y);c.fillStyle=IE.color;c.fillText(r.input,p.x,p.y);
@@ -1752,13 +2217,13 @@ function ieInit(){
   $('#iedOk').onclick=()=>{
     const img=IE.img;
     IE.cv.toBlob(b=>{
-      if(!b){toast('Δεν μπόρεσα να αποθηκεύσω την εικόνα.');return}
+      if(!b){toast(T('Δεν μπόρεσα να αποθηκεύσω την εικόνα.'));return}
       if(img.hasAttribute('data-src')){
         const name='img-'+stamp()+'-'+(++S.counter)+'.png';S.pending.set(name,b);
         const u=URL.createObjectURL(b);S.urls.push(u);img.setAttribute('data-src','_images/'+name);img.src=u;
       }else img.src=IE.cv.toDataURL('image/png');
       img.style.height='';markDirty();$('#imged').close();
-      toast('Η εικόνα άλλαξε. Πάτα «Αποθήκευση» για να αποθηκευτεί. Η αρχική εικόνα μένει στο φάκελο.');
+      toast(T('Η εικόνα άλλαξε. Πάτα «Αποθήκευση» για να αποθηκευτεί. Η αρχική εικόνα μένει στο φάκελο.'));
     },'image/png');
   };
 }
@@ -1766,8 +2231,8 @@ ieInit();
 
 /* ---------- λήψη οθόνης ---------- */
 async function shotScreen(){
-  if(!S.open){toast('Άνοιξε πρώτα μια σελίδα.');return}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){toast('Αυτός ο browser δεν υποστηρίζει λήψη οθόνης.');return}
+  if(!S.open){toast(T('Άνοιξε πρώτα μια σελίδα.'));return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){toast(T('Αυτός ο browser δεν υποστηρίζει λήψη οθόνης.'));return}
   try{
     const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
     const v=document.createElement('video');v.srcObject=st;v.muted=true;await v.play();
@@ -1776,8 +2241,8 @@ async function shotScreen(){
     st.getTracks().forEach(t=>t.stop());
     const b=await new Promise(r=>c.toBlob(r,'image/png'));
     insertImages([new File([b],'shot.png',{type:'image/png'})]);
-    toast('Μπήκε στη σελίδα. Πάτα πάνω στην εικόνα και «✏ Επεξεργασία» για βέλη, κύκλους ή θόλωμα.');
-  }catch(e){toast(e&&e.name==='NotAllowedError'?'Ακυρώθηκε η λήψη οθόνης.':'Η λήψη οθόνης απέτυχε: '+(e&&e.message))}
+    toast(T('Μπήκε στη σελίδα. Πάτα πάνω στην εικόνα και «✏ Επεξεργασία» για βέλη, κύκλους ή θόλωμα.'));
+  }catch(e){toast(e&&e.name==='NotAllowedError'?T('Ακυρώθηκε η λήψη οθόνης.'):T('Η λήψη οθόνης απέτυχε: ')+(e&&e.message))}
 }
 $('#btnShot').onclick=shotScreen;
 
@@ -1785,7 +2250,7 @@ $('#btnShot').onclick=shotScreen;
 function showImgBar(img){
   showImgBarOrig(img);
   const bar=$('#imgbar');
-  const b=document.createElement('button');b.textContent='✏ Επεξεργασία';b.onclick=ev=>{ev.stopPropagation();openImgEditor(img)};
+  const b=document.createElement('button');b.textContent=T('✏ Επεξεργασία');b.onclick=ev=>{ev.stopPropagation();openImgEditor(img)};
   bar.insertBefore(b,bar.firstChild);
 }
 
@@ -1813,25 +2278,25 @@ $('#editor').addEventListener('click',e=>{
     const idx=[...tr.children].indexOf(cell);
     const mk=(n)=>{const c=document.createElement('td');c.innerHTML='&nbsp;';return c};
     showCtx(tb,[
-      ['＋ Γραμμή',()=>{const nr=document.createElement('tr');for(let i=0;i<tblCols(tr);i++)nr.appendChild(mk());tr.after(nr);markDirty();hideCtx()}],
-      ['＋ Στήλη',()=>{tb.querySelectorAll('tr').forEach(r=>{const c=r.children[idx];const n=document.createElement(c&&c.tagName==='TH'?'th':'td');n.innerHTML='&nbsp;';if(c)c.after(n);else r.appendChild(n)});markDirty();hideCtx()}],
-      ['－ Γραμμή',()=>{if(tb.querySelectorAll('tr').length<=1)tb.remove();else tr.remove();markDirty();hideCtx()}],
-      ['－ Στήλη',()=>{if(tblCols(tr)<=1)tb.remove();else tb.querySelectorAll('tr').forEach(r=>r.children[idx]&&r.children[idx].remove());markDirty();hideCtx()}],
+      [T('＋ Γραμμή'),()=>{const nr=document.createElement('tr');for(let i=0;i<tblCols(tr);i++)nr.appendChild(mk());tr.after(nr);markDirty();hideCtx()}],
+      [T('＋ Στήλη'),()=>{tb.querySelectorAll('tr').forEach(r=>{const c=r.children[idx];const n=document.createElement(c&&c.tagName==='TH'?'th':'td');n.innerHTML='&nbsp;';if(c)c.after(n);else r.appendChild(n)});markDirty();hideCtx()}],
+      [T('－ Γραμμή'),()=>{if(tb.querySelectorAll('tr').length<=1)tb.remove();else tr.remove();markDirty();hideCtx()}],
+      [T('－ Στήλη'),()=>{if(tblCols(tr)<=1)tb.remove();else tb.querySelectorAll('tr').forEach(r=>r.children[idx]&&r.children[idx].remove());markDirty();hideCtx()}],
       ['|'],
-      ['',()=>{cell.style.background='';markDirty()},'#ffffff','Χωρίς χρώμα'],
-      ['',()=>{cell.style.background='#fff3a3';markDirty()},'#fff3a3','Κίτρινο'],
-      ['',()=>{cell.style.background='#c8f0d2';markDirty()},'#c8f0d2','Πράσινο'],
-      ['',()=>{cell.style.background='#ffd0d0';markDirty()},'#ffd0d0','Κόκκινο'],
-      ['',()=>{cell.style.background='#cfe3ff';markDirty()},'#cfe3ff','Μπλε'],
+      ['',()=>{cell.style.background='';markDirty()},'#ffffff',T('Χωρίς χρώμα')],
+      ['',()=>{cell.style.background='#fff3a3';markDirty()},'#fff3a3',T('Κίτρινο')],
+      ['',()=>{cell.style.background='#c8f0d2';markDirty()},'#c8f0d2',T('Πράσινο')],
+      ['',()=>{cell.style.background='#ffd0d0';markDirty()},'#ffd0d0',T('Κόκκινο')],
+      ['',()=>{cell.style.background='#cfe3ff';markDirty()},'#cfe3ff',T('Μπλε')],
       ['|'],
-      ['🗑 Πίνακας',()=>{tb.remove();markDirty();hideCtx()},'danger']
+      [T('🗑 Πίνακας'),()=>{tb.remove();markDirty();hideCtx()},'danger']
     ]);
     return;
   }
   if(pre&&$('#editor').contains(pre)){
     showCtx(pre,[
-      ['📋 Αντιγραφή κώδικα',async()=>{try{await navigator.clipboard.writeText(pre.innerText);toast('Ο κώδικας αντιγράφηκε.')}catch(e){toast('Δεν μπόρεσα να αντιγράψω.')}}],
-      ['🗑 Αφαίρεση',()=>{pre.remove();markDirty();hideCtx()},'danger']
+      [T('📋 Αντιγραφή κώδικα'),async()=>{try{await navigator.clipboard.writeText(pre.innerText);toast(T('Ο κώδικας αντιγράφηκε.'))}catch(e){toast(T('Δεν μπόρεσα να αντιγράψω.'))}}],
+      [T('🗑 Αφαίρεση'),()=>{pre.remove();markDirty();hideCtx()},'danger']
     ]);
     return;
   }
@@ -1847,7 +2312,7 @@ $('#btnCode').onclick=()=>{
   const ed=$('#editor');ed.focus();
   const selObj=getSelection();const sel=selObj.toString();
   const pre=document.createElement('pre');pre.className='vm-code';
-  const code=document.createElement('code');code.textContent=sel||'γράψε ή επικόλλησε εδώ τον κώδικα';pre.appendChild(code);
+  const code=document.createElement('code');code.textContent=sel||T('γράψε ή επικόλλησε εδώ τον κώδικα');pre.appendChild(code);
   const after=document.createElement('p');after.innerHTML='<br>';
   let blk=null;
   if(selObj.rangeCount&&ed.contains(selObj.anchorNode)){
@@ -1864,11 +2329,11 @@ $('#btnCode').onclick=()=>{
 
 /* ---------- συνημμένα ---------- */
 function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
-$('#btnAttach').onclick=()=>{if(!S.open){toast('Άνοιξε πρώτα μια σελίδα.');return}$('#attIn').click()};
+$('#btnAttach').onclick=()=>{if(!S.open){toast(T('Άνοιξε πρώτα μια σελίδα.'));return}$('#attIn').click()};
 $('#attIn').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';
   for(const f of files){
-    if(f.size>50*1048576){const r=await ask({text:'Το αρχείο «'+f.name+'» είναι '+fmtSize(f.size)+'. Τα μεγάλα αρχεία φορτώνουν στη μνήμη μέχρι να πατήσεις Αποθήκευση. Να το προσθέσω;',ok:'Ναι, πρόσθεσέ το'});if(r.v!=='ok')continue}
+    if(f.size>50*1048576){const r=await ask({text:T('Το αρχείο «')+f.name+T('» είναι ')+fmtSize(f.size)+T('. Τα μεγάλα αρχεία φορτώνουν στη μνήμη μέχρι να πατήσεις Αποθήκευση. Να το προσθέσω;'),ok:T('Ναι, πρόσθεσέ το')});if(r.v!=='ok')continue}
     const ext=((f.name.match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0]).toLowerCase();
     const name='att-'+stamp()+'-'+(++S.counter)+ext;
     S.pending.set(name,f);
@@ -1883,21 +2348,21 @@ $('#editor').addEventListener('click',async e=>{
   try{
     let url,tmp=false;const ds=a.getAttribute('data-src');
     if(ds){url=URL.createObjectURL(await blobFor(ds));tmp=true}else url=a.getAttribute('href');
-    const x=document.createElement('a');x.href=url;x.download=a.getAttribute('download')||'αρχείο';document.body.appendChild(x);x.click();x.remove();
+    const x=document.createElement('a');x.href=url;x.download=a.getAttribute('download')||T('αρχείο');document.body.appendChild(x);x.click();x.remove();
     if(tmp)setTimeout(()=>URL.revokeObjectURL(url),8000);
-  }catch(err){toast('Δεν βρέθηκε το συνημμένο αρχείο στο φάκελο.')}
+  }catch(err){toast(T('Δεν βρέθηκε το συνημμένο αρχείο στο φάκελο.'))}
 },true);
 
 /* ---------- σελίδα: μενού ενεργειών ---------- */
 async function afterMeta(msg){
   markDirty();
-  if(S.cur&&S.cur.file&&$('#title').value.trim()){if(await save())toast(msg)}else toast(msg+' (θα αποθηκευτεί με τη σελίδα)');
+  if(S.cur&&S.cur.file&&$('#title').value.trim()){if(await save())toast(msg)}else toast(msg+T(' (θα αποθηκευτεί με τη σελίδα)'));
 }
 function pgFill(){
   const m=curMeta(),sv=!!(S.cur&&S.cur.file);
   $('#pgTags').value=(m.tags||[]).join(', ');
-  $('#pgPin').textContent=m.pin?'📌 Ξεκαρφίτσωμα':'📌 Καρφίτσωμα στην κορυφή';
-  $('#pgLock').textContent=m.locked?'🔒 Κωδικός… (αλλαγή / αφαίρεση)':'🔒 Κλείδωμα με κωδικό…';
+  $('#pgPin').textContent=m.pin?T('📌 Ξεκαρφίτσωμα'):T('📌 Καρφίτσωμα στην κορυφή');
+  $('#pgLock').textContent=m.locked?T('🔒 Κωδικός… (αλλαγή / αφαίρεση)'):T('🔒 Κλείδωμα με κωδικό…');
   $('#pgHistOn').checked=histOn();
   const sel=$('#pgMoveSel');sel.innerHTML='';
   S.sections.filter(x=>x!==S.section).forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o)});
@@ -1910,12 +2375,12 @@ $('#pgClose').onclick=()=>$('#pgdlg').close();
 $('#pgTagsOk').onclick=()=>{
   const m=curMeta();
   m.tags=[...new Set($('#pgTags').value.split(',').map(s=>s.replace(/[#<>"&]/g,'').trim()).filter(Boolean))].slice(0,12);
-  $('#pgdlg').close();afterMeta('Οι ετικέτες ενημερώθηκαν.');
+  $('#pgdlg').close();afterMeta(T('Οι ετικέτες ενημερώθηκαν.'));
 };
-$('#pgPin').onclick=()=>{const m=curMeta();m.pin=!m.pin;$('#pgdlg').close();afterMeta(m.pin?'Η σελίδα καρφιτσώθηκε στην κορυφή.':'Η σελίδα ξεκαρφιτσώθηκε.')};
+$('#pgPin').onclick=()=>{const m=curMeta();m.pin=!m.pin;$('#pgdlg').close();afterMeta(m.pin?T('Η σελίδα καρφιτσώθηκε στην κορυφή.'):T('Η σελίδα ξεκαρφιτσώθηκε.'))};
 $('#pgSub').onclick=async()=>{
   const f=S.cur&&S.cur.file;$('#pgdlg').close();
-  if(!f){toast('Αποθήκευσε πρώτα τη σελίδα.');return}
+  if(!f){toast(T('Αποθήκευσε πρώτα τη σελίδα.'));return}
   if(S.dirty&&!await save())return;
   newPage(f);
 };
@@ -1924,7 +2389,7 @@ $('#pgMoveGo').onclick=async()=>{
   $('#pgdlg').close();
   if(S.dirty&&!await save())return;
   const f=S.cur.file;
-  const r=await ask({text:'Να μεταφερθεί η σελίδα «'+f.replace(/\.html$/i,'')+'» στην ενότητα «'+dest+'»;',ok:'Μεταφορά'});
+  const r=await ask({text:T('Να μεταφερθεί η σελίδα «')+f.replace(/\.html$/i,'')+T('» στην ενότητα «')+dest+T('»;'),ok:T('Μεταφορά')});
   if(r.v!=='ok')return;
   await movePage(f,dest,true);
 };
@@ -1934,34 +2399,34 @@ $('#pgDup').onclick=async()=>{
   try{
     const f=S.cur.file,b0=f.replace(/\.html$/i,'');
     const txt=await (await (await S.secDir.getFileHandle(f)).getFile()).text();
-    let k=1,n=b0+' (αντίγραφο).html';while(await exists(S.secDir,n)){k++;n=b0+' (αντίγραφο '+k+').html'}
+    let k=1,n=b0+T(' (αντίγραφο).html');while(await exists(S.secDir,n)){k++;n=b0+T(' (αντίγραφο ')+k+').html'}
     await writeFile(S.secDir,n,txt.replace(/<title>[\s\S]*?<\/title>/,'<title>'+esc(n.replace(/\.html$/i,''))+'</title>').replace('<meta name="vm-pin" content="1">',''));
-    await loadPages();toast('Έγινε αντίγραφο: «'+n.replace(/\.html$/i,'')+'». Οι εικόνες μοιράζονται το ίδιο αρχείο.');
-  }catch(e){toast('Το αντίγραφο απέτυχε: '+e.message)}
+    await loadPages();toast(T('Έγινε αντίγραφο: «')+n.replace(/\.html$/i,'')+T('». Οι εικόνες μοιράζονται το ίδιο αρχείο.'));
+  }catch(e){toast(T('Το αντίγραφο απέτυχε: ')+e.message)}
 };
 $('#pgTpl').onclick=async()=>{
   $('#pgdlg').close();
-  if(curMeta().locked){toast('Μια κλειδωμένη σελίδα δεν γίνεται πρότυπο.');return}
-  const r=await ask({text:'Όνομα για το πρότυπο. Θα κρατήσει το κείμενο και τη μορφή της σελίδας, ΧΩΡΙΣ εικόνες και συνημμένα:',input:true,value:$('#title').value,ok:'Αποθήκευση προτύπου'});
+  if(curMeta().locked){toast(T('Μια κλειδωμένη σελίδα δεν γίνεται πρότυπο.'));return}
+  const r=await ask({text:T('Όνομα για το πρότυπο. Θα κρατήσει το κείμενο και τη μορφή της σελίδας, ΧΩΡΙΣ εικόνες και συνημμένα:'),input:true,value:$('#title').value,ok:T('Αποθήκευση προτύπου')});
   if(r.v!=='ok'||!r.input)return;
   try{
     const n=safeName(r.input);const c=cleanClone();c.querySelectorAll('img,a.vm-att').forEach(x=>x.remove());
     const d=await S.root.getDirectoryHandle('_templates',{create:true});
-    await writeFile(d,n+'.html','<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8"><title>'+esc($('#title').value)+'</title></head><body>\n'+c.innerHTML+'\n</body></html>\n');
-    toast('Το πρότυπο «'+n+'» αποθηκεύτηκε. Θα το βρεις στο «+ Νέα σελίδα».');
-  }catch(e){toast('Δεν αποθηκεύτηκε: '+e.message)}
+    await writeFile(d,n+'.html','<!DOCTYPE html>\n<html lang="'+LANG+'"><head><meta charset="utf-8"><title>'+esc($('#title').value)+'</title></head><body>\n'+c.innerHTML+'\n</body></html>\n');
+    toast(T('Το πρότυπο «')+n+T('» αποθηκεύτηκε. Θα το βρεις στο «+ Νέα σελίδα».'));
+  }catch(e){toast(T('Δεν αποθηκεύτηκε: ')+e.message)}
 };
-$('#pgHistOn').onchange=()=>{try{localStorage.setItem('vm-hist',$('#pgHistOn').checked?'1':'0')}catch(e){}toast($('#pgHistOn').checked?'Από τώρα, κάθε αποθήκευση κρατά και την προηγούμενη έκδοση.':'Οι παλιές εκδόσεις δεν θα κρατιούνται πια. Όσες υπάρχουν μένουν στο φάκελο.')};
+$('#pgHistOn').onchange=()=>{try{localStorage.setItem('vm-hist',$('#pgHistOn').checked?'1':'0')}catch(e){}toast($('#pgHistOn').checked?T('Από τώρα, κάθε αποθήκευση κρατά και την προηγούμενη έκδοση.'):T('Οι παλιές εκδόσεις δεν θα κρατιούνται πια. Όσες υπάρχουν μένουν στο φάκελο.'))};
 $('#pgHist').onclick=async()=>{
   $('#pgdlg').close();
   const base=S.cur.file.replace(/\.html$/i,'');const box=$('#histList');box.innerHTML='';
   let names=[];
   try{const h=await S.secDir.getDirectoryHandle('_history');const d=await h.getDirectoryHandle(base);for await(const [n,x] of d.entries())if(x.kind==='file')names.push(n)}catch(e){}
   names.sort().reverse();
-  if(!names.length)box.innerHTML='<p class="muted">Δεν υπάρχουν παλιές εκδόσεις. '+(histOn()?'Θα δημιουργηθούν από την επόμενη αποθήκευση.':'Άνοιξε το «Μενού σελίδας» και τσέκαρε «Να κρατώ παλιές εκδόσεις» για να αρχίσουν να κρατιούνται.')+'</p>';
+  if(!names.length)box.innerHTML=T('<p class="muted">Δεν υπάρχουν παλιές εκδόσεις. ')+(histOn()?T('Θα δημιουργηθούν από την επόμενη αποθήκευση.'):T('Άνοιξε το «Μενού σελίδας» και τσέκαρε «Να κρατώ παλιές εκδόσεις» για να αρχίσουν να κρατιούνται.'))+'</p>';
   names.forEach(n=>{
     const m=n.match(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/);
-    const b=document.createElement('button');b.className='tplbtn';b.innerHTML='<b></b><small>Πάτα για να ανοίξει στο παράθυρο επεξεργασίας (δεν αποθηκεύεται αν δεν το ζητήσεις)</small>';
+    const b=document.createElement('button');b.className='tplbtn';b.innerHTML=T('<b></b><small>Πάτα για να ανοίξει στο παράθυρο επεξεργασίας (δεν αποθηκεύεται αν δεν το ζητήσεις)</small>');
     b.children[0].textContent=m?m[3]+'/'+m[2]+'/'+m[1]+'  '+m[4]+':'+m[5]+':'+m[6]:n;
     b.onclick=async()=>{
       try{
@@ -1969,7 +2434,7 @@ $('#pgHist').onclick=async()=>{
         const txt=await (await (await d.getFileHandle(n)).getFile()).text();
         const file=S.cur.file;$('#histdlg').close();S.dirty=false;
         await loadText(txt,file,true);
-      }catch(e){toast('Δεν άνοιξε η έκδοση: '+e.message)}
+      }catch(e){toast(T('Δεν άνοιξε η έκδοση: ')+e.message)}
     };
     box.appendChild(b);
   });
@@ -1989,38 +2454,38 @@ async function imageUsedElsewhere(name,exceptFile){
 $('#pgLock').onclick=async()=>{
   $('#pgdlg').close();
   const m=curMeta();
-  if(!window.crypto||!crypto.subtle){toast('Αυτός ο browser δεν υποστηρίζει κρυπτογράφηση σε αυτή τη μορφή.');return}
+  if(!window.crypto||!crypto.subtle){toast(T('Αυτός ο browser δεν υποστηρίζει κρυπτογράφηση σε αυτή τη μορφή.'));return}
   if(S.dirty||!S.cur.file){if(!await save())return}
   if(m.locked){
-    const r=await ask({text:'Η σελίδα είναι κλειδωμένη. Τι θέλεις να κάνεις;',ok:'Αφαίρεση κλειδώματος',alt:'Αλλαγή κωδικού'});
+    const r=await ask({text:T('Η σελίδα είναι κλειδωμένη. Τι θέλεις να κάνεις;'),ok:T('Αφαίρεση κλειδώματος'),alt:T('Αλλαγή κωδικού')});
     if(r.v==='ok'){
       m.locked=false;m.pw=null;markDirty();
-      if(await save())toast('Το κλείδωμα αφαιρέθηκε. Η σελίδα αποθηκεύτηκε χωρίς κωδικό.');else{m.locked=true}
+      if(await save())toast(T('Το κλείδωμα αφαιρέθηκε. Η σελίδα αποθηκεύτηκε χωρίς κωδικό.'));else{m.locked=true}
     }else if(r.v==='alt'){
-      const a=await askPw('Γράψε τον ΝΕΟ κωδικό:','Επόμενο');if(a.v!=='ok'||!a.input)return;
-      const b=await askPw('Γράψε τον ξανά για επιβεβαίωση:','Αλλαγή κωδικού');if(b.v!=='ok')return;
-      if(a.input!==b.input){toast('Οι δύο κωδικοί δεν ταιριάζουν. Δεν άλλαξε τίποτα.');return}
-      m.pw=a.input;markDirty();if(await save())toast('Ο κωδικός άλλαξε.');
+      const a=await askPw(T('Γράψε τον ΝΕΟ κωδικό:'),T('Επόμενο'));if(a.v!=='ok'||!a.input)return;
+      const b=await askPw(T('Γράψε τον ξανά για επιβεβαίωση:'),T('Αλλαγή κωδικού'));if(b.v!=='ok')return;
+      if(a.input!==b.input){toast(T('Οι δύο κωδικοί δεν ταιριάζουν. Δεν άλλαξε τίποτα.'));return}
+      m.pw=a.input;markDirty();if(await save())toast(T('Ο κωδικός άλλαξε.'));
     }
     return;
   }
-  const info=await ask({text:'ΠΡΙΝ ΚΛΕΙΔΩΣΕΙΣ, ΔΙΑΒΑΣΕ:\n• Ο κωδικός ΔΕΝ μπορεί να βρεθεί αν τον ξεχάσεις. Δεν υπάρχει «ξέχασα τον κωδικό». Η σελίδα θα χαθεί.\n• Κλειδώνεται μόνο αυτή η σελίδα, με τις εικόνες που έχει μέσα.\n• Παλιά αντίγραφα (στα _trash και _history, παλιά ZIP που έφτιαξες) ΔΕΝ είναι κλειδωμένα.\n• Οι εικόνες της σελίδας μπαίνουν μέσα στο κλειδωμένο αρχείο.',ok:'Κατάλαβα, συνέχεια'});
+  const info=await ask({text:T('ΠΡΙΝ ΚΛΕΙΔΩΣΕΙΣ, ΔΙΑΒΑΣΕ:\n• Ο κωδικός ΔΕΝ μπορεί να βρεθεί αν τον ξεχάσεις. Δεν υπάρχει «ξέχασα τον κωδικό». Η σελίδα θα χαθεί.\n• Κλειδώνεται μόνο αυτή η σελίδα, με τις εικόνες που έχει μέσα.\n• Παλιά αντίγραφα (στα _trash και _history, παλιά ZIP που έφτιαξες) ΔΕΝ είναι κλειδωμένα.\n• Οι εικόνες της σελίδας μπαίνουν μέσα στο κλειδωμένο αρχείο.'),ok:T('Κατάλαβα, συνέχεια')});
   if(info.v!=='ok')return;
-  const a=await askPw('Διάλεξε κωδικό για τη σελίδα:','Επόμενο');if(a.v!=='ok'||!a.input){return}
-  if(a.input.length<6){toast('Διάλεξε κωδικό με τουλάχιστον 6 χαρακτήρες.');return}
-  const b=await askPw('Γράψε τον ξανά για επιβεβαίωση:','Κλείδωμα');if(b.v!=='ok')return;
-  if(a.input!==b.input){toast('Οι δύο κωδικοί δεν ταιριάζουν. Δεν κλειδώθηκε τίποτα.');return}
+  const a=await askPw(T('Διάλεξε κωδικό για τη σελίδα:'),T('Επόμενο'));if(a.v!=='ok'||!a.input){return}
+  if(a.input.length<6){toast(T('Διάλεξε κωδικό με τουλάχιστον 6 χαρακτήρες.'));return}
+  const b=await askPw(T('Γράψε τον ξανά για επιβεβαίωση:'),T('Κλείδωμα'));if(b.v!=='ok')return;
+  if(a.input!==b.input){toast(T('Οι δύο κωδικοί δεν ταιριάζουν. Δεν κλειδώθηκε τίποτα.'));return}
   const names=[...$('#editor').querySelectorAll('img[data-src],a[data-src]')].map(x=>x.dataset.src.replace(/^_images\//,''));
   m.locked=true;m.pw=a.input;markDirty();
   if(!await save()){m.locked=false;m.pw=null;return}
-  toast('Η σελίδα κλειδώθηκε.');
+  toast(T('Η σελίδα κλειδώθηκε.'));
   if(names.length){
     const fl=S.cur.file;const alone=[];
     for(const n of names)if(!await imageUsedElsewhere(n,fl))alone.push(n);
     if(alone.length){
-      const r=await ask({text:'Οι εικόνες/αρχεία της σελίδας (' +alone.length+') υπάρχουν ακόμα και ξεκλείδωτα στον υποφάκελο «_images». Να τα σβήσω από εκεί; (Μένουν μέσα στην κλειδωμένη σελίδα.)',ok:'Ναι, σβήσε τα',cancel:'Όχι, άφησέ τα',danger:true});
+      const r=await ask({text:T('Οι εικόνες/αρχεία της σελίδας (') +alone.length+T(') υπάρχουν ακόμα και ξεκλείδωτα στον υποφάκελο «_images». Να τα σβήσω από εκεί; (Μένουν μέσα στην κλειδωμένη σελίδα.)'),ok:T('Ναι, σβήσε τα'),cancel:T('Όχι, άφησέ τα'),danger:true});
       if(r.v==='ok'){
-        try{const d=await S.secDir.getDirectoryHandle('_images');let c=0;for(const n of alone){try{await d.removeEntry(n);c++}catch(e){}}toast('Σβήστηκαν '+c+' αρχεία από το «_images».')}catch(e){}
+        try{const d=await S.secDir.getDirectoryHandle('_images');let c=0;for(const n of alone){try{await d.removeEntry(n);c++}catch(e){}}toast(T('Σβήστηκαν ')+c+T(' αρχεία από το «_images».'))}catch(e){}
       }
     }
   }
@@ -2040,13 +2505,13 @@ async function inlinedClone(mode){
     else{const loc='image'+String(parts.length+1).padStart(3,'0')+'.'+extOf(blob.type);C[k].setAttribute('src',loc);parts.push({loc,type:blob.type||'image/png',blob})}
   }
   c.querySelectorAll('input[type=checkbox]').forEach(i=>{i.replaceWith(document.createTextNode(i.hasAttribute('checked')?'☑ ':'☐ '))});
-  c.querySelectorAll('a.vm-att').forEach(a=>{const s=document.createElement('span');s.textContent='📎 '+(a.getAttribute('download')||'συνημμένο')+' (το αρχείο δεν περνά εδώ)';a.replaceWith(s)});
+  c.querySelectorAll('a.vm-att').forEach(a=>{const s=document.createElement('span');s.textContent='📎 '+(a.getAttribute('download')||T('συνημμένο'))+T(' (το αρχείο δεν περνά εδώ)');a.replaceWith(s)});
   return {c,parts};
 }
 function wrap76(s){return s.replace(/(.{76})/g,'$1\r\n')}
 async function exportWord(){
   if(!S.open)return;
-  const title=$('#title').value.trim()||'Σελίδα';
+  const title=$('#title').value.trim()||T('Σελίδα');
   const {c,parts}=await inlinedClone('word');
   const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}pre{background:#f3f4f6;font-family:Consolas,monospace;padding:6px}</style></head><body><h1>'+esc(title)+'</h1>'+c.innerHTML+'</body></html>';
   const B='----=_VeagleNotes_'+stamp(),base='file:///C:/VeagleNotes/';
@@ -2059,7 +2524,7 @@ async function exportWord(){
   const url=URL.createObjectURL(new Blob([out],{type:'application/msword'}));
   const a=document.createElement('a');a.href=url;a.download=safeName(title)+'.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),8000);
-  toast('Έγινε λήψη του «'+safeName(title)+'.doc». Άνοιξέ το με το Word.');
+  toast(T('Έγινε λήψη του «')+safeName(title)+T('.doc». Άνοιξέ το με το Word.'));
 }
 async function copyMail(){
   if(!S.open)return;
@@ -2067,17 +2532,25 @@ async function copyMail(){
     const {c}=await inlinedClone('mail');
     const html='<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'+c.innerHTML+'</div>';
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([$('#editor').innerText],{type:'text/plain'})})]);
-    toast('Αντιγράφηκε. Άνοιξε νέο email και πάτα Ctrl+V.');
-  }catch(e){toast('Δεν μπόρεσα να αντιγράψω: '+e.message)}
+    toast(T('Αντιγράφηκε. Άνοιξε νέο email και πάτα Ctrl+V.'));
+  }catch(e){toast(T('Δεν μπόρεσα να αντιγράψω: ')+e.message)}
 }
 $('#pgWord').onclick=()=>{$('#pgdlg').close();exportWord()};
 $('#pgMail').onclick=()=>{$('#pgdlg').close();copyMail()};
 $('#pgPrint').onclick=()=>{$('#pgdlg').close();$('#btnPrint').click()};
 
+/* ---------- αλλαγή γλώσσας: αλλάζουν μόνο τα κουμπιά και τα μηνύματα, η ανοιχτή σελίδα μένει όπως είναι ---------- */
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{
+  LANG=LANG==='en'?'el':'en';try{localStorage.setItem('vm-lang',LANG)}catch(e){}
+  hideImgBar();hideCtx();applyLang();renderLast();
+  if(S.root){renderSections();renderPages();setStatus(S.dirty?T('● Μη αποθηκευμένες αλλαγές'):T('Έτοιμο'),S.dirty?'dirty':'')}
+  if(S.resume)$('#btnResume').textContent=T('▶ Συνέχεια με τον φάκελο «')+S.resume+T('»');
+});
+
 /* ---------- εκκίνηση ---------- */
 async function pick(){
   try{const h=await window.showDirectoryPicker({mode:'readwrite'});await start(h)}
-  catch(e){if(e.name!=='AbortError')toast('Δεν άνοιξε ο φάκελος: '+e.message)}
+  catch(e){if(e.name!=='AbortError')toast(T('Δεν άνοιξε ο φάκελος: ')+e.message)}
 }
 $('#btnPick').onclick=pick;
 (async function init(){
@@ -2086,8 +2559,8 @@ $('#btnPick').onclick=pick;
   if(h){
     let perm='prompt';try{perm=await h.queryPermission({mode:'readwrite'})}catch(e){}
     if(perm==='granted'){await start(h);return}
-    const b=$('#btnResume');b.hidden=false;b.textContent='▶ Συνέχεια με τον φάκελο «'+h.name+'»';
-    b.onclick=async()=>{try{if(await h.requestPermission({mode:'readwrite'})==='granted')await start(h);else toast('Χρειάζεται άδεια για να ανοίξει ο φάκελος.')}catch(e){toast('Δεν άνοιξε ο φάκελος: '+e.message)}};
+    const b=$('#btnResume');b.hidden=false;S.resume=h.name;b.textContent=T('▶ Συνέχεια με τον φάκελο «')+h.name+T('»');
+    b.onclick=async()=>{try{if(await h.requestPermission({mode:'readwrite'})==='granted')await start(h);else toast(T('Χρειάζεται άδεια για να ανοίξει ο φάκελος.'))}catch(e){toast(T('Δεν άνοιξε ο φάκελος: ')+e.message)}};
   }
 })();
 })();

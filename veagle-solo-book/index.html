@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veagle Solo Book · Οδηγός για εργένηδες</title>
-<meta name="claude:search" content="Ελληνικός οδηγός για εργένηδες και για όποιον μένει μόνος. Διαλέγεις τι έπαθες και παίρνεις βήματα, μαθαίνεις μπάνιο, πλυντήριο και σίδερο, υπολογίζεις πόσο φαγητό να αγοράσεις για έναν, ελέγχεις αν τρώγεται ακόμα κάτι από το ψυγείο και τσεκάρεις τη λίστα πρώτου σπιτιού. Έχει και κομμάτι για αριστερόχειρες. Στο τέλος παίρνεις δίπλωμα εργένη.  Στήσιμο σαν αντρικό περιοδικό: λευκό, μαύρο, ένα κόκκινο, εξώφυλλο με τηγάνι και δύο αυγά.">
+<meta name="claude:search" content="Ελληνικός οδηγός για εργένηδες και για όποιον μένει μόνος. Διαλέγεις τι έπαθες και παίρνεις βήματα, μαθαίνεις μπάνιο, πλυντήριο και σίδερο, υπολογίζεις πόσο φαγητό να αγοράσεις για έναν, ελέγχεις αν τρώγεται ακόμα κάτι από το ψυγείο και τσεκάρεις τη λίστα πρώτου σπιτιού. Έχει και κομμάτι για αριστερόχειρες. Έχει κουμπί για πονηρή, χιουμοριστική έκδοση. Στο τέλος παίρνεις δίπλωμα εργένη.  Στήσιμο σαν αντρικό περιοδικό: λευκό, μαύρο, ένα κόκκινο, εξώφυλλο με τηγάνι και δύο αυγά.">
 <meta name="description" content="Veagle Solo Book: οδηγός για εργένηδες και για όποιον μένει μόνος για πρώτη φορά. Ψάξιμο σπιτιού, πρώτη μέρα, μαγείρεμα και ψώνια για έναν, πλυντήριο, σίδερο, καθάρισμα, συμβουλές για αριστερόχειρες. Με πηγές.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -44,6 +44,12 @@ nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;line-height:56px}
 .cover .btn{margin:0 8px 8px 0;align-self:flex-start}.cover .bt{display:flex;flex-wrap:wrap}
 .nums{background:var(--ink);color:#fff}.nums .wrap{display:flex;flex-wrap:wrap;gap:4px 34px;padding-block:18px}
 .nums a{color:#fff;text-decoration:none;font-size:15px}.nums b{font:800 32px/1 var(--disp);margin-right:9px;vertical-align:-3px}.nums a:hover{text-decoration:underline}
+.pb2{flex:none;min-height:40px;padding:2px 16px;border:2px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:600}.pon .pb2{background:#fff;border-color:#fff;color:var(--ink)}.cover .pbt{background:var(--red);border-color:var(--red);color:#fff}.pb2:hover{background:#fff;color:var(--ink)}
+.op,.yh{display:none}.pon .op{display:list-item}.pon .yh{display:block}.pon .yo{display:none}
+/* πονηρή έκδοση: κόκκινο εξώφυλλο, κόκκινη κουζίνα */
+.pon .cover{background:var(--red);color:#fff}.pon .mast{color:var(--ink)}.pon .cover .btn{border-color:#fff;color:#fff}.pon .cover .btn.y,.pon .cover .btn:hover{background:#fff;color:var(--ink)}
+.pon .cover svg>path:first-of-type{fill:#970d16}
+.pon .dip{background:var(--red)}.pon .dish>div{border-color:#fff}.pon .dip .lead,.pon .dip .src{color:#fff}.pon .tst,.pon .tst summary::after{border-color:#fff;color:#fff}.pon .dip input[type=checkbox]{accent-color:var(--ink)}
 /* περιεχόμενα */
 .toc{padding-block:clamp(56px,8vw,120px) 0}
 #q{width:100%;height:76px;border:0;border-bottom:4px solid var(--ink);border-radius:0;background:none;font:400 clamp(20px,3vw,32px) var(--body);padding:0}#q::placeholder{color:var(--dim);opacity:1}
@@ -107,7 +113,7 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 @media(max-width:1040px){.cover p{max-width:24ch}.cover .bt{flex-direction:column}}
 @media(max-width:700px){.cover svg{position:static;display:block;width:112vw;margin:-9vw 0 0 2vw}.cover .wrap{min-height:0;padding-block:26px 48px}.cover h1{max-width:none}.cover p{max-width:36ch}.toc span{display:none}nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media print{body{font-size:12px}.bar,.cover,.nums,.toc,#proti,#vasika,body:not(.pd) #diploma,.pd #lista,#diploma .hd,#diploma .pb,#deg,#dwin>p,#epathes,#spiti,#psonia,#aristera,#troo,#trogetai,#piges,.act,.pb,.lead,#msg,footer{display:none!important}section{padding:0}section>.wrap{display:block!important}.hd{position:static}h2{font-size:34px!important}#lista h3{font-size:22px}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ph div+div{margin:0}.ph label{min-height:0;padding:4px 0}input[type=checkbox]{width:14px;height:14px}}
+@media print{body{font-size:12px}.bar,.cover,.nums,.toc,#proti,#vasika,body:not(.pd) #diploma,.pd #lista,#diploma .hd,#diploma .pb,#deg,#dwin>p,#epathes,#ponira,#spiti,#psonia,#aristera,#troo,#trogetai,#piges,.act,.pb,.lead,#msg,footer{display:none!important}section{padding:0}section>.wrap{display:block!important}.hd{position:static}h2{font-size:34px!important}#lista h3{font-size:22px}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ph div+div{margin:0}.ph label{min-height:0;padding:4px 0}input[type=checkbox]{width:14px;height:14px}}
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -134,6 +140,7 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 <a class="skip" href="#proti">Πήγαινε στο περιεχόμενο</a>
 <header class="bar"><div class="wrap">
  <a class="brand" href="#top"><img src="eagle-white.png" alt="">Solo Book</a>
+ <button class="pbt pb2" type="button" aria-label="Πονηρή έκδοση">Πονηρή</button>
  <nav aria-label="Ενότητες"><a href="#proti">Πρώτη φορά μόνος</a><a href="#epathes">Τι έπαθες;</a><a href="#spiti">Δουλειές σπιτιού</a><a href="#psonia">Ψώνια για έναν</a><a href="#troo">Τι τρώω;</a><a href="#trogetai">Τρώγεται ακόμα;</a><a href="#aristera">Αριστερόχειρες</a><a href="#lista">Πρώτο σπίτι</a><a href="#diploma">Δίπλωμα</a><a href="#piges">Πηγές</a></nav>
 </div></header>
 <main id="top">
@@ -146,13 +153,13 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 <path d="M690 640l236 196 52-60-222-208z" fill="#0b0b0b"/><path d="M712 634l226 188 16-18-222-196z" fill="#2c2c2c"/>
 <circle cx="450" cy="430" r="410" fill="#0b0b0b"/><circle cx="450" cy="430" r="396" fill="#2e2e2e"/><circle cx="450" cy="430" r="366" fill="url(#pn)"/>
 <path d="M150 250a366 366 0 0 1 300-184" fill="none" stroke="#6a6a6a" stroke-width="7" stroke-linecap="round"/>
-<g><path d="M172 392c-14-92 60-150 140-146 58 2 74-26 128 2 66 34 66 104 40 156-20 42 4 78-46 112-60 40-104 6-152 6-62 0-98-54-110-130z" fill="#050505" transform="translate(12 14)"/><path d="M172 392c-14-92 60-150 140-146 58 2 74-26 128 2 66 34 66 104 40 156-20 42 4 78-46 112-60 40-104 6-152 6-62 0-98-54-110-130z" fill="#fff"/><path d="M196 420c12 58 44 92 90 92 48 0 90 28 140-4 30-20 34-42 36-68-22 40-60 46-104 44-66-2-124-12-162-64z" fill="#dcdcd8"/><circle cx="318" cy="376" r="72" fill="url(#yk)"/><path d="M276 352a50 50 0 0 1 34-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
-<g><path d="M460 566c4-74 52-84 88-126 34-40 104-46 148-6 46 42 60 122 22 178-32 46-68 40-102 66-42 32-104 20-132-18-22-30-26-58-24-94z" fill="#050505" transform="translate(12 14)"/><path d="M460 566c4-74 52-84 88-126 34-40 104-46 148-6 46 42 60 122 22 178-32 46-68 40-102 66-42 32-104 20-132-18-22-30-26-58-24-94z" fill="#fff"/><path d="M472 612c10 52 56 82 110 66 48-14 66-40 104-54 40-16 58-66 52-112-20 50-56 72-100 92-56 26-118 44-166 8z" fill="#dcdcd8"/><circle cx="606" cy="540" r="70" fill="url(#yk)"/><path d="M566 516a48 48 0 0 1 32-26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
+<g><path d="M172 392c-14-92 60-150 140-146 58 2 74-26 128 2 66 34 66 104 40 156-20 42 4 78-46 112-60 40-104 6-152 6-62 0-98-54-110-130z" fill="#050505" transform="translate(12 14)"/><path d="M172 392c-14-92 60-150 140-146 58 2 74-26 128 2 66 34 66 104 40 156-20 42 4 78-46 112-60 40-104 6-152 6-62 0-98-54-110-130z" fill="#fff"/><path d="M196 420c12 58 44 92 90 92 48 0 90 28 140-4 30-20 34-42 36-68-22 40-60 46-104 44-66-2-124-12-162-64z" fill="#dcdcd8"/><g class="yo"><circle cx="318" cy="376" r="72" fill="url(#yk)"/></g><path class="yh" transform="translate(318 380) scale(1.22)" d="M0 58C-78 4-62-58-24-58-8-58 0-44 0-36 0-44 8-58 24-58 62-58 78 4 0 58z" fill="#cf1420"/><path class="yo" d="M276 352a50 50 0 0 1 34-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
+<g><path d="M460 566c4-74 52-84 88-126 34-40 104-46 148-6 46 42 60 122 22 178-32 46-68 40-102 66-42 32-104 20-132-18-22-30-26-58-24-94z" fill="#050505" transform="translate(12 14)"/><path d="M460 566c4-74 52-84 88-126 34-40 104-46 148-6 46 42 60 122 22 178-32 46-68 40-102 66-42 32-104 20-132-18-22-30-26-58-24-94z" fill="#fff"/><path d="M472 612c10 52 56 82 110 66 48-14 66-40 104-54 40-16 58-66 52-112-20 50-56 72-100 92-56 26-118 44-166 8z" fill="#dcdcd8"/><g class="yo"><circle cx="606" cy="540" r="70" fill="url(#yk)"/></g><path class="yh" transform="translate(606 544) rotate(12) scale(1.16)" d="M0 58C-78 4-62-58-24-58-8-58 0-44 0-36 0-44 8-58 24-58 62-58 78 4 0 58z" fill="#cf1420"/><path class="yo" d="M566 516a48 48 0 0 1 32-26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
 </svg>
  <div class="wrap">
   <h1>Μένεις μόνος. Κάν’ το σωστά.</h1>
   <p>Ο οδηγός του εργένη: σπίτι, φαγητό, ρούχα, και όσα κανείς δεν σου είπε. Με πηγές.</p>
-  <div class="bt"><a class="btn y" href="#proti">Μόλις έφυγα από το πατρικό</a><a class="btn" href="#epathes">Κάτι έπαθα</a></div>
+  <div class="bt"><a class="btn y" href="#proti">Μόλις έφυγα από το πατρικό</a><a class="btn" href="#epathes">Κάτι έπαθα</a><button class="btn pbt" type="button">Πονηρή έκδοση</button></div>
  </div>
 </div>
 <div class="nums"><div class="wrap" aria-label="Τηλέφωνα ανάγκης"><a href="tel:112"><b>112</b>κάθε ανάγκη</a><a href="tel:199"><b>199</b>Πυροσβεστική</a><a href="tel:166"><b>166</b>ΕΚΑΒ</a><a href="tel:100"><b>100</b>Αστυνομία</a><a href="tel:2107793777"><b>210 7793777</b>Κέντρο Δηλητηριάσεων</a></div></div>
@@ -194,6 +201,10 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
  <div class="hd"><h2>Τι έπαθες;</h2><p class="lead">Πάτα αυτό που σου συμβαίνει. Όσα έχουν κόκκινη τελεία είναι σοβαρά: εκεί δεν έχει αστεία.</p></div><div class="bd">
  <div class="chips" id="cats"></div><div class="cards" id="cards"></div><p class="none" id="noc" hidden>Δεν βρέθηκε κάρτα. Δοκίμασε μία πιο απλή λέξη.</p>
 </div></div></section>
+
+<section id="ponira" hidden><div class="wrap">
+ <div class="hd"><h2>Και αν χτυπήσει το κουδούνι;</h2><p class="lead">Αυτή η ενότητα υπάρχει μόνο στην πονηρή έκδοση. Για ενήλικες, με καλούς τρόπους και καθαρά σεντόνια.</p></div><div class="bd"><div class="cards" id="mcards"></div></div>
+</div></section>
 
 <section id="spiti"><div class="wrap">
  <div class="hd"><h2>Δουλειές που κανείς δεν σου έδειξε</h2><p class="lead">Αν δεν είχες κάποιον να σου τα πει, εδώ είναι από την αρχή. Μπάνιο, πλυντήριο, άπλωμα, σίδερο.</p></div><div class="bd">
@@ -257,7 +268,7 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 <footer><div class="wrap">
  <p><b>Προσοχή:</b> ανεπίσημος, γενικός οδηγός. Δεν αντικαθιστά τις οδηγίες των αρχών, τον γιατρό, τον ηλεκτρολόγο ή τον υδραυλικό. Σε κίνδυνο κάλεσε το 112. Οι φορείς που αναφέρονται δεν έχουν σχέση με τη σελίδα και δεν την έχουν εγκρίνει.</p>
  <p>Χωρίς παρακολούθηση, χωρίς διαφημίσεις, χωρίς λογαριασμό.</p>
- <p>Ιδέα: <a href="https://ferelis.gr">ferelis.gr</a> · Ανάπτυξη, κείμενα και σκίτσο: Claude της Anthropic · Έκδοση 2912 2219</p>
+ <p>Ιδέα: <a href="https://ferelis.gr">ferelis.gr</a> · Ανάπτυξη, κείμενα και σκίτσο: Claude της Anthropic · Έκδοση 3012 0038</p>
 </div></footer>
 
 <script>
@@ -297,6 +308,7 @@ const S={
  gin:['GINETEX, διεθνής οργανισμός για τις ετικέτες ρούχων','Textile Care Symbols','https://www.ginetex.net/userfiles/files/Textile_care_symbols_en.pdf'],
  lhd:['Left Handers Day (Ηνωμένο Βασίλειο)','Spot The Difference','https://lefthandersday.com/products/what-difference'],
  knw:['Knifewear (Καναδάς)','Finding a left-hand knife','https://knifewear.com/blogs/articles/everything-you-need-to-know-about-finding-a-left-hand-knife'],
+ con:['Trojan (ΗΠΑ)','Condom storage and expiration','https://www.trojanbrands.com/en/sex-information/condom-storage-and-expiration'],
  sds:['Don Pol, δελτίο ασφαλείας χλωρίνης','Τηλέφωνο Κέντρου Δηλητηριάσεων','https://www.mymarket.gr/deltia-dedomenon-asfaleias/ΔΔΑ_MY_HOME_CHLORO(REGULAR,LEMON,FRESH,LAVENDER).pdf']};
 /* ΚΑΡΤΕΣ: k κατηγορία, s σοβαρή, t τίτλος, d τι είναι, b βήματα, n μην, e ατάκα, r πηγές, o δική μας συμβουλή */
 const C=[
@@ -328,6 +340,13 @@ const F1=[
 {t:'Ο πρώτος μήνας με δικά σου λεφτά',d:'Για να μη ζεις με παξιμάδια από τις 20',b:['Γράψε όσα πληρώνεις σίγουρα: ενοίκιο, κοινόχρηστα, ρεύμα, νερό, ίντερνετ, μετακινήσεις.','Βγάλ’ τα από όσα μπαίνουν. Ό,τι μένει, διαίρεσέ το με το τέσσερα: τόσα έχεις την εβδομάδα.','Κράτα κάτι στην άκρη πρώτα, όχι στο τέλος. Στο τέλος δεν μένει ποτέ.','Οι λογαριασμοί δεν έρχονται όλοι μαζί κάθε μήνα. Βάζε λίγα στην άκρη και τον μήνα που δεν ήρθε το ρεύμα.','Μέτρα τα ντελίβερι του μήνα. Μόνο μέτρα τα. Αρκεί.'],o:'Όλη η κάρτα'},
 {t:'Τι ρωτάς τη μάνα σου πριν φύγεις',d:'Δέκα λεπτά κουβέντα που γλιτώνουν δέκα τηλέφωνα',b:['Πώς κάνει τα τρία φαγητά που σου αρέσουν. Γράψε τα σωστά, γιατί το «όσο πάρει» δεν είναι μονάδα μέτρησης.','Τι φάρμακα παίρνεις ή έπαιρνες, αλλεργίες και εμβόλια.','Πού είναι τα χαρτιά σου: ταυτότητα, ΑΜΚΑ, ΑΦΜ, πτυχία.','Ποιος είναι ο δικός σας υδραυλικός, ηλεκτρολόγος, γιατρός.','Ποια τάπερ θέλει πίσω. Αυτό είναι το πιο σοβαρό.'],e:'Αν δεν έχεις κάποιον να ρωτήσεις, γι’ αυτό φτιάχτηκε αυτή η σελίδα.',o:'Όλη η κάρτα'},
 {t:'Όταν η ησυχία βαραίνει',d:'Το να μένεις μόνος δεν σημαίνει να είσαι μόνος',b:['Είναι συνηθισμένο στην αρχή, και δεν σημαίνει ότι έκανες λάθος που έφυγες.','Βάλε ένα σταθερό ραντεβού την εβδομάδα: φίλος, γυμναστήριο, μάθημα, τηλέφωνο.','Βγες μία φορά τη μέρα από το σπίτι, έστω για καφέ στο χέρι.','Κάλεσε κόσμο, ακόμα και με δύο ποτήρια και μία καρέκλα.','Αν κρατάει εβδομάδες ή δεν έχεις όρεξη για τίποτα, μίλα σε δικό σου άνθρωπο και σε γιατρό ή ψυχολόγο.'],o:'Όλη η κάρτα'}];
+/* ΜΟΝΟ ΣΤΗΝ ΠΟΝΗΡΗ ΕΚΔΟΣΗ */
+const M=[
+{t:'Έρχεται ραντεβού',d:'Δύο ώρες, ένα σπίτι, καμία δικαιολογία',b:['Καθαρά σεντόνια. Όχι «σχεδόν».','Μπάνιο: καθαρή λεκάνη, καθαρή πετσέτα, χαρτί υγείας. Εκεί κρίνονται όλα.','Χαμήλωσε τα φώτα. Κάνει καλό στην ατμόσφαιρα και κρύβει τη σκόνη.','Ντους, δόντια, αποσμητικό. Άρωμα λίγο: να σε μυρίσει όποιος πλησιάσει, όχι όλη η πολυκατοικία.','Κατέβασε τα σκουπίδια, ειδικά τη συσκευασία από το φαγητό που «μαγείρεψες».'],e:'Αν ακυρωθεί, τουλάχιστον έχεις καθαρό σπίτι. Και φαγητό για δύο.',o:'Όλη η κάρτα'},
+{t:'«Να δούμε μια ταινία;»',d:'Κανείς δεν θυμάται ποτέ το τέλος',b:['Διάλεξε ταινία πριν έρθει. Σαράντα λεπτά ψάξιμο σκοτώνουν κάθε διάθεση.','Κάτω από δύο ώρες, και όχι ντοκιμαντέρ για κατά συρροή δολοφόνους.','Μία κουβέρτα. Όχι δύο.','Κάτι να τσιμπάτε που δεν μυρίζει σκόρδο και δεν αφήνει ψίχουλα στον καναπέ.','Ρώτα πριν κάνεις κίνηση. Το «ναι» είναι σέξι. Το «ίσως» σημαίνει όχι.'],n:'επιμείνεις. Αν θέλει όντως να δει την ταινία, βλέπετε την ταινία.',e:'Αν σε πήρε πρώτος ο ύπνος, δεν το λέμε πουθενά.',o:'Όλη η κάρτα'},
+{t:'Το συρτάρι δίπλα στο κρεβάτι',d:'Προετοιμασμένος, όχι αισιόδοξος',b:['Προφυλακτικά. Κοίτα την ημερομηνία λήξης: αν τα έχεις από τον στρατό, πέτα τα.','Κράτα τα μακριά από ζέστη και τριβή. Όχι στο πορτοφόλι, όχι στο αυτοκίνητο.','Χαρτομάντιλα. Για το συνάχι.','Νερό και φορτιστής, και για τους δύο.','Μία καινούργια οδοντόβουρτσα στη συσκευασία της. Μία. Με δέκα, δίνεις άλλη εντύπωση.'],r:['con'],o:'Τα βήματα 3 έως 5'},
+{t:'Το πρωί μετά',d:'Εδώ φαίνεται ο καλός οικοδεσπότης',b:['Ρώτα πώς πίνει τον καφέ. Το όνομα, καλό είναι να το θυμάσαι ήδη.','Δύο αυγά. Τώρα κατάλαβες γιατί σου τα μάθαμε.','Δώσε καθαρή πετσέτα πριν σου τη ζητήσει.','Πέρασες καλά; Πες το. Δεν θέλεις συνέχεια; Πες το κι αυτό, με ευγένεια. Μην εξαφανιστείς.','Μετά άλλαξε σεντόνια. Σήμερα, όχι την άλλη Κυριακή.'],e:'Αν ξύπνησες και βρήκες έτοιμο πρωινό, κλείσε τη σελίδα. Κέρδισες.',o:'Όλη η κάρτα'},
+{t:'Τι κρύβεις πριν ανοίξεις την πόρτα',d:'Έλεγχος εξήντα δευτερολέπτων',b:['Τα τάπερ με το όνομα της μάνας σου.','Τα εσώρουχα από την απλώστρα, και αυτά που αγαπάς πιο πολύ.','Την κούπα που γράφει «Για πάντα μαζί».','Το ιστορικό αναζητήσεων. Απλώς κλείσε τον υπολογιστή.','Αυτή τη σελίδα.'],e:'Το λεμόνι στο ψυγείο το αφήνεις. Δείχνει ότι μαγειρεύεις.',o:'Όλη η κάρτα'}];
 /* ΔΟΥΛΕΙΕΣ ΣΠΙΤΙΟΥ */
 const H=[
 {t:'Τουαλέτα και μπάνιο με χλωρίνη',d:'Πρώτα καθαρίζω, μετά απολυμαίνω',b:['Άνοιξε το παράθυρο και βάλε γάντια.','Τρίψε με απορρυπαντικό και νερό, από πάνω προς τα κάτω. Η χλωρίνη δουλεύει χειρότερα πάνω στη βρωμιά.','Ξέπλυνε καλά, να μη μείνει τίποτα από το προηγούμενο καθαριστικό.','Αραίωσε τη χλωρίνη με νερό, όσο λέει η ετικέτα, και άπλωσέ τη.','Άφησέ τη όση ώρα λέει η ετικέτα. Αν δεν λέει, τουλάχιστον 1 λεπτό, και η επιφάνεια να μένει βρεγμένη. Τα λίγα δευτερόλεπτα δεν φτάνουν.','Ξέπλυνε και πλύνε τα χέρια σου.'],n:'την ανακατέψεις με αμμωνία, ξίδι, υγρό για άλατα ή άλλο καθαριστικό. Βγάζει επικίνδυνο αέριο.',e:'Κέρδισε χρόνο: όσο δρα η λεκάνη, κάνε τον καθρέφτη.',r:['cdcb','chop'],o:'Τα βήματα 1, 3 και η ατάκα'},
@@ -361,13 +380,79 @@ const L=[
 {t:'Ανοιχτήρι κονσέρβας',d:'Το πιο δεξιόχειρο εργαλείο της κουζίνας',b:['Το κλασικό γυρίζει με το δεξί.','Λύση 1: ανοιχτήρι για αριστερόχειρες, με το κλειδί στην άλλη πλευρά.','Λύση 2: ηλεκτρικό, που δεν το νοιάζει ποιο χέρι έχεις.','Λύση 3: κονσέρβες με κρίκο.'],r:['lhd'],o:'Οι λύσεις 2 και 3'},
 {t:'Κουτάλες, μεζούρες, κούπες',d:'Μικρά που εκνευρίζουν κάθε μέρα',b:['Κουτάλα σούπας: με στόμιο και στις δύο πλευρές ή χωρίς στόμιο.','Μεζούρα: διάφανη, με γραμμές και από τις δύο πλευρές, για να διαβάζεις κρατώντας τη με το αριστερό.','Αποφλοιωτής: με λεπίδα που κουνιέται και κόβει και προς τις δύο κατευθύνσεις.','Τηγάνι με χείλος: να χύνει και από τις δύο πλευρές.'],o:'Όλη η κάρτα'},
 {t:'Στήσε τον πάγκο ανάποδα',d:'Δωρεάν, και κάνει τη μεγαλύτερη διαφορά',b:['Μαχαίρια, κουτάλες και αλάτι στα αριστερά σου.','Χερούλι κατσαρόλας προς τα μέσα, ποτέ να εξέχει. Αν έρθει δεξιόχειρας, θα το βρει με τον αγκώνα.','Σφουγγάρι αριστερά, στεγνωτήριο δεξιά.','Αν το ψυγείο σου έχει πόρτα που αλλάζει φορά, γράφει τον τρόπο στο εγχειρίδιο.','Σίδερο: διάλεξε καλώδιο που βγαίνει από το κέντρο ή γυρίζει, και γύρνα τη σιδερώστρα με τη μύτη από την άλλη.'],o:'Όλη η κάρτα'}];
-const ALL=[...F1,...C,...H,...G,...L];
+const ALL=[...F1,...M,...C,...H,...G,...L];
 const src=c=>{const p=(c.r||[]).map(x=>`<a href="${encodeURI(S[x][2])}">${S[x][0]}: ${S[x][1]}</a>`);let h=p.length?(p.length>1?'Πηγές: ':'Πηγή: ')+p.join(' · '):'';if(c.o)h+=(h?'<br>':'')+`${c.o}: δική μας συμβουλή, χωρίς εξωτερική πηγή.`;return `<p class="src">${h}</p>`};
 const card=c=>`<details class="c${c.s?' s':''}" data-i="${ALL.indexOf(c)}"><summary><b>${c.t}</b><span>${c.d}</span></summary><div class="in"><ol>${c.b.map(x=>`<li>${x}</li>`).join('')}</ol>${c.n?`<p class="no"><b>Μην</b> ${c.n}</p>`:''}${c.e?`<p class="end">${c.e}</p>`:''}<button type="button" class="btn rd" aria-pressed="false">Το διάβασα</button>${src(c)}</div></details>`;
-for(const [id,l] of [['pcards',F1],['cards',C],['hcards',H],['gcards',G],['lcards',L]])$(id).innerHTML=l.map(card).join('');
+for(const [id,l] of [['pcards',F1],['mcards',M],['cards',C],['hcards',H],['gcards',G],['lcards',L]])$(id).innerHTML=l.map(card).join('');
 $('mixsrc').innerHTML=['cdcb','chop'].map(k=>`<a href="${S[k][2]}">${S[k][0]}: ${S[k][1]}</a>`).join(' · ')+'. Οι περιγραφές «τι κάνει» είναι δικές μας.';
 let cat='Όλα';
 $('cats').innerHTML=['Όλα','Επείγον','Σπίτι','Κουζίνα','Ρούχα','Κόσμος'].map(x=>`<button type="button" class="chip" aria-pressed="${x==cat}">${x}</button>`).join('');
+/* ΠΟΝΗΡΗ ΕΚΔΟΣΗ: κείμενο κανονικό → πονηρό. Αλλάζει μόνο με κουμπί. Ό,τι δεν είναι εδώ μένει ίδιο. Τα επείγοντα δεν μπαίνουν ποτέ. */
+const PON={
+"Μένεις μόνος. Κάν’ το σωστά.": "Μένεις μόνος. Για απόψε.",
+"Ο οδηγός του εργένη: σπίτι, φαγητό, ρούχα, και όσα κανείς δεν σου είπε. Με πηγές.": "Ο ίδιος οδηγός, με λυμένη γραβάτα. Τα αστεία είναι πονηρά, οι οδηγίες μένουν σωστές.",
+"Μόλις έφυγα από το πατρικό": "Είναι η πρώτη μου φορά",
+"Κάτι έπαθα": "Έκανα ζημιά",
+"Πρώτη φορά μόνος": "Η πρώτη φορά",
+"Μακαρονάδα και αυγά": "Τα προκαταρκτικά",
+"Τα δύο απαραίτητα": "Γίνονται στην κουζίνα",
+"Τι έπαθες;": "Πού σε πονάει;",
+"Δουλειές σπιτιού": "Βρώμικες δουλειές",
+"Ψώνια για έναν": "Το μέγεθος μετράει",
+"Πόσο να πάρεις, τι παγώνει": "Της συσκευασίας",
+"Τι τρώω;": "Τι θα φας απόψε;",
+"Τρώγεται ακόμα;": "Το άφησες καιρό;",
+"Αριστερόχειρες": "Με το άλλο χέρι",
+"Πρώτο σπίτι": "Τα εργαλεία σου",
+"Δίπλωμα": "Πιστοποιητικό",
+"Πρώτη φορά μακριά από το σπίτι": "Η πρώτη φορά είναι πάντα άβολη",
+"Μέχρι χθες τα ρούχα πλένονταν μόνα τους και το ψυγείο γέμιζε από μαγεία. Η μαγεία είχε όνομα και έμεινε στο πατρικό. Πάμε με τη σειρά, δεν χρειάζεται να τα μάθεις όλα σήμερα.": "Δεν ξέρεις πού να βάλεις τα χέρια σου, όλα τελειώνουν πιο γρήγορα απ’ όσο νόμιζες και μετά πεινάς. Χαλάρωσε. Όλοι έτσι ξεκίνησαν.",
+"Για να θεωρηθείς εργένης, πρέπει να ξέρεις μια μακαρονάδα και δύο τηγανητά αυγά": "Για δύο αυγά δεν έμεινε ποτέ κανείς. Για μακαρονάδα, το συζητάμε",
+"Αυτά τα δύο αρκούν για να επιβιώσεις. Όλα τα άλλα είναι μεταπτυχιακό.": "Τα προκαταρκτικά γίνονται στην κουζίνα. Δεν τα βιάζεσαι και δεν τα καις.",
+"Υπάρχει και ένα κρυφό μυστικό": "Ψιτ. Έλα πιο κοντά",
+"Πάτα αυτό που σου συμβαίνει. Όσα έχουν κόκκινη τελεία είναι σοβαρά: εκεί δεν έχει αστεία.": "Πες τα όλα, δεν κρίνουμε. Όσα έχουν κόκκινη τελεία είναι σοβαρά: εκεί κόβεται το αστείο.",
+"Δουλειές που κανείς δεν σου έδειξε": "Βρώμικες δουλειές, καθαρά χέρια",
+"Αν δεν είχες κάποιον να σου τα πει, εδώ είναι από την αρχή. Μπάνιο, πλυντήριο, άπλωμα, σίδερο.": "Όλοι λένε ότι ξέρουν. Μετά βλέπεις το μπάνιο τους. Πάμε από την αρχή, χωρίς ντροπή.",
+"Το σούπερ μάρκετ νομίζει ότι είσαι πέντε": "Το μέγεθος μετράει",
+"Οι συσκευασίες είναι για οικογένειες και το χύμα χάθηκε. Μακαρόνια και όσπρια δεν πειράζει, περιμένουν στο ντουλάπι. Το πρόβλημα είναι όσα χαλάνε.": "Της συσκευασίας, εννοούμε. Τη μεγάλη την παίρνεις για εντύπωση και μετά δεν ξέρεις τι να την κάνεις.",
+"Τι τρώω σήμερα;": "Τι θα φας απόψε;",
+"Αριστερόχειρας στην κουζίνα": "Με το άλλο χέρι",
+"Δεν είσαι άτσαλος. Ο κόσμος φτιάχτηκε για τους άλλους. Οι περισσότεροι προσαρμόζονται, αλλά κάποια πράγματα απλώς αγοράζονται αλλιώς.": "Λένε ότι είναι σαν να το κάνει άλλος για σένα. Στην κουζίνα, απλώς κόβεσαι. Να πώς το αποφεύγεις.",
+"Λίστα πρώτου σπιτιού": "Τα εργαλεία που πρέπει να έχεις",
+"Το δίπλωμα του εργένη": "Το πιστοποιητικό επιδόσεων",
+"αφού διάβασε όσα κανείς δεν του είχε πει, και μπορεί πλέον να μένει μόνος χωρίς να ανησυχεί η μάνα του.": "κατόπιν αυστηρών εξετάσεων στην κουζίνα. Για τις επιδόσεις στα υπόλοιπα δωμάτια, η σελίδα δεν φέρει καμία ευθύνη.",
+"Πρώτα το πάρκινγκ, μετά η θέα.": "Χωρίς πάρκινγκ, το «πάμε σπίτι μου;» κρατάει σαράντα λεπτά και τελειώνει στην Κυψέλη.",
+"Έπιπλα και κούτες": "Βαριά έπιπλα, γερή μέση",
+"Ησυχία, και ένα ψυγείο που κάνει θορύβους": "Τα τριξίματα δεν είναι από σένα. Ακόμα.",
+"Χαρτιά, γειτονιά, ρυθμός": "Γνωρίζεις τους γείτονες. Σε έχουν ήδη ακούσει.",
+"Ο πρώτος μήνας με δικά σου λεφτά": "Πόσο αντέχεις;",
+"Για να μη ζεις με παξιμάδια από τις 20": "Οι περισσότεροι, μέχρι τις 20 του μήνα",
+"Δέκα λεπτά κουβέντα που γλιτώνουν δέκα τηλέφωνα": "Όχι αυτά που σκέφτηκες. Τα άλλα.",
+"Σκοτάδι, και δεν είναι ρομαντικό": "Σβηστά φώτα, και είσαι μόνος. Κρίμα",
+"Το σπίτι απέκτησε πισίνα": "Τρέχει και δεν σταματάει",
+"Ο νεροχύτης έγινε λίμνη": "Βούλωσε. Θέλει τρόπο, όχι δύναμη",
+"Το κρασί προτίμησε το πουκάμισο": "Λεκές. Από κρασί, λες εσύ",
+"Αν δεν φύγει, από σήμερα φοράς παστέλ.": "Πες ότι έτσι τα φοράνε στο Μιλάνο. Με αυτοπεποίθηση.",
+"Έρχεται κόσμος σε 30 λεπτά": "«Είμαι από κάτω, ανεβαίνω»",
+"Κανείς δεν χρειάζεται να ξέρει.": "Αν καταλήξετε στο υπνοδωμάτιο, θυμήσου ότι εκεί είναι το καλάθι.",
+"Θα πει ότι αδυνάτισες. Δεν έχει σχέση με την πραγματικότητα.": "Μάζεψε και ό,τι δεν είναι δικό σου. Θα το βρει μέσα σε τέσσερα λεπτά και δεν θα πει τίποτα. Αυτό είναι το χειρότερο.",
+"Εγώ έξω, τα κλειδιά μέσα": "Έμεινα απέξω, με το χέρι στο πόμολο",
+"Πρώτη φορά πλυντήριο": "Πρώτη φορά; Ξεκίνα χαμηλά",
+"Δύο λεπτά τώρα, είκοσι λιγότερα μετά": "Ναι, τα εσώρουχά σου τα βλέπει η απέναντι",
+"Σίδερο χωρίς τρύπα": "Καυτό, αλλά με τρόπο",
+"Το σπίτι σε μία ώρα την εβδομάδα": "Μία ολόκληρη ώρα; Μπράβο αντοχή",
+"Κοτόπουλο: ένα φιλέτο, ένα σακουλάκι": "Στήθος, ένα ένα",
+"Κιμάς σε πλάκες": "Οι μόνες πλάκες που θα αποκτήσεις",
+"Το κρυφό χύμα του σούπερ μάρκετ": "Πιάσε κουβέντα στον πάγκο",
+"Στήσε τον πάγκο ανάποδα": "Δοκίμασέ το ανάποδα",
+"Δωρεάν, και κάνει τη μεγαλύτερη διαφορά": "Στον πάγκο της κουζίνας, πάντα",
+"Ομελέτα «ό,τι βρεθεί»": "Πρωινό για όποιον ξύπνησε εδώ",
+"Μακαρόνια με σκόρδο και λάδι": "Μακαρόνια με σκόρδο. Άρα κοιμάσαι μόνος",
+"Φακές που θα έκαναν περήφανη τη γιαγιά": "Φακές. Όχι πριν από ραντεβού",
+"Πατάτα στα μικροκύματα": "Ζεστή σε δέκα λεπτά, σαν κι εσένα"
+};
+const swap=()=>document.querySelectorAll('nav a,.toc b,.toc span,h1,h2,.lead,.cover p,.cover a,.tst summary,.c summary b,.c summary>span,.end,.paper p').forEach(x=>{if(x.closest('.s'))return;const o=x.dataset.o??x.textContent;if(PON[o]){x.dataset.o=o;x.textContent=pon?PON[o]:o}});
+document.querySelectorAll('.pbt').forEach(b=>b.onclick=()=>{pon=!pon;document.body.classList.toggle('pon',pon);document.querySelectorAll('.pbt').forEach(x=>{const t=pon?'Σοβαρή έκδοση':'Πονηρή έκδοση',k=x.classList.contains('pb2');x.textContent=k?t.split(' ')[0]:t;if(k)x.setAttribute('aria-label',t)});swap();filt()});
 /* ΣΥΝΤΑΓΕΣ */
 const I=['Αυγά','Ψωμί','Μακαρόνια','Ρύζι','Πατάτα','Ντομάτα','Φέτα ή άλλο τυρί','Γιαούρτι','Τόνος κονσέρβα','Ρεβίθια κονσέρβα','Φακές','Κρεμμύδι','Σκόρδο','Λεμόνι','Πίτα ή τορτίγια'];
 const R=[
@@ -385,12 +470,13 @@ const have=new Set();
 $('ing').innerHTML=I.map((x,i)=>`<button type="button" class="chip" data-g="${i}" aria-pressed="false">${x}</button>`).join('');
 const recs=()=>{const w=norm($('q').value.trim());const L=R.map((r,n)=>({r,n,x:r.i.filter(k=>!have.has(k))})).filter(o=>!w||norm(JSON.stringify(o.r)+o.r.i.map(k=>I[k])).includes(w));
  if(have.size)L.sort((a,b)=>a.x.length-b.x.length||a.r.m-b.r.m);
- $('recs').innerHTML=L.map(({r,x},n)=>`<details class="c"${n==0?' open':''}><summary><b>${r.t}</b><span>${r.i.map(k=>I[k]).join(', ')}</span><i class="tag" style="font-style:normal">${r.m} λεπτά</i>${have.size?(x.length?`<i class="tag" style="font-style:normal">Λείπει: ${x.map(k=>I[k]).join(', ')}</i>`:'<i class="tag ok" style="font-style:normal">Τα έχεις όλα</i>'):''}</summary><div class="in"><p>${r.q}</p><ol>${r.b.map(y=>`<li>${y}</li>`).join('')}</ol><p class="src">Συνταγή: Veagle Solo Book.</p></div></details>`).join('');$('nor').hidden=L.length>0};
+ $('recs').innerHTML=L.map(({r,x},n)=>`<details class="c"${n==0?' open':''}><summary><b>${r.t}</b><span>${r.i.map(k=>I[k]).join(', ')}</span><i class="tag" style="font-style:normal">${r.m} λεπτά</i>${have.size?(x.length?`<i class="tag" style="font-style:normal">Λείπει: ${x.map(k=>I[k]).join(', ')}</i>`:'<i class="tag ok" style="font-style:normal">Τα έχεις όλα</i>'):''}</summary><div class="in"><p>${r.q}</p><ol>${r.b.map(y=>`<li>${y}</li>`).join('')}</ol><p class="src">Συνταγή: Veagle Solo Book.</p></div></details>`).join('');$('nor').hidden=L.length>0;swap()};
 $('ing').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;have.has(g)?have.delete(g):have.add(g);b.setAttribute('aria-pressed',have.has(g));recs()};
 $('clr').onclick=()=>{have.clear();document.querySelectorAll('#ing button').forEach(b=>b.setAttribute('aria-pressed',false));recs()};
 /* ΑΝΑΖΗΤΗΣΗ */
+let pon=false;
 const filt=()=>{const w=norm($('q').value.trim());let n=0;document.querySelectorAll('.cards details[data-i]').forEach(d=>{const c=ALL[d.dataset.i],m=!!d.closest('#cards');const ok=(w||!m||cat=='Όλα'||c.k==cat)&&(!w||norm([c.k,c.t,c.d,c.b,c.n].join(' ')).includes(w));d.hidden=!ok;if(m&&ok)n++});$('noc').hidden=n>0;$('vasika').hidden=!!w&&!norm($('vasika').textContent).includes(w);
- for(const id of['proti','spiti','psonia','aristera'])$(id).hidden=!!w&&!$(id).querySelector('details:not([hidden])')};
+ for(const id of['proti','spiti','psonia','aristera'])$(id).hidden=!!w&&!$(id).querySelector('details:not([hidden])');$('ponira').hidden=!pon||(!!w&&!$('ponira').querySelector('details:not([hidden])'))};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('q').value='';filt();recs()};
 $('q').oninput=()=>{filt();recs()};
 $('q').onkeydown=e=>{if(e.key=='Enter'){const w=document.querySelector('details[data-i]:not([hidden])');(w?w.closest('section'):$('troo')).scrollIntoView()}};
@@ -419,7 +505,7 @@ let sure=0;$('dl').onclick=()=>{if(!sure){sure=1;$('dl').textContent='Σίγου
 $('cp').onclick=async()=>{const t=P.map(([h],a)=>{const l=bx().filter(b=>b.id.startsWith('l'+a+'-')&&!b.checked).map(b=>'- '+tx(b));return l.length?h+'\n'+l.join('\n'):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='Αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.'}catch(e){$('msg').textContent='Η αντιγραφή δεν επιτρέπεται εδώ.'}};
 if(self!==top)$('pr').hidden=true;$('pr').onclick=()=>print();
 /* ΠΗΓΕΣ */
-$('sl').innerHTML=Object.entries(S).map(([k,s])=>{const u=ALL.filter(c=>(c.r||[]).includes(k)).map(c=>c.d);if(['fs','usda','efet'].includes(k))u.push('Τρώγεται ακόμα;');return `<li><b>${s[0]}</b><a href="${encodeURI(s[2])}">${s[1]}</a><span>Το χρησιμοποιούμε στο: ${u.join(' · ')}</span></li>`}).join('')+
+$('sl').innerHTML=Object.entries(S).map(([k,s])=>{const u=ALL.filter(c=>(c.r||[]).includes(k)).map(c=>c.d);if(['fs','usda','efet'].includes(k))u.push('Τρώγεται ακόμα;');return `<li${k=='con'?' class="op"':''}><b>${s[0]}</b><a href="${encodeURI(s[2])}">${s[1]}</a><span>Το χρησιμοποιούμε στο: ${u.join(' · ')}</span></li>`}).join('')+
  '<li><b>IBM, γραμματοσειρές IBM Plex</b><a href="https://github.com/IBM/plex">IBM Plex</a><span>Άδεια SIL Open Font License</span></li><li><b>Lettersoup, γραμματοσειρά Sofia Sans</b><a href="https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed">Sofia Sans Extra Condensed</a><span>Άδεια SIL Open Font License</span></li><li><b>ferelis.gr</b><a href="https://ferelis.gr">Λογότυπο αετού Veagle</a><span>Ιδέα και σήμα</span></li>';
 /* ΔΙΠΛΩΜΑ: μετρά μόνο ό,τι πατά ο ίδιος ο χρήστης */
 const deg=()=>{const n=document.querySelectorAll('.rd[aria-pressed=true]').length+$('d1').checked+$('d2').checked+$('d3').checked,k=5-n;$('di').style.width=Math.min(100,n*20)+'%';$('dwin').hidden=k>0;

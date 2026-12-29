@@ -292,8 +292,8 @@
    "name": "Veagle Solo Book",
    "cat": "guides",
    "status": "beta",
-   "color": "#d8a860",
-   "ink": "#1c1306",
+   "color": "#f2f2f0",
+   "ink": "#111111",
    "desc": {"en": "A guide for bachelors and anyone living alone for the first time: house hunting, the first day, cooking and shopping for one, laundry, ironing, cleaning, tips for left-handers, and a bachelor's diploma at the end. In Greek, with sources.", "el": "Οδηγός για εργένηδες και για όποιον μένει μόνος πρώτη φορά: ψάξιμο σπιτιού, πρώτη μέρα, μαγείρεμα και ψώνια για έναν, πλυντήριο, σίδερο, καθάρισμα, συμβουλές για αριστερόχειρες και, στο τέλος, δίπλωμα εργένη. Με πηγές."},
    "tags": {
     "en": ["Home", "Cooking", "In Greek"],

@@ -4,34 +4,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veagle Solo Book · Οδηγός για εργένηδες</title>
-<meta name="claude:search" content="Ελληνικός οδηγός για εργένηδες και για όποιον μένει μόνος. Διαλέγεις τι έπαθες και παίρνεις βήματα, μαθαίνεις μπάνιο, πλυντήριο και σίδερο, υπολογίζεις πόσο φαγητό να αγοράσεις για έναν, ελέγχεις αν τρώγεται ακόμα κάτι από το ψυγείο και τσεκάρεις τη λίστα πρώτου σπιτιού. Έχει και κομμάτι για αριστερόχειρες. Στο τέλος παίρνεις δίπλωμα εργένη. Σκούρα σελίδα με δέρμα, ορείχαλκο και σαλόνι με θέα τη νυχτερινή πόλη. Bachelor guide, living alone, adulting.">
+<meta name="claude:search" content="Ελληνικός οδηγός για εργένηδες και για όποιον μένει μόνος. Διαλέγεις τι έπαθες και παίρνεις βήματα, μαθαίνεις μπάνιο, πλυντήριο και σίδερο, υπολογίζεις πόσο φαγητό να αγοράσεις για έναν, ελέγχεις αν τρώγεται ακόμα κάτι από το ψυγείο και τσεκάρεις τη λίστα πρώτου σπιτιού. Έχει και κομμάτι για αριστερόχειρες. Στο τέλος παίρνεις δίπλωμα εργένη.  Στήσιμο σαν αντρικό περιοδικό: λευκό, μαύρο, ένα κόκκινο, εξώφυλλο με τηγάνι και δύο αυγά.">
 <meta name="description" content="Veagle Solo Book: οδηγός για εργένηδες και για όποιον μένει μόνος για πρώτη φορά. Ψάξιμο σπιτιού, πρώτη μέρα, μαγείρεμα και ψώνια για έναν, πλυντήριο, σίδερο, καθάρισμα, συμβουλές για αριστερόχειρες. Με πηγές.">
-<meta name="theme-color" content="#14110f">
+<meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-/* Veagle Solo Book. Εργένικο loft τη νύχτα: δέρμα, ξύλο, ορείχαλκος, φώτα πόλης. */
-:root{color-scheme:dark;--bg:#14110f;--panel:#1e1916;--panel2:#2a221c;--line:#43372d;--text:#f3ece2;--dim:#beb1a1;--sun:#d8a860;--red:#e0524f;--ok:#9fd3a8;--petrol:#1b3235;--leather:#74391f;--disp:'GFS Didot',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+/* Veagle Solo Book. Αντρικό περιοδικό: λευκό χαρτί, μαύρο μελάνι, ένα κόκκινο. */
+:root{color-scheme:light;--paper:#fff;--grey:#ececea;--ink:#111;--dim:#595959;--line:#111;--hair:#cfcfcc;--red:#cf1420;--disp:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:128px}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--body);overflow-x:clip}
-a{color:var(--sun)}h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,5vw,42px)}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--red)}
+h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.9;margin:0;text-wrap:balance}
+h2{font-size:clamp(54px,8vw,104px)}h3{font-size:clamp(34px,4vw,48px);line-height:.95}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.lead{color:var(--dim);max-width:62ch;margin:10px 0 22px}
-section{padding:56px 0 8px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600;text-decoration:none;color:var(--text)}
-.btn.y{background:var(--sun);border-color:var(--sun);color:#17130a}
-.btn:hover{filter:brightness(1.12)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{min-height:44px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}
-.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#17130a;font-weight:600}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 [hidden]{display:none!important}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(20px,4vw)}
+.skip{position:absolute;left:-999px;z-index:20;background:var(--ink);color:#fff;padding:12px 18px}.skip:focus{left:8px;top:8px}
+/* μπάρα */
+.bar{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;font:800 25px/1 var(--disp);text-transform:uppercase;text-decoration:none;color:#fff}.brand:hover{color:#fff}
+.brand img{width:25px;height:26px}
+nav{display:flex;gap:15px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;line-height:56px}nav a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
+/* εξώφυλλο */
+.cover{position:relative;background:var(--grey);overflow:hidden}
+.mast{font:800 clamp(100px,28.4vw,460px)/.74 var(--disp);text-transform:uppercase;color:var(--red);white-space:nowrap;text-align:center;padding-top:.1em;letter-spacing:-.012em}
+.cover svg{position:absolute;right:-7vw;top:15vw;width:min(63vw,980px);height:auto}
+.cover .wrap{position:relative;z-index:1;padding-block:5vw 72px;min-height:min(46vw,680px);display:flex;flex-direction:column;justify-content:flex-end}
+.cover h1{font-size:clamp(58px,8.4vw,128px);max-width:5.4em}
+.cover p{font-size:19px;max-width:31ch;margin:20px 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border:2px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}.btn.y{background:var(--ink);color:#fff}.btn.y:hover{background:var(--red);border-color:var(--red)}
+.cover .btn{margin:0 8px 8px 0;align-self:flex-start}.cover .bt{display:flex;flex-wrap:wrap}
+.nums{background:var(--ink);color:#fff}.nums .wrap{display:flex;flex-wrap:wrap;gap:4px 34px;padding-block:18px}
+.nums a{color:#fff;text-decoration:none;font-size:15px}.nums b{font:800 32px/1 var(--disp);margin-right:9px;vertical-align:-3px}.nums a:hover{text-decoration:underline}
+/* περιεχόμενα */
+.toc{padding-block:clamp(56px,8vw,120px) 0}
+#q{width:100%;height:76px;border:0;border-bottom:4px solid var(--ink);border-radius:0;background:none;font:400 clamp(20px,3vw,32px) var(--body);padding:0}#q::placeholder{color:var(--dim);opacity:1}
+.toc ul{list-style:none;margin:34px 0 0;padding:0;columns:2 340px;column-gap:6vw}
+.toc li{break-inside:avoid;border-bottom:1px solid var(--hair)}.toc li a{display:flex;align-items:baseline;gap:14px;justify-content:space-between;text-decoration:none;padding:15px 0}
+.toc b{font:800 clamp(28px,3.2vw,38px)/1 var(--disp);text-transform:uppercase}.toc span{color:var(--dim);font-size:15px;text-align:right}
+/* άρθρα */
+section{padding:clamp(76px,11vw,170px) 0 0}
+.hd{margin-bottom:34px}.lead{font-size:19px;max-width:44ch;margin:22px 0 0}
+@media(min-width:960px){section>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 6vw;align-items:start}.hd{position:sticky;top:96px;margin:0}section h2{font-size:clamp(64px,6.6vw,96px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.chip{min-height:44px;padding:6px 16px;border:1px solid var(--ink);background:none}.chip:hover{background:var(--grey)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.cards{border-top:4px solid var(--ink)}
+.c{border-bottom:1px solid var(--ink)}
+.c summary{list-style:none;cursor:pointer;padding:20px 54px 20px 0;position:relative}.c summary::-webkit-details-marker{display:none}
+.c summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 38px/1 var(--body)}.c[open] summary::after{content:"–"}
+.c summary b{display:block;font:800 clamp(28px,3.1vw,36px)/1 var(--disp);text-transform:uppercase}.c summary:hover b,.c[open] summary b{color:var(--red)}
+.c summary span{display:block;color:var(--dim);margin-top:5px}
+.c.s summary b::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--red);margin-right:.28em;vertical-align:.14em}
+.c .in{padding:0 0 30px;max-width:62ch}
+ol,ul{padding-left:24px}.c ol{margin:0 0 18px}.c li{margin:9px 0;padding-left:4px}li::marker{font-weight:600}
+.no{border-left:0;background:var(--red);color:#fff;padding:14px 18px;margin:0 0 18px}
+.end{font:800 28px/1.05 var(--disp);text-transform:none;margin:0 0 20px}
+.src{font-size:14px;color:var(--dim);margin:14px 0 0}
+.none{color:var(--dim)}.rd{margin:0}.rd[aria-pressed=true]{background:var(--ink);color:#fff}
+.tag{display:inline-block;font-size:14px;border:1px solid var(--hair);padding:1px 9px;margin:9px 6px 0 0;color:var(--dim)}.tag.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.mix{width:100%;border-collapse:collapse;margin:18px 0 10px;border-top:4px solid var(--ink)}.mix th,.mix td{text-align:left;vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid var(--hair)}.mix th{font-size:14px;font-weight:500;color:var(--dim)}.mix td{font-size:15px}.mix td:first-child{font-weight:600}
+.sub{margin:64px 0 0}
+@media(max-width:700px){.mix thead{display:none}.mix tr{display:block;border-bottom:1px solid var(--ink);padding:14px 0}.mix td{display:block;border:0;padding:2px 0;font-size:16px}.mix td[data-l]::before{content:attr(data-l) ": ";color:var(--dim)}}
+/* μακαρονάδα και αυγά */
+.dip{background:var(--ink);color:#fff;margin-top:clamp(76px,11vw,170px)}
+.dip>.wrap{display:block!important;padding-block:clamp(60px,8vw,120px)}.dip .hd{position:static;margin-bottom:54px}.dip h2{font-size:clamp(54px,8.6vw,128px)!important;max-width:9.5em}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 6vw}.dish>div{border-top:4px solid var(--red);padding-top:20px}
+.dish h4{font:600 17px var(--body);margin:22px 0 4px}.dish ol{margin:0}.dish li{margin:8px 0}
+.dish label{display:flex;gap:14px;align-items:center;min-height:48px;font-weight:600;margin-top:22px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none}
+.dip .src{color:#c9c9c9;margin-top:34px}.dip :focus-visible{outline-color:#fff}.dip a:hover{color:#fff}
+.tst{margin-top:54px;border-block:1px solid #666}.tst summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600}.tst summary::-webkit-details-marker{display:none}.tst summary::after{content:" +";color:#ff6b73;font-size:24px;line-height:1}.tst[open] summary::after{content:" –"}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 6vw;padding:14px 0 40px}.tb strong{font:800 clamp(90px,17vw,250px)/.78 var(--disp);text-transform:uppercase;color:#fff}.tb p{margin:0}.tb h4{font:600 17px var(--body);margin:22px 0 4px}.tb ol{margin:0}.tb li{margin:8px 0}.tb label{display:flex;gap:14px;align-items:center;min-height:48px;font-weight:600;margin-top:22px;cursor:pointer}
+@media(max-width:700px){.tb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.dish{grid-template-columns:minmax(0,1fr)}}
+/* εργαλεία */
+.eat,.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:44px;border:4px solid var(--ink)}
+.eat>div,.how>div{padding:26px}.eat label,.how label{display:block;font-weight:600;margin:0 0 6px}
+.eat select,.eat input[type=number],.how select,.how input{width:100%;height:52px;border:1px solid var(--ink);border-radius:0;background:#fff;padding:0 12px;font-size:16px;margin-bottom:18px}
+.eat .ck{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px;margin:0}
+#ans,#buy{display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:#fff}#ans b,#buy b{font:800 clamp(44px,6vw,72px)/.9 var(--disp);text-transform:uppercase}#ans p,#buy p{margin:14px 0 0}
+#ans.w{background:var(--grey);color:var(--ink)}#ans.x{background:var(--red)}
+@media(max-width:700px){.eat,.how{grid-template-columns:minmax(0,1fr)}}
+.ph h3{margin:0 0 10px}.ph div+div{margin-top:44px}
+.ph label{display:flex;gap:14px;align-items:center;min-height:50px;border-top:1px solid var(--hair);padding:8px 0;cursor:pointer}.ph input:checked+span{color:var(--dim);text-decoration:line-through}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}
+.pb{height:8px;background:var(--grey);margin:0 0 34px}.pb i{display:block;height:100%;width:0;background:var(--red)}
+#dn{display:block;width:100%;max-width:420px;height:52px;border:1px solid var(--ink);border-radius:0;background:#fff;padding:0 14px;font-size:16px;margin-top:6px}
+#deg{font:800 34px/1 var(--disp);margin:0 0 14px}
+.paper{border:4px solid var(--ink);padding:44px 26px;text-align:center;margin:26px 0}
+.paper img{width:70px;height:auto;filter:brightness(0)}.paper p{margin:12px auto;max-width:46ch}.paper b{display:block;font:600 24px/1.25 var(--body);overflow-wrap:anywhere}.paper strong{display:block;font:800 clamp(58px,8vw,104px)/.88 var(--disp);text-transform:uppercase;color:var(--red)}
+#sl{list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}#sl li{border-bottom:1px solid var(--hair);padding:14px 0}#sl b{display:block}#sl span{color:var(--dim);font-size:15px;display:block}#sl a{overflow-wrap:anywhere}
+footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;padding:46px 0 60px;font-size:15px}footer p{max-width:80ch;margin:0 0 12px}footer a:hover{color:#fff}
+@media(max-width:1040px){.cover p{max-width:24ch}.cover .bt{flex-direction:column}}
+@media(max-width:700px){.cover svg{position:static;display:block;width:112vw;margin:-9vw 0 0 2vw}.cover .wrap{min-height:0;padding-block:26px 48px}.cover h1{max-width:none}.cover p{max-width:36ch}.toc span{display:none}nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{body{font-size:12px}.bar,.cover,.nums,.toc,#proti,#vasika,body:not(.pd) #diploma,.pd #lista,#diploma .hd,#diploma .pb,#deg,#dwin>p,#epathes,#spiti,#psonia,#aristera,#troo,#trogetai,#piges,.act,.pb,.lead,#msg,footer{display:none!important}section{padding:0}section>.wrap{display:block!important}.hd{position:static}h2{font-size:34px!important}#lista h3{font-size:22px}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ph div+div{margin:0}.ph label{min-height:0;padding:4px 0}input[type=checkbox]{width:14px;height:14px}}
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -55,79 +131,44 @@ section{padding:56px 0 8px}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Veagle Solo Book · Οδηγός για εργένηδες", "url": "https://ferelisvag.github.io/published/veagle-solo-book/", "description": "Veagle Solo Book: οδηγός για εργένηδες και για όποιον μένει μόνος για πρώτη φορά. Ψάξιμο σπιτιού, πρώτη μέρα, μαγείρεμα και ψώνια για έναν, πλυντήριο, σίδερο, καθάρισμα, συμβουλές για αριστερόχειρες. Με πηγές.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["el"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://ferelisvag.github.io/published/veagle-solo-book/og-image.png", "publisher": {"@type": "Person", "name": "Vagelis Ferelis", "url": "https://ferelis.gr/"}}</script>
 </head>
 <body>
-<style>
-.bar{position:sticky;top:0;z-index:9;background:#14110ff5;border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:9px}
-.brand{display:flex;align-items:center;gap:9px;font:400 20px var(--disp);color:var(--text);text-decoration:none;margin-right:auto}
-.brand img{width:25px;height:26px}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;color:var(--dim);text-decoration:none;font-size:15px;padding:10px 8px}nav a:hover{color:var(--sun)}
-#q{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
-#q::placeholder{color:var(--dim);opacity:1}
-@media(max-width:1100px){nav{order:3;width:100%;margin-inline:-10px}nav a{padding:4px 10px;font-size:14px}.srch{order:4}html{scroll-padding-top:150px}}
-.srch{width:100%}
-.skip{position:absolute;left:-999px;z-index:20;background:var(--sun);color:#17130a;padding:12px 18px}.skip:focus{left:8px;top:8px}
-</style>
 <a class="skip" href="#proti">Πήγαινε στο περιεχόμενο</a>
 <header class="bar"><div class="wrap">
- <a class="brand" href="#top"><img src="eagle-white.png" alt="">Veagle Solo Book</a>
+ <a class="brand" href="#top"><img src="eagle-white.png" alt="">Solo Book</a>
  <nav aria-label="Ενότητες"><a href="#proti">Πρώτη φορά μόνος</a><a href="#epathes">Τι έπαθες;</a><a href="#spiti">Δουλειές σπιτιού</a><a href="#psonia">Ψώνια για έναν</a><a href="#troo">Τι τρώω;</a><a href="#trogetai">Τρώγεται ακόμα;</a><a href="#aristera">Αριστερόχειρες</a><a href="#lista">Πρώτο σπίτι</a><a href="#diploma">Δίπλωμα</a><a href="#piges">Πηγές</a></nav>
- <div class="srch"><input id="q" type="search" placeholder="Ψάξε: χλωρίνη, σίδερο, κοτόπουλο, λεκές…" aria-label="Αναζήτηση στον οδηγό" autocomplete="off"></div>
 </div></header>
 <main id="top">
 
-<style>
-.hero{position:relative;background:#1c1714;overflow:hidden}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;z-index:1;min-height:600px;display:flex;align-items:center}
-.hero .tx{max-width:440px;padding:40px 0 70px}
-.hero h1{font-size:clamp(42px,6vw,66px);line-height:1.04}
-.hero p{font-size:18px;color:#e6dccf;margin:18px 0 26px}
-.hero .btn{margin:0 8px 8px 0}
-.nums{background:#321616;border-block:1px solid #5c2a28}
-.nums .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-block:14px}
-.nums b{font:600 18px var(--body);color:#fff;margin-right:6px}.nums a{color:#f0ccc6;text-decoration:none}
-@media(max-width:1000px){.hero .wrap{min-height:0}.hero .tx{max-width:560px;padding:36px 0 26px}.hero svg{position:static;display:block;width:max(100%,700px);margin-left:min(0px,calc(100vw - 700px));height:clamp(290px,43vw,430px)}}
-</style>
-<div class="hero"><div class="wrap">
- <div class="tx">
-  <h1>Μένεις μόνος.<br>Κάν’ το σωστά.</h1>
-  <p>Ο οδηγός του εργένη για σπίτι που στέκει, φαγητό που τρώγεται και ρούχα που δεν βγαίνουν ροζ. Με πηγές, και λίγο χιούμορ.</p>
-  <a class="btn y" href="#proti">Μόλις έφυγα από το πατρικό</a><a class="btn" href="#epathes">Κάτι έπαθα</a><a class="btn" href="#troo">Πεινάω</a>
- </div></div>
- <svg viewBox="0 0 1440 620" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Σαλόνι εργένη τη νύχτα: δερμάτινος καναπές, μεγάλο παράθυρο με φώτα πόλης, πικάπ, δίσκοι και ένα λεμόνι στο τραπέζι">
-<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#122b33"/><stop offset=".7" stop-color="#3d4a4b"/><stop offset="1" stop-color="#a0653b"/></linearGradient><linearGradient id="le" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8683a"/><stop offset="1" stop-color="#6b321b"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffd993" stop-opacity=".6"/><stop offset="1" stop-color="#ffd993" stop-opacity="0"/></radialGradient><clipPath id="wn"><rect x="606" y="40" width="620" height="390"/></clipPath><clipPath id="br"><rect x="1250" y="0" width="190" height="530"/></clipPath></defs>
-<rect width="1440" height="620" fill="#1c1714"/><rect y="530" width="1440" height="90" fill="#3a2417"/><path d="M0 552H1440M0 580H1440M0 606H1440M210 530v22M530 552v28M820 580v26M1010 530v22M330 580v26M1260 552v28" stroke="#28170e" stroke-width="3"/>
-<rect x="1250" width="190" height="530" fill="#2c1b15"/><g clip-path="url(#br)" fill="#5a2f22"><path d="M1202 0h56v18h-56z"/><path d="M1262 0h56v18h-56z"/><path d="M1322 0h56v18h-56z"/><path d="M1382 0h56v18h-56z"/><path d="M1442 0h56v18h-56z"/><path d="M1232 22h56v18h-56z"/><path d="M1292 22h56v18h-56z"/><path d="M1352 22h56v18h-56z"/><path d="M1412 22h56v18h-56z"/><path d="M1472 22h56v18h-56z"/><path d="M1202 44h56v18h-56z"/><path d="M1262 44h56v18h-56z"/><path d="M1322 44h56v18h-56z"/><path d="M1382 44h56v18h-56z"/><path d="M1442 44h56v18h-56z"/><path d="M1232 66h56v18h-56z"/><path d="M1292 66h56v18h-56z"/><path d="M1352 66h56v18h-56z"/><path d="M1412 66h56v18h-56z"/><path d="M1472 66h56v18h-56z"/><path d="M1202 88h56v18h-56z"/><path d="M1262 88h56v18h-56z"/><path d="M1322 88h56v18h-56z"/><path d="M1382 88h56v18h-56z"/><path d="M1442 88h56v18h-56z"/><path d="M1232 110h56v18h-56z"/><path d="M1292 110h56v18h-56z"/><path d="M1352 110h56v18h-56z"/><path d="M1412 110h56v18h-56z"/><path d="M1472 110h56v18h-56z"/><path d="M1202 132h56v18h-56z"/><path d="M1262 132h56v18h-56z"/><path d="M1322 132h56v18h-56z"/><path d="M1382 132h56v18h-56z"/><path d="M1442 132h56v18h-56z"/><path d="M1232 154h56v18h-56z"/><path d="M1292 154h56v18h-56z"/><path d="M1352 154h56v18h-56z"/><path d="M1412 154h56v18h-56z"/><path d="M1472 154h56v18h-56z"/><path d="M1202 176h56v18h-56z"/><path d="M1262 176h56v18h-56z"/><path d="M1322 176h56v18h-56z"/><path d="M1382 176h56v18h-56z"/><path d="M1442 176h56v18h-56z"/><path d="M1232 198h56v18h-56z"/><path d="M1292 198h56v18h-56z"/><path d="M1352 198h56v18h-56z"/><path d="M1412 198h56v18h-56z"/><path d="M1472 198h56v18h-56z"/><path d="M1202 220h56v18h-56z"/><path d="M1262 220h56v18h-56z"/><path d="M1322 220h56v18h-56z"/><path d="M1382 220h56v18h-56z"/><path d="M1442 220h56v18h-56z"/><path d="M1232 242h56v18h-56z"/><path d="M1292 242h56v18h-56z"/><path d="M1352 242h56v18h-56z"/><path d="M1412 242h56v18h-56z"/><path d="M1472 242h56v18h-56z"/><path d="M1202 264h56v18h-56z"/><path d="M1262 264h56v18h-56z"/><path d="M1322 264h56v18h-56z"/><path d="M1382 264h56v18h-56z"/><path d="M1442 264h56v18h-56z"/><path d="M1232 286h56v18h-56z"/><path d="M1292 286h56v18h-56z"/><path d="M1352 286h56v18h-56z"/><path d="M1412 286h56v18h-56z"/><path d="M1472 286h56v18h-56z"/><path d="M1202 308h56v18h-56z"/><path d="M1262 308h56v18h-56z"/><path d="M1322 308h56v18h-56z"/><path d="M1382 308h56v18h-56z"/><path d="M1442 308h56v18h-56z"/><path d="M1232 330h56v18h-56z"/><path d="M1292 330h56v18h-56z"/><path d="M1352 330h56v18h-56z"/><path d="M1412 330h56v18h-56z"/><path d="M1472 330h56v18h-56z"/><path d="M1202 352h56v18h-56z"/><path d="M1262 352h56v18h-56z"/><path d="M1322 352h56v18h-56z"/><path d="M1382 352h56v18h-56z"/><path d="M1442 352h56v18h-56z"/><path d="M1232 374h56v18h-56z"/><path d="M1292 374h56v18h-56z"/><path d="M1352 374h56v18h-56z"/><path d="M1412 374h56v18h-56z"/><path d="M1472 374h56v18h-56z"/><path d="M1202 396h56v18h-56z"/><path d="M1262 396h56v18h-56z"/><path d="M1322 396h56v18h-56z"/><path d="M1382 396h56v18h-56z"/><path d="M1442 396h56v18h-56z"/><path d="M1232 418h56v18h-56z"/><path d="M1292 418h56v18h-56z"/><path d="M1352 418h56v18h-56z"/><path d="M1412 418h56v18h-56z"/><path d="M1472 418h56v18h-56z"/><path d="M1202 440h56v18h-56z"/><path d="M1262 440h56v18h-56z"/><path d="M1322 440h56v18h-56z"/><path d="M1382 440h56v18h-56z"/><path d="M1442 440h56v18h-56z"/><path d="M1232 462h56v18h-56z"/><path d="M1292 462h56v18h-56z"/><path d="M1352 462h56v18h-56z"/><path d="M1412 462h56v18h-56z"/><path d="M1472 462h56v18h-56z"/><path d="M1202 484h56v18h-56z"/><path d="M1262 484h56v18h-56z"/><path d="M1322 484h56v18h-56z"/><path d="M1382 484h56v18h-56z"/><path d="M1442 484h56v18h-56z"/><path d="M1232 506h56v18h-56z"/><path d="M1292 506h56v18h-56z"/><path d="M1352 506h56v18h-56z"/><path d="M1412 506h56v18h-56z"/><path d="M1472 506h56v18h-56z"/></g>
-<rect x="592" y="26" width="648" height="418" fill="#0d0b0a"/><g clip-path="url(#wn)"><rect x="606" y="40" width="620" height="390" fill="url(#sk)"/><circle cx="1120" cy="100" r="24" fill="#f3e6c8"/><path d="M700 330q70-92 150-96 90 6 170 110z" fill="#1a3034"/><g fill="#f0cf8d"><path d="M802 222l46-16 46 16z"/><path d="M804 225h88v5h-88zM808 232h6v26h-6zM822 232h6v26h-6zM836 232h6v26h-6zM850 232h6v26h-6zM864 232h6v26h-6zM878 232h6v26h-6zM802 259h92v5h-92z"/></g><rect x="606" y="322" width="54" height="118" fill="#0f2023"/><rect x="625" y="334" width="5" height="8" fill="#9fb9b6"/><rect x="637" y="334" width="5" height="8" fill="#9fb9b6"/><rect x="649" y="334" width="5" height="8" fill="#9fb9b6"/><rect x="613" y="352" width="5" height="8" fill="#f0c777"/><rect x="637" y="352" width="5" height="8" fill="#f0c777"/><rect x="613" y="370" width="5" height="8" fill="#9fb9b6"/><rect x="625" y="370" width="5" height="8" fill="#f0c777"/><rect x="613" y="388" width="5" height="8" fill="#9fb9b6"/><rect x="649" y="388" width="5" height="8" fill="#f0c777"/><rect x="613" y="406" width="5" height="8" fill="#f0c777"/><rect x="665" y="334" width="45" height="106" fill="#0f2023"/><rect x="684" y="364" width="5" height="8" fill="#f0c777"/><rect x="672" y="418" width="5" height="8" fill="#f0c777"/><rect x="696" y="418" width="5" height="8" fill="#9fb9b6"/><rect x="712" y="234" width="67" height="206" fill="#0f2023"/><rect x="743" y="246" width="5" height="8" fill="#f0c777"/><rect x="755" y="246" width="5" height="8" fill="#d8a860"/><rect x="767" y="246" width="5" height="8" fill="#d8a860"/><rect x="719" y="264" width="5" height="8" fill="#d8a860"/><rect x="755" y="264" width="5" height="8" fill="#9fb9b6"/><rect x="731" y="282" width="5" height="8" fill="#9fb9b6"/><rect x="719" y="300" width="5" height="8" fill="#f0c777"/><rect x="767" y="300" width="5" height="8" fill="#9fb9b6"/><rect x="719" y="318" width="5" height="8" fill="#9fb9b6"/><rect x="755" y="318" width="5" height="8" fill="#d8a860"/><rect x="719" y="354" width="5" height="8" fill="#d8a860"/><rect x="731" y="354" width="5" height="8" fill="#f0c777"/><rect x="719" y="372" width="5" height="8" fill="#d8a860"/><rect x="719" y="390" width="5" height="8" fill="#d8a860"/><rect x="767" y="390" width="5" height="8" fill="#f0c777"/><rect x="719" y="408" width="5" height="8" fill="#f0c777"/><rect x="743" y="408" width="5" height="8" fill="#9fb9b6"/><rect x="755" y="408" width="5" height="8" fill="#d8a860"/><rect x="767" y="408" width="5" height="8" fill="#d8a860"/><rect x="783" y="216" width="57" height="224" fill="#0f2023"/><rect x="790" y="228" width="5" height="8" fill="#f0c777"/><rect x="802" y="246" width="5" height="8" fill="#9fb9b6"/><rect x="802" y="264" width="5" height="8" fill="#9fb9b6"/><rect x="826" y="264" width="5" height="8" fill="#f0c777"/><rect x="802" y="282" width="5" height="8" fill="#9fb9b6"/><rect x="814" y="282" width="5" height="8" fill="#f0c777"/><rect x="826" y="300" width="5" height="8" fill="#f0c777"/><rect x="802" y="318" width="5" height="8" fill="#d8a860"/><rect x="802" y="336" width="5" height="8" fill="#d8a860"/><rect x="802" y="354" width="5" height="8" fill="#f0c777"/><rect x="826" y="372" width="5" height="8" fill="#9fb9b6"/><rect x="790" y="408" width="5" height="8" fill="#9fb9b6"/><rect x="826" y="408" width="5" height="8" fill="#d8a860"/><rect x="841" y="303" width="56" height="137" fill="#0f2023"/><rect x="872" y="315" width="5" height="8" fill="#f0c777"/><rect x="872" y="333" width="5" height="8" fill="#f0c777"/><rect x="860" y="351" width="5" height="8" fill="#9fb9b6"/><rect x="884" y="369" width="5" height="8" fill="#9fb9b6"/><rect x="872" y="405" width="5" height="8" fill="#f0c777"/><rect x="899" y="237" width="47" height="203" fill="#0f2023"/><rect x="906" y="285" width="5" height="8" fill="#9fb9b6"/><rect x="918" y="285" width="5" height="8" fill="#d8a860"/><rect x="930" y="303" width="5" height="8" fill="#9fb9b6"/><rect x="918" y="357" width="5" height="8" fill="#f0c777"/><rect x="930" y="357" width="5" height="8" fill="#9fb9b6"/><rect x="930" y="375" width="5" height="8" fill="#9fb9b6"/><rect x="918" y="411" width="5" height="8" fill="#f0c777"/><rect x="951" y="226" width="40" height="214" fill="#0f2023"/><rect x="970" y="238" width="5" height="8" fill="#f0c777"/><rect x="958" y="256" width="5" height="8" fill="#d8a860"/><rect x="970" y="256" width="5" height="8" fill="#9fb9b6"/><rect x="982" y="256" width="5" height="8" fill="#9fb9b6"/><rect x="958" y="274" width="5" height="8" fill="#9fb9b6"/><rect x="982" y="274" width="5" height="8" fill="#9fb9b6"/><rect x="958" y="346" width="5" height="8" fill="#d8a860"/><rect x="970" y="364" width="5" height="8" fill="#f0c777"/><rect x="982" y="382" width="5" height="8" fill="#9fb9b6"/><rect x="970" y="418" width="5" height="8" fill="#f0c777"/><rect x="982" y="418" width="5" height="8" fill="#f0c777"/><rect x="995" y="217" width="62" height="223" fill="#0f2023"/><rect x="1002" y="229" width="5" height="8" fill="#f0c777"/><rect x="1014" y="283" width="5" height="8" fill="#9fb9b6"/><rect x="1038" y="283" width="5" height="8" fill="#d8a860"/><rect x="1002" y="301" width="5" height="8" fill="#f0c777"/><rect x="1026" y="301" width="5" height="8" fill="#9fb9b6"/><rect x="1038" y="301" width="5" height="8" fill="#f0c777"/><rect x="1002" y="319" width="5" height="8" fill="#d8a860"/><rect x="1038" y="319" width="5" height="8" fill="#9fb9b6"/><rect x="1026" y="337" width="5" height="8" fill="#f0c777"/><rect x="1002" y="355" width="5" height="8" fill="#f0c777"/><rect x="1014" y="373" width="5" height="8" fill="#d8a860"/><rect x="1026" y="391" width="5" height="8" fill="#d8a860"/><rect x="1038" y="391" width="5" height="8" fill="#9fb9b6"/><rect x="1059" y="344" width="66" height="96" fill="#0f2023"/><rect x="1066" y="356" width="5" height="8" fill="#f0c777"/><rect x="1090" y="356" width="5" height="8" fill="#d8a860"/><rect x="1102" y="356" width="5" height="8" fill="#f0c777"/><rect x="1114" y="356" width="5" height="8" fill="#f0c777"/><rect x="1102" y="392" width="5" height="8" fill="#d8a860"/><rect x="1114" y="392" width="5" height="8" fill="#9fb9b6"/><rect x="1066" y="410" width="5" height="8" fill="#f0c777"/><rect x="1078" y="410" width="5" height="8" fill="#f0c777"/><rect x="1114" y="410" width="5" height="8" fill="#f0c777"/><rect x="1125" y="329" width="50" height="111" fill="#0f2023"/><rect x="1144" y="359" width="5" height="8" fill="#f0c777"/><rect x="1156" y="359" width="5" height="8" fill="#9fb9b6"/><rect x="1132" y="377" width="5" height="8" fill="#f0c777"/><rect x="1156" y="377" width="5" height="8" fill="#f0c777"/><rect x="1132" y="395" width="5" height="8" fill="#d8a860"/><rect x="1132" y="413" width="5" height="8" fill="#d8a860"/><rect x="1156" y="413" width="5" height="8" fill="#d8a860"/><rect x="1175" y="351" width="50" height="89" fill="#0f2023"/><rect x="1182" y="363" width="5" height="8" fill="#9fb9b6"/><rect x="1194" y="381" width="5" height="8" fill="#d8a860"/><rect x="1206" y="381" width="5" height="8" fill="#9fb9b6"/></g>
-<path d="M811 40v390M1021 40v390M606 170H1226" stroke="#0d0b0a" stroke-width="9"/>
-<circle cx="1206" cy="190" r="190" fill="url(#gl)"/><path d="M1206 200v322" stroke="#d8a860" stroke-width="6"/><ellipse cx="1206" cy="526" rx="38" ry="7" fill="#b98842"/><path d="M1172 206l16-58h36l16 58z" fill="#f4d79f"/>
-<ellipse cx="880" cy="546" rx="310" ry="16" fill="#1d110a"/>
-<rect x="640" y="380" width="480" height="96" rx="20" fill="url(#le)"/><path d="M880 384v90" stroke="#5a2915" stroke-width="4"/><g fill="#5a2915"><circle cx="720" cy="418" r="4"/><circle cx="800" cy="418" r="4"/><circle cx="960" cy="418" r="4"/><circle cx="1040" cy="418" r="4"/></g><rect x="654" y="452" width="226" height="42" rx="12" fill="#a85c33"/><rect x="880" y="452" width="226" height="42" rx="12" fill="#b8683a"/><path d="M640 490h480v32H640z" fill="#6b321b"/><rect x="612" y="424" width="56" height="102" rx="20" fill="#7d3f22"/><rect x="1092" y="424" width="56" height="102" rx="20" fill="#a85c33"/><path d="M634 526v18M1126 526v18" stroke="#d8a860" stroke-width="8"/><rect x="1010" y="408" width="66" height="54" rx="8" fill="#274a4e" transform="rotate(8 1040 435)"/>
-<rect x="1266" y="432" width="174" height="92" fill="#4a2d1c"/><rect x="1274" y="444" width="166" height="70" fill="#1c100a"/><rect x="1282" y="452" width="7" height="58" fill="#8d3b2a"/><rect x="1291" y="452" width="7" height="58" fill="#d8a860"/><rect x="1300" y="452" width="7" height="58" fill="#274a4e"/><rect x="1309" y="452" width="7" height="58" fill="#cfc3b2"/><rect x="1318" y="452" width="7" height="58" fill="#4a3a5c"/><rect x="1327" y="452" width="7" height="58" fill="#7a5a35"/><rect x="1336" y="452" width="7" height="58" fill="#8d3b2a"/><rect x="1345" y="452" width="7" height="58" fill="#d8a860"/><rect x="1354" y="452" width="7" height="58" fill="#274a4e"/><rect x="1363" y="452" width="7" height="58" fill="#cfc3b2"/><rect x="1372" y="452" width="7" height="58" fill="#4a3a5c"/><rect x="1381" y="452" width="7" height="58" fill="#7a5a35"/><rect x="1390" y="452" width="7" height="58" fill="#8d3b2a"/><rect x="1399" y="452" width="7" height="58" fill="#d8a860"/><rect x="1408" y="452" width="7" height="58" fill="#274a4e"/><path d="M1280 524v14M1430 524v14" stroke="#1c100a" stroke-width="8"/><rect x="1284" y="410" width="124" height="22" rx="3" fill="#6d4428"/><ellipse cx="1336" cy="409" rx="44" ry="8" fill="#0c0b0b"/><ellipse cx="1336" cy="408" rx="13" ry="3" fill="#e0524f"/><path d="M1396 394v14l-34 2" stroke="#d8a860" stroke-width="4" fill="none"/>
-<path d="M740 566h290v12H740z" fill="#7a4a2b"/><path d="M762 578l-10 42M1008 578l10 42" stroke="#0d0b0a" stroke-width="7"/><rect x="782" y="554" width="92" height="12" fill="#cfc3b2"/><rect x="790" y="543" width="78" height="11" fill="#8d3b2a"/><path d="M905 536h30l-3 30h-24z" fill="#cfd9d6" fill-opacity=".45"/><path d="M907 550h26l-2 16h-22z" fill="#c98534"/><path d="M958 556c2-10 13-15 23-14 10 0 16 5 20 11 4 1 4 5 0 6-4 5-12 8-21 8-11 0-20-4-22-11z" fill="#f2c52c"/>
+<div class="cover">
+ <div class="mast" aria-hidden="true">Solo Book</div>
+ <svg viewBox="0 0 1000 860" role="img" aria-label="Μαύρο μαντεμένιο τηγάνι με δύο τηγανητά αυγά, με κόκκινους κρόκους">
+<defs><radialGradient id="pn" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".55" stop-color="#1b1b1b"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient><radialGradient id="yk" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ef3a40"/><stop offset="1" stop-color="#b80d18"/></radialGradient></defs>
+<path d="M470 850c240-6 410-150 424-372l40 24c-10 210-190 352-420 352z" fill="#bdbdb9"/>
+<path d="M690 640l236 196 52-60-222-208z" fill="#0b0b0b"/><path d="M712 634l226 188 16-18-222-196z" fill="#2c2c2c"/>
+<circle cx="450" cy="430" r="410" fill="#0b0b0b"/><circle cx="450" cy="430" r="396" fill="#2e2e2e"/><circle cx="450" cy="430" r="366" fill="url(#pn)"/>
+<path d="M150 250a366 366 0 0 1 300-184" fill="none" stroke="#6a6a6a" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M172 392c-14-92 60-150 140-146 58 2 74-26 128 2 66 34 66 104 40 156-20 42 4 78-46 112-60 40-104 6-152 6-62 0-98-54-110-130z" fill="#050505" transform="translate(12 14)"/><path d="M172 392c-14-92 60-150 140-146 58 2 74-26 128 2 66 34 66 104 40 156-20 42 4 78-46 112-60 40-104 6-152 6-62 0-98-54-110-130z" fill="#fff"/><path d="M196 420c12 58 44 92 90 92 48 0 90 28 140-4 30-20 34-42 36-68-22 40-60 46-104 44-66-2-124-12-162-64z" fill="#dcdcd8"/><circle cx="318" cy="376" r="72" fill="url(#yk)"/><path d="M276 352a50 50 0 0 1 34-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
+<g><path d="M460 566c4-74 52-84 88-126 34-40 104-46 148-6 46 42 60 122 22 178-32 46-68 40-102 66-42 32-104 20-132-18-22-30-26-58-24-94z" fill="#050505" transform="translate(12 14)"/><path d="M460 566c4-74 52-84 88-126 34-40 104-46 148-6 46 42 60 122 22 178-32 46-68 40-102 66-42 32-104 20-132-18-22-30-26-58-24-94z" fill="#fff"/><path d="M472 612c10 52 56 82 110 66 48-14 66-40 104-54 40-16 58-66 52-112-20 50-56 72-100 92-56 26-118 44-166 8z" fill="#dcdcd8"/><circle cx="606" cy="540" r="70" fill="url(#yk)"/><path d="M566 516a48 48 0 0 1 32-26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
 </svg>
+ <div class="wrap">
+  <h1>Μένεις μόνος. Κάν’ το σωστά.</h1>
+  <p>Ο οδηγός του εργένη: σπίτι, φαγητό, ρούχα, και όσα κανείς δεν σου είπε. Με πηγές.</p>
+  <div class="bt"><a class="btn y" href="#proti">Μόλις έφυγα από το πατρικό</a><a class="btn" href="#epathes">Κάτι έπαθα</a></div>
+ </div>
 </div>
 <div class="nums"><div class="wrap" aria-label="Τηλέφωνα ανάγκης"><a href="tel:112"><b>112</b>κάθε ανάγκη</a><a href="tel:199"><b>199</b>Πυροσβεστική</a><a href="tel:166"><b>166</b>ΕΚΑΒ</a><a href="tel:100"><b>100</b>Αστυνομία</a><a href="tel:2107793777"><b>210 7793777</b>Κέντρο Δηλητηριάσεων</a></div></div>
 
+<div class="toc"><div class="wrap">
+ <input id="q" type="search" placeholder="Τι ψάχνεις; Π.χ. χλωρίνη, κοτόπουλο" aria-label="Αναζήτηση στον οδηγό" autocomplete="off">
+ <ul><li><a href="#proti"><b>Πρώτη φορά μόνος</b><span>Σπίτι, κούτες, πρώτος μήνας</span></a></li><li><a href="#vasika"><b>Μακαρονάδα και αυγά</b><span>Τα δύο απαραίτητα</span></a></li><li><a href="#epathes"><b>Τι έπαθες;</b><span>Φωτιά, ρεύμα, νερά, λεκέδες</span></a></li><li><a href="#spiti"><b>Δουλειές σπιτιού</b><span>Μπάνιο, πλυντήριο, σίδερο</span></a></li><li><a href="#psonia"><b>Ψώνια για έναν</b><span>Πόσο να πάρεις, τι παγώνει</span></a></li><li><a href="#troo"><b>Τι τρώω;</b><span>Με ό,τι έχεις στο σπίτι</span></a></li><li><a href="#trogetai"><b>Τρώγεται ακόμα;</b><span>Πόσες μέρες αντέχει</span></a></li><li><a href="#aristera"><b>Αριστερόχειρες</b><span>Εργαλεία και πάγκος</span></a></li><li><a href="#lista"><b>Πρώτο σπίτι</b><span>Η λίστα με τα ψώνια</span></a></li><li><a href="#diploma"><b>Δίπλωμα</b><span>Στα πέντε διαβασμένα</span></a></li></ul>
+</div></div>
+
 <section id="proti"><div class="wrap">
- <h2>Πρώτη φορά μακριά από το σπίτι</h2><p class="lead">Μέχρι χθες τα ρούχα πλένονταν μόνα τους και το ψυγείο γέμιζε από μαγεία. Η μαγεία είχε όνομα και έμεινε στο πατρικό. Πάμε με τη σειρά, δεν χρειάζεται να τα μάθεις όλα σήμερα.</p>
+ <div class="hd"><h2>Πρώτη φορά μακριά από το σπίτι</h2><p class="lead">Μέχρι χθες τα ρούχα πλένονταν μόνα τους και το ψυγείο γέμιζε από μαγεία. Η μαγεία είχε όνομα και έμεινε στο πατρικό. Πάμε με τη σειρά, δεν χρειάζεται να τα μάθεις όλα σήμερα.</p></div><div class="bd">
  <div class="cards" id="pcards"></div>
  <p><a class="btn" href="#lista">Τι αγοράζω πρώτα: η λίστα</a></p>
-</div></section>
-<style>
-.dip{background:var(--leather);color:#fbf3e7;margin-top:52px}
-.dip .wrap{padding-block:44px}.dip .lead{color:#f3dfc9}
-.dish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px}
-.dish h3{font-size:26px}.dish h4{font:600 17px var(--body);margin:16px 0 4px}.dish ol,.dish ul{margin:0;padding-left:22px}.dish li{margin:5px 0}
-.dish label{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600;margin-top:14px;cursor:pointer}.dish input{width:24px;height:24px;accent-color:#d8a860;flex:none}
-.dip :focus-visible{outline-color:#fff}
-.dip .src{color:#f3dfc9;border:0;margin-top:20px}.dip .src a{color:#fff}
-@media(max-width:680px){.dish{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="vasika" class="dip" style="padding:0"><div class="wrap">
- <h2>Για να θεωρηθείς εργένης, πρέπει να ξέρεις μια μακαρονάδα και δύο τηγανητά αυγά</h2>
- <p class="lead">Αυτά τα δύο αρκούν για να επιβιώσεις. Όλα τα άλλα είναι μεταπτυχιακό.</p>
+</div></div></section>
+<section id="vasika" class="dip" style="padding-top:0"><div class="wrap">
+ <div class="hd"><h2>Για να θεωρηθείς εργένης, πρέπει να ξέρεις μια μακαρονάδα και δύο τηγανητά αυγά</h2><p class="lead">Αυτά τα δύο αρκούν για να επιβιώσεις. Όλα τα άλλα είναι μεταπτυχιακό.</p></div><div class="bd">
  <div class="dish">
   <div><h3>Η μακαρονάδα</h3>
    <h4>Σκεύη</h4><p style="margin:0">Κατσαρόλα, μικρό τηγάνι ή κατσαρολάκι, σουρωτήρι, κουτάλα.</p>
@@ -140,139 +181,83 @@ nav a{flex:none;color:var(--dim);text-decoration:none;font-size:15px;padding:10p
    <h4>Βήματα</h4><ol><li>Στέγνωσε το τηγάνι. Νερό και καυτό λάδι πιτσιλάνε.</li><li>Ζέστανε το λάδι σε μέτρια φωτιά, 1 λεπτό. Αν καπνίσει, είναι πολύ: βγάλ’ το από το μάτι.</li><li>Σπάσε κάθε αυγό σε ένα φλιτζάνι και άδειασέ το στο τηγάνι από χαμηλά. Αν πέσει τσόφλι, το πιάνεις στο φλιτζάνι.</li><li>Σκέπασε με καπάκι και περίμενε περίπου 3 λεπτά, μέχρι να ασπρίσουν. Για σιγουριά, άσε να πήξει και ο κρόκος.</li><li>Σβήσε το μάτι. Πρώτα το μάτι, μετά το φαγητό.</li></ol>
    <label for="d2"><input type="checkbox" id="d2">Τα έφτιαξα και δεν ήρθε η Πυροσβεστική</label></div>
  </div>
- <p class="src">Συνταγές: Veagle Solo Book. Για τον κρόκο: <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov (ΗΠΑ)</a>, που συστήνει ασπράδι και κρόκο πηγμένα. Άναψε το λάδι; <a href="#epathes">Δες την πρώτη κόκκινη κάρτα</a>. Μετράνε για το <a href="#diploma">δίπλωμα</a>.</p>
-</div></section>
-<style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}
-@media(max-width:400px){.cards{grid-template-columns:minmax(0,1fr)}}
-details.c{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-details.c[open]{border-color:var(--sun)}
-details.s{background:#21141a}details.s[open]{border-color:var(--red)}
-.c summary{list-style:none;cursor:pointer;padding:16px 18px;border-radius:14px}
-.c summary::-webkit-details-marker{display:none}
-.c summary b{display:block;font:600 18px/1.3 var(--body)}.c summary span{display:block;color:var(--dim);font-size:15px;margin-top:4px}
-.c .in{padding:0 18px 16px}
-.c ol,.c ul{margin:0 0 12px;padding-left:24px}.c li{margin:6px 0}
-.no{background:#3a1720;border-radius:10px;padding:10px 14px;margin:0 0 12px}.no b{color:#ff9aa6}
-.end{color:var(--sun);margin:0 0 12px}
-.src{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin:0}
-.none{color:var(--dim)}
-</style>
+ <details class="tst"><summary>Υπάρχει και ένα κρυφό μυστικό</summary>
+  <div class="tb"><strong>Το τοστ</strong>
+   <div><p>Η μακαρονάδα είναι για τους άλλους. Τα αυγά είναι για την Κυριακή. Το τοστ είναι για τις δύο το βράδυ, όρθιος, πάνω από τον νεροχύτη. Εκεί κρίνεται ο εργένης.</p>
+   <h4>Υλικά για έναν</h4><p>2 φέτες ψωμί του τοστ, 2 φέτες τυρί, 1 φέτα ζαμπόν ή γαλοπούλα, λίγο βούτυρο.</p>
+   <h4>Βήματα</h4><ol><li>Τυρί, ζαμπόν, τυρί. Το τυρί ακουμπά και στις δύο φέτες ψωμί, για να κολλήσει.</li><li>Άλειψε λίγο βούτυρο στην έξω πλευρά του ψωμιού. Αυτό είναι το μυστικό.</li><li>Στην τοστιέρα, μέχρι να ροδίσει. Δεν έχεις; Τηγάνι σε χαμηλή προς μέτρια φωτιά, 3 λεπτά από κάθε πλευρά, και πίεσέ το με τη σπάτουλα.</li><li>Περίμενε ένα λεπτό πριν δαγκώσεις. Το τυρί καίει πιο πολύ απ’ όσο φαίνεται.</li><li>Βγάλε την τοστιέρα από την πρίζα ή σβήσε το μάτι.</li></ol>
+   <label for="d3"><input type="checkbox" id="d3">Το έφαγα πριν φτάσει στο πιάτο</label></div></div>
+ </details>
+ <p class="src">Συνταγές: Veagle Solo Book. Για τον κρόκο: <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov (ΗΠΑ)</a>, που συστήνει ασπράδι και κρόκο πηγμένα. Άναψε το λάδι; <a href="#epathes">Δες το πρώτο με την κόκκινη τελεία</a>. Μετράνε για το <a href="#diploma">δίπλωμα</a>.</p>
+</div></div></section>
 <section id="epathes"><div class="wrap">
- <h2>Τι έπαθες;</h2><p class="lead">Πάτα αυτό που σου συμβαίνει. Οι κόκκινες κάρτες είναι σοβαρές: εκεί δεν έχει αστεία.</p>
+ <div class="hd"><h2>Τι έπαθες;</h2><p class="lead">Πάτα αυτό που σου συμβαίνει. Όσα έχουν κόκκινη τελεία είναι σοβαρά: εκεί δεν έχει αστεία.</p></div><div class="bd">
  <div class="chips" id="cats"></div><div class="cards" id="cards"></div><p class="none" id="noc" hidden>Δεν βρέθηκε κάρτα. Δοκίμασε μία πιο απλή λέξη.</p>
-</div></section>
+</div></div></section>
 
-<style>
-.mix{width:100%;border-collapse:collapse;margin:0 0 10px}.mix th,.mix td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid var(--line)}.mix th{color:var(--dim);font-weight:500;font-size:15px}.mix td:first-child{font-weight:600}
-.sub{font-size:24px;margin:36px 0 8px}
-@media(max-width:640px){.mix thead{display:none}.mix tr{display:block;border-top:1px solid var(--line);padding:12px 0}.mix td{display:block;border:0;padding:2px 0}.mix td[data-l]::before{content:attr(data-l) ": ";color:var(--dim)}}
-</style>
 <section id="spiti"><div class="wrap">
- <h2>Δουλειές που κανείς δεν σου έδειξε</h2><p class="lead">Αν δεν είχες κάποιον να σου τα πει, εδώ είναι από την αρχή. Μπάνιο, πλυντήριο, άπλωμα, σίδερο.</p>
+ <div class="hd"><h2>Δουλειές που κανείς δεν σου έδειξε</h2><p class="lead">Αν δεν είχες κάποιον να σου τα πει, εδώ είναι από την αρχή. Μπάνιο, πλυντήριο, άπλωμα, σίδερο.</p></div><div class="bd">
  <div class="cards" id="hcards"></div>
  <h3 class="sub">Πόση ώρα θέλει και με τι δεν ανακατεύεται</h3><p class="lead">Ο κανόνας: ισχύει αυτό που γράφει η ετικέτα του προϊόντος που κρατάς. Ψάξε τις λέξεις «χρόνος επαφής» ή «αφήστε να δράσει».</p>
  <table class="mix"><thead><tr><th>Τι είναι</th><th>Τι κάνει</th><th>Πόση ώρα</th><th>Ποτέ μαζί με</th></tr></thead><tbody id="mix"></tbody></table>
  <p class="src" style="border:0" id="mixsrc"></p>
-</div></section>
+</div></div></section>
 
-<style>
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:26px}
-.how>div{padding:22px}.how label{display:block;font-weight:600;margin:0 0 6px}
-.how select,.how input{width:100%;height:48px;border-radius:10px;border:1px solid var(--line);background:#14110f;padding:0 12px;font-size:16px;margin-bottom:16px}
-#buy{background:var(--petrol);display:flex;flex-direction:column;justify-content:center}#buy b{font:400 clamp(28px,5vw,40px)/1.1 var(--disp)}#buy p{margin:10px 0 0}
-@media(max-width:640px){.how{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section id="psonia"><div class="wrap">
- <h2>Το σούπερ μάρκετ νομίζει ότι είσαι πέντε</h2><p class="lead">Οι συσκευασίες είναι για οικογένειες και το χύμα χάθηκε. Μακαρόνια και όσπρια δεν πειράζει, περιμένουν στο ντουλάπι. Το πρόβλημα είναι όσα χαλάνε.</p>
+ <div class="hd"><h2>Το σούπερ μάρκετ νομίζει ότι είσαι πέντε</h2><p class="lead">Οι συσκευασίες είναι για οικογένειες και το χύμα χάθηκε. Μακαρόνια και όσπρια δεν πειράζει, περιμένουν στο ντουλάπι. Το πρόβλημα είναι όσα χαλάνε.</p></div><div class="bd">
  <div class="how"><div>
   <label for="bw">Τι θα πάρεις;</label><select id="bw"></select>
   <label for="bn">Για πόσα γεύματα;</label><input id="bn" type="number" min="1" max="30" value="5" inputmode="numeric">
  </div><div id="buy" aria-live="polite"></div></div>
  <div class="cards" id="gcards"></div>
-</div></section>
+</div></div></section>
 
-<style>
-.ing .chip{border-radius:10px}
-.tag{display:inline-block;font-size:14px;border-radius:6px;padding:2px 9px;background:var(--panel2);color:var(--dim);margin:8px 6px 0 0}
-.tag.ok{background:#123d2e;color:var(--ok)}.c summary .tag{display:inline-block}
-</style>
 <section id="troo"><div class="wrap">
- <h2>Τι τρώω σήμερα;</h2><p class="lead">Πάτα ό,τι έχεις στο σπίτι. Πρώτα βγαίνουν τα φαγητά που σου λείπουν τα λιγότερα. Όλα είναι για ένα άτομο και χωρίς ωμό κρέας, για να πάνε λιγότερα πράγματα στραβά. Λάδι, αλάτι και πιπέρι λέμε ότι έχεις.</p>
+ <div class="hd"><h2>Τι τρώω σήμερα;</h2><p class="lead">Πάτα ό,τι έχεις στο σπίτι. Πρώτα βγαίνουν τα φαγητά που σου λείπουν τα λιγότερα. Όλα είναι για ένα άτομο και χωρίς ωμό κρέας, για να πάνε λιγότερα πράγματα στραβά. Λάδι, αλάτι και πιπέρι λέμε ότι έχεις.</p></div><div class="bd">
  <div class="chips ing" id="ing"></div><p><button class="btn" id="clr" type="button">Ξετσέκαρέ τα όλα</button></p><div class="cards" id="recs"></div><p class="none" id="nor" hidden>Δεν βρέθηκε φαγητό με αυτή τη λέξη.</p>
-</div></section>
+</div></div></section>
 
-<style>
-.eat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.eat>div{padding:22px}.eat label{display:block;font-weight:600;margin:0 0 6px}
-.eat select,.eat input[type=number]{width:100%;height:48px;border-radius:10px;border:1px solid var(--line);background:#14110f;padding:0 12px;font-size:16px;margin-bottom:16px}
-.eat .ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:0}.ck input{width:22px;height:22px;accent-color:var(--sun);flex:none}
-#ans{display:flex;flex-direction:column;justify-content:center;background:#123d2e}
-#ans b{font:400 clamp(28px,5vw,40px)/1.1 var(--disp)}#ans p{margin:10px 0 0}
-#ans.w{background:#5a4508}#ans.x{background:#5e1722}
-@media(max-width:640px){.eat{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section id="trogetai"><div class="wrap">
- <h2>Τρώγεται ακόμα;</h2><p class="lead">Για φαγητό που ήταν συνέχεια στο ψυγείο, στους 4°C ή πιο κρύα. Αν το χρώμα, η μυρωδιά ή η υφή έχουν αλλάξει, πέτα το ό,τι και να λέει εδώ.</p>
+ <div class="hd"><h2>Τρώγεται ακόμα;</h2><p class="lead">Για φαγητό που ήταν συνέχεια στο ψυγείο, στους 4°C ή πιο κρύα. Αν το χρώμα, η μυρωδιά ή η υφή έχουν αλλάξει, πέτα το ό,τι και να λέει εδώ.</p></div><div class="bd">
  <div class="eat"><div>
   <label for="fd">Τι είναι;</label><select id="fd"></select>
   <label for="dy">Πόσες μέρες είναι στο ψυγείο;</label><input id="dy" type="number" min="0" max="60" value="2" inputmode="numeric">
   <label class="ck"><input id="ou" type="checkbox">Έμεινε έξω από το ψυγείο πάνω από 2 ώρες</label>
  </div><div id="ans" aria-live="polite"></div></div>
  <p class="src" style="border:0">Πηγή για τις μέρες: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov, Cold Food Storage Chart</a> (κυβέρνηση ΗΠΑ). Για τις 2 ώρες: <a href="https://trikalaview.gr/xerete-na-chrisimopiite-sosta-to-psygio-sas-i-odigies-tou-efet">οδηγίες ΕΦΕΤ, μέσω Trikala View</a> και <a href="https://www.usda.gov/node/45830">USDA</a>. Έγκυες, ηλικιωμένοι και όσοι έχουν πρόβλημα υγείας να είναι πιο αυστηροί.</p>
-</div></section>
+</div></div></section>
 
 <section id="aristera"><div class="wrap">
- <h2>Αριστερόχειρας στην κουζίνα</h2><p class="lead">Δεν είσαι άτσαλος. Ο κόσμος φτιάχτηκε για τους άλλους. Οι περισσότεροι προσαρμόζονται, αλλά κάποια πράγματα απλώς αγοράζονται αλλιώς.</p>
+ <div class="hd"><h2>Αριστερόχειρας στην κουζίνα</h2><p class="lead">Δεν είσαι άτσαλος. Ο κόσμος φτιάχτηκε για τους άλλους. Οι περισσότεροι προσαρμόζονται, αλλά κάποια πράγματα απλώς αγοράζονται αλλιώς.</p></div><div class="bd">
  <div class="cards" id="lcards"></div>
-</div></section>
+</div></div></section>
 
-<style>
-.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.ph div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.ph h3{font-size:21px;margin-bottom:8px}
-.ph label{display:flex;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line);padding:7px 0;cursor:pointer}
-.ph input{width:22px;height:22px;accent-color:var(--sun);flex:none}.ph input:checked+span{color:var(--dim);text-decoration:line-through}
-.act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.pb{height:12px;border-radius:9px;background:var(--panel2);overflow:hidden;margin:0 0 16px}.pb i{display:block;height:100%;width:0;background:var(--sun)}
-</style>
 <section id="lista"><div class="wrap">
- <h2>Λίστα πρώτου σπιτιού</h2><p class="lead">Τι αγοράζεις πρώτα και τι μπορεί να περιμένει. Τίποτα δεν αποθηκεύεται μόνο του: αν θέλεις να θυμάται τα τικ σου, πάτα «Αποθήκευση». Μένουν μόνο σε αυτή τη συσκευή.</p>
+ <div class="hd"><h2>Λίστα πρώτου σπιτιού</h2><p class="lead">Τι αγοράζεις πρώτα και τι μπορεί να περιμένει. Τίποτα δεν αποθηκεύεται μόνο του: αν θέλεις να θυμάται τα τικ σου, πάτα «Αποθήκευση». Μένουν μόνο σε αυτή τη συσκευή.</p></div><div class="bd">
  <p id="pt" aria-live="polite"></p><div class="pb"><i id="pi"></i></div><div class="ph" id="ph"></div>
  <div class="act"><button class="btn y" id="sv" type="button">Αποθήκευση</button><button class="btn" id="cp" type="button">Αντιγραφή όσων λείπουν</button><button class="btn" id="pr" type="button">Εκτύπωση</button><button class="btn" id="dl" type="button">Διαγραφή τικ</button></div><p id="msg" role="status" class="none"></p>
  <p class="src" style="border:0">Τη λίστα την έγραψε το Veagle Solo Book. Δεν βασίζεται σε άλλη σελίδα.</p>
-</div></section>
+</div></div></section>
 
-<style>
-#sl{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:28px}
-#sl li{break-inside:avoid;border-top:1px solid var(--line);padding:12px 0}#sl b{display:block}#sl span{color:var(--dim);font-size:15px;display:block}#sl a{overflow-wrap:anywhere}
-footer{margin-top:56px;background:var(--petrol);padding:30px 0 40px;font-size:15px;color:#dfe4e0}footer p{max-width:80ch;margin:0 0 10px}
-@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:12px}.bar,.hero,.nums,#proti,#vasika,body:not(.pd) #diploma,.pd #lista,#diploma h2,#deg,#dwin>p,#epathes,#spiti,#psonia,#aristera,#troo,#trogetai,#piges,.act,.pb,.lead,#msg,footer{display:none!important}.ph{grid-template-columns:repeat(3,1fr)}.ph div{background:none;border-color:#999}.ph label{min-height:0;padding:4px 0}section{padding:0}.src{color:#000}.paper,.paper p,.paper b,.paper strong{background:#fff!important;color:#000!important}.paper{margin:40px auto}.paper img{filter:brightness(0)}}
-</style>
 <section id="diploma"><div class="wrap">
- <h2>Το δίπλωμα του εργένη</h2><p class="lead">Διάβασε πέντε κάρτες και πάτα «Το διάβασα» στο τέλος της καθεμιάς. Η μακαρονάδα και τα αυγά μετράνε και αυτά. Τίποτα δεν αποθηκεύεται: αν κλείσεις τη σελίδα, ξαναρχίζεις.</p>
+ <div class="hd"><h2>Το δίπλωμα του εργένη</h2><p class="lead">Διάβασε πέντε κάρτες και πάτα «Το διάβασα» στο τέλος της καθεμιάς. Η μακαρονάδα και τα αυγά μετράνε και αυτά. Τίποτα δεν αποθηκεύεται: αν κλείσεις τη σελίδα, ξαναρχίζεις.</p></div><div class="bd">
  <p id="deg" role="status"></p><div class="pb"><i id="di"></i></div>
  <div id="dwin" hidden>
   <p><label for="dn">Όνομα στο δίπλωμα, αν θέλεις</label><input id="dn" maxlength="40" autocomplete="off"></p>
   <div class="paper"><img src="eagle-white.png" alt=""><p>Το Veagle Solo Book βεβαιώνει ότι</p><b id="dw">ο κάτοχος του παρόντος</b><p>απέκτησε το</p><strong>Δίπλωμα Εργένη</strong><p>αφού διάβασε όσα κανείς δεν του είχε πει, και μπορεί πλέον να μένει μόνος χωρίς να ανησυχεί η μάνα του.</p><p id="dd"></p></div>
   <p><button class="btn y" id="dp" type="button">Εκτύπωση διπλώματος</button></p>
  </div>
-</div></section>
-<style>
-#dn{display:block;width:100%;max-width:420px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px;margin-top:6px}
-.paper{background:var(--petrol);border:1px solid var(--sun);outline:1px solid var(--sun);outline-offset:-10px;padding:44px 28px;text-align:center;max-width:720px}
-.paper img{width:62px;height:auto}.paper p{margin:10px auto;max-width:46ch;color:#e3e6e0}.paper b{display:block;font:400 26px/1.2 var(--disp);color:var(--sun);overflow-wrap:anywhere}.paper strong{display:block;font:400 clamp(34px,7vw,54px)/1.1 var(--disp)}
-.rd{margin:0 0 12px}.rd[aria-pressed=true]{background:#24362a;border-color:#4f7a5b;color:var(--ok)}
-</style>
+</div></div></section>
 
 <section id="piges"><div class="wrap">
- <h2>Πηγές και δημιουργοί</h2><p class="lead">Οι οδηγίες είναι γραμμένες από την αρχή, με δικά μας λόγια, πάνω στις πληροφορίες των παρακάτω. Τα εύσημα ανήκουν σε αυτούς. Κάθε κάρτα δείχνει και τη δική της πηγή. Έλεγχος πηγών: 24/12/2026 και 29/12/2026.</p>
+ <div class="hd"><h2>Πηγές και δημιουργοί</h2><p class="lead">Οι οδηγίες είναι γραμμένες από την αρχή, με δικά μας λόγια, πάνω στις πληροφορίες των παρακάτω. Τα εύσημα ανήκουν σε αυτούς. Κάθε κάρτα δείχνει και τη δική της πηγή. Έλεγχος πηγών: 24/12/2026 και 29/12/2026.</p></div><div class="bd">
  <ul id="sl"></ul>
-</div></section>
+</div></div></section>
 </main>
 <footer><div class="wrap">
  <p><b>Προσοχή:</b> ανεπίσημος, γενικός οδηγός. Δεν αντικαθιστά τις οδηγίες των αρχών, τον γιατρό, τον ηλεκτρολόγο ή τον υδραυλικό. Σε κίνδυνο κάλεσε το 112. Οι φορείς που αναφέρονται δεν έχουν σχέση με τη σελίδα και δεν την έχουν εγκρίνει.</p>
  <p>Χωρίς παρακολούθηση, χωρίς διαφημίσεις, χωρίς λογαριασμό.</p>
- <p>Ιδέα: <a href="https://ferelis.gr">ferelis.gr</a> · Ανάπτυξη, κείμενα και σκίτσο: Claude της Anthropic · Έκδοση 2912 2209</p>
+ <p>Ιδέα: <a href="https://ferelis.gr">ferelis.gr</a> · Ανάπτυξη, κείμενα και σκίτσο: Claude της Anthropic · Έκδοση 2912 2219</p>
 </div></footer>
 
 <script>
@@ -362,7 +347,7 @@ const B=[['Κοτόπουλο φιλέτο',150,2,'έως 9 μήνες'],['Κι�
 $('bw').innerHTML=B.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
 const buy=()=>{const [n,g,d,m]=B[$('bw').value],k=+$('bn').value,A=$('buy');if(!Number.isInteger(k)||k<1||k>30){A.innerHTML='<b>Πόσα γεύματα;</b><p>Γράψε έναν αριθμό από 1 έως 30.</p>';return}
  const w=g*k,kg=w>=1000?(w/1000).toLocaleString('el-GR',{maximumFractionDigits:2})+' κιλά':w+' γραμμάρια',fr=Math.max(0,k-d);
- A.innerHTML=`<b>${w==1000?'1 κιλό':kg}</b><p>Περίπου ${g} γρ. το γεύμα, δική μας εκτίμηση.</p><p>${!d?'Μένει στο ντουλάπι, σε κλειστό βάζο. Πάρε άφοβα τη μεγάλη συσκευασία.':fr?`Αν τρως ένα γεύμα τη μέρα: ${k-fr==1?'1 μερίδα':(k-fr)+' μερίδες'} στο ψυγείο για σήμερα και αύριο, ${fr==1?'1 μερίδα':fr+' μερίδες'} χωριστά στην κατάψυξη, αμέσως.`:'Χωράει στο ψυγείο. Μαγείρεψέ το σήμερα ή αύριο.'}</p>${d?`<p>Στους −18°C κρατά καλή ποιότητα ${m}. <a style="color:#fff" href="${S.fs[2]}">FoodSafety.gov</a></p>`:''}`};
+ A.innerHTML=`<b>${w==1000?'1 κιλό':kg}</b><p>Περίπου ${g} γρ. το γεύμα, δική μας εκτίμηση.</p><p>${!d?'Μένει στο ντουλάπι, σε κλειστό βάζο. Πάρε άφοβα τη μεγάλη συσκευασία.':fr?`Αν τρως ένα γεύμα τη μέρα: ${k-fr==1?'1 μερίδα':(k-fr)+' μερίδες'} στο ψυγείο για σήμερα και αύριο, ${fr==1?'1 μερίδα':fr+' μερίδες'} χωριστά στην κατάψυξη, αμέσως.`:'Χωράει στο ψυγείο. Μαγείρεψέ το σήμερα ή αύριο.'}</p>${d?`<p>Στους −18°C κρατά καλή ποιότητα ${m}. <a href="${S.fs[2]}">FoodSafety.gov</a></p>`:''}`};
 $('bw').onchange=$('bn').oninput=buy;
 const G=[
 {t:'Κοτόπουλο: ένα φιλέτο, ένα σακουλάκι',d:'Από τη μεγάλη συσκευασία στην κατάψυξη',b:['Η εύκολη λύση: στα κατεψυγμένα ψάξε φιλέτα που είναι παγωμένα ένα ένα, χύμα μέσα στη σακούλα. Βγάζεις ένα και κλείνεις.','Αν πάρεις φρέσκα, βάλε κάθε φιλέτο σε δικό του σακουλάκι και βγάλε τον αέρα.','Βάλε όλα τα σακουλάκια μέσα σε μία καθαρή μεγάλη σακούλα, για να μην ακουμπά το έξω μέρος τους τα υπόλοιπα.','Γράψε ημερομηνία. Σε έναν μήνα δεν θα θυμάσαι.','Πλύνε χέρια, πάγκο και νεροχύτη.','Το προηγούμενο βράδυ κατέβασε ένα στο ψυγείο, μέσα σε μπολ που κρατά τα υγρά.','Ψήσε μέχρι 74°C στο κέντρο. Ένα θερμόμετρο κουζίνας λύνει την απορία.'],n:'το ξεπαγώσεις στον πάγκο και μην ξαναβάλεις στην κατάψυξη κάτι που ξεπάγωσε. Η κατάψυξη δεν σκοτώνει τη σαλμονέλα, την κοιμίζει.',r:['tmp','ecnn','efsi'],o:'Τα βήματα 1 έως 5'},
@@ -435,12 +420,12 @@ $('cp').onclick=async()=>{const t=P.map(([h],a)=>{const l=bx().filter(b=>b.id.st
 if(self!==top)$('pr').hidden=true;$('pr').onclick=()=>print();
 /* ΠΗΓΕΣ */
 $('sl').innerHTML=Object.entries(S).map(([k,s])=>{const u=ALL.filter(c=>(c.r||[]).includes(k)).map(c=>c.d);if(['fs','usda','efet'].includes(k))u.push('Τρώγεται ακόμα;');return `<li><b>${s[0]}</b><a href="${encodeURI(s[2])}">${s[1]}</a><span>Το χρησιμοποιούμε στο: ${u.join(' · ')}</span></li>`}).join('')+
- '<li><b>IBM, γραμματοσειρές IBM Plex</b><a href="https://github.com/IBM/plex">IBM Plex</a><span>Άδεια SIL Open Font License</span></li><li><b>Greek Font Society, γραμματοσειρά GFS Didot</b><a href="https://www.greekfontsociety.gr/">GFS Didot</a><span>Άδεια SIL Open Font License</span></li><li><b>ferelis.gr</b><a href="https://ferelis.gr">Λογότυπο αετού Veagle</a><span>Ιδέα και σήμα</span></li>';
+ '<li><b>IBM, γραμματοσειρές IBM Plex</b><a href="https://github.com/IBM/plex">IBM Plex</a><span>Άδεια SIL Open Font License</span></li><li><b>Lettersoup, γραμματοσειρά Sofia Sans</b><a href="https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed">Sofia Sans Extra Condensed</a><span>Άδεια SIL Open Font License</span></li><li><b>ferelis.gr</b><a href="https://ferelis.gr">Λογότυπο αετού Veagle</a><span>Ιδέα και σήμα</span></li>';
 /* ΔΙΠΛΩΜΑ: μετρά μόνο ό,τι πατά ο ίδιος ο χρήστης */
-const deg=()=>{const n=document.querySelectorAll('.rd[aria-pressed=true]').length+$('d1').checked+$('d2').checked,k=5-n;$('di').style.width=Math.min(100,n*20)+'%';$('dwin').hidden=k>0;
+const deg=()=>{const n=document.querySelectorAll('.rd[aria-pressed=true]').length+$('d1').checked+$('d2').checked+$('d3').checked,k=5-n;$('di').style.width=Math.min(100,n*20)+'%';$('dwin').hidden=k>0;
  $('deg').textContent=k>0?`${n} από 5. ${k==1?'Λείπει ένα ακόμα.':`Λείπουν ${k}.`}`:'Ωραία, τώρα απέκτησες το δίπλωμα εργένη.'};
 document.addEventListener('click',e=>{const b=e.target.closest('.rd');if(!b)return;const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Διαβάστηκε ✓':'Το διάβασα';deg()});
-$('d1').onchange=$('d2').onchange=deg;$('dn').oninput=()=>$('dw').textContent=$('dn').value.trim()||'ο κάτοχος του παρόντος';
+$('d1').onchange=$('d2').onchange=$('d3').onchange=deg;$('dn').oninput=()=>$('dw').textContent=$('dn').value.trim()||'ο κάτοχος του παρόντος';
 $('dd').textContent=new Date().toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'});
 if(self!==top)$('dp').hidden=true;$('dp').onclick=()=>{document.body.classList.add('pd');print();document.body.classList.remove('pd')};
 recs();eat();prog();buy();deg();

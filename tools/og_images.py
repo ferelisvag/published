@@ -27,6 +27,7 @@ CARDS={
  'veagle-os':('Veagle OS','Ένα φανταστικό λειτουργικό σύστημα στον browser','#A78BFA'),
  'veagle-size-matters':('Veagle Size Matters','Στείλε αρχεία πολλών GB. Μην αγχώνεσαι, θα χωρέσει.','#FF1E38'),
  'veagle-survival-book':('Veagle Survival Book','Εγχειρίδιο επιβίωσης 10 ημερών','#7AC96F'),
+ 'veagle-solo-book':('Veagle Solo Book','Μένεις μόνος. Κάν’ το σωστά.','#D8A860'),
 }
 FONTS=os.path.join(R,'veagle-os','fonts')
 def b64(p):return base64.b64encode(open(p,'rb').read()).decode()

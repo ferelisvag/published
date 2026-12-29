@@ -71,6 +71,7 @@ window.VEAGLE = {
     { id: 'bkmk',   folder: 'apps', name: 'Veagle Bookmark Manager', desc: 'Οι σελιδοδείκτες σου σε μία βιβλιοθήκη, χωρίς διπλότυπα και νεκρά links', url: 'https://ferelisvag.github.io/published/veagle-bookmark-manager/', icon: 'link', color: '#141414' },
     { id: 'ping',   folder: 'apps', name: 'Veagle Ping',           desc: 'Έως έξι ping σε μία οθόνη (Windows)', url: 'https://ferelisvag.github.io/published/veagle-ping/', icon: 'pulse', color: '#141414' },
     { id: 'handbk', folder: 'apps', name: 'Veagle Tech Handbook',  desc: 'Συντομεύσεις, εντολές cmd, καλώδια και θύρες, αναζητήσιμα', url: 'https://ferelis.gr/tips/', icon: 'doc', color: '#141414' },
+    { id: 'solo',   folder: 'apps', name: 'Veagle Solo Book',      desc: 'Οδηγός για εργένηδες και για όποιον μένει μόνος', url: 'https://ferelisvag.github.io/published/veagle-solo-book/', icon: 'doc', color: '#141414' },
     { id: 'surv',    folder: 'apps', name: 'Veagle Survival Book',  desc: 'Εγχειρίδιο επιβίωσης 10 ημερών', url: 'https://ferelisvag.github.io/published/veagle-survival-book/', icon: 'box', color: '#141414' },
     { id: 'pccheck',folder: 'apps', name: 'Veagle PC Check',       desc: 'Έλεγχος υγείας για Windows, αναφορά HTML',            url: 'https://ferelisvag.github.io/published/veagle-pc-check/',  icon: 'gauge', color: '#141414' },
     { id: 'gtl',    folder: 'apps', name: 'Veagle Timeline', desc: 'Δες το δικό σου Timeline.json, τοπικά', url: 'https://ferelisvag.github.io/published/veagle-timeline/', icon: 'pin' },

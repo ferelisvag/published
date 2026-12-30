@@ -50,6 +50,10 @@ nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;line-height:56px}
 .pon .cover{background:var(--red);color:#fff}.pon .mast{color:var(--ink)}.pon .cover .btn{border-color:#fff;color:#fff}.pon .cover .btn.y,.pon .cover .btn:hover{background:#fff;color:var(--ink)}
 .pon .cover svg>path:first-of-type{fill:#970d16}
 .pon .dip{background:var(--red)}.pon .dish>div{border-color:#fff}.pon .dip .lead,.pon .dip .src{color:#fff}.pon .tst,.pon .tst summary::after{border-color:#fff;color:#fff}.pon .dip input[type=checkbox]{accent-color:var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 116px 150px;gap:10px;align-items:center;border-top:1px solid var(--hair);padding:8px 0}.pr>label{font-weight:600}
+.pr input,.pr select{width:100%;height:46px;border:1px solid var(--ink);border-radius:0;background:#fff;padding:0 10px;font-size:16px}.pr input.am{text-align:right}
+.tot{background:var(--ink);color:#fff;padding:24px;margin:22px 0 0}.tot b{display:block;font:800 clamp(44px,6vw,72px)/.95 var(--disp)}
+@media(max-width:560px){.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr>:first-child{grid-column:1/-1}}
 /* περιεχόμενα */
 .toc{padding-block:clamp(56px,8vw,120px) 0}
 #q{width:100%;height:76px;border:0;border-bottom:4px solid var(--ink);border-radius:0;background:none;font:400 clamp(20px,3vw,32px) var(--body);padding:0}#q::placeholder{color:var(--dim);opacity:1}
@@ -113,7 +117,7 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 @media(max-width:1040px){.cover p{max-width:24ch}.cover .bt{flex-direction:column}}
 @media(max-width:700px){.cover svg{position:static;display:block;width:112vw;margin:-9vw 0 0 2vw}.cover .wrap{min-height:0;padding-block:26px 48px}.cover h1{max-width:none}.cover p{max-width:36ch}.toc span{display:none}nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media print{body{font-size:12px}.bar,.cover,.nums,.toc,#proti,#vasika,body:not(.pd) #diploma,.pd #lista,#diploma .hd,#diploma .pb,#deg,#dwin>p,#epathes,#ponira,#spiti,#psonia,#aristera,#troo,#trogetai,#piges,.act,.pb,.lead,#msg,footer{display:none!important}section{padding:0}section>.wrap{display:block!important}.hd{position:static}h2{font-size:34px!important}#lista h3{font-size:22px}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ph div+div{margin:0}.ph label{min-height:0;padding:4px 0}input[type=checkbox]{width:14px;height:14px}}
+@media print{body{font-size:12px}.bar,.cover,.nums,.toc,#proti,#vasika,body:not(.pd) #diploma,.pd #lista,#diploma .hd,#diploma .pb,#deg,#dwin>p,#epathes,#ponira,#spiti,#psonia,#pagia,#aristera,#troo,#trogetai,#piges,.act,.pb,.lead,#msg,footer{display:none!important}section{padding:0}section>.wrap{display:block!important}.hd{position:static}h2{font-size:34px!important}#lista h3{font-size:22px}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ph div+div{margin:0}.ph label{min-height:0;padding:4px 0}input[type=checkbox]{width:14px;height:14px}}
 </style>
 <!-- SEO -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -141,7 +145,7 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 <header class="bar"><div class="wrap">
  <a class="brand" href="#top"><img src="eagle-white.png" alt=""><span><i class="ps">P</i>Solo Book</span></a>
  <button class="pbt pb2" type="button" aria-label="Πονηρή έκδοση">Πονηρή</button>
- <nav aria-label="Ενότητες"><a href="#proti">Πρώτη φορά μόνος</a><a href="#epathes">Τι έπαθες;</a><a href="#spiti">Δουλειές σπιτιού</a><a href="#psonia">Ψώνια για έναν</a><a href="#troo">Τι τρώω;</a><a href="#trogetai">Τρώγεται ακόμα;</a><a href="#aristera">Αριστερόχειρες</a><a href="#lista">Πρώτο σπίτι</a><a href="#diploma">Δίπλωμα</a><a href="#piges">Πηγές</a></nav>
+ <nav aria-label="Ενότητες"><a href="#proti">Πρώτη φορά μόνος</a><a href="#epathes">Τι έπαθες;</a><a href="#spiti">Δουλειές σπιτιού</a><a href="#psonia">Ψώνια για έναν</a><a href="#pagia">Πάγια</a><a href="#troo">Τι τρώω;</a><a href="#trogetai">Τρώγεται ακόμα;</a><a href="#aristera">Αριστερόχειρες</a><a href="#lista">Πρώτο σπίτι</a><a href="#diploma">Δίπλωμα</a><a href="#piges">Πηγές</a></nav>
 </div></header>
 <main id="top">
 
@@ -166,7 +170,7 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 
 <div class="toc"><div class="wrap">
  <input id="q" type="search" placeholder="Τι ψάχνεις; Π.χ. χλωρίνη, κοτόπουλο" aria-label="Αναζήτηση στον οδηγό" autocomplete="off">
- <ul><li><a href="#proti"><b>Πρώτη φορά μόνος</b><span>Σπίτι, κούτες, πρώτος μήνας</span></a></li><li><a href="#vasika"><b>Μακαρονάδα και αυγά</b><span>Τα δύο απαραίτητα</span></a></li><li><a href="#epathes"><b>Τι έπαθες;</b><span>Φωτιά, ρεύμα, νερά, λεκέδες</span></a></li><li><a href="#spiti"><b>Δουλειές σπιτιού</b><span>Μπάνιο, πλυντήριο, σίδερο</span></a></li><li><a href="#psonia"><b>Ψώνια για έναν</b><span>Πόσο να πάρεις, τι παγώνει</span></a></li><li><a href="#troo"><b>Τι τρώω;</b><span>Με ό,τι έχεις στο σπίτι</span></a></li><li><a href="#trogetai"><b>Τρώγεται ακόμα;</b><span>Πόσες μέρες αντέχει</span></a></li><li><a href="#aristera"><b>Αριστερόχειρες</b><span>Εργαλεία και πάγκος</span></a></li><li><a href="#lista"><b>Πρώτο σπίτι</b><span>Η λίστα με τα ψώνια</span></a></li><li><a href="#diploma"><b>Δίπλωμα</b><span>Στα πέντε διαβασμένα</span></a></li></ul>
+ <ul><li><a href="#proti"><b>Πρώτη φορά μόνος</b><span>Σπίτι, κούτες, πρώτος μήνας</span></a></li><li><a href="#vasika"><b>Μακαρονάδα και αυγά</b><span>Τα δύο απαραίτητα</span></a></li><li><a href="#epathes"><b>Τι έπαθες;</b><span>Φωτιά, ρεύμα, νερά, λεκέδες</span></a></li><li><a href="#spiti"><b>Δουλειές σπιτιού</b><span>Μπάνιο, πλυντήριο, σίδερο</span></a></li><li><a href="#psonia"><b>Ψώνια για έναν</b><span>Πόσο να πάρεις, τι παγώνει</span></a></li><li><a href="#pagia"><b>Τα πάγια</b><span>Ρεύμα, νερό, τέλη, συντηρήσεις</span></a></li><li><a href="#troo"><b>Τι τρώω;</b><span>Με ό,τι έχεις στο σπίτι</span></a></li><li><a href="#trogetai"><b>Τρώγεται ακόμα;</b><span>Πόσες μέρες αντέχει</span></a></li><li><a href="#aristera"><b>Αριστερόχειρες</b><span>Εργαλεία και πάγκος</span></a></li><li><a href="#lista"><b>Πρώτο σπίτι</b><span>Η λίστα με τα ψώνια</span></a></li><li><a href="#diploma"><b>Δίπλωμα</b><span>Στα πέντε διαβασμένα</span></a></li></ul>
 </div></div>
 
 <section id="proti"><div class="wrap">
@@ -223,6 +227,16 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
  <div class="cards" id="gcards"></div>
 </div></div></section>
 
+<section id="pagia"><div class="wrap">
+ <div class="hd"><h2>Τα πάγια: όσα πληρώνεις και να μη βγεις από το σπίτι</h2><p class="lead">Στο πατρικό το ρεύμα απλώς υπήρχε. Τώρα έχει λογαριασμό, και δεν είναι ο μόνος. Τα μηνιαία τα θυμάσαι. Αυτά που έρχονται μία φορά τον χρόνο σε ρίχνουν.</p></div><div class="bd">
+ <h3>Πόσα φεύγουν κάθε μήνα;</h3><p>Γράψε όσα ξέρεις και άσε κενά τα υπόλοιπα. Διάλεξε κάθε πότε το πληρώνεις και η σελίδα το μοιράζει σε μήνες.</p>
+ <div id="pg"></div>
+ <p class="tot" id="pgt" role="status"></p>
+ <div class="act"><button class="btn y" id="pgs" type="button">Αποθήκευση</button><button class="btn" id="pgc" type="button">Αντιγραφή</button><button class="btn" id="pgx" type="button">Καθαρισμός</button></div>
+ <p class="src" id="pgm" role="status">Τα ποσά δεν φεύγουν από τη συσκευή σου και δεν αποθηκεύονται αν δεν πατήσεις «Αποθήκευση».</p>
+ <div class="cards" id="gpcards" style="margin-top:54px"></div>
+</div></div></section>
+
 <section id="troo"><div class="wrap">
  <div class="hd"><h2>Τι τρώω σήμερα;</h2><p class="lead">Πάτα ό,τι έχεις στο σπίτι. Πρώτα βγαίνουν τα φαγητά που σου λείπουν τα λιγότερα. Όλα είναι για ένα άτομο και χωρίς ωμό κρέας, για να πάνε λιγότερα πράγματα στραβά. Λάδι, αλάτι και πιπέρι λέμε ότι έχεις.</p></div><div class="bd">
  <div class="chips ing" id="ing"></div><p><button class="btn" id="clr" type="button">Ξετσέκαρέ τα όλα</button></p><div class="cards" id="recs"></div><p class="none" id="nor" hidden>Δεν βρέθηκε φαγητό με αυτή τη λέξη.</p>
@@ -261,14 +275,14 @@ footer{margin-top:clamp(76px,11vw,170px);background:var(--ink);color:#fff;paddin
 </div></div></section>
 
 <section id="piges"><div class="wrap">
- <div class="hd"><h2>Πηγές και δημιουργοί</h2><p class="lead">Οι οδηγίες είναι γραμμένες από την αρχή, με δικά μας λόγια, πάνω στις πληροφορίες των παρακάτω. Τα εύσημα ανήκουν σε αυτούς. Κάθε κάρτα δείχνει και τη δική της πηγή. Έλεγχος πηγών: 24/12/2026 και 29/12/2026.</p></div><div class="bd">
+ <div class="hd"><h2>Πηγές και δημιουργοί</h2><p class="lead">Οι οδηγίες είναι γραμμένες από την αρχή, με δικά μας λόγια, πάνω στις πληροφορίες των παρακάτω. Τα εύσημα ανήκουν σε αυτούς. Κάθε κάρτα δείχνει και τη δική της πηγή. Έλεγχος πηγών: 24, 29 και 30/12/2026. Προθεσμίες, πρόστιμα και κανόνες αλλάζουν: για τα πάγια κοίτα πάντα και την επίσημη πηγή.</p></div><div class="bd">
  <ul id="sl"></ul>
 </div></div></section>
 </main>
 <footer><div class="wrap">
  <p><b>Προσοχή:</b> ανεπίσημος, γενικός οδηγός. Δεν αντικαθιστά τις οδηγίες των αρχών, τον γιατρό, τον ηλεκτρολόγο ή τον υδραυλικό. Σε κίνδυνο κάλεσε το 112. Οι φορείς που αναφέρονται δεν έχουν σχέση με τη σελίδα και δεν την έχουν εγκρίνει.</p>
  <p>Χωρίς παρακολούθηση, χωρίς διαφημίσεις, χωρίς λογαριασμό.</p>
- <p>Ιδέα: <a href="https://ferelis.gr">ferelis.gr</a> · Ανάπτυξη, κείμενα και σκίτσο: Claude της Anthropic · Έκδοση 3012 0041</p>
+ <p>Ιδέα: <a href="https://ferelis.gr">ferelis.gr</a> · Ανάπτυξη, κείμενα και σκίτσο: Claude της Anthropic · Έκδοση 3012 1411</p>
 </div></footer>
 
 <script>
@@ -309,6 +323,16 @@ const S={
  lhd:['Left Handers Day (Ηνωμένο Βασίλειο)','Spot The Difference','https://lefthandersday.com/products/what-difference'],
  knw:['Knifewear (Καναδάς)','Finding a left-hand knife','https://knifewear.com/blogs/articles/everything-you-need-to-know-about-finding-a-left-hand-knife'],
  con:['Trojan (ΗΠΑ)','Condom storage and expiration','https://www.trojanbrands.com/en/sex-information/condom-storage-and-expiration'],
+ bil:['in.gr','Οι «κρυφές» χρεώσεις στους λογαριασμούς ρεύματος','https://www.in.gr/2025/11/28/economy/oikonomikes-eidiseis/oi-kryfes-xreoseis-stous-logariasmous-reymatos/'],
+ dim:['Liberal.gr','Δημοτικά τέλη εκτός λογαριασμών ρεύματος','https://www.liberal.gr/oikonomia/dimotika-teli-ektos-logariasmon-reymatos-prootheitai-neo-montelo-eispraxis'],
+ blu:['Οδηγός του Πολίτη','Τα χρωματιστά τιμολόγια ρεύματος','https://www.odigostoupoliti.eu/allages-stous-logariasmous-ilektrikou-revmatos/'],
+ koi:['Οδηγός του Πολίτη','Κοινόχρηστα: ενοικιαστής ή ιδιοκτήτης','https://www.odigostoupoliti.eu/poia-apo-ta-koinochrista-polykatoikias-plironei-enoikiastis-kai-poia-idioktitis/'],
+ tel:['Το Βήμα','Τέλη κυκλοφορίας: προθεσμία και πρόστιμα','https://www.tovima.gr/2026/12/28/finance/teli-kykloforias-ligei-i-prothesmia-pliromis-erxontai-prostima/'],
+ te2:['newsit.gr','Τέλη κυκλοφορίας 2027, οδηγός πληρωμής','https://www.newsit.gr/oikonomia/xristika/teli-kykloforias-2027-ekpneei-i-prothesmia-gia-tin-pliromi-analytikos-odigos-gia-posa-prostima-kai-psifiaki-akinisia/4848332/'],
+ te3:['Car and Driver','Τέλη κυκλοφορίας και ηλεκτρονικές απάτες','https://www.caranddriver.gr/xristika/arthro/teli_kykloforias_2027_h_prothesmia_ta_prostima_kai_h_pagida_pou_prepei_na_proseksete-7859649/'],
+ kte:['autogreeknews.gr','Τι ισχύει με ΚΤΕΟ και κάρτα καυσαερίων','https://autogreeknews.gr/hrisima/ti-ischyei-me-kteo-kai-karta-elegchoy-kaysaerion/'],
+ kt2:['AutoΤρίτη','Το ιστορικό ΚΤΕΟ στο gov.gr','https://www.autotriti.gr/autoaccessories/news/data/synthrhsh/Pote-pernaw-KTEO-pws-mporw-na-dw-sto-gov-gr-olo-to-istoriko-toy-oxhmatosw_268450.asp'],
+ lev:['powergame.gr','Συντήρηση καυστήρα: γιατί και κάθε πότε','https://www.powergame.gr/green-power/1191847/syntirisi-kafstira-giati-einai-aparaititi-kostos-kai-sychnotita/'],
  sds:['Don Pol, δελτίο ασφαλείας χλωρίνης','Τηλέφωνο Κέντρου Δηλητηριάσεων','https://www.mymarket.gr/deltia-dedomenon-asfaleias/ΔΔΑ_MY_HOME_CHLORO(REGULAR,LEMON,FRESH,LAVENDER).pdf']};
 /* ΚΑΡΤΕΣ: k κατηγορία, s σοβαρή, t τίτλος, d τι είναι, b βήματα, n μην, e ατάκα, r πηγές, o δική μας συμβουλή */
 const C=[
@@ -347,6 +371,17 @@ const M=[
 {t:'Το συρτάρι δίπλα στο κρεβάτι',d:'Προετοιμασμένος, όχι αισιόδοξος',b:['Προφυλακτικά. Κοίτα την ημερομηνία λήξης: αν τα έχεις από τον στρατό, πέτα τα.','Κράτα τα μακριά από ζέστη και τριβή. Όχι στο πορτοφόλι, όχι στο αυτοκίνητο.','Χαρτομάντιλα. Για το συνάχι.','Νερό και φορτιστής, και για τους δύο.','Μία καινούργια οδοντόβουρτσα στη συσκευασία της. Μία. Με δέκα, δίνεις άλλη εντύπωση.'],r:['con'],o:'Τα βήματα 3 έως 5'},
 {t:'Το πρωί μετά',d:'Εδώ φαίνεται ο καλός οικοδεσπότης',b:['Ρώτα πώς πίνει τον καφέ. Το όνομα, καλό είναι να το θυμάσαι ήδη.','Δύο αυγά. Τώρα κατάλαβες γιατί σου τα μάθαμε.','Δώσε καθαρή πετσέτα πριν σου τη ζητήσει.','Πέρασες καλά; Πες το. Δεν θέλεις συνέχεια; Πες το κι αυτό, με ευγένεια. Μην εξαφανιστείς.','Μετά άλλαξε σεντόνια. Σήμερα, όχι την άλλη Κυριακή.'],e:'Αν ξύπνησες και βρήκες έτοιμο πρωινό, κλείσε τη σελίδα. Κέρδισες.',o:'Όλη η κάρτα'},
 {t:'Τι κρύβεις πριν ανοίξεις την πόρτα',d:'Έλεγχος εξήντα δευτερολέπτων',b:['Τα τάπερ με το όνομα της μάνας σου.','Τα εσώρουχα από την απλώστρα, και αυτά που αγαπάς πιο πολύ.','Την κούπα που γράφει «Για πάντα μαζί».','Το ιστορικό αναζητήσεων. Απλώς κλείσε τον υπολογιστή.','Αυτή τη σελίδα.'],e:'Το λεμόνι στο ψυγείο το αφήνεις. Δείχνει ότι μαγειρεύεις.',o:'Όλη η κάρτα'}];
+/* ΠΑΓΙΑ. Προθεσμίες και κανόνες αλλάζουν: έλεγχος 30/12/2026 */
+const GP=[
+{t:'Ρεύμα',d:'Δεν πληρώνεις μόνο το ρεύμα που έκαψες',b:['Την πρώτη μέρα βγάλε φωτογραφία τον μετρητή. Ό,τι έκαψε ο προηγούμενος δεν είναι δικό σου.','Κάνε συμβόλαιο στο όνομά σου. Ρώτα τον πάροχο τι χαρτιά θέλει πριν πας.','Στον ίδιο λογαριασμό θα δεις και δημοτικά τέλη, ΤΑΠ και ΕΡΤ. Αυτά τα πληρώνεις ακόμα κι αν λείπεις όλο τον μήνα. Σχεδιάζεται να φύγουν από τον λογαριασμό το 2028.','Κοίτα το χρώμα του τιμολογίου. Μπλε σημαίνει σταθερή τιμή για όσο κρατά το συμβόλαιο. Στα υπόλοιπα η τιμή αλλάζει: ρώτα κάθε πότε και πώς.','Δες αν ο λογαριασμός είναι «έναντι» ή «εκκαθαριστικός». Ο δεύτερος είναι αυτός που πονάει.'],e:'Ο θερμοσίφωνας που ξέχασες ανοιχτό σε σκέφτεται.',r:['bil','dim','blu'],o:'Τα βήματα 1, 2 και 5'},
+{t:'Νερό, αέριο, ίντερνετ',d:'Ήσυχοι λογαριασμοί, μέχρι να μην είναι',b:['Ρώτα σε ποιο όνομα είναι το νερό. Πολλές φορές μένει στον ιδιοκτήτη και το πληρώνεις εσύ.','Κλείσε όλες τις βρύσες και κοίτα τον μετρητή του νερού. Αν γυρίζει, έχεις διαρροή. Πρώτος ύποπτος, το καζανάκι.','Το νερό έρχεται αραιά, οπότε έρχεται μαζεμένο. Κράτα κάτι στην άκρη.','Στο ίντερνετ γράψε στο ημερολόγιο πότε λήγει το συμβόλαιο. Έναν μήνα πριν, πάρε τηλέφωνο και ζήτα καλύτερη τιμή.'],e:'Η φράση είναι «σκέφτομαι να φύγω». Κάνει θαύματα.',o:'Όλη η κάρτα'},
+{t:'Κοινόχρηστα',d:'Ποιος πληρώνει τι, για να μην τσακώνεσαι',b:['Συνήθως ο ενοικιαστής πληρώνει τα τακτικά: καθαρισμό, ρεύμα κοινόχρηστων, συντηρήσεις.','Ο ιδιοκτήτης πληρώνει συνήθως τα έκτακτα: επισκευές και αντικαταστάσεις.','Αν πλήρωσες εσύ κάτι που ανήκει στον ιδιοκτήτη, κράτα την απόδειξη και συμφωνήστε γραπτά να βγει από το επόμενο ενοίκιο.','Το συμφωνητικό σου μπορεί να λέει κάτι διαφορετικό. Διάβασέ το πρώτα.'],e:'Ο διαχειριστής ξέρει τα πάντα για όλους. Να του λες καλημέρα.',r:['koi'],o:'Το βήμα 4'},
+{t:'Τέλη κυκλοφορίας',d:'Κάθε Δεκέμβριο, για τη χρονιά που έρχεται',b:['Πληρώνονται μέχρι τις 31 Δεκεμβρίου. Για το 2027, δηλαδή, μέχρι τις 31/12/2026.','Το ποσό και τον κωδικό πληρωμής RF τα βρίσκεις στην εφαρμογή myCAR της ΑΑΔΕ. Βγαίνουν και χωρίς κωδικούς TAXISnet.','Αν αργήσεις για το 2027, πληρώνεις επιπλέον 25% τον Ιανουάριο, 50% τον Φεβρουάριο και 100% από την 1η Μαρτίου. Το λιγότερο 30 ευρώ.','Γράψε υπενθύμιση για τις 10 Δεκεμβρίου κάθε χρόνο, όχι για τις 31.'],n:'πατήσεις σύνδεσμο που ήρθε με SMS ή email. Κυκλοφορούν απάτες. Γράψε μόνος σου τη διεύθυνση aade.gr.',e:'Στις 31 Δεκεμβρίου το θυμούνται όλοι μαζί. Και το σύστημα το ξέρει.',r:['tel','te2','te3'],o:'Το βήμα 4'},
+{t:'ΚΤΕΟ και κάρτα καυσαερίων',d:'Δύο διαφορετικά πράγματα που όλοι τα μπερδεύουν',b:['Αυτοκίνητο ή μηχανή πάνω από 50 κυβικά: πρώτο ΚΤΕΟ στα 4 χρόνια, μετά κάθε 2.','Κάρτα καυσαερίων: κάθε χρόνο. Τη χρονιά που περνάς ΚΤΕΟ, καλύπτεται από εκεί.','Στο gov.gr, στο MyAuto, βλέπεις το ιστορικό και πότε λήγει.','Πριν πας, έλεγξε λάστιχα, φώτα και υαλοκαθαριστήρες. Για αυτά κόβεται ο κόσμος.'],e:'Το λαμπάκι του κινητήρα δεν είναι διακοσμητικό.',r:['kte','kt2'],o:'Το βήμα 4'},
+{t:'Ασφάλεια οχήματος',d:'Υποχρεωτική, και λήγει πάντα σε λάθος στιγμή',b:['Γράψε τη λήξη στο ημερολόγιο, με υπενθύμιση έναν μήνα πριν.','Τότε ζήτα δύο τρεις προσφορές. Μη συγκρίνεις μόνο την τιμή, αλλά και τι καλύπτει.','Κοίτα αν έχεις οδική βοήθεια, θραύση κρυστάλλων και κλοπή.','Κράτα το συμβόλαιο και στο κινητό.'],e:'Την οδική βοήθεια τη θυμάσαι μία φορά. Στην Εθνική, με βροχή.',o:'Όλη η κάρτα'},
+{t:'Σέρβις: αυτοκίνητο και μηχανή',d:'Το φθηνό τώρα ή το ακριβό μετά',b:['Σέρβις όταν λέει το βιβλίο του κατασκευαστή: σε χιλιόμετρα ή σε χρόνο, ό,τι έρθει πρώτο.','Μία φορά τον μήνα: πίεση στα λάστιχα και στάθμη λαδιού. Οι σωστές τιμές είναι στο βιβλίο.','Λάστιχα, φρένα, μπαταρία: ρώτα σε κάθε σέρβις πόση ζωή έχουν. Έτσι δεν έρχονται όλα μαζί.','Στη μηχανή με αλυσίδα, λίπανση και τέντωμα όπως λέει το βιβλίο.','Κράτα τις αποδείξεις. Αν την πουλήσεις, αξίζουν λεφτά.'],o:'Όλη η κάρτα'},
+{t:'Συντηρήσεις στο σπίτι',d:'Μία φορά τον χρόνο, πριν χαλάσουν',b:['Λέβητας και καυστήρας: μία φορά τον χρόνο από τεχνικό, πριν τον χειμώνα. Ζήτα το φύλλο ελέγχου.','Κλιματιστικό: πλύνε τα φίλτρα πριν το καλοκαίρι και πριν τον χειμώνα. Για βαθύ καθάρισμα, τεχνικός.','Ρελέ διαρροής στον πίνακα: πάτα το κουμπί TEST κάθε λίγους μήνες. Πρέπει να πέσει. Αν δεν πέσει, κάλεσε ηλεκτρολόγο.','Απορροφητήρας: πλύνε ή άλλαξε το φίλτρο. Μαζεύει λίπος, και το λίπος πιάνει φωτιά.','Πλυντήριο: καθάρισε το φίλτρο και άφηνε την πόρτα ανοιχτή να στεγνώνει.','Στο νοίκι, ξεκαθάρισε από την αρχή και γραπτά ποιος πληρώνει ποια συντήρηση.'],r:['lev'],o:'Τα βήματα 2 έως 6'},
+{t:'Συνδρομές που ξέχασες',d:'Μικρά ποσά με καλή μνήμη',b:['Άνοιξε τις κινήσεις της κάρτας σου για τους τρεις τελευταίους μήνες.','Γράψε ό,τι επαναλαμβάνεται: ταινίες, μουσική, παιχνίδια, αποθηκευτικός χώρος, γυμναστήριο.','Δεν το χρησιμοποίησες τον τελευταίο μήνα; Κόψ’ το σήμερα. Αν σου λείψει, το ξαναβάζεις.','Στις δωρεάν δοκιμές, γράψε υπενθύμιση δύο μέρες πριν λήξουν.'],e:'Το γυμναστήριο δεν γυμνάζει από μακριά.',o:'Όλη η κάρτα'}];
 /* ΔΟΥΛΕΙΕΣ ΣΠΙΤΙΟΥ */
 const H=[
 {t:'Τουαλέτα και μπάνιο με χλωρίνη',d:'Πρώτα καθαρίζω, μετά απολυμαίνω',b:['Άνοιξε το παράθυρο και βάλε γάντια.','Τρίψε με απορρυπαντικό και νερό, από πάνω προς τα κάτω. Η χλωρίνη δουλεύει χειρότερα πάνω στη βρωμιά.','Ξέπλυνε καλά, να μη μείνει τίποτα από το προηγούμενο καθαριστικό.','Αραίωσε τη χλωρίνη με νερό, όσο λέει η ετικέτα, και άπλωσέ τη.','Άφησέ τη όση ώρα λέει η ετικέτα. Αν δεν λέει, τουλάχιστον 1 λεπτό, και η επιφάνεια να μένει βρεγμένη. Τα λίγα δευτερόλεπτα δεν φτάνουν.','Ξέπλυνε και πλύνε τα χέρια σου.'],n:'την ανακατέψεις με αμμωνία, ξίδι, υγρό για άλατα ή άλλο καθαριστικό. Βγάζει επικίνδυνο αέριο.',e:'Κέρδισε χρόνο: όσο δρα η λεκάνη, κάνε τον καθρέφτη.',r:['cdcb','chop'],o:'Τα βήματα 1, 3 και η ατάκα'},
@@ -380,10 +415,10 @@ const L=[
 {t:'Ανοιχτήρι κονσέρβας',d:'Το πιο δεξιόχειρο εργαλείο της κουζίνας',b:['Το κλασικό γυρίζει με το δεξί.','Λύση 1: ανοιχτήρι για αριστερόχειρες, με το κλειδί στην άλλη πλευρά.','Λύση 2: ηλεκτρικό, που δεν το νοιάζει ποιο χέρι έχεις.','Λύση 3: κονσέρβες με κρίκο.'],r:['lhd'],o:'Οι λύσεις 2 και 3'},
 {t:'Κουτάλες, μεζούρες, κούπες',d:'Μικρά που εκνευρίζουν κάθε μέρα',b:['Κουτάλα σούπας: με στόμιο και στις δύο πλευρές ή χωρίς στόμιο.','Μεζούρα: διάφανη, με γραμμές και από τις δύο πλευρές, για να διαβάζεις κρατώντας τη με το αριστερό.','Αποφλοιωτής: με λεπίδα που κουνιέται και κόβει και προς τις δύο κατευθύνσεις.','Τηγάνι με χείλος: να χύνει και από τις δύο πλευρές.'],o:'Όλη η κάρτα'},
 {t:'Στήσε τον πάγκο ανάποδα',d:'Δωρεάν, και κάνει τη μεγαλύτερη διαφορά',b:['Μαχαίρια, κουτάλες και αλάτι στα αριστερά σου.','Χερούλι κατσαρόλας προς τα μέσα, ποτέ να εξέχει. Αν έρθει δεξιόχειρας, θα το βρει με τον αγκώνα.','Σφουγγάρι αριστερά, στεγνωτήριο δεξιά.','Αν το ψυγείο σου έχει πόρτα που αλλάζει φορά, γράφει τον τρόπο στο εγχειρίδιο.','Σίδερο: διάλεξε καλώδιο που βγαίνει από το κέντρο ή γυρίζει, και γύρνα τη σιδερώστρα με τη μύτη από την άλλη.'],o:'Όλη η κάρτα'}];
-const ALL=[...F1,...M,...C,...H,...G,...L];
+const ALL=[...F1,...M,...C,...H,...G,...GP,...L];
 const src=c=>{const p=(c.r||[]).map(x=>`<a href="${encodeURI(S[x][2])}">${S[x][0]}: ${S[x][1]}</a>`);let h=p.length?(p.length>1?'Πηγές: ':'Πηγή: ')+p.join(' · '):'';if(c.o)h+=(h?'<br>':'')+`${c.o}: δική μας συμβουλή, χωρίς εξωτερική πηγή.`;return `<p class="src">${h}</p>`};
 const card=c=>`<details class="c${c.s?' s':''}" data-i="${ALL.indexOf(c)}"><summary><b>${c.t}</b><span>${c.d}</span></summary><div class="in"><ol>${c.b.map(x=>`<li>${x}</li>`).join('')}</ol>${c.n?`<p class="no"><b>Μην</b> ${c.n}</p>`:''}${c.e?`<p class="end">${c.e}</p>`:''}<button type="button" class="btn rd" aria-pressed="false">Το διάβασα</button>${src(c)}</div></details>`;
-for(const [id,l] of [['pcards',F1],['mcards',M],['cards',C],['hcards',H],['gcards',G],['lcards',L]])$(id).innerHTML=l.map(card).join('');
+for(const [id,l] of [['pcards',F1],['mcards',M],['cards',C],['hcards',H],['gcards',G],['gpcards',GP],['lcards',L]])$(id).innerHTML=l.map(card).join('');
 $('mixsrc').innerHTML=['cdcb','chop'].map(k=>`<a href="${S[k][2]}">${S[k][0]}: ${S[k][1]}</a>`).join(' · ')+'. Οι περιγραφές «τι κάνει» είναι δικές μας.';
 let cat='Όλα';
 $('cats').innerHTML=['Όλα','Επείγον','Σπίτι','Κουζίνα','Ρούχα','Κόσμος'].map(x=>`<button type="button" class="chip" aria-pressed="${x==cat}">${x}</button>`).join('');
@@ -449,7 +484,21 @@ const PON={
 "Ομελέτα «ό,τι βρεθεί»": "Πρωινό για όποιον ξύπνησε εδώ",
 "Μακαρόνια με σκόρδο και λάδι": "Μακαρόνια με σκόρδο. Άρα κοιμάσαι μόνος",
 "Φακές που θα έκαναν περήφανη τη γιαγιά": "Φακές. Όχι πριν από ραντεβού",
-"Πατάτα στα μικροκύματα": "Ζεστή σε δέκα λεπτά, σαν κι εσένα"
+"Πατάτα στα μικροκύματα": "Ζεστή σε δέκα λεπτά, σαν κι εσένα",
+"Πάγια": "Τα πάγια σου",
+"Τα πάγια": "Τι σε γδύνει",
+"Ρεύμα, νερό, τέλη, συντηρήσεις": "Κάθε μήνα, χωρίς να σε ρωτήσει",
+"Τα πάγια: όσα πληρώνεις και να μη βγεις από το σπίτι": "Ποιος σε γδύνει κάθε μήνα;",
+"Στο πατρικό το ρεύμα απλώς υπήρχε. Τώρα έχει λογαριασμό, και δεν είναι ο μόνος. Τα μηνιαία τα θυμάσαι. Αυτά που έρχονται μία φορά τον χρόνο σε ρίχνουν.": "Έρχονται τακτικά, παίρνουν αυτό που θέλουν και φεύγουν χωρίς τηλέφωνο. Τουλάχιστον αυτοί γράφουν το ποσό από πριν.",
+"Ο θερμοσίφωνας που ξέχασες ανοιχτό σε σκέφτεται.": "Ο θερμοσίφωνας έμεινε αναμμένος όλο το βράδυ. Κάποιος έπρεπε.",
+"Ποιος πληρώνει τι, για να μην τσακώνεσαι": "Πληρώνεις και για τα βογκητά του ασανσέρ",
+"Κάθε Δεκέμβριο, για τη χρονιά που έρχεται": "Μία φορά τον χρόνο, κι αυτή στα όρθια",
+"ΚΤΕΟ και κάρτα καυσαερίων": "Ανέβα στη ράμπα, να δούμε από κάτω",
+"Ασφάλεια οχήματος": "Πάντα με ασφάλεια",
+"Σέρβις: αυτοκίνητο και μηχανή": "Θέλει λάδι και τακτικότητα",
+"Συντηρήσεις στο σπίτι": "Λίγη φροντίδα, για να ανάβει",
+"Συνδρομές που ξέχασες": "Οι σχέσεις που δεν έκλεισες ποτέ",
+"Το γυμναστήριο δεν γυμνάζει από μακριά.": "Πες το καθαρά: «Δεν φταις εσύ, φταίω εγώ». Και πάτα ακύρωση."
 };
 const swap=()=>document.querySelectorAll('nav a,.toc b,.toc span,h1,h2,.lead,.cover p,.cover a,.tst summary,.c summary b,.c summary>span,.end,.paper p').forEach(x=>{if(x.closest('.s'))return;const o=x.dataset.o??x.textContent;if(PON[o]){x.dataset.o=o;x.textContent=pon?PON[o]:o}});
 document.querySelectorAll('.pbt').forEach(b=>b.onclick=()=>{pon=!pon;document.body.classList.toggle('pon',pon);document.querySelectorAll('.pbt').forEach(x=>{const t=pon?'Σοβαρή έκδοση':'Πονηρή έκδοση',k=x.classList.contains('pb2');x.textContent=k?t.split(' ')[0]:t;if(k)x.setAttribute('aria-label',t)});swap();filt()});
@@ -476,7 +525,7 @@ $('clr').onclick=()=>{have.clear();document.querySelectorAll('#ing button').forE
 /* ΑΝΑΖΗΤΗΣΗ */
 let pon=false;
 const filt=()=>{const w=norm($('q').value.trim());let n=0;document.querySelectorAll('.cards details[data-i]').forEach(d=>{const c=ALL[d.dataset.i],m=!!d.closest('#cards');const ok=(w||!m||cat=='Όλα'||c.k==cat)&&(!w||norm([c.k,c.t,c.d,c.b,c.n].join(' ')).includes(w));d.hidden=!ok;if(m&&ok)n++});$('noc').hidden=n>0;$('vasika').hidden=!!w&&!norm($('vasika').textContent).includes(w);
- for(const id of['proti','spiti','psonia','aristera'])$(id).hidden=!!w&&!$(id).querySelector('details:not([hidden])');$('ponira').hidden=!pon||(!!w&&!$('ponira').querySelector('details:not([hidden])'))};
+ for(const id of['proti','spiti','psonia','pagia','aristera'])$(id).hidden=!!w&&!$(id).querySelector('details:not([hidden])');$('ponira').hidden=!pon||(!!w&&!$('ponira').querySelector('details:not([hidden])'))};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('q').value='';filt();recs()};
 $('q').oninput=()=>{filt();recs()};
 $('q').onkeydown=e=>{if(e.key=='Enter'){const w=document.querySelector('details[data-i]:not([hidden])');(w?w.closest('section'):$('troo')).scrollIntoView()}};
@@ -507,6 +556,20 @@ if(self!==top)$('pr').hidden=true;$('pr').onclick=()=>print();
 /* ΠΗΓΕΣ */
 $('sl').innerHTML=Object.entries(S).map(([k,s])=>{const u=ALL.filter(c=>(c.r||[]).includes(k)).map(c=>c.d);if(['fs','usda','efet'].includes(k))u.push('Τρώγεται ακόμα;');return `<li${k=='con'?' class="op"':''}><b>${s[0]}</b><a href="${encodeURI(s[2])}">${s[1]}</a><span>Το χρησιμοποιούμε στο: ${u.join(' · ')}</span></li>`}).join('')+
  '<li><b>IBM, γραμματοσειρές IBM Plex</b><a href="https://github.com/IBM/plex">IBM Plex</a><span>Άδεια SIL Open Font License</span></li><li><b>Lettersoup, γραμματοσειρά Sofia Sans</b><a href="https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed">Sofia Sans Extra Condensed</a><span>Άδεια SIL Open Font License</span></li><li><b>ferelis.gr</b><a href="https://ferelis.gr">Λογότυπο αετού Veagle</a><span>Ιδέα και σήμα</span></li>';
+/* ΥΠΟΛΟΓΙΣΤΗΣ ΠΑΓΙΩΝ: ποσό και κάθε πόσους μήνες */
+const PR=[['Ενοίκιο ή δόση',1],['Κοινόχρηστα',1],['Ρεύμα',1],['Νερό',3],['Αέριο ή πετρέλαιο',12],['Ίντερνετ και κινητό',1],['Συνδρομές',1],['Ασφάλεια οχήματος',6],['Τέλη κυκλοφορίας',12],['Σέρβις και λάστιχα',12],['ΚΤΕΟ',24],['Συντηρήσεις σπιτιού',12],['',1],['',12]],
+ FQ=[[1,'κάθε μήνα'],[2,'κάθε 2 μήνες'],[3,'κάθε 3 μήνες'],[4,'κάθε 4 μήνες'],[6,'κάθε 6 μήνες'],[12,'κάθε χρόνο'],[24,'κάθε 2 χρόνια']],PK='veaglesolobook-pagia';
+$('pg').innerHTML=PR.map(([n,m],i)=>`<div class="pr">${n?`<label for="pa${i}">${n}</label>`:`<input id="pn${i}" maxlength="40" placeholder="Κάτι άλλο" aria-label="Όνομα άλλου εξόδου" autocomplete="off">`}<input class="am" id="pa${i}" inputmode="decimal" maxlength="10" placeholder="€"${n?'':' aria-label="Ποσό άλλου εξόδου"'} autocomplete="off"><select id="pf${i}" aria-label="Κάθε πότε: ${n||'άλλο έξοδο'}">${FQ.map(([v,t])=>`<option value="${v}"${v==m?' selected':''}>${t}</option>`).join('')}</select></div>`).join('');
+const num=t=>{t=t.replace(/[€\s]/g,'');if(!t)return 0;t=t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t;return /^\d+(\.\d*)?$/.test(t)?+t:NaN},eur=v=>v.toLocaleString('el-GR',{maximumFractionDigits:v<100?2:0})+' €';
+const rows=()=>PR.map(([n],i)=>({n:n||$('pn'+i).value.trim()||'Κάτι άλλο',a:num($('pa'+i).value),f:+$('pf'+i).value}));
+const pag=()=>{const R=rows(),bad=R.filter(x=>isNaN(x.a)),ok=R.filter(x=>x.a>0),m=ok.reduce((s,x)=>s+x.a/x.f,0),h=ok.filter(x=>x.f>1).reduce((s,x)=>s+x.a/x.f,0);
+ $('pgt').innerHTML=(ok.length?`<b>${eur(m)} τον μήνα</b>Δηλαδή ${eur(m*12)} τον χρόνο.${h?` Από αυτά, βάζε στην άκρη ${eur(h)} κάθε μήνα για όσα δεν έρχονται κάθε μήνα. Όταν έρθουν, τα έχεις ήδη.`:''}`:'<b>Γράψε ένα ποσό</b>Ξεκίνα από το ενοίκιο. Το δύσκολο πρώτα.')+(bad.length?' Κάποιο ποσό δεν διαβάζεται: γράψε μόνο αριθμό, π.χ. 45,50.':'')};
+$('pg').oninput=$('pg').onchange=()=>{pag();$('pgm').textContent='Οι αλλαγές δεν έχουν αποθηκευτεί.'};
+$('pgs').onclick=()=>{try{localStorage.setItem(PK,JSON.stringify(PR.map((_,i)=>[$('pa'+i).value,$('pf'+i).value,$('pn'+i)?.value||''])));$('pgm').textContent='Αποθηκεύτηκε μόνο σε αυτή τη συσκευή.'}catch(e){$('pgm').textContent='Ο browser δεν επιτρέπει αποθήκευση εδώ.'}};
+$('pgc').onclick=async()=>{const R=rows().filter(x=>x.a>0),t=R.map(x=>`${x.n}: ${eur(x.a)} ${FQ.find(q=>q[0]==x.f)[1]}`).join('\n')+`\nΣύνολο: ${eur(R.reduce((s,x)=>s+x.a/x.f,0))} τον μήνα`;try{await navigator.clipboard.writeText(t);$('pgm').textContent='Αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.'}catch(e){$('pgm').textContent='Η αντιγραφή δεν επιτρέπεται εδώ.'}};
+let px=0;$('pgx').onclick=()=>{if(!px){px=1;$('pgx').textContent='Σίγουρα; Πάτα ξανά';setTimeout(()=>{px=0;$('pgx').textContent='Καθαρισμός'},4000);return}PR.forEach(([,m],i)=>{$('pa'+i).value='';$('pf'+i).value=m;if($('pn'+i))$('pn'+i).value=''});try{localStorage.removeItem(PK)}catch(e){}px=0;$('pgx').textContent='Καθαρισμός';pag();$('pgm').textContent='Καθαρίστηκε, μαζί με ό,τι είχες αποθηκεύσει.'};
+try{(JSON.parse(localStorage.getItem(PK))||[]).forEach(([a,q,n],i)=>{if(!$('pa'+i))return;$('pa'+i).value=a;$('pf'+i).value=q;if($('pn'+i))$('pn'+i).value=n})}catch(e){}
+pag();
 /* ΔΙΠΛΩΜΑ: μετρά μόνο ό,τι πατά ο ίδιος ο χρήστης */
 const deg=()=>{const n=document.querySelectorAll('.rd[aria-pressed=true]').length+$('d1').checked+$('d2').checked+$('d3').checked,k=5-n;$('di').style.width=Math.min(100,n*20)+'%';$('dwin').hidden=k>0;
  $('deg').textContent=k>0?`${n} από 5. ${k==1?'Λείπει ένα ακόμα.':`Λείπουν ${k}.`}`:'Ωραία, τώρα απέκτησες το δίπλωμα εργένη.'};
